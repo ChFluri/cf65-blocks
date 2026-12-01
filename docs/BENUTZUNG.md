@@ -20,7 +20,8 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Icon-Blöcke](#311-icon-blöcke)
    - [Container-Blöcke](#312-container-blöcke)
    - [Boxen und Preise](#313-boxen-und-preise)
-   - [Dynamische Werte](#314-dynamische-werte)
+   - [Personen und Zeitleiste](#314-personen-und-zeitleiste)
+   - [Dynamische Werte](#315-dynamische-werte)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -130,7 +131,7 @@ Spezifität: Die Grundstile der Blöcke stehen in `:where()` (Spezifität 0), da
 | Ort | Einstellung | Hinweis |
 |---|---|---|
 | Werkzeugleiste | Überschriftenebene (H1–H6) | Standard: H2 |
-| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Beitragstitel, siehe [3.14](#314-dynamische-werte) |
+| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Beitragstitel, siehe [3.15](#315-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv; Links, Zentriert, Rechts, Blocksatz |
 | Style → Typografie | Schriftgrösse | responsiv |
 | Style → Farben | Text, Text (Hover) | |
@@ -144,7 +145,7 @@ Textabsatz (`<p>`) mit denselben Einstellungen wie die Überschrift, ohne Ebene/
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Datum, siehe [3.14](#314-dynamische-werte) |
+| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Datum, siehe [3.15](#315-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv; inkl. Blocksatz |
 | Style → Typografie | Schriftgrösse | responsiv |
 | Style → Farben | Text, Text (Hover) | |
@@ -163,7 +164,7 @@ Link-Button. Der Text wird direkt im Button bearbeitet; erlaubt sind **fett** un
 | Ort | Einstellung | Hinweis |
 |---|---|---|
 | Layout → Link | URL | siehe unten; bei dynamischem Link die Fallback-URL |
-| Layout → Link | Dynamischer Wert | *Link zum Beitrag* des aktuellen Beitrags, siehe [3.14](#314-dynamische-werte) |
+| Layout → Link | Dynamischer Wert | *Link zum Beitrag* des aktuellen Beitrags, siehe [3.15](#315-dynamische-werte) |
 | Werkzeugleiste | Dynamischer Wert | Platzhalter in der Beschriftung, z. B. Beitragstitel |
 | Layout → Link | In neuem Tab öffnen | setzt `target="_blank"` und `rel="noopener"` |
 | Layout → Ausrichtung | Textausrichtung | responsiv; Links, Zentriert, Rechts (Position des Buttons) |
@@ -184,7 +185,7 @@ Nach dem Einfügen erscheint ein Platzhalter mit *Hochladen*, *Mediathek* und *U
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Layout → Bild | Dynamischer Wert | *Beitragsbild* des aktuellen Beitrags, siehe [3.14](#314-dynamische-werte) |
+| Layout → Bild | Dynamischer Wert | *Beitragsbild* des aktuellen Beitrags, siehe [3.15](#315-dynamische-werte) |
 | Layout → Bild | Alternativtext | wird aus der Mediathek übernommen; leer lassen bei rein dekorativen Bildern |
 | Layout → Ausrichtung | Textausrichtung | responsiv; richtet Bild und Bildunterschrift aus |
 | Style → Grösse & Form | Breite | responsiv |
@@ -267,7 +268,7 @@ Kurzer Text über oder unter einer Überschrift (Dachzeile). Grundstil: kleiner,
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, siehe [3.14](#314-dynamische-werte) |
+| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, siehe [3.15](#315-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv |
 | Style → Typografie, Farben | Schriftgrösse, Text, Text (Hover) | wie beim Text-Block |
 | Style → Schreibweise | Gross-/Kleinschreibung | Normal, GROSSBUCHSTABEN, kleinbuchstaben, Wortanfänge Gross |
@@ -466,7 +467,7 @@ Setzt das Theme eigene Farben für Überschriften, gilt die weisse Textfarbe dor
 
 #### Zahlen-Box (`cf65/number-box`)
 
-Kennzahl wie „250+“ oder „98 %“ mit Titel und Text. Die Zahl wird direkt in den Block getippt und kann einen Platzhalter enthalten (siehe 3.14).
+Kennzahl wie „250+“ oder „98 %“ mit Titel und Text. Die Zahl wird direkt in den Block getippt und kann einen Platzhalter enthalten (siehe 3.15).
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
@@ -500,7 +501,49 @@ Tarif für Preistabellen, mehrere davon z. B. im Feature-Raster. Vorlage: Übers
 
 Das Panel *Rahmen* überschreibt den Standardrahmen, auch den hervorgehobenen.
 
-### 3.14 Dynamische Werte
+### 3.14 Personen und Zeitleiste
+
+Container wie in 3.12, mit Vorlage und frei änderbaren Innenblöcken. Team-Mitglied und Testimonial haben alle gemeinsamen Style-Panels, die Zeitleiste alle ausser Hintergrundbild. Ein Zeitleisten-Eintrag hat Innenabstand, Rahmen, Schatten und Hintergrundfarbe, damit er z. B. als Karte erscheinen kann.
+
+#### Team-Mitglied (`cf65/team-member`)
+
+Person mit Foto, z. B. für eine Team-Seite; mehrere davon im Feature-Raster. Vorlage: Bild (Foto), Überschrift (H3, Name), Untertitel (Funktion), Text, Social Buttons.
+
+| Ort | Einstellung | Hinweis |
+|---|---|---|
+| Layout → Team-Mitglied | Anordnung | *Foto oben* (Standard, zentriert) oder *Foto links*: Das **erste** Bild steht links neben dem übrigen Inhalt; mobil steht es wieder oben |
+| Layout → Team-Mitglied | Abstand zwischen Elementen, Textausrichtung | responsiv |
+| Style → Foto | Grösse | responsiv, Standard `160px`; das Foto wird quadratisch zugeschnitten |
+| Style → Foto | Eckenradius | Standard `50%` (rund), `0px` = eckig |
+| Style → Farben | Text | |
+
+Breite und Eckenradius, die direkt am Bild-Block eingestellt sind, gehen vor.
+
+#### Testimonial (`cf65/testimonial`)
+
+Kundenstimme. Vorlage: Icon (Anführungszeichen, 32px), Text (Zitat), Bild (Foto), Text (Name), Text (Funktion, Firma). Alles bis zum ersten Bild steht über die ganze Breite. Das Foto steht links, die Blöcke danach rechts daneben: der erste fett (Name), der zweite etwas kleiner (Funktion). Ohne Bild stehen alle Blöcke untereinander.
+
+| Ort | Einstellung | Hinweis |
+|---|---|---|
+| Layout → Testimonial | Abstand zwischen Elementen, Textausrichtung | responsiv; Standard linksbündig |
+| Style → Foto | Grösse | Standard `56px`, rund |
+| Style → Farben | Text | Icon-Farbe stellt der Icon-Block selbst ein |
+
+#### Zeitleiste (`cf65/timeline`) und Eintrag (`cf65/timeline-item`)
+
+Senkrechte Linie mit einem Punkt pro Eintrag, z. B. für Firmengeschichte oder Projektablauf. In der Zeitleiste sind nur Einträge erlaubt. Ein neuer Eintrag enthält Untertitel (Datum), Überschrift (H3) und Text, weitere Blöcke sind möglich.
+
+| Ort | Einstellung | Hinweis |
+|---|---|---|
+| Layout → Zeitleiste | Anordnung | *Einträge rechts der Linie* (Standard) oder *Abwechselnd*: Linie in der Mitte, Einträge abwechselnd links (rechtsbündig) und rechts; ab Tablet-Breite, mobil alle rechts |
+| Layout → Zeitleiste | Abstand zwischen Einträgen | responsiv, Standard `2em` |
+| Style → Linie und Punkte | Linienbreite, Punktgrösse | Standard `2px` und `1em` |
+| Style → Farben | Linie, Punkte, Text | Standard: hellgraue Linie, blaue Punkte |
+| Eintrag: Style → Farben | Punkt | nur dieser Eintrag; leer = Farbe der Zeitleiste |
+
+Der Punkt sitzt auf Höhe der ersten Zeile. Hat ein Eintrag Innenabstand oben, rutscht der Text nach unten, der Punkt nicht.
+
+### 3.15 Dynamische Werte
 
 Bild und Button können ihren Wert aus dem **aktuellen Beitrag** holen, etwa das Beitragsbild, ein ACF-Bild, den Link zum Beitrag oder ein ACF-Link-Feld. Im **Query Loop** gilt das pro Eintrag. So lässt sich ein Teaser einmal gestalten, und jeder Eintrag zeigt seine eigenen Werte.
 
