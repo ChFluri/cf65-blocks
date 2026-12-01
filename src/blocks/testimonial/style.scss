@@ -1,0 +1,68 @@
+// Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
+// Raster mit zwei Spalten: Zitat-Icon und Text über die ganze Breite; ab dem
+// ersten Bild (Foto) steht das Foto links, Name und Funktion rechts daneben.
+// Abstände als margin-top (row-gap würde Name und Funktion trennen).
+// Die Variablen werden pro Box gesetzt, damit verschachtelte sie nicht erben.
+:where(.cf65-testimonial) {
+	--cf65-box-gap: 1em;
+	--cf65-avatar-size: 56px;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: 0.75em;
+	align-items: center;
+	box-sizing: border-box;
+	height: 100%;
+	padding: 1.5em;
+	text-align: left;
+	overflow-wrap: break-word;
+}
+
+:where(.cf65-testimonial) > * {
+	grid-column: 1 / -1;
+	margin-block: 0;
+}
+
+:where(.cf65-testimonial) > * + * {
+	margin-block-start: var(--cf65-box-gap);
+}
+
+// Zitattext etwas grösser.
+:where(.cf65-testimonial > .cf65-text) {
+	font-size: 1.125em;
+}
+
+:where(.cf65-testimonial > .cf65-image:first-of-type) {
+	grid-column: 1;
+	grid-row: span 2;
+	align-self: center;
+}
+
+:where(.cf65-testimonial > .cf65-image:first-of-type) img {
+	width: var(--cf65-avatar-size);
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: 50%;
+}
+
+// Name und Funktion rechts vom Foto, eng untereinander.
+:where(.cf65-testimonial > .cf65-image:first-of-type ~ *) {
+	grid-column: 2;
+	align-self: end;
+	font-size: 1em;
+}
+
+:where(.cf65-testimonial > .cf65-image:first-of-type + *) {
+	font-weight: 600;
+}
+
+:where(.cf65-testimonial > .cf65-image:first-of-type ~ * + *) {
+	align-self: start;
+	margin-block-start: 0.15em;
+	font-size: 0.875em;
+}
+
+// Ohne Funktion: Name auf Höhe der Fotomitte.
+:where(.cf65-testimonial > .cf65-image:first-of-type + :last-child) {
+	grid-row: span 2;
+	align-self: center;
+}

@@ -1,0 +1,105 @@
+import {
+	InspectorControls,
+	PanelColorSettings,
+	useBlockProps,
+	useInnerBlocksProps,
+} from '@wordpress/block-editor';
+import { PanelBody } from '@wordpress/components';
+import { __ } from '@wordpress/i18n';
+
+import InspectorTabs from '../../components/inspector-tabs';
+import LengthControl from '../../components/length-control';
+import { TEXT_ALIGN_OPTIONS } from '../../components/options';
+import ResponsiveLength from '../../components/responsive-length';
+import ResponsiveSelect from '../../components/responsive-select';
+import { withPanels } from '../../extensions/panels/definitions';
+import { blockClassName, useUniqueId } from '../../extensions/unique-id';
+import useBlockCss from '../../styles/use-block-css';
+import metadata from './block.json';
+
+const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
+
+// Zitat-Icon, Zitattext, Foto, Name, Funktion (Name und Funktion stehen
+// rechts vom Foto, siehe style.scss).
+const TEMPLATE = [
+	[ 'cf65/icon', { icon: 'quote', size: { desktop: '32px' } } ],
+	[ 'cf65/text' ],
+	[ 'cf65/image' ],
+	[ 'cf65/text' ],
+	[ 'cf65/text' ],
+];
+
+export default function Edit( { attributes, setAttributes, clientId } ) {
+	const { uniqueId } = attributes;
+
+	useUniqueId( clientId, uniqueId, setAttributes );
+
+	const css = useBlockCss( uniqueId, STYLE_MAP, attributes );
+	const blockProps = useBlockProps( {
+		className: blockClassName( 'testimonial', uniqueId ),
+	} );
+	const innerBlocksProps = useInnerBlocksProps( blockProps, {
+		template: TEMPLATE,
+		templateLock: false,
+	} );
+	const props = { attributes, setAttributes };
+
+	return (
+		<>
+			<InspectorControls>
+				<InspectorTabs
+					layout={
+						<PanelBody title={ __( 'Testimonial', 'cf65-blocks' ) }>
+							<ResponsiveLength
+								{ ...props }
+								attribute="gap"
+								label={ __(
+									'Abstand zwischen Elementen',
+									'cf65-blocks'
+								) }
+							/>
+							<ResponsiveSelect
+								{ ...props }
+								attribute="textAlign"
+								label={ __( 'Textausrichtung', 'cf65-blocks' ) }
+								options={ TEXT_ALIGN_OPTIONS }
+							/>
+						</PanelBody>
+					}
+					style={
+						<>
+							<PanelBody title={ __( 'Foto', 'cf65-blocks' ) }>
+								<LengthControl
+									label={ __(
+										'Grösse (Standard 56px)',
+										'cf65-blocks'
+									) }
+									value={ attributes.avatarSize }
+									onChange={ ( next ) =>
+										setAttributes( { avatarSize: next } )
+									}
+								/>
+							</PanelBody>
+							<PanelColorSettings
+								title={ __( 'Farben', 'cf65-blocks' ) }
+								colorSettings={ [
+									{
+										label: __( 'Text', 'cf65-blocks' ),
+										value: attributes.textColor,
+										onChange: ( next ) =>
+											setAttributes( {
+												textColor: next,
+											} ),
+									},
+								] }
+							/>
+						</>
+					}
+				/>
+			</InspectorControls>
+
+			{ css && <style>{ css }</style> }
+			<div { ...innerBlocksProps } />
+		</>
+	);
+}

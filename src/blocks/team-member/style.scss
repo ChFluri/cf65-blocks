@@ -1,0 +1,85 @@
+// Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
+// Ohne eigene Werte: rundes Foto (160px) oben, Inhalt zentriert.
+// Die Variablen werden pro Box gesetzt, damit verschachtelte sie nicht erben.
+:where(.cf65-team-member) {
+	--cf65-box-gap: 0.5em;
+	--cf65-photo-size: 160px;
+	--cf65-photo-radius: 50%;
+	display: flex;
+	flex-direction: column;
+	gap: var(--cf65-box-gap);
+	box-sizing: border-box;
+	height: 100%;
+	padding: 1.5em;
+	text-align: center;
+	overflow-wrap: break-word;
+}
+
+:where(.cf65-team-member) > * {
+	margin-block: 0;
+}
+
+// Foto: quadratisch zugeschnitten; eigene Bildbreite/-radius des
+// Bild-Blocks gehen vor (Instanz-Stile).
+:where(.cf65-team-member > .cf65-image:first-of-type) img {
+	width: var(--cf65-photo-size);
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: var(--cf65-photo-radius);
+}
+
+// Kleiner Abstand unter dem Foto zusätzlich zum Elementabstand.
+:where(.cf65-team-member > .cf65-image:first-of-type) {
+	margin-block-end: 0.5em;
+}
+
+// Social-Links mittig (Foto oben) bzw. links (Foto links); die eigene
+// Ausrichtung der Social Buttons geht vor.
+:where(.cf65-team-member > .cf65-social-buttons) {
+	justify-content: center;
+}
+
+// Foto links: erstes Bild in der linken Spalte über alle Zeilen, übriger
+// Inhalt rechts (wie Icon-Box). Abstand als margin-top statt row-gap.
+:where(.cf65-team-member.is-layout-side) {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: 1.5em;
+	row-gap: 0;
+	align-items: start;
+	text-align: left;
+}
+
+:where(.cf65-team-member.is-layout-side > .cf65-social-buttons) {
+	justify-content: flex-start;
+}
+
+:where(.cf65-team-member.is-layout-side) > * {
+	grid-column: 2;
+}
+
+:where(.cf65-team-member.is-layout-side) > * + * {
+	margin-block-start: var(--cf65-box-gap);
+}
+
+:where(.cf65-team-member.is-layout-side > .cf65-image:first-of-type) {
+	grid-column: 1;
+	grid-row: 1 / span 20;
+	margin-block-end: 0;
+}
+
+:where(.cf65-team-member.is-layout-side > .cf65-image:first-of-type + *) {
+	margin-block-start: 0;
+}
+
+// Auf Mobilgeräten Foto wieder über dem Inhalt (linksbündig).
+@media (max-width: 767px) {
+
+	:where(.cf65-team-member.is-layout-side) {
+		display: flex;
+	}
+
+	:where(.cf65-team-member.is-layout-side > .cf65-image:first-of-type + *) {
+		margin-block-start: var(--cf65-box-gap);
+	}
+}

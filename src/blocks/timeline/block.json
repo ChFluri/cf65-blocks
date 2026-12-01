@@ -1,0 +1,79 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/timeline",
+	"version": "0.1.0",
+	"title": "Zeitleiste (cf65)",
+	"category": "cf65-blocks",
+	"icon": "backup",
+	"description": "Senkrechte Zeitleiste mit Punkten; Einträge links oder abwechselnd links und rechts (Desktop).",
+	"keywords": [
+		"timeline",
+		"zeitleiste",
+		"chronik",
+		"verlauf",
+		"geschichte"
+	],
+	"textdomain": "cf65-blocks",
+	"allowedBlocks": [ "cf65/timeline-item" ],
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"markupVersion": { "type": "number", "default": 1 },
+		"layout": {
+			"type": "string",
+			"default": "left",
+			"enum": [ "left", "alternate" ]
+		},
+		"gap": { "type": "object" },
+		"lineColor": { "type": "string" },
+		"lineWidth": { "type": "string" },
+		"markerColor": { "type": "string" },
+		"markerSize": { "type": "string" },
+		"textColor": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"cf65": {
+			"panels": [
+				"margin",
+				"padding",
+				"border",
+				"shadow",
+				"backgroundColor"
+			],
+			"styles": [
+				{
+					"attr": "gap",
+					"property": "row-gap",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "lineColor",
+					"property": "--cf65-timeline-line-color",
+					"type": "color"
+				},
+				{
+					"attr": "lineWidth",
+					"property": "--cf65-timeline-line-width",
+					"type": "length"
+				},
+				{
+					"attr": "markerColor",
+					"property": "--cf65-timeline-marker-color",
+					"type": "color"
+				},
+				{
+					"attr": "markerSize",
+					"property": "--cf65-timeline-marker-size",
+					"type": "length"
+				},
+				{ "attr": "textColor", "property": "color", "type": "color" }
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

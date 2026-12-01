@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/timeline-item",
+	"version": "0.1.0",
+	"title": "Zeitleisten-Eintrag (cf65)",
+	"category": "cf65-blocks",
+	"parent": [ "cf65/timeline" ],
+	"icon": "marker",
+	"description": "Eintrag einer Zeitleiste mit Datum, Titel und Text; Inhalt frei wählbar.",
+	"textdomain": "cf65-blocks",
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"markupVersion": { "type": "number", "default": 1 },
+		"markerColor": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"reusable": false,
+		"cf65": {
+			"panels": [ "padding", "border", "shadow", "backgroundColor" ],
+			"styles": [
+				{
+					"attr": "markerColor",
+					"property": "--cf65-timeline-marker-color",
+					"type": "color"
+				}
+			]
+		}
+	},
+	"editorScript": "file:./index.js"
+}

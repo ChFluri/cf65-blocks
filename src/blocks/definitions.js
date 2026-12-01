@@ -88,6 +88,18 @@ import priceSave from './price/save';
 import pricingBoxMetadata from './pricing-box/block.json';
 import pricingBoxDeprecated from './pricing-box/deprecated';
 import pricingBoxSave from './pricing-box/save';
+import teamMemberMetadata from './team-member/block.json';
+import teamMemberDeprecated from './team-member/deprecated';
+import teamMemberSave from './team-member/save';
+import testimonialMetadata from './testimonial/block.json';
+import testimonialDeprecated from './testimonial/deprecated';
+import testimonialSave from './testimonial/save';
+import timelineMetadata from './timeline/block.json';
+import timelineDeprecated from './timeline/deprecated';
+import timelineSave from './timeline/save';
+import timelineItemMetadata from './timeline-item/block.json';
+import timelineItemDeprecated from './timeline-item/deprecated';
+import timelineItemSave from './timeline-item/save';
 import { withPanels } from '../extensions/panels/definitions';
 
 const DEFINITIONS = [
@@ -222,6 +234,26 @@ const DEFINITIONS = [
 		metadata: pricingBoxMetadata,
 		save: pricingBoxSave,
 		deprecated: pricingBoxDeprecated,
+	},
+	{
+		metadata: teamMemberMetadata,
+		save: teamMemberSave,
+		deprecated: teamMemberDeprecated,
+	},
+	{
+		metadata: testimonialMetadata,
+		save: testimonialSave,
+		deprecated: testimonialDeprecated,
+	},
+	{
+		metadata: timelineMetadata,
+		save: timelineSave,
+		deprecated: timelineDeprecated,
+	},
+	{
+		metadata: timelineItemMetadata,
+		save: timelineItemSave,
+		deprecated: timelineItemDeprecated,
 	},
 ];
 

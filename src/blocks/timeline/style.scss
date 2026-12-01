@@ -1,0 +1,81 @@
+// Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
+// Linie als ::before der Zeitleiste, Punkte als ::before der Einträge.
+// Masse: Punkt M, Linie L, Abstand Linie → Eintrag G. Linienmitte und
+// Punktmitte liegen übereinander.
+// Die Variablen werden pro Zeitleiste gesetzt, damit verschachtelte sie
+// nicht erben.
+:where(.cf65-timeline) {
+	--cf65-timeline-line-color: #ddd;
+	--cf65-timeline-line-width: 2px;
+	--cf65-timeline-marker-color: #1d4ed8;
+	--cf65-timeline-marker-size: 1em;
+	--cf65-timeline-gutter: 1.5em;
+	--cf65-timeline-marker-top: 0.3em;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	row-gap: 2em;
+	box-sizing: border-box;
+	overflow-wrap: break-word;
+}
+
+:where(.cf65-timeline)::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: calc((var(--cf65-timeline-marker-size) - var(--cf65-timeline-line-width)) / 2);
+	width: var(--cf65-timeline-line-width);
+	background-color: var(--cf65-timeline-line-color);
+	pointer-events: none;
+}
+
+:where(.cf65-timeline-item) {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5em;
+	box-sizing: border-box;
+	margin-block: 0;
+	margin-inline-start: calc(var(--cf65-timeline-marker-size) + var(--cf65-timeline-gutter));
+}
+
+:where(.cf65-timeline-item) > * {
+	margin-block: 0;
+}
+
+:where(.cf65-timeline-item)::before {
+	content: "";
+	position: absolute;
+	top: var(--cf65-timeline-marker-top);
+	left: calc(-1 * (var(--cf65-timeline-marker-size) + var(--cf65-timeline-gutter)));
+	box-sizing: border-box;
+	width: var(--cf65-timeline-marker-size);
+	height: var(--cf65-timeline-marker-size);
+	border-radius: 50%;
+	background-color: var(--cf65-timeline-marker-color);
+	pointer-events: none;
+}
+
+// Abwechselnd: Linie in der Mitte, ungerade Einträge links (rechtsbündig),
+// gerade rechts. Auf Mobilgeräten wie „links“.
+@media (min-width: 768px) {
+
+	:where(.cf65-timeline.is-layout-alternate)::before {
+		left: calc(50% - var(--cf65-timeline-line-width) / 2);
+	}
+
+	:where(.cf65-timeline.is-layout-alternate > .cf65-timeline-item) {
+		width: calc(50% - var(--cf65-timeline-marker-size) / 2 - var(--cf65-timeline-gutter));
+		margin-inline-start: calc(50% + var(--cf65-timeline-marker-size) / 2 + var(--cf65-timeline-gutter));
+	}
+
+	:where(.cf65-timeline.is-layout-alternate > .cf65-timeline-item:nth-child(odd)) {
+		margin-inline-start: 0;
+		text-align: right;
+	}
+
+	:where(.cf65-timeline.is-layout-alternate > .cf65-timeline-item:nth-child(odd))::before {
+		left: calc(100% + var(--cf65-timeline-gutter));
+	}
+}
