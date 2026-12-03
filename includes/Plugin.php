@@ -12,6 +12,9 @@ namespace Cf65\Blocks;
 use Cf65\Blocks\Blocks\Registry;
 use Cf65\Blocks\Blocks\SeparatorRenderer;
 use Cf65\Blocks\Cli\BenchCommand;
+use Cf65\Blocks\Conditions\ConditionalDisplay;
+use Cf65\Blocks\Conditions\ConditionRegistry;
+use Cf65\Blocks\Conditions\Evaluator;
 use Cf65\Blocks\Debug\DebugMode;
 use Cf65\Blocks\Dynamic\DynamicRenderer;
 use Cf65\Blocks\Icons\IconRenderer;
@@ -44,7 +47,8 @@ final class Plugin {
 		}
 		self::$booted = true;
 
-		$resolver = new Resolver();
+		$resolver   = new Resolver();
+		$conditions = new ConditionRegistry();
 
 		( new DebugMode() )->register_hooks();
 		( new Panels() )->register_hooks();
@@ -55,6 +59,7 @@ final class Plugin {
 		( new DynamicRenderer( $resolver ) )->register_hooks();
 		( new RestController( $resolver ) )->register_hooks();
 		( new AttributeGuard() )->register_hooks();
+		( new ConditionalDisplay( new Evaluator( $resolver, $conditions ), $conditions ) )->register_hooks();
 
 		if ( \defined( 'WP_CLI' ) && \WP_CLI ) {
 			\WP_CLI::add_command( 'cf65', BenchCommand::class );

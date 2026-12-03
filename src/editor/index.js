@@ -5,6 +5,7 @@
  * Datenstores, RichText-Formate). Die Konfiguration kommt aus PHP
  * (`window.cf65BlocksConfig`, siehe Registry::enqueue_editor_assets()).
  */
+import { registerConditions } from '../conditions';
 import { registerDynamicFormat } from '../dynamic/format';
 import { registerPanels } from '../extensions/panels';
 import { NAMESPACE } from './constants';
@@ -15,6 +16,7 @@ const config = window.cf65BlocksConfig ?? {};
 
 registerDynamicFormat();
 registerPanels();
+registerConditions();
 
 if ( config.autoRecovery !== false ) {
 	startAutoRecovery();

@@ -3,7 +3,8 @@
  *
  * Gemeinsame Style-Panels (src/extensions/panels) erscheinen über Slots am
  * Ende der Tabs „Layout“ bzw. „Style“; die Tabs werden dann auch ohne
- * eigenen Inhalt des Blocks angezeigt.
+ * eigenen Inhalt des Blocks angezeigt. Der Tab „Erweitert“ ist immer da:
+ * Jeder cf65-Block hat dort mindestens „Bedingte Anzeige“ (src/conditions).
  */
 import { useBlockEditContext } from '@wordpress/block-editor';
 import { getBlockType } from '@wordpress/blocks';
@@ -20,6 +21,7 @@ const TABS = [
 
 export const LayoutPanels = createSlotFill( 'Cf65InspectorLayoutPanels' );
 export const StylePanels = createSlotFill( 'Cf65InspectorStylePanels' );
+export const AdvancedPanels = createSlotFill( 'Cf65InspectorAdvancedPanels' );
 
 /**
  * @param {Object}  props
@@ -45,7 +47,12 @@ export default function InspectorTabs( { layout, style, advanced } ) {
 				<StylePanels.Slot />
 			</>
 		),
-		advanced,
+		advanced: (
+			<>
+				{ advanced }
+				<AdvancedPanels.Slot />
+			</>
+		),
 	};
 	const tabs = TABS.filter( ( tab ) => content[ tab.name ] );
 

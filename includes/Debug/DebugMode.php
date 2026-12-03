@@ -123,6 +123,8 @@ final class DebugMode {
 		$queries = (int) ( $report['queries'] ?? 0 );
 		$css     = \is_array( $report['metrics']['css'] ?? null ) ? $report['metrics']['css'] : array();
 		$cache   = \is_array( $report['metrics']['css_cache'] ?? null ) ? $report['metrics']['css_cache'] : array();
+		$cond    = \is_array( $report['metrics']['conditions'] ?? null ) ? $report['metrics']['conditions'] : array();
+		$hidden  = \is_array( $report['metrics']['conditions_hidden'] ?? null ) ? $report['metrics']['conditions_hidden'] : array();
 
 		$parts = array(
 			\sprintf( 'cf65-render;dur=%s;desc="cf65 blocks: %d"', Stats::ms( $total ), $count ),
@@ -136,6 +138,12 @@ final class DebugMode {
 				Stats::ms( (float) ( $cache['ms'] ?? 0.0 ) ),
 				(int) ( $cache['count'] ?? 0 ),
 				(int) ( $css['count'] ?? 0 )
+			),
+			\sprintf(
+				'cf65-conditions;dur=%s;desc="checks: %d, hidden: %d"',
+				Stats::ms( (float) ( $cond['ms'] ?? 0.0 ) ),
+				(int) ( $cond['count'] ?? 0 ),
+				(int) ( $hidden['count'] ?? 0 )
 			),
 			\sprintf( 'cf65-queries;desc="queries: %d"', $queries ),
 		);
@@ -163,6 +171,8 @@ final class DebugMode {
 		$css   = \is_array( $report['metrics']['css'] ?? null ) ? $report['metrics']['css'] : array();
 		$cache = \is_array( $report['metrics']['css_cache'] ?? null ) ? $report['metrics']['css_cache'] : array();
 		$total = (float) ( $report['total_ms'] ?? 0.0 );
+		$cond  = \is_array( $report['metrics']['conditions'] ?? null ) ? $report['metrics']['conditions'] : array();
+		$hide  = \is_array( $report['metrics']['conditions_hidden'] ?? null ) ? $report['metrics']['conditions_hidden'] : array();
 
 		$nodes = array(
 			array(
@@ -178,30 +188,37 @@ final class DebugMode {
 		);
 
 		$lines = array(
-			'blocks'  => \sprintf(
+			'blocks'     => \sprintf(
 				/* translators: 1: number of blocks, 2: milliseconds */
 				\__( 'Blöcke: %1$d (%2$s ms)', 'cf65-blocks' ),
 				(int) ( $report['count'] ?? 0 ),
 				Stats::ms( $total )
 			),
-			'css'     => \sprintf(
+			'css'        => \sprintf(
 				/* translators: 1: milliseconds, 2: size */
 				\__( 'CSS: %1$s ms, %2$s', 'cf65-blocks' ),
 				Stats::ms( (float) ( $css['ms'] ?? 0.0 ) ),
 				Stats::bytes( (int) ( $css['bytes'] ?? 0 ) )
 			),
-			'cache'   => \sprintf(
+			'cache'      => \sprintf(
 				/* translators: 1: cache hits, 2: recalculations */
 				\__( 'CSS-Cache: %1$d Treffer, %2$d neu berechnet', 'cf65-blocks' ),
 				(int) ( $cache['count'] ?? 0 ),
 				(int) ( $css['count'] ?? 0 )
 			),
-			'queries' => \sprintf(
+			'conditions' => \sprintf(
+				/* translators: 1: number of checked blocks, 2: number of hidden blocks, 3: milliseconds */
+				\__( 'Bedingungen: %1$d geprüft, %2$d ausgeblendet (%3$s ms)', 'cf65-blocks' ),
+				(int) ( $cond['count'] ?? 0 ),
+				(int) ( $hide['count'] ?? 0 ),
+				Stats::ms( (float) ( $cond['ms'] ?? 0.0 ) )
+			),
+			'queries'    => \sprintf(
 				/* translators: %d: number of database queries */
 				\__( 'DB-Queries in cf65-Blöcken: %d', 'cf65-blocks' ),
 				(int) ( $report['queries'] ?? 0 )
 			),
-			'memory'  => \sprintf(
+			'memory'     => \sprintf(
 				/* translators: %s: memory size */
 				\__( 'Speicher (Spitze): %s', 'cf65-blocks' ),
 				Stats::bytes( (int) ( $report['memory_peak'] ?? 0 ) )

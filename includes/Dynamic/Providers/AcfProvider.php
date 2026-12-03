@@ -156,6 +156,13 @@ final class AcfProvider implements ProviderInterface {
 			return null;
 		}
 
+		// Rohwert für Vergleiche (Conditional Display): unformatiert,
+		// Wahr/Falsch als `1`/`0`. Relationen und Links wie gewohnt.
+		$raw = true === ( $args['raw'] ?? null );
+		if ( $raw && 'true_false' === $acf_type ) {
+			return \get_field( $field->name, $ref->id, false ) ? '1' : '0';
+		}
+
 		return match ( true ) {
 			'image' === $acf_type        => \get_field( $field->name, $ref->id, false ),
 			'url' === $acf_type          => \get_field( $field->name, $ref->id, false ),
@@ -163,7 +170,7 @@ final class AcfProvider implements ProviderInterface {
 			'page_link' === $acf_type    => $this->first_permalink( \get_field( $field->name, $ref->id, false ) ),
 			\in_array( $acf_type, self::RELATION_TYPES, true ) => $this->titles( \get_field( $field->name, $ref->id, false ) ),
 			'true_false' === $acf_type   => \get_field( $field->name, $ref->id, false ) ? \__( 'Ja', 'cf65-blocks' ) : \__( 'Nein', 'cf65-blocks' ),
-			default                      => self::scalar_text( \get_field( $field->name, $ref->id, true ) ),
+			default                      => self::scalar_text( \get_field( $field->name, $ref->id, ! $raw ) ),
 		};
 	}
 

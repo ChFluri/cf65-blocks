@@ -221,4 +221,105 @@ final class AttributeGuardTest extends TestCase {
 		self::assertSame( array(), $this->guard()->sanitize_attributes( 'cf65/button', array( 'dynamic' => 'x' ) ) );
 		self::assertSame( array(), $this->guard()->sanitize_attributes( 'cf65/heading', array( 'dynamic' => array( 'url' => $valid ) ) ) );
 	}
+
+	public function test_conditions_on_core_blocks_are_sanitized(): void {
+		Functions\when( 'wp_unslash' )->returnArg();
+		Functions\when( 'wp_slash' )->returnArg();
+		Functions\when( 'parse_blocks' )->justReturn(
+			array(
+				array(
+					'blockName'   => 'core/paragraph',
+					'attrs'       => array(
+						'cf65Conditions' => array(
+							'mode'  => 'hide',
+							'rules' => array(
+								array(
+									'type'  => 'login',
+									'state' => 'in',
+									'extra' => '<script>',
+								),
+								array(
+									'type'  => 'role',
+									'roles' => array( 'editor"><script>' ),
+								),
+							),
+						),
+					),
+					'innerBlocks' => array(),
+				),
+				array(
+					'blockName'   => 'core/heading',
+					'attrs'       => array(
+						'level'          => 2,
+						'cf65Conditions' => 'kaputt',
+					),
+					'innerBlocks' => array(),
+				),
+			)
+		);
+		Functions\expect( 'serialize_blocks' )->once()->andReturnUsing(
+			static fn ( array $blocks ): string => (string) \json_encode( array( $blocks[0]['attrs'], $blocks[1]['attrs'] ) )
+		);
+
+		$data = $this->guard()->filter_post_data( array( 'post_content' => '<!-- wp:paragraph {"cf65Conditions":{}} -->' ) );
+
+		self::assertSame(
+			array(
+				array(
+					'cf65Conditions' => array(
+						'mode'     => 'hide',
+						'relation' => 'all',
+						'rules'    => array(
+							array(
+								'type'  => 'login',
+								'state' => 'in',
+							),
+						),
+					),
+				),
+				array( 'level' => 2 ),
+			),
+			\json_decode( (string) $data['post_content'], true )
+		);
+	}
+
+	public function test_valid_conditions_stay_byte_identical(): void {
+		$conditions = array(
+			'mode'     => 'show',
+			'relation' => 'any',
+			'rules'    => array(
+				array(
+					'type'  => 'role',
+					'roles' => array( 'editor', 'author' ),
+				),
+				array(
+					'type' => 'time',
+					'from' => '22:00',
+					'to'   => '06:00',
+				),
+			),
+		);
+		Functions\when( 'parse_blocks' )->justReturn(
+			array(
+				array(
+					'blockName'   => 'core/group',
+					'attrs'       => array( 'cf65Conditions' => $conditions ),
+					'innerBlocks' => array(
+						array(
+							'blockName'   => 'cf65/text',
+							'attrs'       => array(
+								'uniqueId'       => 't1x2t3x4',
+								'cf65Conditions' => $conditions,
+							),
+							'innerBlocks' => array(),
+						),
+					),
+				),
+			)
+		);
+		Functions\expect( 'serialize_blocks' )->never();
+
+		$content = '<!-- wp:group {"cf65Conditions":{}} -->';
+		self::assertSame( $content, $this->guard()->sanitize_content( $content ) );
+	}
 }

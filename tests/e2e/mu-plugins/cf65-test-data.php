@@ -5,6 +5,7 @@
  *
  * - ACF-Feldgruppe „cf65 Test“ für Beiträge, über REST schreibbar (`acf`)
  * - Post-Meta `cf65_untertitel` (öffentlich) und `_cf65_geheim` (geschützt)
+ * - Eigene Bedingungen `cf65-test/immer` und `cf65-test/nie`
  *
  * @package Cf65\Blocks\Tests
  */
@@ -98,5 +99,14 @@ add_action(
 				),
 			)
 		);
+	}
+);
+
+// Eigene Bedingungen für Conditional Display (E2E).
+add_action(
+	'cf65_blocks/conditions/register',
+	static function ( $conditions ): void {
+		$conditions->register( 'cf65-test/immer', 'Test: immer', static fn (): bool => true );
+		$conditions->register( 'cf65-test/nie', 'Test: nie', static fn (): bool => false );
 	}
 );

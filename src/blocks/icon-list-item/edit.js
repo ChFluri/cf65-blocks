@@ -6,6 +6,7 @@ import {
 import { PanelBody } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
+import InspectorTabs from '../../components/inspector-tabs';
 import { blockClassName } from '../../extensions/unique-id';
 import IconPicker from '../../icons/icon-picker';
 import { IconSlot } from '../../icons/library';
@@ -25,15 +26,24 @@ export default function Edit( {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Eintrag', 'cf65-blocks' ) }>
-					<IconPicker
-						label={ __( 'Eigenes Icon', 'cf65-blocks' ) }
-						help={ __( 'Leer: Icon der Liste.', 'cf65-blocks' ) }
-						allowReset
-						value={ attributes.icon }
-						onChange={ ( next ) => setAttributes( { icon: next } ) }
-					/>
-				</PanelBody>
+				<InspectorTabs
+					layout={
+						<PanelBody title={ __( 'Eintrag', 'cf65-blocks' ) }>
+							<IconPicker
+								label={ __( 'Eigenes Icon', 'cf65-blocks' ) }
+								help={ __(
+									'Leer: Icon der Liste.',
+									'cf65-blocks'
+								) }
+								allowReset
+								value={ attributes.icon }
+								onChange={ ( next ) =>
+									setAttributes( { icon: next } )
+								}
+							/>
+						</PanelBody>
+					}
+				/>
 			</InspectorControls>
 
 			<li { ...blockProps }>

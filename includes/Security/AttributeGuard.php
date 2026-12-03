@@ -16,6 +16,8 @@
  *   `supports.cf65.dynamic` ({@see Binding}: rein strukturell)
  * - `uniqueId`
  * - Rechte aus `supports.cf65.capabilities` ({@see CapabilityGuard})
+ * - Bedingungen im Attribut `cf65Conditions` – an jedem Block, auch Core
+ *   ({@see Rules})
  *
  * Ungültige Werte werden entfernt (bzw. auf den bereinigten Wert gesetzt).
  * Nicht deklarierte Attribute bleiben erhalten (Downgrade-Sicherheit); sie
@@ -29,6 +31,7 @@ declare( strict_types = 1 );
 namespace Cf65\Blocks\Security;
 
 use Cf65\Blocks\Blocks\Registry;
+use Cf65\Blocks\Conditions\Rules;
 use Cf65\Blocks\Dynamic\Binding;
 use Cf65\Blocks\Styles\CssGenerator;
 
@@ -68,7 +71,7 @@ final class AttributeGuard {
 	 */
 	public function filter_post_data( array $data ): array {
 		$raw = $data['post_content'] ?? null;
-		if ( ! \is_string( $raw ) || ! \str_contains( $raw, '<!-- wp:' . Registry::BLOCK_PREFIX ) ) {
+		if ( ! \is_string( $raw ) || ( ! \str_contains( $raw, '<!-- wp:' . Registry::BLOCK_PREFIX ) && ! \str_contains( $raw, Rules::ATTRIBUTE ) ) ) {
 			return $data;
 		}
 
@@ -179,15 +182,24 @@ final class AttributeGuard {
 			if ( ! \is_array( $block ) ) {
 				continue;
 			}
-			$name = $block['blockName'] ?? null;
+			$name  = $block['blockName'] ?? null;
+			$attrs = \is_array( $block['attrs'] ?? null ) ? $block['attrs'] : array();
+			/** @var array<string, mixed> $attrs */
+			$clean = $attrs;
 			if ( \is_string( $name ) && \str_starts_with( $name, Registry::BLOCK_PREFIX ) ) {
-				$attrs = \is_array( $block['attrs'] ?? null ) ? $block['attrs'] : array();
-				/** @var array<string, mixed> $attrs */
-				$clean = $this->sanitize_attributes( $name, $attrs );
-				if ( $clean !== $attrs ) {
-					$block['attrs'] = $clean;
-					$changed        = true;
+				$clean = $this->sanitize_attributes( $name, $clean );
+			}
+			if ( \is_string( $name ) && \array_key_exists( Rules::ATTRIBUTE, $clean ) ) {
+				$conditions = Rules::sanitize( $clean[ Rules::ATTRIBUTE ] );
+				if ( null === $conditions ) {
+					unset( $clean[ Rules::ATTRIBUTE ] );
+				} else {
+					$clean[ Rules::ATTRIBUTE ] = $conditions;
 				}
+			}
+			if ( $clean !== $attrs ) {
+				$block['attrs'] = $clean;
+				$changed        = true;
 			}
 			if ( \is_array( $block['innerBlocks'] ?? null ) && array() !== $block['innerBlocks'] ) {
 				$block['innerBlocks'] = $this->walk( $block['innerBlocks'], $changed, $depth + 1 );

@@ -17,6 +17,7 @@ import { useDynamicFields } from './hooks';
  * @param {string}                                          [props.postType]   Post-Typ aus dem Block-Kontext.
  * @param {string}                                          [props.emptyLabel] Text der leeren Option.
  * @param {string}                                          [props.help]       Eigener Hilfetext.
+ * @param {string}                                          [props.label]      Eigene Beschriftung.
  * @return {Element} Control.
  */
 export default function DynamicControl( {
@@ -26,6 +27,7 @@ export default function DynamicControl( {
 	postType,
 	emptyLabel,
 	help: customHelp,
+	label,
 } ) {
 	const fields = useDynamicFields( kind, postType ?? '' );
 	const value = bindingValue( binding );
@@ -72,7 +74,7 @@ export default function DynamicControl( {
 			__nextHasNoMarginBottom
 			__next40pxDefaultSize
 			className="cf65-dynamic-control"
-			label={ __( 'Dynamischer Wert', 'cf65-blocks' ) }
+			label={ label ?? __( 'Dynamischer Wert', 'cf65-blocks' ) }
 			value={ value }
 			disabled={ fields.status === 'loading' }
 			onChange={ ( next ) =>
