@@ -1,7 +1,9 @@
 <?php
 /**
- * Misst das Rendering von cf65-Blöcken über `pre_render_block` (früheste
- * Priorität) und `render_block` (späteste Priorität).
+ * Misst das Rendering von cf65-Blöcken über `pre_render_block` und
+ * `render_block` (jeweils späteste Priorität). Blöcke, die ein anderer Filter
+ * kurzschliesst (z. B. Conditional Display), werden so nicht gemessen und
+ * lassen keinen offenen Timer zurück.
  *
  * @package Cf65\Blocks
  */
@@ -22,7 +24,7 @@ final class BlockTimer {
 	 * Hooks registrieren.
 	 */
 	public function register(): void {
-		\add_filter( 'pre_render_block', array( $this, 'before' ), \PHP_INT_MIN, 2 );
+		\add_filter( 'pre_render_block', array( $this, 'before' ), \PHP_INT_MAX, 2 );
 		\add_filter( 'render_block', array( $this, 'after' ), \PHP_INT_MAX, 2 );
 	}
 
@@ -30,7 +32,7 @@ final class BlockTimer {
 	 * Hooks entfernen.
 	 */
 	public function unregister(): void {
-		\remove_filter( 'pre_render_block', array( $this, 'before' ), \PHP_INT_MIN );
+		\remove_filter( 'pre_render_block', array( $this, 'before' ), \PHP_INT_MAX );
 		\remove_filter( 'render_block', array( $this, 'after' ), \PHP_INT_MAX );
 	}
 
