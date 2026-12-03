@@ -22,6 +22,7 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Boxen und Preise](#313-boxen-und-preise)
    - [Personen und Zeitleiste](#314-personen-und-zeitleiste)
    - [Dynamische Werte](#315-dynamische-werte)
+   - [Bedingte Anzeige](#316-bedingte-anzeige)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -54,9 +55,9 @@ Die Einstellungen eines Blocks sind in der Seitenleiste auf Tabs verteilt:
 |---|---|
 | **Layout** | Inhaltliche und Anordnungs-Einstellungen (Link, Alternativtext, Ausrichtung, Spaltenzahl, Breite …) |
 | **Style** | Aussehen (Schriftgrösse, Farben, Abstände, Eckenradius …) |
-| **Erweitert** | Spezielle Optionen, aktuell nur beim Überschrift-Block (HTML-Tag) |
+| **Erweitert** | **Bedingte Anzeige** (alle Blöcke) und spezielle Optionen, z. B. HTML-Tag beim Überschrift-Block |
 
-Ein Tab erscheint nur, wenn der Block dort Einstellungen hat. Zusätzlich bietet jeder Block im WordPress-Bereich **Erweitert** wie gewohnt *HTML-Anker* und *Zusätzliche CSS-Klasse(n)*.
+*Layout* und *Style* erscheinen nur, wenn der Block dort Einstellungen hat; *Erweitert* ist immer da. Zusätzlich bietet jeder Block im WordPress-Bereich **Erweitert** wie gewohnt *HTML-Anker* und *Zusätzliche CSS-Klasse(n)*.
 
 ### Responsive Werte (Desktop, Tablet, Mobil)
 
@@ -595,6 +596,55 @@ Im Editor erscheint der Feldname gestrichelt umrandet. Steht der Cursor darin, z
 | Kein Wert, Beitrag nicht öffentlich oder Feld unbekannt | Die Stelle bleibt leer; der Platzhaltertext aus dem Editor erscheint nie im Frontend. |
 | Block ohne Platzhalter-Unterstützung (z. B. WordPress-Absatz nach dem Umwandeln) | Der Platzhaltertext bleibt stehen, wird aber nicht ersetzt. |
 
+### 3.16 Bedingte Anzeige
+
+Jeder Block lässt sich nur unter bestimmten Bedingungen ausgeben, z. B. nur für angemeldete Besucher, nur im Dezember oder nur, wenn ein ACF-Feld gefüllt ist. Das gilt für alle cf65-Blöcke und ebenso für WordPress-Blöcke wie Absatz, Gruppe oder Bild.
+
+1. Block auswählen. Bei cf65-Blöcken Tab **Erweitert**, bei anderen Blöcken direkt in den Block-Einstellungen: Bereich **Bedingte Anzeige**.
+2. **Regel hinzufügen**, Regeltyp wählen und ausfüllen.
+3. **Modus** wählen: *Anzeigen, wenn …* oder *Ausblenden, wenn …*.
+4. Bei mehreren Regeln die **Verknüpfung** wählen: *alle Regeln zutreffen (UND)* oder *eine Regel zutrifft (ODER)*.
+
+Regeltypen:
+
+| Regel | Trifft zu, wenn … |
+|---|---|
+| Login-Status | der Besucher angemeldet bzw. nicht angemeldet ist |
+| Benutzerrolle | der angemeldete Benutzer eine der gewählten Rollen hat |
+| Bestimmter Benutzer | der angemeldete Benutzer einer der gewählten ist (Auswahl oder ID, z. B. `12`) |
+| Zeitraum | jetzt zwischen *Von* und *Bis* liegt (*Bis* exklusiv; ein Feld darf leer bleiben) |
+| Wochentage | heute einer der gewählten Tage ist |
+| Uhrzeit (täglich) | die Uhrzeit im Fenster *Von*–*Bis* liegt, auch über Mitternacht (z. B. 22:00–06:00) |
+| Post-Typ | der aktuelle Beitrag einen der Typen hat |
+| Beitrags-ID | der aktuelle Beitrag eine der IDs hat |
+| Kategorie / Schlagwort | der aktuelle Beitrag einen der Begriffe der gewählten Taxonomie hat |
+| Autor | der aktuelle Beitrag von einem der Autoren ist |
+| Seitentemplate | der aktuelle Beitrag eines der Templates nutzt (*Standard-Template* = keines gewählt) |
+| Feldwert | ein Feld des aktuellen Beitrags (ACF, Post-Meta, WordPress) den Vergleich erfüllt |
+| Eigene Bedingung | eine im Theme oder Plugin per Code registrierte Bedingung zutrifft (siehe Kapitel 7) |
+
+Datum und Zeit gelten in der **Zeitzone der Website** (*Einstellungen → Allgemein*). „Aktueller Beitrag“ ist im Query Loop der jeweilige Eintrag.
+
+**Feldwert** vergleicht mit: *ist leer*, *ist nicht leer*, *ist gleich*, *ist nicht gleich*, *enthält* (ohne Gross-/Kleinschreibung), *ist grösser als*, *ist kleiner als*, *ist wahr*, *ist falsch*.
+
+- Sind beide Werte Zahlen (auch mit Dezimalkomma), wird numerisch verglichen, sonst als Text (Gross-/Kleinschreibung zählt bei *ist gleich*).
+- ACF-Felder werden im Rohformat verglichen: **Datum** als `JJJJMMTT` (z. B. `20261224`), **Ja/Nein** als wahr/falsch, **Auswahl** mit dem gespeicherten Wert statt der Beschriftung.
+- *ist falsch* trifft zu bei leer, `0`, `false`, `no`, `off`, `nein`.
+- Ein Feld, das nicht gelesen werden darf (geschütztes Meta, Beitrag nicht öffentlich), gilt als leer.
+
+Verhalten:
+
+| Situation | Ergebnis |
+|---|---|
+| Block ausgeblendet | Kein HTML, auch nicht für innere Blöcke. Der Inhalt steht nicht im Quelltext der Seite. |
+| Im Editor | Der Block bleibt sichtbar und erhält einen gestrichelten Rahmen. Geprüft wird nur auf der Website. |
+| Regel unvollständig (z. B. Rolle ohne Auswahl) | Wird beim Speichern entfernt; der Editor weist darauf hin. |
+| Eigene Bedingung nicht (mehr) registriert, unbekannter Regeltyp | Der Block wird **immer ausgeblendet**, auch im Modus *Ausblenden, wenn …*. Lieber nichts zeigen als versehentlich alles. |
+
+> **Page-Cache:** Hängt eine Regel vom Besucher ab (Login, Rolle, Benutzer, eigene Bedingung), darf ein Seiten-Cache die Seite nicht für alle gleich ausliefern. Die meisten Cache-Plugins nehmen angemeldete Benutzer aus; prüfen Sie das. Zeitregeln greifen mit Cache erst, wenn der Cache abläuft. Das Panel zeigt dazu einen Hinweis.
+
+> **Keine Zugriffskontrolle für vertrauliche Inhalte:** Ausgeblendete Inhalte stehen weiterhin im gespeicherten Beitrag. Wer den Beitrag bearbeiten darf, sieht sie, ebenso die WordPress-Suche. Ist das Plugin deaktiviert, erscheinen alle Blöcke wieder für alle. Für echte Mitgliederbereiche ein Plugin mit Zugriffsschutz verwenden.
+
 ## 4. Erlaubte Werte
 
 Das Plugin prüft alle Stilwerte im Editor und **beim Speichern nochmals auf dem Server**, auch bei Inhalten über REST-API oder Import. Ungültige Werte werden verworfen, es entsteht dann kein CSS dafür.
@@ -638,8 +688,8 @@ Die Messwerte sehen nur Benutzer mit der Berechtigung `manage_options` (Administ
 
 | Wo | Was |
 |---|---|
-| Admin-Bar → **cf65 Performance** | Anzahl Blöcke, Zeit für Ausgabe und CSS, DB-Queries, Speicher, langsamste Blöcke |
-| Browser-DevTools → Netzwerk → Timing | `Server-Timing`-Header `cf65-render`, `cf65-css`, `cf65-queries` |
+| Admin-Bar → **cf65 Performance** | Anzahl Blöcke, Zeit für Ausgabe und CSS, geprüfte und ausgeblendete Blöcke (Bedingungen), DB-Queries, Speicher, langsamste Blöcke |
+| Browser-DevTools → Netzwerk → Timing | `Server-Timing`-Header `cf65-render`, `cf65-css`, `cf65-conditions`, `cf65-queries` |
 | Browser-DevTools → Performance (im Editor) | Messpunkt `cf65-css` pro CSS-Neuberechnung |
 
 **Benchmark** eines Beitrags per WP-CLI, der Beitrag wird mehrfach gerendert:
@@ -662,7 +712,9 @@ In der lokalen Entwicklungsumgebung mit `npx wp-env run cli` voranstellen.
 | `cf65_blocks/loaded` | Action | Plugin ist vollständig geladen |
 | `cf65_blocks/dynamic/sources` | Filter (`list<SourceInterface>`) | Eigene Quellen für dynamische Werte registrieren |
 | `cf65_blocks/dynamic/providers` | Filter (`list<ProviderInterface>`) | Eigene Provider (Feldquellen) registrieren |
-| `cf65_blocks/dynamic/allow_field` | Filter (`bool`, Feld, Objekt, Bindung) | Einzelne Felder von der Ausgabe ausschliessen |
+| `cf65_blocks/dynamic/allow_field` | Filter (`bool`, Feld, Objekt, Bindung) | Einzelne Felder von der Ausgabe ausschliessen (gilt auch für Feldvergleiche der bedingten Anzeige) |
+| `cf65_blocks/conditions/register` | Action (`ConditionRegistry`) | Eigene Bedingungen registrieren |
+| `cf65_blocks/conditions/core_blocks` | Filter (`bool`, Standard `true`) | Bedingte Anzeige auch für WordPress-Blöcke und Blöcke anderer Plugins |
 
 Beispiel:
 
@@ -699,6 +751,32 @@ Gleiches Prinzip beim **Trenner**: Formen in `includes/Blocks/shapes.json`, eing
 - **Provider `acf`:** nur wenn ACF aktiv ist. Felder aus `acf_get_field_groups( [ 'post_type' => … ] )`, gebunden über den **Feldnamen**. Bilder werden als Attachment-ID gelesen (unformatiert), Textfelder formatiert (`get_field( …, true )`), Relationen und Seitenlinks über die Objektprüfung gefiltert. Ist ACF deaktiviert, bleiben Bindungen gespeichert und liefern keinen Wert.
 - **REST** (nur mit `edit_posts`): `GET /wp-json/cf65-blocks/v1/dynamic/fields?kind=image|link|text&postType=…` liefert die Feldliste, `POST /wp-json/cf65-blocks/v1/dynamic/preview` mit `{ kind, postId, postType, bindings }` die aufgelösten Werte. Die Vorschau unterliegt derselben Objektprüfung wie das Frontend.
 
+### Bedingte Anzeige
+
+- **Attribut** `cf65Conditions` an jedem Block (cf65 und, abschaltbar, alle übrigen), registriert über `register_block_type_args` und im Editor über `blocks.registerBlockType`:
+
+  ```json
+  { "mode": "show", "relation": "all", "rules": [ { "type": "role", "roles": [ "editor" ] } ] }
+  ```
+
+  Regeltypen und Felder: `login` (`state`: `in`/`out`), `role` (`roles`), `user` (`users`), `date` (`from`/`to`, `JJJJ-MM-TTTHH:MM`), `weekday` (`days`, 1 = Montag … 7 = Sonntag), `time` (`from`/`to`, `HH:MM`), `postType` (`postTypes`), `postId` (`ids`), `term` (`taxonomy`, `terms`), `author` (`authors`), `template` (`templates`), `field` (`field` = Bindung wie bei Dynamic Content, `operator`, `value`), `custom` (`id`). Höchstens 20 Regeln und 100 Einträge pro Liste.
+- **Auswertung** (`Conditions\Evaluator`) auf `pre_render_block`: Ein ausgeblendeter Block wird gar nicht gerendert. Feldwerte liest der Dynamic-Content-Resolver mit Option `raw: true` (Objektprüfung und `allow_field` gelten). Nicht auswertbare Regeln blenden aus.
+- **Guard:** Der AttributeGuard bereinigt `cf65Conditions` an allen Blöcken beim Speichern (`Conditions\Rules::sanitize()`): ungültige Regeln bekannter Typen fallen weg, unbekannte Typen bleiben als `{ "type": … }` erhalten (Downgrade-Sicherheit, blenden aber aus).
+- **Eigene Bedingung** registrieren:
+
+  ```php
+  add_action( 'cf65_blocks/conditions/register', function ( $conditions ) {
+      $conditions->register(
+          'theme/mitglied',                       // a–z, 0–9, _ - /
+          __( 'Mitglied mit aktivem Abo', 'theme' ),
+          fn ( array $context ): bool => theme_has_active_subscription() // $context['postId']
+      );
+  } );
+  ```
+
+  Der Callback muss `true` zurückgeben, damit die Regel zutrifft. Eine Ausnahme im Callback blendet den Block aus (mit `WP_DEBUG` im Log). Aus dem Editor wird nie PHP ausgeführt.
+- **Debug:** Kennzahlen `conditions` (Prüfungen, Zeit) und `conditions_hidden`.
+
 ### Gespeicherte Daten
 
 | Ort | Schlüssel | Inhalt |
@@ -712,6 +790,7 @@ Blöcke aus Templates, Patterns oder anderen Beiträgen (z. B. im Query Loop) re
 
 - Geprüft werden nur Attribute, die ein Block in seiner `block.json` deklariert. Unbekannte Attribute bleiben erhalten, werden aber nie ausgegeben. So gehen bei einem Downgrade keine Daten verloren.
 - Blöcke können einzelne Attribute an eine Berechtigung binden (`supports.cf65.capabilities`). Fehlt sie dem speichernden Benutzer, wird das Attribut entfernt. Kein Phase-1-Block nutzt das bisher; vorgesehen ist es für Custom CSS.
+- Bedingungen (`cf65Conditions`) werden an jedem Block geprüft, auch an WordPress-Blöcken (siehe *Bedingte Anzeige* oben).
 - Bindungen (`dynamic`) werden nur auf ihre Struktur geprüft: bekannte Schlüssel, gültige Kennungen, deklarierte Attribute. Bindungen an nicht verfügbare Provider bleiben erhalten, damit z. B. ein vorübergehend deaktiviertes ACF keine Bindungen löscht.
 - Texte in Blöcken (RichText) filtert WordPress wie üblich über kses.
 

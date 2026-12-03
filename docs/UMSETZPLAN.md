@@ -408,7 +408,7 @@ Zeitmessung mit `hrtime()`; Blockzeiten über `pre_render_block` / `render_block
 | **0 – Setup** (≈ 1,5 Wo.) | GitHub-Repo (GPL, README, CONTRIBUTING, `SECURITY.md`, PR-Template mit Sicherheits-Checkliste), Composer/NPM, `wp-env` (PHP 8.5) mit ACF + Pods + Testdaten, Lint inkl. WPCS-Security-Sniffs, PHPStan, PHPUnit/Jest/Playwright, GitHub Actions (gepinnt, CodeQL, Dependabot, Audits), Release-ZIP | Plugin aktivierbar, Build + Tests + Security-Checks laufen in CI |
 | **1 – Framework** (≈ 4,5 Wo.) | Extension-System, Responsive/Hover-Controls, CSS-Generator (PHP + JS), uniqueId, Inspector-Tabs, **Update-Sicherheit (Kap. 2.2):** Markup-Vertrag, Laufzeit-Anreicherung, Fixture-Tests, Auto-Recovery; **Security-Basis (Kap. 7):** Sanitizer, AttributeGuard, CapabilityGuard, Payload-Testsuite; **Debug-Modus (Kap. 8):** Collector, Server-Timing, Admin-Bar, `wp cf65 bench`; Pilotblöcke **Heading, Text, Button, Image, Columns/Column** | Pilotblöcke voll stylbar, responsiv, CSS identisch in Editor und Frontend; Fixture-, Security- und Performance-CI aktiv |
 | **2 – Dynamic Content** (≈ 3 Wo.) | Resolver, Sources, Provider Core/Meta/**ACF**/**Pods**, Inline-Format, Attribut-Bindings, Picker, Preview-REST, Query-Loop-Kontext, Bindings-Quelle für Core-Blöcke | ACF- und Pods-Felder (Text, Bild, Link, Datum, Zahl, Relation) in Text/Bild/Hintergrund/Link, live im Editor und im Query Loop |
-| **3 – Conditional Display** (≈ 1,5 Wo.) | Engine, alle Regeln inkl. Feldwert-Vergleich ACF/Pods, UI-Builder, Core-Block-Support | E2E-Tests je Regeltyp |
+| **3 – Conditional Display** (≈ 1,5 Wo.) | Engine, alle Regeln inkl. Feldwert-Vergleich ACF/Pods, UI-Builder, Core-Block-Support | E2E-Tests je Regeltyp · **umgesetzt 2026-12-03** (Feldvergleich ACF/Post-Meta; Pods folgt mit dem Pods-Provider; Einstellung für Core-Blöcke vorerst per Filter, Seite in Phase 8) |
 | **4 – Blöcke Welle 1** (≈ 4 Wo.) | statische/Layout-Blöcke: Hero, Card, Feature, Feature Grid, Icon, Icon Box, Icon Label, Icon List, Image Box, Divider, Separator, Spacer, Subtitle, Blockquote, Icon Button, Social Buttons, CTA, Notification, Number Box, Price, Pricing Box, Team Member, Testimonial, Timeline | 24 Blöcke inkl. Layout-Varianten, alle dynamisch bindbar |
 | **5 – Blöcke Welle 2** (≈ 3 Wo.) | interaktiv (Interactivity API): Accordion, Tabs, Carousel, Horizontal Scroller, Expand, Count Up, Countdown, Progress Bar, Progress Circle, Video Popup, Table of Contents, Map | barrierefrei (ARIA, Tastatur), Skripte nur bei Bedarf |
 | **6 – Posts & Pagination** (≈ 2 Wo.) | Posts-Block, Item-Template, Load more, Pagination-Block | CPTs aus ACF/Pods abfragbar, Meta-Sortierung |
@@ -428,7 +428,7 @@ Gesamt grob **27–29 Wochen** für eine Person; Phase 2 und 4 lassen sich nach 
 |---|---|---|
 | E1 | Rendering / Update-Fehler | ✅ **Hybrid** mit vier Schutzschichten (Kap. 2.2) |
 | E2 | Lizenzierung | ✅ keine; GPL, public auf GitHub, alle Funktionen enthalten |
-| E3 | „Custom PHP"-Bedingung wie im Vorbild? | Empfehlung **Nein**, ersetzt durch Feldvergleich + code-registrierte Bedingungen |
+| E3 | „Custom PHP"-Bedingung wie im Vorbild? | Empfehlung **Nein**, ersetzt durch Feldvergleich + code-registrierte Bedingungen – so umgesetzt (`cf65_blocks/conditions/register`), Bestätigung offen |
 | E4 | Mindestversionen | ✅ WP 6.7 / **PHP 8.5** |
 | E5 | Pods-Umfang | Post-Typen, Taxonomien, User, Settings-Pods, Relationen mit Traversal; Advanced Content Types (eigene Tabellen) in Phase 2 |
 | E6 | Meta Box / JetEngine / WooCommerce | ✅ nach 1.0 (Backlog) |
