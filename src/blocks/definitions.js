@@ -115,6 +115,15 @@ import tabSave from './tab/save';
 import expandMetadata from './expand/block.json';
 import expandDeprecated from './expand/deprecated';
 import expandSave from './expand/save';
+import countUpMetadata from './count-up/block.json';
+import countUpDeprecated from './count-up/deprecated';
+import countUpSave from './count-up/save';
+import progressBarMetadata from './progress-bar/block.json';
+import progressBarDeprecated from './progress-bar/deprecated';
+import progressBarSave from './progress-bar/save';
+import progressCircleMetadata from './progress-circle/block.json';
+import progressCircleDeprecated from './progress-circle/deprecated';
+import progressCircleSave from './progress-circle/save';
 import { withPanels } from '../extensions/panels/definitions';
 
 const DEFINITIONS = [
@@ -294,6 +303,21 @@ const DEFINITIONS = [
 		metadata: expandMetadata,
 		save: expandSave,
 		deprecated: expandDeprecated,
+	},
+	{
+		metadata: countUpMetadata,
+		save: countUpSave,
+		deprecated: countUpDeprecated,
+	},
+	{
+		metadata: progressBarMetadata,
+		save: progressBarSave,
+		deprecated: progressBarDeprecated,
+	},
+	{
+		metadata: progressCircleMetadata,
+		save: progressCircleSave,
+		deprecated: progressCircleDeprecated,
 	},
 ];
 

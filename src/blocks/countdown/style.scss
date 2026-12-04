@@ -1,0 +1,58 @@
+@use "../../styles/reveal";
+
+// Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
+:where(.cf65-countdown) {
+	--cf65-countdown-align: start;
+	--cf65-countdown-gap: 0.75em;
+	--cf65-countdown-box-padding: 0.75em;
+	--cf65-countdown-box-radius: 0.5em;
+	--cf65-countdown-box-background: color-mix(in srgb, currentcolor 8%, transparent);
+	--cf65-countdown-number-size: 2.5em;
+	--cf65-countdown-label-size: 0.85em;
+	--cf65-countdown-number-color: inherit;
+	--cf65-countdown-label-color: inherit;
+	box-sizing: border-box;
+}
+
+:where(.cf65-countdown__units) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--cf65-countdown-gap);
+	justify-content: var(--cf65-countdown-align);
+}
+
+:where(.cf65-countdown__unit) {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-width: 4.5em;
+	padding: var(--cf65-countdown-box-padding);
+	box-sizing: border-box;
+	border-radius: var(--cf65-countdown-box-radius);
+	background: var(--cf65-countdown-box-background);
+}
+
+:where(.cf65-countdown__number) {
+	color: var(--cf65-countdown-number-color);
+	font-size: var(--cf65-countdown-number-size);
+	font-weight: 700;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+
+:where(.cf65-countdown__label) {
+	color: var(--cf65-countdown-label-color);
+	font-size: var(--cf65-countdown-label-size);
+}
+
+:where(.cf65-countdown__expired) {
+	margin: 0;
+	text-align: var(--cf65-countdown-align);
+}
+
+// Server setzt `hidden` (Interactivity-Direktiven); Themes dürfen es nicht
+// mit eigenem display überschreiben.
+.cf65-countdown[hidden],
+.cf65-countdown [hidden] {
+	display: none;
+}

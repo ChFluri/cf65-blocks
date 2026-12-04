@@ -1,0 +1,108 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/countdown",
+	"version": "0.1.0",
+	"title": "Countdown (cf65)",
+	"category": "cf65-blocks",
+	"icon": "clock",
+	"description": "Zählt bis zu einem Datum herunter (Tage, Stunden, Minuten, Sekunden). Nach Ablauf: bei 0 stehen bleiben, Text anzeigen oder ausblenden.",
+	"keywords": [ "countdown", "timer", "zeit", "datum", "ablauf" ],
+	"textdomain": "cf65-blocks",
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"date": { "type": "string" },
+		"showDays": { "type": "boolean", "default": true },
+		"showHours": { "type": "boolean", "default": true },
+		"showMinutes": { "type": "boolean", "default": true },
+		"showSeconds": { "type": "boolean", "default": true },
+		"showLabels": { "type": "boolean", "default": true },
+		"expiry": {
+			"type": "string",
+			"enum": [ "zero", "text", "hide" ],
+			"default": "zero"
+		},
+		"expiredText": { "type": "string", "default": "" },
+		"align": { "type": "string" },
+		"gap": { "type": "object" },
+		"boxPadding": { "type": "object" },
+		"boxRadius": { "type": "string" },
+		"numberSize": { "type": "object" },
+		"labelSize": { "type": "object" },
+		"boxBackground": { "type": "string" },
+		"numberColor": { "type": "string" },
+		"labelColor": { "type": "string" },
+		"textColor": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"interactivity": true,
+		"cf65": {
+			"panels": [
+				"margin",
+				"padding",
+				"border",
+				"shadow",
+				"backgroundColor"
+			],
+			"styles": [
+				{
+					"attr": "align",
+					"property": "--cf65-countdown-align",
+					"type": "enum",
+					"values": [ "start", "center", "end" ]
+				},
+				{
+					"attr": "gap",
+					"property": "--cf65-countdown-gap",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "boxPadding",
+					"property": "--cf65-countdown-box-padding",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "boxRadius",
+					"property": "--cf65-countdown-box-radius",
+					"type": "length"
+				},
+				{
+					"attr": "numberSize",
+					"property": "--cf65-countdown-number-size",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "labelSize",
+					"property": "--cf65-countdown-label-size",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "boxBackground",
+					"property": "--cf65-countdown-box-background",
+					"type": "color"
+				},
+				{
+					"attr": "numberColor",
+					"property": "--cf65-countdown-number-color",
+					"type": "color"
+				},
+				{
+					"attr": "labelColor",
+					"property": "--cf65-countdown-label-color",
+					"type": "color"
+				},
+				{ "attr": "textColor", "property": "color", "type": "color" }
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style-index.css"
+}

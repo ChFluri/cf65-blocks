@@ -1,0 +1,101 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/progress-circle",
+	"version": "0.1.0",
+	"title": "Fortschrittskreis (cf65)",
+	"category": "cf65-blocks",
+	"icon": "marker",
+	"description": "Kreis mit Prozentwert in der Mitte und Bezeichnung; füllt sich beim Sichtbarwerden.",
+	"keywords": [ "progress", "fortschritt", "kreis", "circle", "prozent" ],
+	"textdomain": "cf65-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"markupVersion": { "type": "number", "default": 1 },
+		"label": { "type": "string", "default": "" },
+		"value": { "type": "number", "default": 50 },
+		"showValue": { "type": "boolean", "default": true },
+		"animate": { "type": "boolean", "default": true },
+		"thickness": { "type": "number", "default": 8 },
+		"size": { "type": "object" },
+		"linecap": { "type": "string" },
+		"align": { "type": "string" },
+		"gap": { "type": "object" },
+		"valueSize": { "type": "object" },
+		"fillColor": { "type": "string" },
+		"trackColor": { "type": "string" },
+		"valueColor": { "type": "string" },
+		"textColor": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"interactivity": true,
+		"cf65": {
+			"panels": [
+				"margin",
+				"padding",
+				"border",
+				"shadow",
+				"backgroundColor"
+			],
+			"inlineDynamic": true,
+			"styles": [
+				{
+					"attr": "size",
+					"property": "--cf65-progress-size",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "linecap",
+					"property": "--cf65-progress-linecap",
+					"type": "enum",
+					"values": [ "round", "butt" ]
+				},
+				{
+					"attr": "align",
+					"property": "--cf65-progress-align",
+					"type": "enum",
+					"values": [ "start", "center", "end" ]
+				},
+				{
+					"attr": "gap",
+					"property": "gap",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "valueSize",
+					"property": "--cf65-progress-value-size",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "fillColor",
+					"property": "--cf65-progress-fill",
+					"type": "color"
+				},
+				{
+					"attr": "trackColor",
+					"property": "--cf65-progress-track",
+					"type": "color"
+				},
+				{
+					"attr": "valueColor",
+					"property": "--cf65-progress-value-color",
+					"type": "color"
+				},
+				{ "attr": "textColor", "property": "color", "type": "color" }
+			]
+		}
+	},
+	"example": {
+		"attributes": { "label": "Kundenzufriedenheit", "value": 92 }
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style-index.css"
+}

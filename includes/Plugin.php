@@ -10,7 +10,9 @@ declare( strict_types = 1 );
 namespace Cf65\Blocks;
 
 use Cf65\Blocks\Blocks\AccordionRenderer;
+use Cf65\Blocks\Blocks\CountdownRenderer;
 use Cf65\Blocks\Blocks\ExpandRenderer;
+use Cf65\Blocks\Blocks\RevealRenderer;
 use Cf65\Blocks\Blocks\Registry;
 use Cf65\Blocks\Blocks\SeparatorRenderer;
 use Cf65\Blocks\Blocks\TabsRenderer;
@@ -60,6 +62,8 @@ final class Plugin {
 		( new AccordionRenderer() )->register_hooks();
 		( new TabsRenderer() )->register_hooks();
 		( new ExpandRenderer() )->register_hooks();
+		( new RevealRenderer() )->register_hooks();
+		( new CountdownRenderer() )->register_hooks();
 		( new IconRenderer() )->register_hooks();
 		( new StyleRenderer( new CssGenerator(), null, new CssCache() ) )->register_hooks();
 		( new DynamicRenderer( $resolver ) )->register_hooks();

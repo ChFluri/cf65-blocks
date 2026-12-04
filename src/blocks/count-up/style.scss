@@ -1,0 +1,11 @@
+@use "../../styles/reveal";
+
+// Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
+:where(.cf65-count-up) {
+	box-sizing: border-box;
+	font-size: 3em;
+	font-weight: 700;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: break-word;
+}

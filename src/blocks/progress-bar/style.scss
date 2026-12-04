@@ -1,0 +1,59 @@
+@use "../../styles/reveal";
+
+// Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
+// Wert 0–100 aus dem Markup (--cf65-progress).
+:where(.cf65-progress-bar) {
+	--cf65-progress-height: 0.75em;
+	--cf65-progress-radius: 999px;
+	--cf65-progress-fill: currentcolor;
+	--cf65-progress-track: color-mix(in srgb, currentcolor 15%, transparent);
+	display: flex;
+	flex-direction: column;
+	gap: 0.4em;
+	box-sizing: border-box;
+}
+
+:where(.cf65-progress-bar__header) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25em 1em;
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+:where(.cf65-progress-bar__value) {
+	margin-inline-start: auto;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+:where(.cf65-progress-bar__track) {
+	height: var(--cf65-progress-height);
+	overflow: hidden;
+	border-radius: var(--cf65-progress-radius);
+	background: var(--cf65-progress-track);
+}
+
+:where(.cf65-progress-bar__fill) {
+	width: calc(var(--cf65-progress, 0) * 1%);
+	height: 100%;
+	border-radius: inherit;
+	background: var(--cf65-progress-fill);
+	transition: width 1.5s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+// Animation: leer, bis der Block sichtbar wird (Store cf65/reveal). Ohne
+// JavaScript und bei „Bewegung reduzieren“ sofort voll.
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+
+	:where(.cf65-progress-bar[data-wp-interactive]:not(.is-shown)) :where(.cf65-progress-bar__fill) {
+		width: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:where(.cf65-progress-bar__fill) {
+		transition: none;
+	}
+}

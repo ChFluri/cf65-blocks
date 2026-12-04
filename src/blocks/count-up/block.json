@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/count-up",
+	"version": "0.1.0",
+	"title": "Count Up (cf65)",
+	"category": "cf65-blocks",
+	"icon": "performance",
+	"description": "Zahl, die beim Sichtbarwerden hochzählt (z. B. „CHF 1'200+“). Ohne JavaScript steht der Endwert da.",
+	"keywords": [ "zahl", "zähler", "counter", "count up", "hochzählen" ],
+	"textdomain": "cf65-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"markupVersion": { "type": "number", "default": 1 },
+		"number": { "type": "string", "default": "" },
+		"start": { "type": "number", "default": 0 },
+		"duration": { "type": "number", "default": 2 },
+		"textAlign": { "type": "object" },
+		"numberSize": { "type": "object" },
+		"numberColor": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"interactivity": true,
+		"cf65": {
+			"panels": [
+				"margin",
+				"padding",
+				"border",
+				"shadow",
+				"backgroundColor"
+			],
+			"inlineDynamic": true,
+			"styles": [
+				{
+					"attr": "textAlign",
+					"property": "text-align",
+					"type": "enum",
+					"values": [ "left", "center", "right" ],
+					"responsive": true
+				},
+				{
+					"attr": "numberSize",
+					"property": "font-size",
+					"type": "length",
+					"responsive": true
+				},
+				{ "attr": "numberColor", "property": "color", "type": "color" }
+			]
+		}
+	},
+	"example": {
+		"attributes": { "number": "1'200+" }
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style-index.css"
+}

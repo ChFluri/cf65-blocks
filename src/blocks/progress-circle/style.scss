@@ -1,0 +1,83 @@
+@use "../../styles/reveal";
+
+// Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
+// Wert 0–100 aus dem Markup (--cf65-progress); pathLength="100".
+:where(.cf65-progress-circle) {
+	--cf65-progress-size: 8em;
+	--cf65-progress-linecap: round;
+	--cf65-progress-align: center;
+	--cf65-progress-fill: currentcolor;
+	--cf65-progress-track: color-mix(in srgb, currentcolor 15%, transparent);
+	--cf65-progress-value-size: 1.5em;
+	--cf65-progress-value-color: inherit;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5em;
+	align-items: var(--cf65-progress-align);
+	box-sizing: border-box;
+	text-align: center;
+}
+
+:where(.cf65-progress-circle__graphic) {
+	display: grid;
+	place-items: center;
+	width: var(--cf65-progress-size);
+	max-width: 100%;
+	aspect-ratio: 1;
+}
+
+:where(.cf65-progress-circle__graphic) > * {
+	grid-area: 1 / 1;
+}
+
+:where(.cf65-progress-circle__graphic svg) {
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	transform: rotate(-90deg);
+}
+
+:where(.cf65-progress-circle__track) {
+	fill: none;
+	stroke: var(--cf65-progress-track);
+}
+
+:where(.cf65-progress-circle__fill) {
+	fill: none;
+	stroke: var(--cf65-progress-fill);
+	stroke-dasharray: 100;
+	stroke-dashoffset: calc(100 - var(--cf65-progress, 0));
+	stroke-linecap: var(--cf65-progress-linecap);
+	transition: stroke-dashoffset 1.5s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+:where(.cf65-progress-circle__value) {
+	color: var(--cf65-progress-value-color);
+	font-size: var(--cf65-progress-value-size);
+	font-weight: 700;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+:where(.cf65-progress-circle__label) {
+	margin: 0;
+}
+
+// Animation: leer, bis der Block sichtbar wird (Store cf65/reveal). Ohne
+// JavaScript und bei „Bewegung reduzieren“ sofort voll.
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+
+	:where(.cf65-progress-circle[data-wp-interactive]:not(.is-shown)) :where(.cf65-progress-circle__fill) {
+		stroke-dashoffset: 100;
+		opacity: 0; // sonst zeigt das runde Linienende einen Punkt
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:where(.cf65-progress-circle__fill) {
+		transition: none;
+	}
+}

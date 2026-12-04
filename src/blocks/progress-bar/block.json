@@ -1,0 +1,79 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/progress-bar",
+	"version": "0.1.0",
+	"title": "Fortschrittsbalken (cf65)",
+	"category": "cf65-blocks",
+	"icon": "minus",
+	"description": "Balken mit Bezeichnung und Prozentwert, z. B. für Kenntnisse oder Projektstand; füllt sich beim Sichtbarwerden.",
+	"keywords": [ "progress", "fortschritt", "balken", "skill", "prozent" ],
+	"textdomain": "cf65-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"markupVersion": { "type": "number", "default": 1 },
+		"label": { "type": "string", "default": "" },
+		"value": { "type": "number", "default": 50 },
+		"showValue": { "type": "boolean", "default": true },
+		"animate": { "type": "boolean", "default": true },
+		"barHeight": { "type": "object" },
+		"barRadius": { "type": "string" },
+		"gap": { "type": "object" },
+		"fillColor": { "type": "string" },
+		"trackColor": { "type": "string" },
+		"textColor": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"interactivity": true,
+		"cf65": {
+			"panels": [
+				"margin",
+				"padding",
+				"border",
+				"shadow",
+				"backgroundColor"
+			],
+			"inlineDynamic": true,
+			"styles": [
+				{
+					"attr": "barHeight",
+					"property": "--cf65-progress-height",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "barRadius",
+					"property": "--cf65-progress-radius",
+					"type": "length"
+				},
+				{
+					"attr": "gap",
+					"property": "gap",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "fillColor",
+					"property": "--cf65-progress-fill",
+					"type": "color"
+				},
+				{
+					"attr": "trackColor",
+					"property": "--cf65-progress-track",
+					"type": "color"
+				},
+				{ "attr": "textColor", "property": "color", "type": "color" }
+			]
+		}
+	},
+	"example": {
+		"attributes": { "label": "Webdesign", "value": 75 }
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style-index.css"
+}
