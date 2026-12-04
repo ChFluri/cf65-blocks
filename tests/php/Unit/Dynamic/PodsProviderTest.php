@@ -55,7 +55,7 @@ final class PodsProviderTest extends TestCase {
 	 * @param string $file_type   Dateityp.
 	 * @return array{name: string, label: string, type: string, pick_object: string, file_type: string}
 	 */
-	private static function field( string $name, string $type, string $pick_object = '', string $file_type = '' ): array {
+	public static function field( string $name, string $type, string $pick_object = '', string $file_type = '' ): array {
 		return array(
 			'name'        => $name,
 			'label'       => 'hund' === $name ? '' : \ucfirst( $name ),
@@ -74,13 +74,17 @@ final class PodsProviderTest extends TestCase {
 				return true;
 			}
 
-			public function fields( string $pod ): array {
-				return 'post' === $pod ? PodsProviderTest::pods_fields() : array();
+			public function fields( string $pod, string $type = 'post_type' ): array {
+				return match ( $type . ':' . $pod ) {
+					'post_type:post'    => PodsProviderTest::pods_fields(),
+					'taxonomy:category' => array( PodsProviderTest::field( 'farbe', 'color' ) ),
+					default             => array(),
+				};
 			}
 
 			public function value( string $pod, int $id, string $field, string $mode ): mixed {
 				$this->test->record_read( $field, $mode );
-				return PodsProviderTest::pods_value( $field, $mode, $id );
+				return 'category' === $pod ? ( 'farbe:display' === $field . ':' . $mode ? '#c00' : null ) : PodsProviderTest::pods_value( $field, $mode, $id );
 			}
 		};
 		return new PodsProvider( $gateway );
@@ -186,7 +190,24 @@ final class PodsProviderTest extends TestCase {
 		$provider = $this->provider();
 
 		self::assertSame( array(), $provider->fields( new ObjectRef( ObjectRef::TYPE_POST, 0, 'page' ) ) );
-		self::assertSame( array(), $provider->fields( new ObjectRef( 'term', 3 ) ) );
+		self::assertSame( array(), $provider->fields( new ObjectRef( 'user', 3 ) ) );
+	}
+
+	public function test_term_fields_and_values_from_taxonomy_pod(): void {
+		Functions\when( 'get_term' )->alias(
+			static function ( int $id ): \WP_Term {
+				$term           = \Mockery::mock( \WP_Term::class );
+				$term->taxonomy = 'category';
+				return $term;
+			}
+		);
+		$provider = $this->provider();
+		$term     = new ObjectRef( ObjectRef::TYPE_TERM, 7 );
+
+		self::assertSame( array( 'farbe' => 'text' ), self::types( $provider->fields( $term ) ) );
+		self::assertSame( '#c00', $provider->value( $term, new Field( 'farbe', 'F', Field::TYPE_TEXT ), array() ) );
+		self::assertSame( array( 'farbe' => 'text' ), self::types( $provider->fields( new ObjectRef( ObjectRef::TYPE_TERM, 0, 'category' ) ) ) );
+		self::assertSame( array(), $provider->fields( new ObjectRef( ObjectRef::TYPE_TERM, 0, 'post_tag' ) ) );
 	}
 
 	public function test_values_per_type(): void {
@@ -238,7 +259,7 @@ final class PodsProviderTest extends TestCase {
 		$gateway = new class( $calls ) extends PodsGateway {
 			public function __construct( private int &$calls ) {}
 
-			public function fields( string $pod ): array {
+			public function fields( string $pod, string $type = 'post_type' ): array {
 				++$this->calls;
 				return array();
 			}

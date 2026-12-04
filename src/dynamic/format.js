@@ -18,7 +18,7 @@ import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { registerFormatType, useAnchor } from '@wordpress/rich-text';
 
-import { normalizeBinding } from './binding';
+import { CURRENT_POST, CURRENT_TERM, normalizeBinding } from './binding';
 import DynamicControl from './dynamic-control';
 import { useDynamicFields, useDynamicPreview } from './hooks';
 import {
@@ -50,7 +50,9 @@ function fieldLabel( binding, fields ) {
 		return '';
 	}
 	const provider = fields.value?.providers?.find(
-		( group ) => group.id === binding.provider
+		( group ) =>
+			group.id === binding.provider &&
+			( group.source ?? CURRENT_POST ) === binding.source
 	);
 	const field = provider?.fields?.find(
 		( entry ) => entry.name === binding.field
@@ -72,7 +74,9 @@ function TokenInfo( { binding, post, onRemove } ) {
 	const preview = useDynamicPreview( binding, 'text', post );
 
 	let previewText = __( 'Kein Wert im aktuellen Beitrag', 'cf65-blocks' );
-	if ( preview.status === 'loading' ) {
+	if ( binding.source === CURRENT_TERM ) {
+		previewText = __( 'Wert erst auf der Archivseite', 'cf65-blocks' );
+	} else if ( preview.status === 'loading' ) {
 		previewText = __( 'Wird geladen …', 'cf65-blocks' );
 	} else if ( typeof preview.value === 'string' ) {
 		previewText = preview.value;

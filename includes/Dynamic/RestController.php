@@ -3,6 +3,7 @@
  * REST-Routen für den Feld-Picker und die Editor-Vorschau (UMSETZPLAN Kap. 3.6).
  *
  * - GET  cf65-blocks/v1/dynamic/fields  ?kind=image&postType=post
+ *   (Gruppen je Quelle und Provider, z. B. `current-post` + `acf`)
  * - POST cf65-blocks/v1/dynamic/preview { kind, postId, bindings: { key: binding } }
  *
  * Beide nur für Benutzer mit `edit_posts`. Die Vorschau löst jede Bindung
@@ -116,7 +117,7 @@ final class RestController {
 		return new \WP_REST_Response(
 			array(
 				'sources'   => $this->resolver->sources(),
-				'providers' => $this->resolver->fields( new ObjectRef( ObjectRef::TYPE_POST, 0, $post_type ), $kind ),
+				'providers' => $this->resolver->picker( $post_type, $kind ),
 			)
 		);
 	}

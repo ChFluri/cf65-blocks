@@ -15,6 +15,7 @@ use Cf65\Blocks\Dynamic\Providers\PodsProvider;
 use Cf65\Blocks\Dynamic\Providers\PostMetaProvider;
 use Cf65\Blocks\Dynamic\Providers\ProviderInterface;
 use Cf65\Blocks\Dynamic\Sources\CurrentPostSource;
+use Cf65\Blocks\Dynamic\Sources\CurrentTermSource;
 use Cf65\Blocks\Dynamic\Sources\SourceInterface;
 
 /**
@@ -59,7 +60,7 @@ final class DynamicRegistry {
 			 *
 			 * @param list<SourceInterface> $sources Quellen.
 			 */
-			$list          = \apply_filters( 'cf65_blocks/dynamic/sources', $this->default_sources ?? array( new CurrentPostSource() ) );
+			$list          = \apply_filters( 'cf65_blocks/dynamic/sources', $this->default_sources ?? array( new CurrentPostSource(), new CurrentTermSource() ) );
 			$this->sources = array();
 			foreach ( \is_array( $list ) ? $list : array() as $source ) {
 				if ( $source instanceof SourceInterface ) {

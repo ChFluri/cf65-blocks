@@ -2,16 +2,16 @@
 /**
  * Provider „Pods“ (UMSETZPLAN Kap. 3.4, Entscheid E5).
  *
- * Feldliste aus dem Pod des Post-Typs (eigene Post-Typen von Pods oder
- * erweiterte bestehende wie `post`). Die Bindung speichert den Feldnamen;
+ * Feldliste aus dem Pod des Post-Typs bzw. der Taxonomie (eigene Typen von
+ * Pods oder erweiterte bestehende wie `post` oder `category`). Die Bindung speichert den Feldnamen;
  * beim Lesen wird nur ein Feld aus dieser Liste akzeptiert. Felder mit
  * Zugriffsrechten in Pods (nur Admins, nur angemeldet, Rollen,
  * Capabilities) erscheinen nur, wenn der aktuelle Benutzer sie sehen darf.
  *
  * Relationen zu Beiträgen geben nur Beiträge aus, die der Betrachter sehen
  * darf ({@see ObjectPolicy}). Relationen zu Benutzern und anderen Objekten
- * werden nicht angeboten. Taxonomie-, Benutzer- und Settings-Pods sowie
- * Traversal (`relation.feld`) folgen mit den passenden Quellen.
+ * werden nicht angeboten. Benutzer- und Settings-Pods sowie Traversal
+ * (`relation.feld`) folgen mit den passenden Quellen.
  *
  * @package Cf65\Blocks
  */
@@ -25,7 +25,7 @@ use Cf65\Blocks\Dynamic\ObjectPolicy;
 use Cf65\Blocks\Dynamic\ObjectRef;
 
 /**
- * Pods-Felder an Beiträgen.
+ * Pods-Felder an Beiträgen und Begriffen.
  */
 final class PodsProvider implements ProviderInterface {
 
@@ -59,14 +59,15 @@ final class PodsProvider implements ProviderInterface {
 	private const MAX_ITEMS = 50;
 
 	/**
-	 * Felder je Post-Typ (Request-Cache).
+	 * Felder je Objekttyp und Pod (Request-Cache).
 	 *
 	 * @var array<string, list<Field>>
 	 */
 	private array $fields = array();
 
 	/**
-	 * Pods-Feldtyp (bei Relationen `pick:<ziel>`) je Feldname und Post-Typ.
+	 * Pods-Feldtyp (bei Relationen `pick:<ziel>`) je Feldname (Schlüssel wie
+	 * bei `$fields`).
 	 *
 	 * @var array<string, array<string, string>>
 	 */
@@ -111,17 +112,24 @@ final class PodsProvider implements ProviderInterface {
 	 * @return list<Field>
 	 */
 	public function fields( ObjectRef $ref ): array {
-		$post_type = PostTypes::of( $ref );
-		if ( '' === $post_type ) {
+		$pods = self::pods_of( $ref );
+		if ( array() === $pods ) {
 			return array();
 		}
-		if ( isset( $this->fields[ $post_type ] ) ) {
-			return $this->fields[ $post_type ];
+		$key = $ref->type . ':' . \implode( ',', $pods );
+		if ( isset( $this->fields[ $key ] ) ) {
+			return $this->fields[ $key ];
+		}
+
+		$pod_type   = ObjectRef::TYPE_TERM === $ref->type ? 'taxonomy' : 'post_type';
+		$pod_fields = array();
+		foreach ( $pods as $pod ) {
+			$pod_fields = \array_merge( $pod_fields, $this->pods->fields( $pod, $pod_type ) );
 		}
 
 		$fields = array();
 		$types  = array();
-		foreach ( $this->pods->fields( $post_type ) as $pods_field ) {
+		foreach ( $pod_fields as $pods_field ) {
 			$kind = self::kind( $pods_field );
 			if ( null === $kind || isset( $types[ $pods_field['name'] ] ) ) {
 				continue;
@@ -134,9 +142,23 @@ final class PodsProvider implements ProviderInterface {
 			$types[ $pods_field['name'] ] = $kind['pods'];
 		}
 
-		$this->fields[ $post_type ]     = $fields;
-		$this->pods_types[ $post_type ] = $types;
+		$this->fields[ $key ]     = $fields;
+		$this->pods_types[ $key ] = $types;
 		return $fields;
+	}
+
+	/**
+	 * Pod-Namen des Objekts: Post-Typ bzw. Taxonomie(n).
+	 *
+	 * @param ObjectRef $ref Objekt.
+	 * @return list<string>
+	 */
+	private static function pods_of( ObjectRef $ref ): array {
+		if ( ObjectRef::TYPE_TERM === $ref->type ) {
+			return Taxonomies::of( $ref );
+		}
+		$post_type = PostTypes::of( $ref );
+		return '' !== $post_type ? array( $post_type ) : array();
 	}
 
 	/**
@@ -147,14 +169,16 @@ final class PodsProvider implements ProviderInterface {
 	 * @param array<string, string|int|float|bool> $args  Optionen.
 	 */
 	public function value( ObjectRef $ref, Field $field, array $args ): mixed {
-		$post_type = PostTypes::of( $ref );
-		if ( '' === $post_type || $ref->id <= 0 ) {
+		$pods = self::pods_of( $ref );
+		if ( 1 !== \count( $pods ) || $ref->id <= 0 ) {
 			return null;
 		}
-		if ( ! isset( $this->pods_types[ $post_type ] ) ) {
+		$pod = $pods[0];
+		$key = $ref->type . ':' . $pod;
+		if ( ! isset( $this->pods_types[ $key ] ) ) {
 			$this->fields( $ref );
 		}
-		$pods_type = $this->pods_types[ $post_type ][ $field->name ] ?? null;
+		$pods_type = $this->pods_types[ $key ][ $field->name ] ?? null;
 		if ( null === $pods_type ) {
 			return null;
 		}
@@ -162,7 +186,7 @@ final class PodsProvider implements ProviderInterface {
 		// Rohwert für Vergleiche (Conditional Display): gespeicherter Wert,
 		// Ja/Nein als `1`/`0`, Datum als `Y-m-d`. Relationen und Links wie gewohnt.
 		$raw  = true === ( $args['raw'] ?? null );
-		$read = fn ( string $mode ): mixed => $this->pods->value( $post_type, $ref->id, $field->name, $mode );
+		$read = fn ( string $mode ): mixed => $this->pods->value( $pod, $ref->id, $field->name, $mode );
 
 		return match ( true ) {
 			'boolean' === $pods_type       => self::boolean( $read( PodsGateway::MODE_RAW ), $raw ),

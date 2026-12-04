@@ -550,7 +550,7 @@ Bild und Button können ihren Wert aus dem **aktuellen Beitrag** holen, etwa das
 
 1. Block auswählen, Tab *Layout*.
 2. Bild: Bereich *Bild* → **Dynamischer Wert**. Button: Bereich *Link* → **Dynamischer Wert**.
-3. Feld wählen. Die Liste ist nach Quelle gruppiert (*WordPress*, *Post-Meta*, *ACF*, *Pods*) und zeigt nur passende Felder.
+3. Feld wählen. Die Liste ist nach Herkunft gruppiert (*WordPress*, *Meta*, *ACF*, *Pods*) und zeigt nur passende Felder. In Templates kommen die Gruppen des Archiv-Begriffs dazu (siehe unten).
 4. Zum Lösen der Bindung *Kein (statischer Wert)* wählen.
 
 Verfügbare Felder:
@@ -558,7 +558,7 @@ Verfügbare Felder:
 | Gruppe | Bild | Link | Text (Platzhalter) |
 |---|---|---|---|
 | WordPress | Beitragsbild | Link zum Beitrag | Titel, Auszug, Datum, Link zum Beitrag |
-| Post-Meta | – | – | registrierte Meta-Felder mit `show_in_rest` (einzeln, Text/Zahl); keine geschützten (`_…`) |
+| Meta | – | – | registrierte Meta-Felder mit `show_in_rest` (einzeln, Text/Zahl); keine geschützten (`_…`) |
 | ACF | Bild | URL, Link, Seitenlink | Text, Textbereich, Zahl, Bereich, E-Mail, WYSIWYG, Auswahl, Checkbox, Radio, Button-Gruppe, Ja/Nein, Datum, Datum/Zeit, Zeit, Farbe, Beitrag, Relation, URL, Link, Seitenlink |
 | Pods | Datei (Typ *Bilder*), Avatar | Website, oEmbed | Text, Telefon, E-Mail, Absatz, WYSIWYG, Code, Datum, Datum/Zeit, Zeit, Zahl, Währung, Farbe, Slug, Ja/Nein, Website, oEmbed, Relation zu Beiträgen, Begriffen oder einfacher Auswahlliste |
 
@@ -606,6 +606,26 @@ Im Editor erscheint der Feldname gestrichelt umrandet. Steht der Cursor darin, z
 | Kein Wert, Beitrag nicht öffentlich oder Feld unbekannt | Die Stelle bleibt leer; der Platzhaltertext aus dem Editor erscheint nie im Frontend. |
 | Block ohne Platzhalter-Unterstützung (z. B. WordPress-Absatz nach dem Umwandeln) | Der Platzhaltertext bleibt stehen, wird aber nicht ersetzt. |
 
+#### Archiv-Begriff (Kategorie, Schlagwort, Taxonomie)
+
+In **Templates** (Website-Editor) gibt es zusätzlich die Quelle **Archiv-Begriff**: den Begriff, dessen Archivseite gerade angezeigt wird, z. B. die Kategorie „News“ auf `/category/news/`. So lässt sich ein Kategorie-Template einmal gestalten, und jede Kategorie zeigt ihren Namen, ihre Beschreibung oder eigene Felder.
+
+Im Feld-Picker erscheinen die Felder in eigenen Gruppen, z. B. *Archiv-Begriff: WordPress* oder *Archiv-Begriff: ACF*. In Beiträgen und Seiten wird die Quelle nicht angeboten.
+
+| Gruppe | Bild | Link | Text |
+|---|---|---|---|
+| WordPress | – | Link zum Archiv | Name, Beschreibung, Link zum Archiv, Anzahl Beiträge |
+| Meta | – | – | Term-Meta mit `show_in_rest` (einzeln, Text/Zahl); keine geschützten (`_…`) |
+| ACF | wie bei Beiträgen | wie bei Beiträgen | Felder aus Feldgruppen mit der Regel *Taxonomie ist gleich …* |
+| Pods | wie bei Beiträgen | wie bei Beiträgen | Felder eines Pods für die Taxonomie (eigene oder erweiterte wie *Kategorien*) |
+
+Verhalten:
+
+- Es gilt nur der Begriff der Archivseite, auch in einem Query Loop auf dieser Seite. Auf Beiträgen, Seiten und anderen Archiven bleibt der Wert leer, und es gilt der statische Wert.
+- Nur Begriffe öffentlicher Taxonomien. Wer den Begriff bearbeiten darf, sieht den Wert auch in nicht öffentlichen Taxonomien.
+- Im Editor gibt es keine Vorschau, denn ein Template gehört zu keinem bestimmten Begriff. Der Platzhalter zeigt „Wert erst auf der Archivseite“.
+- Die bedingte Anzeige kann Felder des Begriffs ebenfalls vergleichen, z. B. „Anzeigen, wenn das ACF-Feld *Banner* der Kategorie nicht leer ist“.
+
 ### 3.16 Bedingte Anzeige
 
 Jeder Block lässt sich nur unter bestimmten Bedingungen ausgeben, z. B. nur für angemeldete Besucher, nur im Dezember oder nur, wenn ein ACF- oder Pods-Feld gefüllt ist. Das gilt für alle cf65-Blöcke und ebenso für WordPress-Blöcke wie Absatz, Gruppe oder Bild.
@@ -630,7 +650,7 @@ Regeltypen:
 | Kategorie / Schlagwort | der aktuelle Beitrag einen der Begriffe der gewählten Taxonomie hat |
 | Autor | der aktuelle Beitrag von einem der Autoren ist |
 | Seitentemplate | der aktuelle Beitrag eines der Templates nutzt (*Standard-Template* = keines gewählt) |
-| Feldwert | ein Feld des aktuellen Beitrags (ACF, Pods, Post-Meta, WordPress) den Vergleich erfüllt |
+| Feldwert | ein Feld des aktuellen Beitrags oder, in Templates, des Archiv-Begriffs (ACF, Pods, Meta, WordPress) den Vergleich erfüllt |
 | Eigene Bedingung | eine im Theme oder Plugin per Code registrierte Bedingung zutrifft (siehe Kapitel 7) |
 
 Datum und Zeit gelten in der **Zeitzone der Website** (*Einstellungen → Allgemein*). „Aktueller Beitrag“ ist im Query Loop der jeweilige Eintrag.
@@ -757,11 +777,13 @@ Gleiches Prinzip beim **Trenner**: Formen in `includes/Blocks/shapes.json`, eing
 - **Ausgabe:** Das gespeicherte HTML bleibt statisch. Ein `render_block`-Filter setzt die Werte per `WP_HTML_Tag_Processor` ein. Ausgegeben werden nur Felder, die der Provider selbst anbietet, und nur aus Beiträgen, die öffentlich sichtbar sind oder die der aktuelle Benutzer bearbeiten darf.
 - **Inline-Platzhalter** im RichText: `<span data-cf65-source="current-post" data-cf65-provider="core" data-cf65-field="title" class="cf65-dynamic">Titel</span>`. Ersetzt wird der Inhalt nur in Blöcken mit `supports.cf65.inlineDynamic: true` (bisher `cf65/text`, `cf65/heading`, `cf65/subtitle`, `cf65/blockquote`, `cf65/button`, `cf65/icon-label`, `cf65/icon-list-item`). Das Finden übernimmt der HTML-Tokenizer von WordPress, verschachtelte Formatierung im Platzhalter eingeschlossen. Höchstens 200 Platzhalter pro Block.
 - **Ausgabetypen** (`kind`): `image` (Bildfelder), `link` (URL-Felder), `text` (Text- und URL-Felder, ohne HTML, max. 10 000 Zeichen).
-- **Provider `core`:** `title`, `excerpt`, `date` (Text), `permalink` (URL), `featured_image` (Bild).
-- **Provider `meta`:** Schlüssel aus `get_registered_meta_keys( 'post', <Post-Typ> )` mit `show_in_rest`, `single` und Typ `string`/`integer`/`number`; ausgeschlossen sind `is_protected_meta()`-Schlüssel. Label = `description` der Registrierung.
-- **Provider `acf`:** nur wenn ACF aktiv ist. Felder aus `acf_get_field_groups( [ 'post_type' => … ] )`, gebunden über den **Feldnamen**. Bilder werden als Attachment-ID gelesen (unformatiert), Textfelder formatiert (`get_field( …, true )`), Relationen und Seitenlinks über die Objektprüfung gefiltert. Ist ACF deaktiviert, bleiben Bindungen gespeichert und liefern keinen Wert.
-- **Provider `pods`:** nur wenn Pods aktiv ist. Felder aus `pods_api()->load_pod( [ 'name' => <Post-Typ> ] )` (nur Pods vom Typ `post_type`), gebunden über den **Feldnamen**, gefiltert mit `pods_permission()`. Werte über `pods( <Post-Typ>, <ID> )`: Text mit `display()`, Rohwert (`raw`) mit `field( …, null, true )`, Bilder und Beitragsrelationen mit `output => ids`; Relationen über die Objektprüfung gefiltert. Alle Pods-Aufrufe liegen in `PodsGateway`.
-- **REST** (nur mit `edit_posts`): `GET /wp-json/cf65-blocks/v1/dynamic/fields?kind=image|link|text&postType=…` liefert die Feldliste, `POST /wp-json/cf65-blocks/v1/dynamic/preview` mit `{ kind, postId, postType, bindings }` die aufgelösten Werte. Die Vorschau unterliegt derselben Objektprüfung wie das Frontend.
+- **Quellen:** `current-post` (Beitrag aus dem Block-Kontext `postId`, sonst `get_the_ID()`) und `current-term` (`get_queried_object()` auf `is_category()`/`is_tag()`/`is_tax()`, sonst kein Objekt). Jede Quelle liefert mit `picker_ref( $post_type )` das Objekt für die Feldliste im Editor oder `null`, wenn sie im Kontext nicht angeboten wird (`current-term` nur bei `''`, `wp_template`, `wp_template_part`).
+- **Objekte** (`ObjectRef`): Typ `post` oder `term`, ID, Post-Typ bzw. Taxonomie. Begriffe ohne ID und Taxonomie (Feldliste im Template) stehen für alle öffentlichen Taxonomien ausser `post_format`. Objektprüfung für Begriffe: Begriff existiert und `is_taxonomy_viewable()` oder `edit_term`.
+- **Provider `core`:** Beitrag: `title`, `excerpt`, `date` (Text), `permalink` (URL), `featured_image` (Bild). Begriff: `name`, `description`, `count` (Text), `link` (URL).
+- **Provider `meta`:** Schlüssel aus `get_registered_meta_keys( 'post'|'term', <Post-Typ/Taxonomie> )` mit `show_in_rest`, `single` und Typ `string`/`integer`/`number`; ausgeschlossen sind `is_protected_meta()`-Schlüssel. Label = `description` der Registrierung.
+- **Provider `acf`:** nur wenn ACF aktiv ist. Felder aus `acf_get_field_groups( [ 'post_type' => … ] )` bzw. `[ 'taxonomy' => … ]`, gelesen mit dem Selektor `<ID>` bzw. `term_<ID>`, gebunden über den **Feldnamen**. Bilder werden als Attachment-ID gelesen (unformatiert), Textfelder formatiert (`get_field( …, true )`), Relationen und Seitenlinks über die Objektprüfung gefiltert. Ist ACF deaktiviert, bleiben Bindungen gespeichert und liefern keinen Wert.
+- **Provider `pods`:** nur wenn Pods aktiv ist. Felder aus `pods_api()->load_pod( [ 'name' => <Post-Typ/Taxonomie> ] )` (nur Pods vom Typ `post_type` bzw. `taxonomy`), gebunden über den **Feldnamen**, gefiltert mit `pods_permission()`. Werte über `pods( <Post-Typ>, <ID> )`: Text mit `display()`, Rohwert (`raw`) mit `field( …, null, true )`, Bilder und Beitragsrelationen mit `output => ids`; Relationen über die Objektprüfung gefiltert. Alle Pods-Aufrufe liegen in `PodsGateway`.
+- **REST** (nur mit `edit_posts`): `GET /wp-json/cf65-blocks/v1/dynamic/fields?kind=image|link|text&postType=…` liefert die Feldgruppen je Quelle und Provider (`source`, `sourceLabel`, `id`, `label`, `fields`), `POST /wp-json/cf65-blocks/v1/dynamic/preview` mit `{ kind, postId, postType, bindings }` die aufgelösten Werte. Die Vorschau unterliegt derselben Objektprüfung wie das Frontend.
 
 ### Bedingte Anzeige
 

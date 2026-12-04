@@ -2,7 +2,8 @@
 /**
  * Provider „ACF“ (Advanced Custom Fields, UMSETZPLAN Kap. 3.4).
  *
- * Feldliste aus den Feldgruppen, deren Location-Regeln zum Post-Typ passen.
+ * Feldliste aus den Feldgruppen, deren Location-Regeln zum Post-Typ bzw.
+ * zur Taxonomie passen.
  * Die Bindung speichert den Feldnamen; beim Lesen wird nur ein Feld aus
  * dieser Liste akzeptiert. Repeater, Flexible Content und Gruppen folgen
  * mit dem Repeater-Loop-Block.
@@ -22,7 +23,7 @@ use Cf65\Blocks\Dynamic\ObjectPolicy;
 use Cf65\Blocks\Dynamic\ObjectRef;
 
 /**
- * ACF-Felder an Beiträgen.
+ * ACF-Felder an Beiträgen und Begriffen.
  */
 final class AcfProvider implements ProviderInterface {
 
@@ -59,14 +60,14 @@ final class AcfProvider implements ProviderInterface {
 	private const MAX_ITEMS = 50;
 
 	/**
-	 * Felder je Post-Typ (Request-Cache).
+	 * Felder je Objekttyp und Post-Typ/Taxonomie (Request-Cache).
 	 *
 	 * @var array<string, list<Field>>
 	 */
 	private array $fields = array();
 
 	/**
-	 * ACF-Feldtyp je Feldname und Post-Typ.
+	 * ACF-Feldtyp je Feldname (Schlüssel wie bei `$fields`).
 	 *
 	 * @var array<string, array<string, string>>
 	 */
@@ -107,18 +108,17 @@ final class AcfProvider implements ProviderInterface {
 	 * @return list<Field>
 	 */
 	public function fields( ObjectRef $ref ): array {
-		if ( ObjectRef::TYPE_POST !== $ref->type ) {
+		$key = self::cache_key( $ref );
+		if ( null === $key ) {
 			return array();
 		}
-		$post_type = PostTypes::of( $ref );
-		if ( isset( $this->fields[ $post_type ] ) ) {
-			return $this->fields[ $post_type ];
+		if ( isset( $this->fields[ $key ] ) ) {
+			return $this->fields[ $key ];
 		}
 
-		$groups = \acf_get_field_groups( '' !== $post_type ? array( 'post_type' => $post_type ) : array() );
 		$fields = array();
 		$types  = array();
-		foreach ( \is_array( $groups ) ? $groups : array() as $group ) {
+		foreach ( self::groups( $ref ) as $group ) {
 			if ( ! \is_array( $group ) ) {
 				continue;
 			}
@@ -134,9 +134,51 @@ final class AcfProvider implements ProviderInterface {
 			}
 		}
 
-		$this->fields[ $post_type ]    = $fields;
-		$this->acf_types[ $post_type ] = $types;
+		$this->fields[ $key ]    = $fields;
+		$this->acf_types[ $key ] = $types;
 		return $fields;
+	}
+
+	/**
+	 * Cache-Schlüssel oder null (Objekttyp nicht unterstützt).
+	 *
+	 * @param ObjectRef $ref Objekt.
+	 */
+	private static function cache_key( ObjectRef $ref ): ?string {
+		return match ( $ref->type ) {
+			ObjectRef::TYPE_POST => ObjectRef::TYPE_POST . ':' . PostTypes::of( $ref ),
+			ObjectRef::TYPE_TERM => Taxonomies::key( $ref ),
+			default              => null,
+		};
+	}
+
+	/**
+	 * Feldgruppen, die für das Objekt gelten.
+	 *
+	 * @param ObjectRef $ref Objekt.
+	 * @return list<mixed>
+	 */
+	private static function groups( ObjectRef $ref ): array {
+		if ( ObjectRef::TYPE_TERM === $ref->type ) {
+			$groups = array();
+			foreach ( Taxonomies::of( $ref ) as $taxonomy ) {
+				$found  = \acf_get_field_groups( array( 'taxonomy' => $taxonomy ) );
+				$groups = \array_merge( $groups, \is_array( $found ) ? \array_values( $found ) : array() );
+			}
+			return $groups;
+		}
+		$post_type = PostTypes::of( $ref );
+		$groups    = \acf_get_field_groups( '' !== $post_type ? array( 'post_type' => $post_type ) : array() );
+		return \is_array( $groups ) ? \array_values( $groups ) : array();
+	}
+
+	/**
+	 * ACF-Selektor des Objekts (`42` bzw. `term_7`).
+	 *
+	 * @param ObjectRef $ref Objekt.
+	 */
+	private static function selector( ObjectRef $ref ): int|string {
+		return ObjectRef::TYPE_TERM === $ref->type ? 'term_' . $ref->id : $ref->id;
 	}
 
 	/**
@@ -147,30 +189,34 @@ final class AcfProvider implements ProviderInterface {
 	 * @param array<string, string|int|float|bool> $args  Optionen.
 	 */
 	public function value( ObjectRef $ref, Field $field, array $args ): mixed {
-		$post_type = PostTypes::of( $ref );
-		if ( ! isset( $this->acf_types[ $post_type ] ) ) {
+		$key = self::cache_key( $ref );
+		if ( null === $key ) {
+			return null;
+		}
+		if ( ! isset( $this->acf_types[ $key ] ) ) {
 			$this->fields( $ref );
 		}
-		$acf_type = $this->acf_types[ $post_type ][ $field->name ] ?? null;
+		$acf_type = $this->acf_types[ $key ][ $field->name ] ?? null;
 		if ( null === $acf_type ) {
 			return null;
 		}
+		$selector = self::selector( $ref );
 
 		// Rohwert für Vergleiche (Conditional Display): unformatiert,
 		// Wahr/Falsch als `1`/`0`. Relationen und Links wie gewohnt.
 		$raw = true === ( $args['raw'] ?? null );
 		if ( $raw && 'true_false' === $acf_type ) {
-			return \get_field( $field->name, $ref->id, false ) ? '1' : '0';
+			return \get_field( $field->name, $selector, false ) ? '1' : '0';
 		}
 
 		return match ( true ) {
-			'image' === $acf_type        => \get_field( $field->name, $ref->id, false ),
-			'url' === $acf_type          => \get_field( $field->name, $ref->id, false ),
-			'link' === $acf_type         => self::link_url( \get_field( $field->name, $ref->id, false ) ),
-			'page_link' === $acf_type    => $this->first_permalink( \get_field( $field->name, $ref->id, false ) ),
-			\in_array( $acf_type, self::RELATION_TYPES, true ) => $this->titles( \get_field( $field->name, $ref->id, false ) ),
-			'true_false' === $acf_type   => \get_field( $field->name, $ref->id, false ) ? \__( 'Ja', 'cf65-blocks' ) : \__( 'Nein', 'cf65-blocks' ),
-			default                      => self::scalar_text( \get_field( $field->name, $ref->id, ! $raw ) ),
+			'image' === $acf_type        => \get_field( $field->name, $selector, false ),
+			'url' === $acf_type          => \get_field( $field->name, $selector, false ),
+			'link' === $acf_type         => self::link_url( \get_field( $field->name, $selector, false ) ),
+			'page_link' === $acf_type    => $this->first_permalink( \get_field( $field->name, $selector, false ) ),
+			\in_array( $acf_type, self::RELATION_TYPES, true ) => $this->titles( \get_field( $field->name, $selector, false ) ),
+			'true_false' === $acf_type   => \get_field( $field->name, $selector, false ) ? \__( 'Ja', 'cf65-blocks' ) : \__( 'Nein', 'cf65-blocks' ),
+			default                      => self::scalar_text( \get_field( $field->name, $selector, ! $raw ) ),
 		};
 	}
 

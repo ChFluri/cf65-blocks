@@ -4,7 +4,7 @@
 import { useEffect, useState } from '@wordpress/element';
 
 import { fetchFields, fetchPreview } from './api';
-import { normalizeBinding } from './binding';
+import { CURRENT_POST, normalizeBinding } from './binding';
 
 /**
  * @typedef {Object} AsyncState
@@ -71,9 +71,12 @@ export function useDynamicPreview( binding, kind, context ) {
 	const postId = Number.isInteger( context?.postId ) ? context.postId : 0;
 	const postType =
 		typeof context?.postType === 'string' ? context.postType : '';
-	const key = clean
-		? JSON.stringify( [ kind, postId, postType, clean ] )
-		: null;
+	// Nur der aktuelle Beitrag hat im Editor einen Wert; andere Quellen
+	// (z. B. Archiv-Begriff) erst im Frontend.
+	const key =
+		clean && clean.source === CURRENT_POST
+			? JSON.stringify( [ kind, postId, postType, clean ] )
+			: null;
 
 	return useAsync( key, () => fetchPreview( kind, clean, postId, postType ) );
 }

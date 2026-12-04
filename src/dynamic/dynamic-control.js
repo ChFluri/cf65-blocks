@@ -1,12 +1,19 @@
 /**
- * Feld-Picker (Durchstich, UMSETZPLAN Kap. 3.6): Auswahl eines Feldes des
- * aktuellen Beitrags, gruppiert nach Provider. Der statische Wert des
- * Blocks bleibt als Fallback erhalten.
+ * Feld-Picker (UMSETZPLAN Kap. 3.6): Auswahl eines Feldes, gruppiert nach
+ * Quelle und Provider (z. B. „Archiv-Begriff: ACF“ im Template-Editor). Der
+ * statische Wert des Blocks bleibt als Fallback erhalten.
  */
 import { SelectControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
-import { bindingFromValue, bindingValue } from './binding';
+import {
+	CURRENT_POST,
+	CURRENT_TERM,
+	bindingFromValue,
+	bindingValue,
+	normalizeBinding,
+	optionValue,
+} from './binding';
 import { useDynamicFields } from './hooks';
 
 /**
@@ -36,16 +43,24 @@ export default function DynamicControl( {
 			? fields.value.providers
 			: [];
 
-	const known = providers.some( ( provider ) =>
-		provider.fields?.some(
-			( field ) => `${ provider.id }:${ field.name }` === value
-		)
+	const valueOf = ( group, field ) =>
+		optionValue( group.source ?? CURRENT_POST, group.id, field.name );
+	const multipleSources =
+		new Set( providers.map( ( group ) => group.source ?? CURRENT_POST ) )
+			.size > 1;
+	const groupLabel = ( group ) =>
+		multipleSources && group.sourceLabel
+			? `${ group.sourceLabel }: ${ group.label }`
+			: group.label;
+
+	const known = providers.some( ( group ) =>
+		group.fields?.some( ( field ) => valueOf( group, field ) === value )
 	);
 
-	const labelOf = ( optionValue ) => {
-		for ( const provider of providers ) {
-			const field = provider.fields?.find(
-				( entry ) => `${ provider.id }:${ entry.name }` === optionValue
+	const labelOf = ( selected ) => {
+		for ( const group of providers ) {
+			const field = group.fields?.find(
+				( entry ) => valueOf( group, entry ) === selected
 			);
 			if ( field ) {
 				return field.label;
@@ -62,6 +77,11 @@ export default function DynamicControl( {
 		);
 	if ( fields.status === 'error' ) {
 		help = __( 'Felder konnten nicht geladen werden.', 'cf65-blocks' );
+	} else if ( normalizeBinding( binding )?.source === CURRENT_TERM ) {
+		help = __(
+			'Wert aus dem Begriff der Archivseite (Kategorie, Schlagwort …). Ausserhalb von Archiven und wenn er leer ist, gilt der statische Wert.',
+			'cf65-blocks'
+		);
 	} else if ( value ) {
 		help = __(
 			'Wert aus dem aktuellen Beitrag. Ist er leer, gilt der statische Wert.',
@@ -88,12 +108,15 @@ export default function DynamicControl( {
 					: ( emptyLabel ??
 						__( 'Kein (statischer Wert)', 'cf65-blocks' ) ) }
 			</option>
-			{ providers.map( ( provider ) => (
-				<optgroup key={ provider.id } label={ provider.label }>
-					{ provider.fields.map( ( field ) => (
+			{ providers.map( ( group ) => (
+				<optgroup
+					key={ `${ group.source ?? CURRENT_POST }|${ group.id }` }
+					label={ groupLabel( group ) }
+				>
+					{ group.fields.map( ( field ) => (
 						<option
 							key={ field.name }
-							value={ `${ provider.id }:${ field.name }` }
+							value={ valueOf( group, field ) }
 						>
 							{ field.label }
 						</option>

@@ -57,8 +57,23 @@ describe( 'withBinding', () => {
 } );
 
 describe( 'Auswahlwert', () => {
-	it( 'ist umkehrbar', () => {
-		expect( bindingValue( BINDING ) ).toBe( 'core:featured_image' );
+	it( 'ist umkehrbar und enthält die Quelle', () => {
+		expect( bindingValue( BINDING ) ).toBe(
+			'current-post|core:featured_image'
+		);
+		expect( bindingFromValue( bindingValue( BINDING ) ) ).toEqual(
+			BINDING
+		);
+		const term = {
+			source: 'current-term',
+			provider: 'acf',
+			field: 'farbe',
+		};
+		expect( bindingValue( term ) ).toBe( 'current-term|acf:farbe' );
+		expect( bindingFromValue( 'current-term|acf:farbe' ) ).toEqual( term );
+	} );
+
+	it( 'ohne Quelle gilt der aktuelle Beitrag', () => {
 		expect( bindingFromValue( 'core:featured_image' ) ).toEqual( BINDING );
 	} );
 
@@ -67,6 +82,8 @@ describe( 'Auswahlwert', () => {
 		expect( bindingFromValue( '' ) ).toBeUndefined();
 		expect( bindingFromValue( ':title' ) ).toBeUndefined();
 		expect( bindingFromValue( 'core:' ) ).toBeUndefined();
+		expect( bindingFromValue( 'current-term|' ) ).toBeUndefined();
+		expect( bindingFromValue( 'Böse|core:title' ) ).toBeUndefined();
 	} );
 
 	it( 'erlaubt Punkte im Feldnamen (Pods-Traversal)', () => {

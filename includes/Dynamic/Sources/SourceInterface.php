@@ -34,4 +34,13 @@ interface SourceInterface {
 	 * @param array<string, mixed> $context Block-Kontext (`postId`, `postType` …).
 	 */
 	public function resolve( Binding $binding, array $context ): ?ObjectRef;
+
+	/**
+	 * Objekt für die Feldliste im Editor (ID 0 = nur Typ bekannt).
+	 *
+	 * @param string $post_type Post-Typ des Editor-Kontexts ('' = unbekannt,
+	 *                          `wp_template` … im Template-Editor).
+	 * @return ObjectRef|null Null = Quelle in diesem Kontext nicht anbieten.
+	 */
+	public function picker_ref( string $post_type ): ?ObjectRef;
 }

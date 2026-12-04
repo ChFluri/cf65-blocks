@@ -51,4 +51,13 @@ final class CurrentPostSource implements SourceInterface {
 		$type = $context['postType'] ?? null;
 		return new ObjectRef( ObjectRef::TYPE_POST, $id, \is_string( $type ) ? $type : '' );
 	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param string $post_type Post-Typ des Editor-Kontexts.
+	 */
+	public function picker_ref( string $post_type ): ObjectRef {
+		return new ObjectRef( ObjectRef::TYPE_POST, 0, $post_type );
+	}
 }

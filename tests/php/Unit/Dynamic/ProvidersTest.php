@@ -100,10 +100,10 @@ final class ProvidersTest extends TestCase {
 	}
 
 	public function test_post_meta_values_are_scalar(): void {
-		Functions\when( 'get_post_meta' )->alias( static fn ( int $id, string $key ): mixed => 'liste' === $key ? array( 'a' ) : 'Wert ' . $id );
+		Functions\when( 'get_metadata' )->alias( static fn ( string $type, int $id, string $key ): mixed => 'liste' === $key ? array( 'a' ) : $type . ' ' . $id );
 		$provider = new PostMetaProvider();
 
-		self::assertSame( 'Wert 10', $provider->value( self::post(), new Field( 'cf65_untertitel', 'U', Field::TYPE_TEXT ), array() ) );
+		self::assertSame( 'post 10', $provider->value( self::post(), new Field( 'cf65_untertitel', 'U', Field::TYPE_TEXT ), array() ) );
 		self::assertNull( $provider->value( self::post(), new Field( 'liste', 'L', Field::TYPE_TEXT ), array() ) );
 	}
 

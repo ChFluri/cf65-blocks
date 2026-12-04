@@ -7,6 +7,8 @@
  * - Pods: Beiträge erweitert um Felder `cf65p_*`, über REST schreibbar
  *   (`cf65p_intern` nur für Admins)
  * - Post-Meta `cf65_untertitel` (öffentlich) und `_cf65_geheim` (geschützt)
+ * - Kategorien: Term-Meta `cf65_farbe`, ACF-Feld `cf65_term_text`, Pods-Feld
+ *   `cf65pt_text`, alle über REST schreibbar
  * - Eigene Bedingungen `cf65-test/immer` und `cf65-test/nie`
  *
  * @package Cf65\Blocks\Tests
@@ -25,6 +27,16 @@ add_action(
 				'single'       => true,
 				'show_in_rest' => true,
 				'description'  => 'Untertitel (Test)',
+			)
+		);
+		register_term_meta(
+			'category',
+			'cf65_farbe',
+			array(
+				'type'         => 'string',
+				'single'       => true,
+				'show_in_rest' => true,
+				'description'  => 'Farbe (Test)',
 			)
 		);
 		register_post_meta(
@@ -155,6 +167,74 @@ add_action(
 								)
 							),
 							$field( 'cf65p_intern', 'Pods-Intern', 'text', array( 'admin_only' => 1 ) ),
+						),
+					),
+				),
+			)
+		);
+	},
+	5
+);
+
+// Kategorien: ACF-Feldgruppe und Pods-Erweiterung.
+add_action(
+	'acf/include_fields',
+	static function (): void {
+		if ( ! function_exists( 'acf_add_local_field_group' ) ) {
+			return;
+		}
+		acf_add_local_field_group(
+			array(
+				'key'          => 'group_cf65_term',
+				'title'        => 'cf65 Kategorie',
+				'show_in_rest' => 1,
+				'fields'       => array(
+					array(
+						'key'   => 'field_cf65_term_text',
+						'name'  => 'cf65_term_text',
+						'label' => 'Kategorie-Text',
+						'type'  => 'text',
+					),
+				),
+				'location'     => array(
+					array(
+						array(
+							'param'    => 'taxonomy',
+							'operator' => '==',
+							'value'    => 'category',
+						),
+					),
+				),
+			)
+		);
+	}
+);
+
+add_action(
+	'init',
+	static function (): void {
+		if ( ! function_exists( 'pods_register_type' ) ) {
+			return;
+		}
+		pods_register_type(
+			'taxonomy',
+			'category',
+			array(
+				'label'       => 'Kategorien',
+				'storage'     => 'meta',
+				'rest_enable' => 1,
+				'read_all'    => 1,
+				'write_all'   => 1,
+				'groups'      => array(
+					array(
+						'name'   => 'cf65_pods_term',
+						'label'  => 'cf65 Pods Kategorie',
+						'fields' => array(
+							array(
+								'name'  => 'cf65pt_text',
+								'label' => 'Pods-Kategorie-Text',
+								'type'  => 'text',
+							),
 						),
 					),
 				),

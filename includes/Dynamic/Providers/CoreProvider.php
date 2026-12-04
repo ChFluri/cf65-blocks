@@ -1,6 +1,6 @@
 <?php
 /**
- * Provider „WordPress“: Standardfelder eines Beitrags.
+ * Provider „WordPress“: Standardfelder eines Beitrags oder Begriffs.
  *
  * @package Cf65\Blocks
  */
@@ -13,7 +13,8 @@ use Cf65\Blocks\Dynamic\Field;
 use Cf65\Blocks\Dynamic\ObjectRef;
 
 /**
- * Titel, Auszug, Datum, Link und Beitragsbild.
+ * Beitrag: Titel, Auszug, Datum, Link, Beitragsbild.
+ * Begriff: Name, Beschreibung, Link, Anzahl Beiträge.
  */
 final class CoreProvider implements ProviderInterface {
 
@@ -47,6 +48,14 @@ final class CoreProvider implements ProviderInterface {
 	 * @return list<Field>
 	 */
 	public function fields( ObjectRef $ref ): array {
+		if ( ObjectRef::TYPE_TERM === $ref->type ) {
+			return array(
+				new Field( 'name', \__( 'Name', 'cf65-blocks' ), Field::TYPE_TEXT ),
+				new Field( 'description', \__( 'Beschreibung', 'cf65-blocks' ), Field::TYPE_TEXT ),
+				new Field( 'link', \__( 'Link zum Archiv', 'cf65-blocks' ), Field::TYPE_URL ),
+				new Field( 'count', \__( 'Anzahl Beiträge', 'cf65-blocks' ), Field::TYPE_TEXT ),
+			);
+		}
 		if ( ObjectRef::TYPE_POST !== $ref->type ) {
 			return array();
 		}
@@ -67,6 +76,9 @@ final class CoreProvider implements ProviderInterface {
 	 * @param array<string, string|int|float|bool> $args   Optionen.
 	 */
 	public function value( ObjectRef $ref, Field $field, array $args ): mixed {
+		if ( ObjectRef::TYPE_TERM === $ref->type ) {
+			return self::term_value( $ref->id, $field->name );
+		}
 		$id = $ref->id;
 		return match ( $field->name ) {
 			'title'          => \get_the_title( $id ),
@@ -75,6 +87,29 @@ final class CoreProvider implements ProviderInterface {
 			'permalink'      => \get_permalink( $id ),
 			'featured_image' => \get_post_thumbnail_id( $id ),
 			default          => null,
+		};
+	}
+
+	/**
+	 * Wert eines Begriff-Feldes.
+	 *
+	 * @param int    $id   Term-ID.
+	 * @param string $name Feld.
+	 */
+	private static function term_value( int $id, string $name ): mixed {
+		$term = \get_term( $id );
+		if ( ! $term instanceof \WP_Term ) {
+			return null;
+		}
+		if ( 'link' === $name ) {
+			$link = \get_term_link( $term );
+			return \is_string( $link ) ? $link : null;
+		}
+		return match ( $name ) {
+			'name'        => $term->name,
+			'description' => $term->description,
+			'count'       => (string) $term->count,
+			default       => null,
 		};
 	}
 }

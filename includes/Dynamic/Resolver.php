@@ -115,6 +115,33 @@ final class Resolver {
 	}
 
 	/**
+	 * Feldgruppen je Quelle und Provider für den Feld-Picker.
+	 *
+	 * Jede Quelle entscheidet über {@see Sources\SourceInterface::picker_ref()},
+	 * ob sie im Editor-Kontext angeboten wird und für welches Objekt.
+	 *
+	 * @param string $post_type Post-Typ des Editor-Kontexts.
+	 * @param string $kind      Ausgabetyp.
+	 * @return list<array{source: string, sourceLabel: string, id: string, label: string, fields: list<array{name: string, label: string, type: string}>}>
+	 */
+	public function picker( string $post_type, string $kind ): array {
+		$groups = array();
+		foreach ( $this->registry->sources() as $source ) {
+			$ref = $source->picker_ref( $post_type );
+			if ( null === $ref ) {
+				continue;
+			}
+			foreach ( $this->fields( $ref, $kind ) as $group ) {
+				$groups[] = array(
+					'source'      => $source->id(),
+					'sourceLabel' => $source->label(),
+				) + $group;
+			}
+		}
+		return $groups;
+	}
+
+	/**
 	 * Quellen für den Feld-Picker.
 	 *
 	 * @return list<array{id: string, label: string}>

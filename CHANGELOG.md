@@ -31,8 +31,11 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - Security: AttributeGuard bereinigt `cf65Conditions` an allen Blöcken beim Speichern, auch an Core-Blöcken.
 - Debug-Modus: Kennzahl „Bedingungen: geprüft, ausgeblendet“ in der Admin-Bar und `cf65-conditions` im `Server-Timing`-Header.
 - ACF-Provider: Option `raw` liefert unformatierte Werte (Ja/Nein als `1`/`0`, Datum als `Ymd`) für Vergleiche.
+- **Quelle „Archiv-Begriff“** (`current-term`): Felder des Begriffs einer Kategorie-, Schlagwort- oder Taxonomie-Archivseite in Templates – WordPress (Name, Beschreibung, Link, Anzahl), Term-Meta, ACF und Pods – für Text, Link und Bild sowie für den Feldvergleich der bedingten Anzeige. Nur öffentliche Taxonomien (oder mit `edit_term`). Der Feld-Picker gruppiert nach Quelle und Provider; die Quelle wird nur im Template-Editor angeboten (`SourceInterface::picker_ref()`).
 - **Pods-Provider** (`pods`): Felder von Post-Typ-Pods (eigene und erweiterte Post-Typen) für Text, Link und Bild sowie für den Feldvergleich der bedingten Anzeige. Unterstützt Text-, Zahl-, Datums-, Ja/Nein-, Website-, oEmbed-, Bild- und Avatar-Felder sowie Relationen zu Beiträgen, Begriffen und Auswahllisten. Zugriffsrechte der Felder aus Pods werden beachtet, Beitragsrelationen über die Objektprüfung gefiltert.
 
 ### Geändert
+
+- Dynamic Content: Die Provider-Gruppe „Post-Meta“ heisst nun „Meta“ (Beiträge und Begriffe). REST `dynamic/fields` liefert Gruppen mit `source` und `sourceLabel`; der Auswahlwert im Feld-Picker lautet `source|provider:field`.
 
 - Debug-Modus: Die Blockmessung startet auf `pre_render_block` mit spätester statt frühester Priorität, damit kurzgeschlossene Blöcke (z. B. ausgeblendete) keinen offenen Timer hinterlassen.

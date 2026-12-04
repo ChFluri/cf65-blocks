@@ -38,12 +38,13 @@ class PodsGateway {
 	}
 
 	/**
-	 * Felder eines Post-Typ-Pods, die der aktuelle Benutzer sehen darf.
+	 * Felder eines Pods, die der aktuelle Benutzer sehen darf.
 	 *
-	 * @param string $pod Pod-Name (= Post-Typ).
+	 * @param string $pod  Pod-Name (= Post-Typ bzw. Taxonomie).
+	 * @param string $type Erwarteter Pod-Typ (`post_type`, `taxonomy`).
 	 * @return list<array{name: string, label: string, type: string, pick_object: string, file_type: string}>
 	 */
-	public function fields( string $pod ): array {
+	public function fields( string $pod, string $type = 'post_type' ): array {
 		$api = \pods_api();
 		if ( ! $api instanceof \PodsAPI ) {
 			return array();
@@ -53,7 +54,7 @@ class PodsGateway {
 		} catch ( \Throwable ) {
 			return array();
 		}
-		if ( 'post_type' !== self::arg( $data, 'type' ) ) {
+		if ( self::arg( $data, 'type' ) !== $type ) {
 			return array();
 		}
 
