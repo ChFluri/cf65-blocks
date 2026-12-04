@@ -428,7 +428,7 @@ Gesamt grob **27–29 Wochen** für eine Person; Phase 2 und 4 lassen sich nach 
 |---|---|---|
 | E1 | Rendering / Update-Fehler | ✅ **Hybrid** mit vier Schutzschichten (Kap. 2.2) |
 | E2 | Lizenzierung | ✅ keine; GPL, public auf GitHub, alle Funktionen enthalten |
-| E3 | „Custom PHP"-Bedingung wie im Vorbild? | Empfehlung **Nein**, ersetzt durch Feldvergleich + code-registrierte Bedingungen – so umgesetzt (`cf65_blocks/conditions/register`), Bestätigung offen |
+| E3 | „Custom PHP"-Bedingung wie im Vorbild? | ✅ **Nein** (bestätigt 2026-12-04), ersetzt durch Feldvergleich + code-registrierte Bedingungen (`cf65_blocks/conditions/register`) |
 | E4 | Mindestversionen | ✅ WP 6.7 / **PHP 8.5** |
 | E5 | Pods-Umfang | Post-Typen, Taxonomien, User, Settings-Pods, Relationen mit Traversal; Advanced Content Types (eigene Tabellen) in Phase 2 |
 | E6 | Meta Box / JetEngine / WooCommerce | ✅ nach 1.0 (Backlog) |
