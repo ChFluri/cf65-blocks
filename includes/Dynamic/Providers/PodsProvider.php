@@ -157,8 +157,7 @@ final class PodsProvider implements ProviderInterface {
 		if ( ObjectRef::TYPE_TERM === $ref->type ) {
 			return Taxonomies::of( $ref );
 		}
-		$post_type = PostTypes::of( $ref );
-		return '' !== $post_type ? array( $post_type ) : array();
+		return PostTypes::all( $ref );
 	}
 
 	/**

@@ -65,7 +65,7 @@ final class PostMetaProvider implements ProviderInterface {
 		if ( null === $meta_type ) {
 			return array();
 		}
-		$subtypes  = 'term' === $meta_type ? Taxonomies::of( $ref ) : array( PostTypes::of( $ref ) );
+		$subtypes  = 'term' === $meta_type ? Taxonomies::of( $ref ) : PostTypes::all( $ref );
 		$cache_key = $meta_type . ':' . \implode( ',', $subtypes );
 		if ( isset( $this->fields[ $cache_key ] ) ) {
 			return $this->fields[ $cache_key ];

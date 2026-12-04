@@ -33,16 +33,20 @@ function cached( cache, key, create ) {
 }
 
 /**
- * Felder je Provider für einen Ausgabetyp.
+ * Felder je Quelle und Provider für einen Ausgabetyp.
  *
- * @param {string} kind       `image` oder `link`.
+ * @param {string} kind       `image`, `link` oder `text`.
  * @param {string} [postType] Post-Typ des Kontexts.
+ * @param {string} [template] Slug des bearbeiteten Templates.
  * @return {Promise<{sources: Array, providers: Array}>} Antwort.
  */
-export function fetchFields( kind, postType = '' ) {
+export function fetchFields( kind, postType = '', template = '' ) {
 	const query = new URLSearchParams( { kind } );
 	if ( postType ) {
 		query.set( 'postType', postType );
+	}
+	if ( template ) {
+		query.set( 'template', template );
 	}
 	const path = `${ BASE }/fields?${ query.toString() }`;
 	return cached( fieldsCache, path, () => apiFetch( { path } ) );

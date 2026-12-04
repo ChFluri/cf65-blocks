@@ -36,6 +36,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ### Geändert
 
+- Dynamic Content in Templates: Die Felder von „Aktueller Beitrag“ richten sich nach dem Template-Slug (`single` → Beiträge, `page` → Seiten, `single-<typ>`/`archive-<typ>` → Typ); in allgemeinen Templates erscheinen die Felder aller öffentlichen Post-Typen. Bisher bot der Picker in Templates nur die WordPress-Felder an, ohne Post-Typ listete ACF zudem auch Feldgruppen von Taxonomien.
 - Dynamic Content: Die Provider-Gruppe „Post-Meta“ heisst nun „Meta“ (Beiträge und Begriffe). REST `dynamic/fields` liefert Gruppen mit `source` und `sourceLabel`; der Auswahlwert im Feld-Picker lautet `source|provider:field`.
 
 - Debug-Modus: Die Blockmessung startet auf `pre_render_block` mit spätester statt frühester Priorität, damit kurzgeschlossene Blöcke (z. B. ausgeblendete) keinen offenen Timer hinterlassen.

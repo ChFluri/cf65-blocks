@@ -2,7 +2,7 @@
 /**
  * REST-Routen für den Feld-Picker und die Editor-Vorschau (UMSETZPLAN Kap. 3.6).
  *
- * - GET  cf65-blocks/v1/dynamic/fields  ?kind=image&postType=post
+ * - GET  cf65-blocks/v1/dynamic/fields  ?kind=image&postType=post[&template=single]
  *   (Gruppen je Quelle und Provider, z. B. `current-post` + `acf`)
  * - POST cf65-blocks/v1/dynamic/preview { kind, postId, bindings: { key: binding } }
  *
@@ -65,6 +65,11 @@ final class RestController {
 						'pattern' => '^[a-z0-9_-]{0,20}$',
 						'default' => '',
 					),
+					'template' => array(
+						'type'    => 'string',
+						'pattern' => '^[a-z0-9_-]{0,100}$',
+						'default' => '',
+					),
 				),
 			)
 		);
@@ -113,11 +118,12 @@ final class RestController {
 	public function fields( \WP_REST_Request $request ): \WP_REST_Response {
 		$kind      = (string) $request->get_param( 'kind' );
 		$post_type = (string) $request->get_param( 'postType' );
+		$template  = (string) $request->get_param( 'template' );
 
 		return new \WP_REST_Response(
 			array(
 				'sources'   => $this->resolver->sources(),
-				'providers' => $this->resolver->picker( $post_type, $kind ),
+				'providers' => $this->resolver->picker( $post_type, $kind, $template ),
 			)
 		);
 	}

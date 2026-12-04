@@ -1,6 +1,7 @@
 /**
  * React-Hooks für Feldliste und Vorschau.
  */
+import { useSelect } from '@wordpress/data';
 import { useEffect, useState } from '@wordpress/element';
 
 import { fetchFields, fetchPreview } from './api';
@@ -45,16 +46,42 @@ function useAsync( key, load ) {
 	return state;
 }
 
+const TEMPLATE_TYPES = [ 'wp_template', 'wp_template_part' ];
+const TEMPLATE_SLUG = /^[a-z0-9_-]{1,100}$/;
+
 /**
- * Felder je Provider für einen Ausgabetyp.
+ * Slug des Templates, das im Editor bearbeitet wird ('' sonst).
  *
- * @param {string} kind       `image` oder `link`.
+ * @return {string} Slug, z. B. `single-projekt`.
+ */
+function useTemplateSlug() {
+	return useSelect( ( select ) => {
+		// Store über den Namen: Ein Import von @wordpress/editor würde in
+		// Unit-Tests das ganze Editor-Paket (inkl. viewport) laden.
+		const editor = select( 'core/editor' );
+		if ( ! TEMPLATE_TYPES.includes( editor?.getCurrentPostType?.() ) ) {
+			return '';
+		}
+		const slug = editor.getCurrentPost?.()?.slug;
+		return typeof slug === 'string' && TEMPLATE_SLUG.test( slug )
+			? slug
+			: '';
+	}, [] );
+}
+
+/**
+ * Felder je Quelle und Provider für einen Ausgabetyp. Im Template-Editor
+ * wird der Template-Slug mitgeschickt (z. B. `single-projekt` → Felder von
+ * Projekten).
+ *
+ * @param {string} kind       `image`, `link` oder `text`.
  * @param {string} [postType] Post-Typ.
  * @return {AsyncState} Zustand, `value.providers` bei Erfolg.
  */
 export function useDynamicFields( kind, postType = '' ) {
-	return useAsync( `${ kind }|${ postType }`, () =>
-		fetchFields( kind, postType )
+	const template = useTemplateSlug();
+	return useAsync( `${ kind }|${ postType }|${ template }`, () =>
+		fetchFields( kind, postType, template )
 	);
 }
 

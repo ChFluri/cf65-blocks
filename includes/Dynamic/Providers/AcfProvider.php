@@ -146,7 +146,7 @@ final class AcfProvider implements ProviderInterface {
 	 */
 	private static function cache_key( ObjectRef $ref ): ?string {
 		return match ( $ref->type ) {
-			ObjectRef::TYPE_POST => ObjectRef::TYPE_POST . ':' . PostTypes::of( $ref ),
+			ObjectRef::TYPE_POST => PostTypes::key( $ref ),
 			ObjectRef::TYPE_TERM => Taxonomies::key( $ref ),
 			default              => null,
 		};
@@ -159,17 +159,31 @@ final class AcfProvider implements ProviderInterface {
 	 * @return list<mixed>
 	 */
 	private static function groups( ObjectRef $ref ): array {
+		$filters = array();
 		if ( ObjectRef::TYPE_TERM === $ref->type ) {
-			$groups = array();
 			foreach ( Taxonomies::of( $ref ) as $taxonomy ) {
-				$found  = \acf_get_field_groups( array( 'taxonomy' => $taxonomy ) );
-				$groups = \array_merge( $groups, \is_array( $found ) ? \array_values( $found ) : array() );
+				$filters[] = array( 'taxonomy' => $taxonomy );
 			}
-			return $groups;
+		} else {
+			foreach ( PostTypes::all( $ref ) as $post_type ) {
+				$filters[] = array( 'post_type' => $post_type );
+			}
 		}
-		$post_type = PostTypes::of( $ref );
-		$groups    = \acf_get_field_groups( '' !== $post_type ? array( 'post_type' => $post_type ) : array() );
-		return \is_array( $groups ) ? \array_values( $groups ) : array();
+
+		// Gruppen mehrerer Typen nur einmal (Schlüssel `key`).
+		$groups = array();
+		foreach ( $filters as $filter ) {
+			$found = \acf_get_field_groups( $filter );
+			foreach ( \is_array( $found ) ? $found : array() as $group ) {
+				$id = \is_array( $group ) && \is_string( $group['key'] ?? null ) ? $group['key'] : null;
+				if ( null === $id ) {
+					$groups[] = $group;
+				} elseif ( ! isset( $groups[ $id ] ) ) {
+					$groups[ $id ] = $group;
+				}
+			}
+		}
+		return \array_values( $groups );
 	}
 
 	/**

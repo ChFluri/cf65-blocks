@@ -61,8 +61,9 @@ final class CurrentTermSource implements SourceInterface {
 	 * Nur in Templates: In einem Beitrag gibt es keinen Archiv-Begriff.
 	 *
 	 * @param string $post_type Post-Typ des Editor-Kontexts.
+	 * @param string $template  Template-Slug.
 	 */
-	public function picker_ref( string $post_type ): ?ObjectRef {
+	public function picker_ref( string $post_type, string $template = '' ): ?ObjectRef {
 		return \in_array( $post_type, self::PICKER_POST_TYPES, true )
 			? new ObjectRef( ObjectRef::TYPE_TERM, 0 )
 			: null;

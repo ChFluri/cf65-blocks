@@ -1,7 +1,10 @@
 /**
- * Quelle „Archiv-Begriff“ (current-term): Felder einer Kategorie aus
- * WordPress, Term-Meta, ACF und Pods in einem Kategorie-Template, für
- * Platzhalter, Links und die bedingte Anzeige.
+ * Dynamic Content in Templates:
+ * - Quelle „Archiv-Begriff“ (current-term): Felder einer Kategorie aus
+ *   WordPress, Term-Meta, ACF und Pods in einem Kategorie-Template, für
+ *   Platzhalter, Links und die bedingte Anzeige.
+ * - Quelle „Aktueller Beitrag“: Feldliste nach Template-Slug
+ *   (`single` → Beiträge, `index` → alle öffentlichen Post-Typen).
  */
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
 
@@ -254,5 +257,109 @@ test.describe( 'Dynamic Content: Archiv-Begriff', () => {
 		expect( html ).toContain( 'NAME:' );
 		expect( html ).not.toContain( 'NAME:Begriff-Test' );
 		expect( html ).not.toContain( '>name<' );
+	} );
+} );
+
+test.describe( 'Dynamic Content: Beitragsfelder in Templates', () => {
+	let template;
+
+	test.beforeAll( async ( { requestUtils } ) => {
+		template = await requestUtils.rest( {
+			path: '/wp/v2/templates',
+			method: 'POST',
+			data: {
+				slug: 'single',
+				title: 'Beitrag (cf65 Test)',
+				content: `<!-- wp:cf65/button ${ JSON.stringify( {
+					uniqueId: 's1n2g3b4',
+					content: 'Webseite',
+				} ) } -->
+<div class="wp-block-cf65-button cf65-block cf65-button cf65-s1n2g3b4"><a class="cf65-button__link">Webseite</a></div>
+<!-- /wp:cf65/button -->`,
+				status: 'publish',
+			},
+		} );
+	} );
+
+	test.afterAll( async ( { requestUtils } ) => {
+		if ( template ) {
+			await requestUtils.rest( {
+				path: `/wp/v2/templates/${ template.id }`,
+				method: 'DELETE',
+				params: { force: true },
+			} );
+		}
+	} );
+
+	test( 'REST: Template-Slug bestimmt die Beitragsfelder', async ( {
+		requestUtils,
+	} ) => {
+		const postFields = async ( template_ ) => {
+			const result = await requestUtils.rest( {
+				path: '/cf65-blocks/v1/dynamic/fields',
+				params: {
+					kind: 'text',
+					postType: 'wp_template',
+					template: template_,
+				},
+			} );
+			return result.providers
+				.filter( ( group ) => group.source === 'current-post' )
+				.flatMap( ( group ) =>
+					group.fields.map(
+						( field ) => `${ group.id }:${ field.name }`
+					)
+				);
+		};
+
+		const single = await postFields( 'single' );
+		expect( single ).toEqual(
+			expect.arrayContaining( [
+				'acf:cf65_text',
+				'pods:cf65p_text',
+				'meta:cf65_untertitel',
+			] )
+		);
+		// Felder von Kategorien gehören nicht zum Beitrag.
+		expect( single ).not.toContain( 'acf:cf65_term_text' );
+
+		// Unbekannter Typ (index): Felder aller öffentlichen Post-Typen.
+		const index = await postFields( 'index' );
+		expect( index ).toContain( 'acf:cf65_text' );
+		expect( index ).not.toContain( 'acf:cf65_term_text' );
+
+		// Seiten-Template: keine Beitragsfelder.
+		expect( await postFields( 'page' ) ).not.toContain( 'acf:cf65_text' );
+	} );
+
+	test( 'Site-Editor: Picker im Beitrags-Template zeigt ACF und Pods', async ( {
+		admin,
+		editor,
+		page,
+	} ) => {
+		await admin.visitSiteEditor( {
+			postId: template.id,
+			postType: 'wp_template',
+			canvas: 'edit',
+		} );
+		await editor.selectBlocks(
+			editor.canvas.locator( '.wp-block-cf65-button' )
+		);
+		await editor.openDocumentSettingsSidebar();
+		const select = page.locator( '.cf65-dynamic-control select' ).first();
+		await expect
+			.poll( () =>
+				select
+					.locator( 'option' )
+					.evaluateAll( ( nodes ) =>
+						nodes.map( ( node ) => node.value )
+					)
+			)
+			.toEqual(
+				expect.arrayContaining( [
+					'current-post|acf:cf65_webseite',
+					'current-post|pods:cf65p_webseite',
+				] )
+			);
 	} );
 } );

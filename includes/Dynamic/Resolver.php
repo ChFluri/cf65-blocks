@@ -122,12 +122,13 @@ final class Resolver {
 	 *
 	 * @param string $post_type Post-Typ des Editor-Kontexts.
 	 * @param string $kind      Ausgabetyp.
+	 * @param string $template  Slug des bearbeiteten Templates ('' = keins).
 	 * @return list<array{source: string, sourceLabel: string, id: string, label: string, fields: list<array{name: string, label: string, type: string}>}>
 	 */
-	public function picker( string $post_type, string $kind ): array {
+	public function picker( string $post_type, string $kind, string $template = '' ): array {
 		$groups = array();
 		foreach ( $this->registry->sources() as $source ) {
-			$ref = $source->picker_ref( $post_type );
+			$ref = $source->picker_ref( $post_type, $template );
 			if ( null === $ref ) {
 				continue;
 			}

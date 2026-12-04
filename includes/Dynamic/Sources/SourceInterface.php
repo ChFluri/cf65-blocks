@@ -40,7 +40,9 @@ interface SourceInterface {
 	 *
 	 * @param string $post_type Post-Typ des Editor-Kontexts ('' = unbekannt,
 	 *                          `wp_template` … im Template-Editor).
+	 * @param string $template  Slug des bearbeiteten Templates (z. B.
+	 *                          `single-projekt`), sonst ''.
 	 * @return ObjectRef|null Null = Quelle in diesem Kontext nicht anbieten.
 	 */
-	public function picker_ref( string $post_type ): ?ObjectRef;
+	public function picker_ref( string $post_type, string $template = '' ): ?ObjectRef;
 }
