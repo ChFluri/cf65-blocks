@@ -1,0 +1,125 @@
+// Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
+// Die Variablen werden pro Tabs-Block gesetzt, damit verschachtelte sie
+// nicht erben. Reiterleiste (.cf65-tabs__list) und ARIA-Rollen ergänzt der
+// Server; ohne JavaScript bleiben die Tabs Abschnitte mit Überschrift.
+:where(.cf65-tabs) {
+	--cf65-tabs-align: start;
+	--cf65-tabs-gap: 0.25em;
+	--cf65-tabs-tab-padding: 0.75em 1.25em;
+	--cf65-tabs-panel-padding: 1.25em 0;
+	--cf65-tabs-color: inherit;
+	--cf65-tabs-bg: transparent;
+	--cf65-tabs-active-color: var(--cf65-tabs-color);
+	--cf65-tabs-active-bg: var(--cf65-tabs-bg);
+	--cf65-tabs-indicator: currentcolor;
+	--cf65-tabs-border: #ddd;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+}
+
+:where(.cf65-tabs__list) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--cf65-tabs-gap);
+	justify-content: var(--cf65-tabs-align);
+	border-bottom: 1px solid var(--cf65-tabs-border);
+}
+
+:where(.cf65-tabs__tab) {
+	margin: 0 0 -1px;
+	padding: var(--cf65-tabs-tab-padding);
+	border: 0;
+	border-bottom: 2px solid transparent;
+	border-radius: 0;
+	color: var(--cf65-tabs-color);
+	background-color: var(--cf65-tabs-bg);
+	font: inherit;
+	line-height: inherit;
+	cursor: pointer;
+}
+
+:where(.cf65-tabs__tab):focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: -2px;
+}
+
+:where(.cf65-tabs__tab[aria-selected="true"], .cf65-tabs__tab.is-active) {
+	border-bottom-color: var(--cf65-tabs-indicator);
+	color: var(--cf65-tabs-active-color);
+	background-color: var(--cf65-tabs-active-bg);
+}
+
+:where(.cf65-tab) {
+	box-sizing: border-box;
+}
+
+:where(.cf65-tab__title) {
+	margin-block: 1em 0.5em;
+}
+
+:where(.cf65-tab__content) {
+	display: flex;
+	flex-direction: column;
+	gap: 1em;
+	padding: var(--cf65-tabs-panel-padding);
+}
+
+:where(.cf65-tab__content) > * {
+	margin-block: 0;
+}
+
+// Mit Reiterleiste: Überschriften im Panel ausblenden (der Reiter ersetzt
+// sie). Ohne JavaScript: Reiterleiste weg, alle Abschnitte sichtbar.
+@media (scripting: enabled) {
+
+	:where(.cf65-tabs__list) ~ :where(.cf65-tab) > :where(.cf65-tab__title) {
+		display: none;
+	}
+}
+
+@media (scripting: none) {
+
+	.cf65-tabs > .cf65-tabs__list {
+		display: none;
+	}
+
+	.cf65-tabs > .cf65-tab[hidden] {
+		display: block;
+	}
+}
+
+// Reiter links (ab Tablet-Breite).
+@media (min-width: 782px) {
+
+	:where(.cf65-tabs.is-vertical) {
+		flex-direction: row;
+		align-items: flex-start;
+	}
+
+	:where(.cf65-tabs.is-vertical) > :where(.cf65-tabs__list) {
+		flex: 0 0 auto;
+		flex-direction: column;
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+		border-right: 1px solid var(--cf65-tabs-border);
+		border-bottom: 0;
+	}
+
+	:where(.cf65-tabs.is-vertical) :where(.cf65-tabs__tab) {
+		margin: 0 -1px 0 0;
+		border-right: 2px solid transparent;
+		border-bottom: 0;
+		text-align: start;
+	}
+
+	:where(.cf65-tabs.is-vertical) :where(.cf65-tabs__tab[aria-selected="true"], .cf65-tabs__tab.is-active) {
+		border-right-color: var(--cf65-tabs-indicator);
+	}
+
+	:where(.cf65-tabs.is-vertical) > :where(.cf65-tab) {
+		flex: 1;
+		min-width: 0;
+		padding-inline-start: 1.5em;
+	}
+}

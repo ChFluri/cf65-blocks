@@ -9,8 +9,11 @@ declare( strict_types = 1 );
 
 namespace Cf65\Blocks;
 
+use Cf65\Blocks\Blocks\AccordionRenderer;
+use Cf65\Blocks\Blocks\ExpandRenderer;
 use Cf65\Blocks\Blocks\Registry;
 use Cf65\Blocks\Blocks\SeparatorRenderer;
+use Cf65\Blocks\Blocks\TabsRenderer;
 use Cf65\Blocks\Cli\BenchCommand;
 use Cf65\Blocks\Conditions\ConditionalDisplay;
 use Cf65\Blocks\Conditions\ConditionRegistry;
@@ -54,6 +57,9 @@ final class Plugin {
 		( new Panels() )->register_hooks();
 		( new Registry( PLUGIN_DIR ) )->register_hooks();
 		( new SeparatorRenderer() )->register_hooks();
+		( new AccordionRenderer() )->register_hooks();
+		( new TabsRenderer() )->register_hooks();
+		( new ExpandRenderer() )->register_hooks();
 		( new IconRenderer() )->register_hooks();
 		( new StyleRenderer( new CssGenerator(), null, new CssCache() ) )->register_hooks();
 		( new DynamicRenderer( $resolver ) )->register_hooks();

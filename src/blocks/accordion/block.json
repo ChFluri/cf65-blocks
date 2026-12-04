@@ -1,0 +1,111 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/accordion",
+	"version": "0.1.0",
+	"title": "Accordion (cf65)",
+	"category": "cf65-blocks",
+	"icon": "list-view",
+	"description": "Aufklappbare Einträge mit Titel und Inhalt; optional immer nur einer geöffnet. Funktioniert ohne JavaScript.",
+	"keywords": [ "accordion", "akkordeon", "faq", "aufklappen", "toggle" ],
+	"textdomain": "cf65-blocks",
+	"allowedBlocks": [ "cf65/accordion-item" ],
+	"providesContext": {
+		"cf65/accordionId": "uniqueId",
+		"cf65/accordionExclusive": "exclusive",
+		"cf65/accordionLevel": "titleLevel",
+		"cf65/accordionIcon": "icon"
+	},
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"markupVersion": { "type": "number", "default": 1 },
+		"exclusive": { "type": "boolean", "default": false },
+		"titleLevel": { "type": "number", "default": 3 },
+		"icon": { "type": "string", "default": "chevron-down" },
+		"gap": { "type": "object" },
+		"titlePadding": { "type": "object" },
+		"contentPadding": { "type": "object" },
+		"titleColor": { "type": "string" },
+		"titleBackground": { "type": "string" },
+		"titleOpenColor": { "type": "string" },
+		"titleOpenBackground": { "type": "string" },
+		"iconColor": { "type": "string" },
+		"iconSize": { "type": "object" },
+		"dividerColor": { "type": "string" },
+		"textColor": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"cf65": {
+			"panels": [
+				"margin",
+				"padding",
+				"border",
+				"shadow",
+				"backgroundColor"
+			],
+			"iconFallback": "icon",
+			"styles": [
+				{
+					"attr": "gap",
+					"property": "row-gap",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "titlePadding",
+					"property": "--cf65-accordion-title-padding",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "contentPadding",
+					"property": "--cf65-accordion-content-padding",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "titleColor",
+					"property": "--cf65-accordion-title-color",
+					"type": "color"
+				},
+				{
+					"attr": "titleBackground",
+					"property": "--cf65-accordion-title-bg",
+					"type": "color"
+				},
+				{
+					"attr": "titleOpenColor",
+					"property": "--cf65-accordion-title-open-color",
+					"type": "color"
+				},
+				{
+					"attr": "titleOpenBackground",
+					"property": "--cf65-accordion-title-open-bg",
+					"type": "color"
+				},
+				{
+					"attr": "iconColor",
+					"property": "--cf65-accordion-icon-color",
+					"type": "color"
+				},
+				{
+					"attr": "iconSize",
+					"property": "--cf65-icon-size",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "dividerColor",
+					"property": "--cf65-accordion-divider-color",
+					"type": "color"
+				},
+				{ "attr": "textColor", "property": "color", "type": "color" }
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

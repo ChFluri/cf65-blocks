@@ -1,0 +1,104 @@
+@use "../../styles/icon-slot";
+
+// Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
+// Die Variablen werden pro Accordion gesetzt, damit verschachtelte sie
+// nicht erben. Im Editor ersetzt `.is-open` das Attribut `[open]`.
+:where(.cf65-accordion) {
+	--cf65-accordion-title-padding: 1em 0;
+	--cf65-accordion-content-padding: 0 0 1em;
+	--cf65-accordion-title-color: inherit;
+	--cf65-accordion-title-bg: transparent;
+	--cf65-accordion-title-open-color: var(--cf65-accordion-title-color);
+	--cf65-accordion-title-open-bg: var(--cf65-accordion-title-bg);
+	--cf65-accordion-icon-color: currentcolor;
+	--cf65-accordion-divider-color: #ddd;
+	--cf65-icon-size: 1.25em;
+	display: flex;
+	flex-direction: column;
+	row-gap: 0;
+	box-sizing: border-box;
+}
+
+:where(.cf65-accordion-item) {
+	box-sizing: border-box;
+	margin: 0;
+	border-bottom: 1px solid var(--cf65-accordion-divider-color);
+}
+
+:where(.cf65-accordion-item__summary) {
+	display: flex;
+	gap: 0.75em;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--cf65-accordion-title-padding);
+	color: var(--cf65-accordion-title-color);
+	background-color: var(--cf65-accordion-title-bg);
+	list-style: none;
+	cursor: pointer;
+}
+
+// Standard-Dreieck des Browsers ausblenden (eigenes Icon).
+.cf65-accordion-item__summary::-webkit-details-marker {
+	display: none;
+}
+
+:where(.cf65-accordion-item__summary):focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+}
+
+:where(.cf65-accordion-item[open], .cf65-accordion-item.is-open) > :where(.cf65-accordion-item__summary) {
+	color: var(--cf65-accordion-title-open-color);
+	background-color: var(--cf65-accordion-title-open-bg);
+}
+
+:where(.cf65-accordion-item__title) {
+	flex: 1;
+	margin: 0;
+	color: inherit;
+	font-size: inherit;
+}
+
+:where(.cf65-accordion-item__summary) > .cf65-icon-slot {
+	color: var(--cf65-accordion-icon-color);
+}
+
+:where(.cf65-accordion-item[open], .cf65-accordion-item.is-open) > :where(.cf65-accordion-item__summary) > .cf65-icon-slot {
+	rotate: 180deg;
+}
+
+:where(.cf65-accordion-item__content) {
+	display: flex;
+	flex-direction: column;
+	gap: 1em;
+	padding: var(--cf65-accordion-content-padding);
+}
+
+:where(.cf65-accordion-item__content) > * {
+	margin-block: 0;
+}
+
+// Sanftes Auf- und Zuklappen, wo der Browser es kann.
+@media (prefers-reduced-motion: no-preference) {
+
+	:where(.cf65-accordion-item__summary) > .cf65-icon-slot {
+		transition: rotate 0.2s ease;
+	}
+
+	@supports (interpolate-size: allow-keywords) {
+
+		:where(.cf65-accordion-item) {
+			interpolate-size: allow-keywords;
+		}
+
+		:where(.cf65-accordion-item)::details-content {
+			block-size: 0;
+			overflow-y: clip;
+			transition: block-size 0.25s ease, content-visibility 0.25s allow-discrete;
+		}
+
+		:where(.cf65-accordion-item[open])::details-content {
+			block-size: auto;
+		}
+	}
+}

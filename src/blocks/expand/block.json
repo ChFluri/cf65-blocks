@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/expand",
+	"version": "0.1.0",
+	"title": "Mehr anzeigen (cf65)",
+	"category": "cf65-blocks",
+	"icon": "editor-expand",
+	"description": "Kürzt langen Inhalt auf eine einstellbare Höhe; der Button „Mehr anzeigen“ klappt ihn auf. Ohne JavaScript ist alles sichtbar.",
+	"keywords": [ "expand", "mehr", "show more", "aufklappen", "weiterlesen" ],
+	"textdomain": "cf65-blocks",
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"markupVersion": { "type": "number", "default": 1 },
+		"moreLabel": { "type": "string", "default": "Mehr anzeigen" },
+		"lessLabel": { "type": "string", "default": "Weniger anzeigen" },
+		"showLess": { "type": "boolean", "default": true },
+		"collapsedHeight": { "type": "object" },
+		"buttonAlign": { "type": "string" },
+		"buttonColor": { "type": "string" },
+		"textColor": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"interactivity": true,
+		"cf65": {
+			"panels": [
+				"margin",
+				"padding",
+				"border",
+				"shadow",
+				"backgroundColor"
+			],
+			"styles": [
+				{
+					"attr": "collapsedHeight",
+					"property": "--cf65-expand-height",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "buttonAlign",
+					"property": "--cf65-expand-align",
+					"type": "enum",
+					"values": [ "start", "center", "end" ]
+				},
+				{
+					"attr": "buttonColor",
+					"property": "--cf65-expand-button-color",
+					"type": "color"
+				},
+				{ "attr": "textColor", "property": "color", "type": "color" }
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style-index.css"
+}

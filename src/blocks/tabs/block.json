@@ -1,0 +1,114 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/tabs",
+	"version": "0.1.0",
+	"title": "Tabs (cf65)",
+	"category": "cf65-blocks",
+	"icon": "index-card",
+	"description": "Inhalte in Reitern, bedienbar mit Maus und Tastatur. Ohne JavaScript erscheinen die Tabs als Abschnitte untereinander.",
+	"keywords": [ "tabs", "reiter", "registerkarten", "tab" ],
+	"textdomain": "cf65-blocks",
+	"allowedBlocks": [ "cf65/tab" ],
+	"providesContext": {
+		"cf65/tabsId": "uniqueId",
+		"cf65/tabsLevel": "titleLevel"
+	},
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"markupVersion": { "type": "number", "default": 1 },
+		"orientation": {
+			"type": "string",
+			"default": "horizontal",
+			"enum": [ "horizontal", "vertical" ]
+		},
+		"activeTab": { "type": "number", "default": 0 },
+		"titleLevel": { "type": "number", "default": 3 },
+		"tabsAlign": { "type": "string" },
+		"tabGap": { "type": "object" },
+		"tabPadding": { "type": "object" },
+		"panelPadding": { "type": "object" },
+		"tabColor": { "type": "string" },
+		"tabBackground": { "type": "string" },
+		"activeColor": { "type": "string" },
+		"activeBackground": { "type": "string" },
+		"indicatorColor": { "type": "string" },
+		"borderColor": { "type": "string" },
+		"textColor": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"interactivity": true,
+		"cf65": {
+			"panels": [
+				"margin",
+				"padding",
+				"border",
+				"shadow",
+				"backgroundColor"
+			],
+			"styles": [
+				{
+					"attr": "tabsAlign",
+					"property": "--cf65-tabs-align",
+					"type": "enum",
+					"values": [ "start", "center", "end" ]
+				},
+				{
+					"attr": "tabGap",
+					"property": "--cf65-tabs-gap",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "tabPadding",
+					"property": "--cf65-tabs-tab-padding",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "panelPadding",
+					"property": "--cf65-tabs-panel-padding",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "tabColor",
+					"property": "--cf65-tabs-color",
+					"type": "color"
+				},
+				{
+					"attr": "tabBackground",
+					"property": "--cf65-tabs-bg",
+					"type": "color"
+				},
+				{
+					"attr": "activeColor",
+					"property": "--cf65-tabs-active-color",
+					"type": "color"
+				},
+				{
+					"attr": "activeBackground",
+					"property": "--cf65-tabs-active-bg",
+					"type": "color"
+				},
+				{
+					"attr": "indicatorColor",
+					"property": "--cf65-tabs-indicator",
+					"type": "color"
+				},
+				{
+					"attr": "borderColor",
+					"property": "--cf65-tabs-border",
+					"type": "color"
+				},
+				{ "attr": "textColor", "property": "color", "type": "color" }
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style-index.css"
+}

@@ -21,8 +21,9 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Container-Blöcke](#312-container-blöcke)
    - [Boxen und Preise](#313-boxen-und-preise)
    - [Personen und Zeitleiste](#314-personen-und-zeitleiste)
-   - [Dynamische Werte](#315-dynamische-werte)
-   - [Bedingte Anzeige](#316-bedingte-anzeige)
+   - [Aufklappen und Tabs](#315-aufklappen-und-tabs)
+   - [Dynamische Werte](#316-dynamische-werte)
+   - [Bedingte Anzeige](#317-bedingte-anzeige)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -132,7 +133,7 @@ Spezifität: Die Grundstile der Blöcke stehen in `:where()` (Spezifität 0), da
 | Ort | Einstellung | Hinweis |
 |---|---|---|
 | Werkzeugleiste | Überschriftenebene (H1–H6) | Standard: H2 |
-| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Beitragstitel, siehe [3.15](#315-dynamische-werte) |
+| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Beitragstitel, siehe [3.16](#316-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv; Links, Zentriert, Rechts, Blocksatz |
 | Style → Typografie | Schriftgrösse | responsiv |
 | Style → Farben | Text, Text (Hover) | |
@@ -146,7 +147,7 @@ Textabsatz (`<p>`) mit denselben Einstellungen wie die Überschrift, ohne Ebene/
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Datum, siehe [3.15](#315-dynamische-werte) |
+| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Datum, siehe [3.16](#316-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv; inkl. Blocksatz |
 | Style → Typografie | Schriftgrösse | responsiv |
 | Style → Farben | Text, Text (Hover) | |
@@ -165,7 +166,7 @@ Link-Button. Der Text wird direkt im Button bearbeitet; erlaubt sind **fett** un
 | Ort | Einstellung | Hinweis |
 |---|---|---|
 | Layout → Link | URL | siehe unten; bei dynamischem Link die Fallback-URL |
-| Layout → Link | Dynamischer Wert | *Link zum Beitrag* des aktuellen Beitrags, siehe [3.15](#315-dynamische-werte) |
+| Layout → Link | Dynamischer Wert | *Link zum Beitrag* des aktuellen Beitrags, siehe [3.16](#316-dynamische-werte) |
 | Werkzeugleiste | Dynamischer Wert | Platzhalter in der Beschriftung, z. B. Beitragstitel |
 | Layout → Link | In neuem Tab öffnen | setzt `target="_blank"` und `rel="noopener"` |
 | Layout → Ausrichtung | Textausrichtung | responsiv; Links, Zentriert, Rechts (Position des Buttons) |
@@ -186,7 +187,7 @@ Nach dem Einfügen erscheint ein Platzhalter mit *Hochladen*, *Mediathek* und *U
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Layout → Bild | Dynamischer Wert | *Beitragsbild* des aktuellen Beitrags, siehe [3.15](#315-dynamische-werte) |
+| Layout → Bild | Dynamischer Wert | *Beitragsbild* des aktuellen Beitrags, siehe [3.16](#316-dynamische-werte) |
 | Layout → Bild | Alternativtext | wird aus der Mediathek übernommen; leer lassen bei rein dekorativen Bildern |
 | Layout → Ausrichtung | Textausrichtung | responsiv; richtet Bild und Bildunterschrift aus |
 | Style → Grösse & Form | Breite | responsiv |
@@ -269,7 +270,7 @@ Kurzer Text über oder unter einer Überschrift (Dachzeile). Grundstil: kleiner,
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, siehe [3.15](#315-dynamische-werte) |
+| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, siehe [3.16](#316-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv |
 | Style → Typografie, Farben | Schriftgrösse, Text, Text (Hover) | wie beim Text-Block |
 | Style → Schreibweise | Gross-/Kleinschreibung | Normal, GROSSBUCHSTABEN, kleinbuchstaben, Wortanfänge Gross |
@@ -468,7 +469,7 @@ Setzt das Theme eigene Farben für Überschriften, gilt die weisse Textfarbe dor
 
 #### Zahlen-Box (`cf65/number-box`)
 
-Kennzahl wie „250+“ oder „98 %“ mit Titel und Text. Die Zahl wird direkt in den Block getippt und kann einen Platzhalter enthalten (siehe 3.15).
+Kennzahl wie „250+“ oder „98 %“ mit Titel und Text. Die Zahl wird direkt in den Block getippt und kann einen Platzhalter enthalten (siehe 3.16).
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
@@ -544,7 +545,61 @@ Senkrechte Linie mit einem Punkt pro Eintrag, z. B. für Firmengeschichte oder P
 
 Der Punkt sitzt auf Höhe der ersten Zeile. Hat ein Eintrag Innenabstand oben, rutscht der Text nach unten, der Punkt nicht.
 
-### 3.15 Dynamische Werte
+### 3.15 Aufklappen und Tabs
+
+Blöcke, die Inhalt erst auf Klick zeigen. Alle drei sind mit Tastatur und Screenreader bedienbar. Gespeichert wird lesbares HTML: Ohne JavaScript oder ohne Plugin bleibt der Inhalt zugänglich. Skripte laden nur Tabs und „Mehr anzeigen“, und zwar nur auf Seiten, die den Block enthalten. Alle drei haben die gemeinsamen Style-Panels ausser Hintergrundbild.
+
+#### Accordion (`cf65/accordion`) und Eintrag (`cf65/accordion-item`)
+
+Aufklappbare Einträge, z. B. für FAQ. Ein neuer Eintrag enthält einen Text, weitere Blöcke sind möglich. Den Titel tippt man direkt in den Eintrag. Jeder Eintrag ist ein HTML-`<details>`-Element. Auf- und Zuklappen (Maus, Enter, Leertaste) erledigt der Browser, ganz ohne Skript.
+
+| Ort | Einstellung | Hinweis |
+|---|---|---|
+| Layout → Accordion | Immer nur einen Eintrag öffnen | Öffnen schliesst die anderen dieses Accordions (verschachtelte bleiben unabhängig) |
+| Layout → Accordion | Überschrift-Ebene der Titel | H2–H6, Standard H3; gilt für alle Einträge |
+| Layout → Accordion | Icon | Standard Pfeil nach unten; dreht sich beim Öffnen um 180°. Leer = kein Icon |
+| Layout → Accordion | Abstand zwischen Einträgen, Innenabstand Titel und Inhalt, Icon-Grösse | responsiv; Standard: Titel `1em` oben/unten, Inhalt `1em` unten |
+| Style → Farben | Titel, Titel-Hintergrund, beide auch für geöffnete Einträge, Icon, Trennlinie, Text | Standard: hellgraue Linie unter jedem Eintrag |
+| Eintrag: Layout → Eintrag | Beim Laden geöffnet | mit „Immer nur einen …“ bleibt nur der erste geöffnete offen |
+
+Im Editor ist der Inhalt eines Eintrags sichtbar, solange er (oder ein Block darin) ausgewählt ist. Browser, die es können, klappen sanft auf. Bei „Bewegung reduzieren“ springt der Inhalt ohne Animation auf.
+
+Hinweis: Die Titel-Überschrift steht im `<summary>`. Nicht jeder Screenreader führt sie dort in der Überschriften-Liste.
+
+#### Tabs (`cf65/tabs`) und Tab (`cf65/tab`)
+
+Inhalte in Reitern. Im Editor stehen die Reiter über dem Inhalt. Den Titel tippt man direkt in den Reiter, ein Klick zeigt den Inhalt dieses Tabs. **+** fügt einen Tab hinzu, *Tab auswählen* wählt den Tab-Block (zum Verschieben oder Löschen).
+
+| Ort | Einstellung | Hinweis |
+|---|---|---|
+| Layout → Tabs | Anordnung | *Reiter oben* (Standard) oder *Reiter links* (ab Tablet-Breite, mobil oben) |
+| Layout → Tabs | Beim Laden geöffnet | welcher Tab zuerst sichtbar ist |
+| Layout → Tabs | Ausrichtung der Reiter | Anfang, Mitte, Ende |
+| Layout → Tabs | Überschrift-Ebene der Titel | H2–H6, Standard H3 (für die Ansicht ohne JavaScript) |
+| Layout → Tabs | Abstand zwischen Reitern, Innenabstand Reiter und Inhalt | responsiv |
+| Style → Farben | Reiter, Reiter-Hintergrund, aktiver Reiter (Text, Hintergrund), Markierung aktiv, Linie, Text | Standard: Strich unter dem aktiven Reiter |
+
+Auf der Website:
+
+- **Tastatur:** Tab-Taste springt zum aktiven Reiter, ←/→ (bei Reitern links auch ↑/↓) wechseln, Pos1/Ende springen zum ersten/letzten.
+- **Link auf einen Tab:** Anker im Tab (Erweitert → HTML-Anker) oder auf einem Block darin. `…/seite/#anker` öffnet den passenden Tab.
+- **Ohne JavaScript:** keine Reiter; alle Tabs stehen als Abschnitte mit ihrer Überschrift untereinander.
+
+#### Mehr anzeigen (`cf65/expand`)
+
+Kürzt langen Inhalt auf eine einstellbare Höhe und blendet unten aus. Der Button „Mehr anzeigen“ zeigt den Rest. Ist der Inhalt kürzer als die Höhe, gibt es keinen Button.
+
+| Ort | Einstellung | Hinweis |
+|---|---|---|
+| Layout → Mehr anzeigen | Sichtbare Höhe (gekürzt) | responsiv, Standard `10em`; im Editor als gestrichelte Linie markiert |
+| Layout → Mehr anzeigen | Text zum Aufklappen | Standard „Mehr anzeigen“ |
+| Layout → Mehr anzeigen | Wieder zuklappen erlauben, Text zum Zuklappen | Standard an, „Weniger anzeigen“; aus = Button verschwindet nach dem Aufklappen |
+| Layout → Mehr anzeigen | Ausrichtung des Buttons | links, Mitte, rechts |
+| Style → Farben | Button, Text | |
+
+Springt man mit der Tab-Taste auf einen Link im ausgeblendeten Teil, klappt der Block auf. Ohne JavaScript ist der ganze Inhalt sichtbar und der Button fehlt.
+
+### 3.16 Dynamische Werte
 
 Bild und Button können ihren Wert aus dem **aktuellen Beitrag** holen, etwa das Beitragsbild, ein ACF- oder Pods-Bild, den Link zum Beitrag oder ein ACF-Link-Feld. Im **Query Loop** gilt das pro Eintrag. So lässt sich ein Teaser einmal gestalten, und jeder Eintrag zeigt seine eigenen Werte.
 
@@ -628,7 +683,7 @@ Verhalten:
 - Im Editor gibt es keine Vorschau, denn ein Template gehört zu keinem bestimmten Begriff. Der Platzhalter zeigt „Wert erst auf der Archivseite“.
 - Die bedingte Anzeige kann Felder des Begriffs ebenfalls vergleichen, z. B. „Anzeigen, wenn das ACF-Feld *Banner* der Kategorie nicht leer ist“.
 
-### 3.16 Bedingte Anzeige
+### 3.17 Bedingte Anzeige
 
 Jeder Block lässt sich nur unter bestimmten Bedingungen ausgeben, z. B. nur für angemeldete Besucher, nur im Dezember oder nur, wenn ein ACF- oder Pods-Feld gefüllt ist. Das gilt für alle cf65-Blöcke und ebenso für WordPress-Blöcke wie Absatz, Gruppe oder Bild.
 

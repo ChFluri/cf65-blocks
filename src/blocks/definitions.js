@@ -100,6 +100,21 @@ import timelineSave from './timeline/save';
 import timelineItemMetadata from './timeline-item/block.json';
 import timelineItemDeprecated from './timeline-item/deprecated';
 import timelineItemSave from './timeline-item/save';
+import accordionMetadata from './accordion/block.json';
+import accordionDeprecated from './accordion/deprecated';
+import accordionSave from './accordion/save';
+import accordionItemMetadata from './accordion-item/block.json';
+import accordionItemDeprecated from './accordion-item/deprecated';
+import accordionItemSave from './accordion-item/save';
+import tabsMetadata from './tabs/block.json';
+import tabsDeprecated from './tabs/deprecated';
+import tabsSave from './tabs/save';
+import tabMetadata from './tab/block.json';
+import tabDeprecated from './tab/deprecated';
+import tabSave from './tab/save';
+import expandMetadata from './expand/block.json';
+import expandDeprecated from './expand/deprecated';
+import expandSave from './expand/save';
 import { withPanels } from '../extensions/panels/definitions';
 
 const DEFINITIONS = [
@@ -254,6 +269,31 @@ const DEFINITIONS = [
 		metadata: timelineItemMetadata,
 		save: timelineItemSave,
 		deprecated: timelineItemDeprecated,
+	},
+	{
+		metadata: accordionMetadata,
+		save: accordionSave,
+		deprecated: accordionDeprecated,
+	},
+	{
+		metadata: accordionItemMetadata,
+		save: accordionItemSave,
+		deprecated: accordionItemDeprecated,
+	},
+	{
+		metadata: tabsMetadata,
+		save: tabsSave,
+		deprecated: tabsDeprecated,
+	},
+	{
+		metadata: tabMetadata,
+		save: tabSave,
+		deprecated: tabDeprecated,
+	},
+	{
+		metadata: expandMetadata,
+		save: expandSave,
+		deprecated: expandDeprecated,
 	},
 ];
 

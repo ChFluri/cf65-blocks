@@ -1,0 +1,78 @@
+// Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
+// Gekürzt wird nur mit Plugin (Direktiven vom Server) und aktivem
+// JavaScript; sonst ist der ganze Inhalt sichtbar.
+:where(.cf65-expand) {
+	--cf65-expand-height: 10em;
+	--cf65-expand-align: start;
+	--cf65-expand-button-color: currentcolor;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75em;
+	align-items: var(--cf65-expand-align);
+	box-sizing: border-box;
+}
+
+:where(.cf65-expand__content) {
+	display: flex;
+	flex-direction: column;
+	align-self: stretch;
+	gap: 1em;
+}
+
+:where(.cf65-expand__content) > * {
+	margin-block: 0;
+}
+
+:where(.cf65-expand__toggle) {
+	padding: 0;
+	border: 0;
+	color: var(--cf65-expand-button-color);
+	background: none;
+	font: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	cursor: pointer;
+}
+
+:where(.cf65-expand__toggle):focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+}
+
+@media (scripting: enabled) {
+
+	:where(.cf65-expand[data-wp-interactive]:not(.is-expanded)) > :where(.cf65-expand__content) {
+		max-height: var(--cf65-expand-height);
+		overflow: hidden;
+		mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent);
+	}
+
+	// Inhalt passt in die Höhe: weder Ausblendung noch Button.
+	:where(.cf65-expand.is-short) > :where(.cf65-expand__content) {
+		mask-image: none;
+	}
+
+	.cf65-expand.is-short > .cf65-expand__toggle {
+		display: none;
+	}
+}
+
+@media (scripting: none) {
+
+	.cf65-expand > .cf65-expand__toggle {
+		display: none;
+	}
+}
+
+// Editor: Markierung der Kürzung, Button nur als Vorschau.
+:where(.cf65-expand.is-editor) > :where(.cf65-expand__content) {
+	background-image: linear-gradient(to right, currentcolor 50%, transparent 50%);
+	background-repeat: repeat-x;
+	background-position: 0 var(--cf65-expand-height);
+	background-size: 8px 1px;
+}
+
+:where(.cf65-expand.is-editor) > :where(.cf65-expand__toggle) {
+	opacity: 0.8;
+	cursor: default;
+}

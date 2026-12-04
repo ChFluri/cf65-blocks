@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/accordion-item",
+	"version": "0.1.0",
+	"title": "Accordion-Eintrag (cf65)",
+	"category": "cf65-blocks",
+	"parent": [ "cf65/accordion" ],
+	"icon": "arrow-down-alt2",
+	"description": "Eintrag eines Accordions: Titel (immer sichtbar) und aufklappbarer Inhalt.",
+	"textdomain": "cf65-blocks",
+	"usesContext": [
+		"cf65/accordionId",
+		"cf65/accordionExclusive",
+		"cf65/accordionLevel",
+		"cf65/accordionIcon",
+		"postId",
+		"postType"
+	],
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"markupVersion": { "type": "number", "default": 1 },
+		"title": { "type": "string", "default": "" },
+		"level": { "type": "number", "default": 3 },
+		"open": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"reusable": false,
+		"cf65": {
+			"panels": [ "border", "shadow", "backgroundColor" ],
+			"inlineDynamic": true
+		}
+	},
+	"editorScript": "file:./index.js"
+}

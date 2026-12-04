@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/tab",
+	"version": "0.1.0",
+	"title": "Tab (cf65)",
+	"category": "cf65-blocks",
+	"parent": [ "cf65/tabs" ],
+	"icon": "media-default",
+	"description": "Ein Reiter der Tabs: Titel und Inhalt.",
+	"textdomain": "cf65-blocks",
+	"usesContext": [ "cf65/tabsId", "cf65/tabsLevel", "postId", "postType" ],
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"markupVersion": { "type": "number", "default": 1 },
+		"title": { "type": "string", "default": "" },
+		"level": { "type": "number", "default": 3 }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"reusable": false,
+		"cf65": {
+			"panels": [ "backgroundColor" ],
+			"inlineDynamic": true
+		}
+	},
+	"editorScript": "file:./index.js"
+}
