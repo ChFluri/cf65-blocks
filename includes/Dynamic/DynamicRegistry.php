@@ -11,6 +11,7 @@ namespace Cf65\Blocks\Dynamic;
 
 use Cf65\Blocks\Dynamic\Providers\AcfProvider;
 use Cf65\Blocks\Dynamic\Providers\CoreProvider;
+use Cf65\Blocks\Dynamic\Providers\PodsProvider;
 use Cf65\Blocks\Dynamic\Providers\PostMetaProvider;
 use Cf65\Blocks\Dynamic\Providers\ProviderInterface;
 use Cf65\Blocks\Dynamic\Sources\CurrentPostSource;
@@ -81,7 +82,7 @@ final class DynamicRegistry {
 			 *
 			 * @param list<ProviderInterface> $providers Provider.
 			 */
-			$list            = \apply_filters( 'cf65_blocks/dynamic/providers', $this->default_providers ?? array( new CoreProvider(), new PostMetaProvider(), new AcfProvider() ) );
+			$list            = \apply_filters( 'cf65_blocks/dynamic/providers', $this->default_providers ?? array( new CoreProvider(), new PostMetaProvider(), new AcfProvider(), new PodsProvider() ) );
 			$this->providers = array();
 			foreach ( \is_array( $list ) ? $list : array() as $provider ) {
 				if ( $provider instanceof ProviderInterface ) {

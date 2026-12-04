@@ -546,11 +546,11 @@ Der Punkt sitzt auf Höhe der ersten Zeile. Hat ein Eintrag Innenabstand oben, r
 
 ### 3.15 Dynamische Werte
 
-Bild und Button können ihren Wert aus dem **aktuellen Beitrag** holen, etwa das Beitragsbild, ein ACF-Bild, den Link zum Beitrag oder ein ACF-Link-Feld. Im **Query Loop** gilt das pro Eintrag. So lässt sich ein Teaser einmal gestalten, und jeder Eintrag zeigt seine eigenen Werte.
+Bild und Button können ihren Wert aus dem **aktuellen Beitrag** holen, etwa das Beitragsbild, ein ACF- oder Pods-Bild, den Link zum Beitrag oder ein ACF-Link-Feld. Im **Query Loop** gilt das pro Eintrag. So lässt sich ein Teaser einmal gestalten, und jeder Eintrag zeigt seine eigenen Werte.
 
 1. Block auswählen, Tab *Layout*.
 2. Bild: Bereich *Bild* → **Dynamischer Wert**. Button: Bereich *Link* → **Dynamischer Wert**.
-3. Feld wählen. Die Liste ist nach Quelle gruppiert (*WordPress*, *Post-Meta*, *ACF*) und zeigt nur passende Felder.
+3. Feld wählen. Die Liste ist nach Quelle gruppiert (*WordPress*, *Post-Meta*, *ACF*, *Pods*) und zeigt nur passende Felder.
 4. Zum Lösen der Bindung *Kein (statischer Wert)* wählen.
 
 Verfügbare Felder:
@@ -560,6 +560,7 @@ Verfügbare Felder:
 | WordPress | Beitragsbild | Link zum Beitrag | Titel, Auszug, Datum, Link zum Beitrag |
 | Post-Meta | – | – | registrierte Meta-Felder mit `show_in_rest` (einzeln, Text/Zahl); keine geschützten (`_…`) |
 | ACF | Bild | URL, Link, Seitenlink | Text, Textbereich, Zahl, Bereich, E-Mail, WYSIWYG, Auswahl, Checkbox, Radio, Button-Gruppe, Ja/Nein, Datum, Datum/Zeit, Zeit, Farbe, Beitrag, Relation, URL, Link, Seitenlink |
+| Pods | Datei (Typ *Bilder*), Avatar | Website, oEmbed | Text, Telefon, E-Mail, Absatz, WYSIWYG, Code, Datum, Datum/Zeit, Zeit, Zahl, Währung, Farbe, Slug, Ja/Nein, Website, oEmbed, Relation zu Beiträgen, Begriffen oder einfacher Auswahlliste |
 
 ACF-Felder erscheinen mit dem Namen ihrer Feldgruppe, z. B. „Projekt: Untertitel“, und nur, wenn die Feldgruppe für den Post-Typ gilt. Repeater, Flexible Content und Gruppenfelder werden noch nicht unterstützt.
 
@@ -568,6 +569,15 @@ ACF-Besonderheiten:
 - **Datum** und **Auswahl** erscheinen im Rückgabeformat des Feldes (z. B. `d.m.Y`). Mehrfachauswahl wird kommagetrennt ausgegeben.
 - **Ja/Nein** wird als „Ja“ bzw. „Nein“ ausgegeben.
 - **Beitrag/Relation** zeigt die Titel der verknüpften Beiträge, **Seitenlink** den Link des ersten. Berücksichtigt werden nur Beiträge, die der Betrachter sehen darf; Entwürfe und private Beiträge bleiben für Besucher verborgen.
+
+Pods-Besonderheiten:
+
+- Pods-Felder erscheinen, wenn es für den Post-Typ einen Pod gibt: einen eigenen Post-Typ von Pods oder einen erweiterten wie *Beiträge*.
+- Werte erscheinen so, wie Pods sie anzeigt (Zahlen, Währung und Datum im Format des Feldes). **Ja/Nein** wird als „Ja“ bzw. „Nein“ ausgegeben, Mehrfachwerte kommagetrennt.
+- **Relation** zu Beiträgen zeigt die Titel. Pods liefert dabei nur veröffentlichte Beiträge, auch für Redakteure; zusätzlich gilt dieselbe Sichtbarkeitsprüfung wie bei ACF. Relationen zu Benutzern und anderen Objekten werden nicht angeboten.
+- **Zugriffsrechte** des Feldes in Pods (*nur Admins*, *nur angemeldet*, Rollen, Capabilities) gelten auch hier: Wer das Feld laut Pods nicht sehen darf, bekommt keinen Wert.
+- **Bild**: Bei mehreren Bildern im Feld wird das erste verwendet.
+- Noch nicht unterstützt: Pods für Taxonomien, Benutzer und Einstellungen sowie verkettete Felder (`relation.feld`).
 
 Verhalten:
 
@@ -586,7 +596,7 @@ In **Text**, **Überschrift** und der **Button-Beschriftung** lassen sich Werte 
 
 1. Cursor an die gewünschte Stelle setzen (markierter Text wird ersetzt).
 2. In der Werkzeugleiste **Dynamischer Wert** wählen. Der Eintrag liegt meist im Menü ▾ für weitere Formatierungen, neben *Fett*, *Kursiv* und *Link*.
-3. Feld wählen, z. B. *Titel*, *Datum*, ein Meta-Feld oder ein ACF-Feld (siehe Tabelle oben, Spalte *Text*).
+3. Feld wählen, z. B. *Titel*, *Datum*, ein Meta-Feld, ein ACF- oder ein Pods-Feld (siehe Tabelle oben, Spalte *Text*).
 
 Im Editor erscheint der Feldname gestrichelt umrandet. Steht der Cursor darin, zeigt ein Popover das Feld, eine Vorschau mit dem Wert des geöffneten Beitrags und **Entfernen**.
 
@@ -598,7 +608,7 @@ Im Editor erscheint der Feldname gestrichelt umrandet. Steht der Cursor darin, z
 
 ### 3.16 Bedingte Anzeige
 
-Jeder Block lässt sich nur unter bestimmten Bedingungen ausgeben, z. B. nur für angemeldete Besucher, nur im Dezember oder nur, wenn ein ACF-Feld gefüllt ist. Das gilt für alle cf65-Blöcke und ebenso für WordPress-Blöcke wie Absatz, Gruppe oder Bild.
+Jeder Block lässt sich nur unter bestimmten Bedingungen ausgeben, z. B. nur für angemeldete Besucher, nur im Dezember oder nur, wenn ein ACF- oder Pods-Feld gefüllt ist. Das gilt für alle cf65-Blöcke und ebenso für WordPress-Blöcke wie Absatz, Gruppe oder Bild.
 
 1. Block auswählen. Bei cf65-Blöcken Tab **Erweitert**, bei anderen Blöcken direkt in den Block-Einstellungen: Bereich **Bedingte Anzeige**.
 2. **Regel hinzufügen**, Regeltyp wählen und ausfüllen.
@@ -620,7 +630,7 @@ Regeltypen:
 | Kategorie / Schlagwort | der aktuelle Beitrag einen der Begriffe der gewählten Taxonomie hat |
 | Autor | der aktuelle Beitrag von einem der Autoren ist |
 | Seitentemplate | der aktuelle Beitrag eines der Templates nutzt (*Standard-Template* = keines gewählt) |
-| Feldwert | ein Feld des aktuellen Beitrags (ACF, Post-Meta, WordPress) den Vergleich erfüllt |
+| Feldwert | ein Feld des aktuellen Beitrags (ACF, Pods, Post-Meta, WordPress) den Vergleich erfüllt |
 | Eigene Bedingung | eine im Theme oder Plugin per Code registrierte Bedingung zutrifft (siehe Kapitel 7) |
 
 Datum und Zeit gelten in der **Zeitzone der Website** (*Einstellungen → Allgemein*). „Aktueller Beitrag“ ist im Query Loop der jeweilige Eintrag.
@@ -629,6 +639,7 @@ Datum und Zeit gelten in der **Zeitzone der Website** (*Einstellungen → Allgem
 
 - Sind beide Werte Zahlen (auch mit Dezimalkomma), wird numerisch verglichen, sonst als Text (Gross-/Kleinschreibung zählt bei *ist gleich*).
 - ACF-Felder werden im Rohformat verglichen: **Datum** als `JJJJMMTT` (z. B. `20261224`), **Ja/Nein** als wahr/falsch, **Auswahl** mit dem gespeicherten Wert statt der Beschriftung.
+- Pods-Felder ebenso mit dem gespeicherten Wert: **Datum** als `JJJJ-MM-TT`, **Zahl** ohne Tausendertrennzeichen, **Ja/Nein** als wahr/falsch, **Auswahlliste** mit dem Wert statt der Beschriftung.
 - *ist falsch* trifft zu bei leer, `0`, `false`, `no`, `off`, `nein`.
 - Ein Feld, das nicht gelesen werden darf (geschütztes Meta, Beitrag nicht öffentlich), gilt als leer.
 
@@ -749,6 +760,7 @@ Gleiches Prinzip beim **Trenner**: Formen in `includes/Blocks/shapes.json`, eing
 - **Provider `core`:** `title`, `excerpt`, `date` (Text), `permalink` (URL), `featured_image` (Bild).
 - **Provider `meta`:** Schlüssel aus `get_registered_meta_keys( 'post', <Post-Typ> )` mit `show_in_rest`, `single` und Typ `string`/`integer`/`number`; ausgeschlossen sind `is_protected_meta()`-Schlüssel. Label = `description` der Registrierung.
 - **Provider `acf`:** nur wenn ACF aktiv ist. Felder aus `acf_get_field_groups( [ 'post_type' => … ] )`, gebunden über den **Feldnamen**. Bilder werden als Attachment-ID gelesen (unformatiert), Textfelder formatiert (`get_field( …, true )`), Relationen und Seitenlinks über die Objektprüfung gefiltert. Ist ACF deaktiviert, bleiben Bindungen gespeichert und liefern keinen Wert.
+- **Provider `pods`:** nur wenn Pods aktiv ist. Felder aus `pods_api()->load_pod( [ 'name' => <Post-Typ> ] )` (nur Pods vom Typ `post_type`), gebunden über den **Feldnamen**, gefiltert mit `pods_permission()`. Werte über `pods( <Post-Typ>, <ID> )`: Text mit `display()`, Rohwert (`raw`) mit `field( …, null, true )`, Bilder und Beitragsrelationen mit `output => ids`; Relationen über die Objektprüfung gefiltert. Alle Pods-Aufrufe liegen in `PodsGateway`.
 - **REST** (nur mit `edit_posts`): `GET /wp-json/cf65-blocks/v1/dynamic/fields?kind=image|link|text&postType=…` liefert die Feldliste, `POST /wp-json/cf65-blocks/v1/dynamic/preview` mit `{ kind, postId, postType, bindings }` die aufgelösten Werte. Die Vorschau unterliegt derselben Objektprüfung wie das Frontend.
 
 ### Bedingte Anzeige

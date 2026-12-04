@@ -8,6 +8,7 @@ parameters:
 	scanFiles:
 		- tests/php/stubs/wp-cli.php
 		- tests/php/stubs/acf.php
+		- tests/php/stubs/pods.php
 	bootstrapFiles:
 		- tests/php/phpstan-bootstrap.php
 	treatPhpDocTypesAsCertain: false

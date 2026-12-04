@@ -266,6 +266,56 @@ test.describe( 'Conditional Display', () => {
 		expect( html ).toContain( 'STANDARD-TEMPLATE' );
 	} );
 
+	test( 'Feldwert (Pods)', async ( { playwright, requestUtils } ) => {
+		const rule = ( name, operator, value ) => ( {
+			type: 'field',
+			field: { source: 'current-post', provider: 'pods', field: name },
+			operator,
+			...( value === undefined ? {} : { value } ),
+		} );
+		const post = await createPost( requestUtils, {
+			title: 'Pods-Feldwerte',
+			cf65p_zahl: 42,
+			cf65p_text: 'Grüezi Pods',
+			cf65p_aktiv: 0,
+			cf65p_intern: 'gesetzt',
+			content:
+				paragraph(
+					'PODS-ZAHL-GROESSER',
+					show( rule( 'cf65p_zahl', 'gt', '10' ) )
+				) +
+				paragraph(
+					'PODS-ZAHL-KLEINER',
+					show( rule( 'cf65p_zahl', 'lt', '10' ) )
+				) +
+				paragraph(
+					'PODS-TEXT-ENTHAELT',
+					show( rule( 'cf65p_text', 'contains', 'pods' ) )
+				) +
+				paragraph(
+					'PODS-AKTIV-WAHR',
+					show( rule( 'cf65p_aktiv', 'true' ) )
+				) +
+				paragraph(
+					'PODS-AKTIV-FALSCH',
+					show( rule( 'cf65p_aktiv', 'false' ) )
+				) +
+				paragraph(
+					'PODS-INTERN-LEER',
+					show( rule( 'cf65p_intern', 'empty' ) )
+				),
+		} );
+
+		const html = await visitorHtml( playwright, `/?p=${ post.id }` );
+		expect( html ).toContain( 'PODS-ZAHL-GROESSER' );
+		expect( html ).not.toContain( 'PODS-ZAHL-KLEINER' );
+		expect( html ).toContain( 'PODS-TEXT-ENTHAELT' );
+		expect( html ).not.toContain( 'PODS-AKTIV-WAHR' );
+		expect( html ).toContain( 'PODS-AKTIV-FALSCH' );
+		// Admin-Feld: für Besucher kein Feld → gilt als leer.
+		expect( html ).toContain( 'PODS-INTERN-LEER' );
+	} );
+
 	test( 'Feldwert (ACF, Post-Meta)', async ( {
 		playwright,
 		requestUtils,

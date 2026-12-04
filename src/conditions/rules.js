@@ -70,7 +70,7 @@ export const RULE_TYPES = [
 	},
 	{
 		value: 'field',
-		label: __( 'Feldwert (ACF, Post-Meta)', 'cf65-blocks' ),
+		label: __( 'Feldwert (ACF, Pods, Post-Meta)', 'cf65-blocks' ),
 		group: 'field',
 	},
 	{

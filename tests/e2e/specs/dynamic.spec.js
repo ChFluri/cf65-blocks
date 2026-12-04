@@ -585,3 +585,141 @@ test.describe( 'Dynamic Content: ACF und Post-Meta', () => {
 		).toHaveText( 'Verwandt öffentlich, Verwandt Entwurf' );
 	} );
 } );
+
+test.describe( 'Dynamic Content: Pods', () => {
+	let media;
+
+	const tokenOf = ( field ) =>
+		`<span data-cf65-source="current-post" data-cf65-provider="pods" data-cf65-field="${ field }" class="cf65-dynamic">${ field }</span>`;
+
+	const bound = ( field ) => ( {
+		url: { source: 'current-post', provider: 'pods', field },
+	} );
+
+	test.beforeAll( async ( { requestUtils } ) => {
+		const file = join( tmpdir(), 'cf65-pods.png' );
+		writeFileSync( file, Buffer.from( PNG, 'base64' ) );
+		media = await requestUtils.uploadMedia( file );
+	} );
+
+	test.afterAll( async ( { requestUtils } ) => {
+		for ( const { type, id } of created.splice( 0 ) ) {
+			await requestUtils.rest( {
+				path: `/wp/v2/${ type }/${ id }`,
+				method: 'DELETE',
+				params: { force: true },
+			} );
+		}
+		if ( media ) {
+			await requestUtils.deleteMedia( media.id );
+		}
+	} );
+
+	test( 'Feldliste enthält Pods-Felder je Ausgabetyp', async ( {
+		requestUtils,
+	} ) => {
+		const names = async ( kind ) => {
+			const result = await requestUtils.rest( {
+				path: '/cf65-blocks/v1/dynamic/fields',
+				params: { kind, postType: 'post' },
+			} );
+			return (
+				result.providers.find( ( group ) => group.id === 'pods' )
+					?.fields ?? []
+			).map( ( field ) => field.name );
+		};
+		expect( await names( 'text' ) ).toEqual(
+			expect.arrayContaining( [
+				'cf65p_text',
+				'cf65p_zahl',
+				'cf65p_aktiv',
+				'cf65p_verwandt',
+			] )
+		);
+		expect( await names( 'text' ) ).not.toContain( 'cf65p_bild' );
+		expect( await names( 'image' ) ).toEqual( [ 'cf65p_bild' ] );
+	} );
+
+	test( 'Pods-Werte im Frontend, Relationen und Zugriffsrechte', async ( {
+		browser,
+		page: adminPage,
+		requestUtils,
+	} ) => {
+		const visible = await createPost( requestUtils, {
+			title: 'Pods öffentlich',
+		} );
+		const draft = await createPost( requestUtils, {
+			title: 'Pods Entwurf',
+			status: 'draft',
+		} );
+		const content = [
+			richBlock(
+				'text',
+				'b1d2f3t4',
+				[
+					tokenOf( 'cf65p_text' ),
+					tokenOf( 'cf65p_zahl' ),
+					tokenOf( 'cf65p_aktiv' ),
+					tokenOf( 'cf65p_verwandt' ),
+					tokenOf( 'cf65p_intern' ),
+				].join( ' | ' )
+			),
+			`<!-- wp:cf65/image ${ JSON.stringify( {
+				uniqueId: 'b1d2f3i4',
+				dynamic: bound( 'cf65p_bild' ),
+			} ) } -->
+<figure class="wp-block-cf65-image cf65-block cf65-image cf65-b1d2f3i4"><img alt=""/></figure>
+<!-- /wp:cf65/image -->`,
+			`<!-- wp:cf65/button ${ JSON.stringify( {
+				uniqueId: 'b1d2f3b4',
+				content: 'Webseite',
+				dynamic: bound( 'cf65p_webseite' ),
+			} ) } -->
+<div class="wp-block-cf65-button cf65-block cf65-button cf65-b1d2f3b4"><a class="cf65-button__link">Webseite</a></div>
+<!-- /wp:cf65/button -->`,
+		].join( '\n\n' );
+
+		const post = await createPost( requestUtils, {
+			title: 'Pods-Beitrag',
+			content,
+			cf65p_text: 'Hallo Pods',
+			cf65p_zahl: 42,
+			cf65p_aktiv: 1,
+			cf65p_webseite: 'https://example.org/pods',
+			cf65p_bild: media.id,
+			cf65p_verwandt: [ visible.id, draft.id ],
+			cf65p_intern: 'Nur Admins',
+		} );
+
+		// Besucher: Entwurf und Admin-Feld bleiben verborgen.
+		const visitor = await browser.newContext( {
+			baseURL: BASE_URL,
+			storageState: { cookies: [], origins: [] },
+		} );
+		const page = await visitor.newPage();
+		await page.goto( post.link );
+		await expect( page.locator( '.cf65-text .cf65-dynamic' ) ).toHaveText( [
+			'Hallo Pods',
+			'42',
+			'Ja',
+			'Pods öffentlich',
+			'',
+		] );
+		await expect( page.locator( '.cf65-image img' ) ).toHaveAttribute(
+			'src',
+			media.source_url
+		);
+		await expect( page.locator( '.cf65-button__link' ) ).toHaveAttribute(
+			'href',
+			'https://example.org/pods'
+		);
+		await visitor.close();
+
+		// Admin sieht das Admin-Feld. Verknüpfte Entwürfe liefert Pods
+		// selbst nie (nur veröffentlichte), anders als ACF.
+		await adminPage.goto( post.link );
+		const values = adminPage.locator( '.cf65-text .cf65-dynamic' );
+		await expect( values.nth( 3 ) ).toHaveText( 'Pods öffentlich' );
+		await expect( values.nth( 4 ) ).toHaveText( 'Nur Admins' );
+	} );
+} );
