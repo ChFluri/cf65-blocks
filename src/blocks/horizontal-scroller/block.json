@@ -1,0 +1,86 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/horizontal-scroller",
+	"version": "0.1.0",
+	"title": "Horizontal Scroller (cf65)",
+	"category": "cf65-blocks",
+	"icon": "leftright",
+	"description": "Beliebige Blöcke in einer waagrecht scrollbaren Reihe, optional mit Pfeilen.",
+	"keywords": [ "scroller", "horizontal", "scrollen", "reihe", "leiste" ],
+	"textdomain": "cf65-blocks",
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"markupVersion": { "type": "number", "default": 1 },
+		"label": { "type": "string", "default": "" },
+		"showArrows": { "type": "boolean", "default": false },
+		"itemWidth": { "type": "object" },
+		"gap": { "type": "object" },
+		"snap": {
+			"type": "string",
+			"enum": [ "start", "center", "none" ]
+		},
+		"scrollbar": {
+			"type": "string",
+			"enum": [ "auto", "thin", "none" ]
+		},
+		"arrowColor": { "type": "string" },
+		"arrowBackground": { "type": "string" },
+		"textColor": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"interactivity": true,
+		"cf65": {
+			"panels": [
+				"margin",
+				"padding",
+				"border",
+				"shadow",
+				"backgroundColor"
+			],
+			"styles": [
+				{
+					"attr": "itemWidth",
+					"property": "--cf65-scroller-item",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "gap",
+					"property": "--cf65-scroller-gap",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "snap",
+					"property": "--cf65-scroller-snap",
+					"type": "enum",
+					"values": [ "start", "center", "none" ]
+				},
+				{
+					"attr": "scrollbar",
+					"property": "--cf65-scroller-scrollbar",
+					"type": "enum",
+					"values": [ "auto", "thin", "none" ]
+				},
+				{
+					"attr": "arrowColor",
+					"property": "--cf65-scroller-arrow",
+					"type": "color"
+				},
+				{
+					"attr": "arrowBackground",
+					"property": "--cf65-scroller-arrow-bg",
+					"type": "color"
+				},
+				{ "attr": "textColor", "property": "color", "type": "color" }
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style-index.css"
+}

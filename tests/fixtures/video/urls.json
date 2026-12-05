@@ -1,0 +1,73 @@
+[
+	{
+		"url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+		"provider": "youtube",
+		"embed": "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0"
+	},
+	{
+		"url": "https://youtube.com/watch?feature=share&v=dQw4w9WgXcQ&t=1m30s",
+		"provider": "youtube",
+		"embed": "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0&start=90"
+	},
+	{
+		"url": "https://m.youtube.com/watch?v=dQw4w9WgXcQ&t=42",
+		"provider": "youtube",
+		"embed": "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0&start=42"
+	},
+	{
+		"url": "https://youtu.be/dQw4w9WgXcQ?t=1h2m3s",
+		"provider": "youtube",
+		"embed": "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0&start=3723"
+	},
+	{
+		"url": "https://www.youtube.com/shorts/abcdefghijk",
+		"provider": "youtube",
+		"embed": "https://www.youtube-nocookie.com/embed/abcdefghijk?autoplay=1&rel=0"
+	},
+	{
+		"url": "https://www.youtube-nocookie.com/embed/a-b_c1234XY?start=10",
+		"provider": "youtube",
+		"embed": "https://www.youtube-nocookie.com/embed/a-b_c1234XY?autoplay=1&rel=0&start=10"
+	},
+	{
+		"url": "https://www.youtube.com/live/dQw4w9WgXcQ",
+		"provider": "youtube",
+		"embed": "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0"
+	},
+	{
+		"url": "http://www.youtube.com/embed/dQw4w9WgXcQ",
+		"provider": "youtube",
+		"embed": "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0"
+	},
+	{
+		"url": "https://vimeo.com/76979871",
+		"provider": "vimeo",
+		"embed": "https://player.vimeo.com/video/76979871?autoplay=1&dnt=1"
+	},
+	{
+		"url": "https://vimeo.com/76979871/8272103f6e",
+		"provider": "vimeo",
+		"embed": "https://player.vimeo.com/video/76979871?autoplay=1&dnt=1&h=8272103f6e"
+	},
+	{
+		"url": "https://player.vimeo.com/video/76979871?h=8272103f6e&badge=0",
+		"provider": "vimeo",
+		"embed": "https://player.vimeo.com/video/76979871?autoplay=1&dnt=1&h=8272103f6e"
+	},
+	{
+		"url": "https://vimeo.com/channels/staffpicks/76979871",
+		"provider": "vimeo",
+		"embed": "https://player.vimeo.com/video/76979871?autoplay=1&dnt=1"
+	},
+	{ "url": "https://www.youtube.com/watch?v=short", "provider": null, "embed": null },
+	{ "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ\"><x", "provider": null, "embed": null },
+	{ "url": "https://www.youtube.com.evil.example/watch?v=dQw4w9WgXcQ", "provider": null, "embed": null },
+	{ "url": "https://evil.example/?u=https://youtu.be/dQw4w9WgXcQ", "provider": null, "embed": null },
+	{ "url": "https://user@youtu.be/dQw4w9WgXcQ", "provider": null, "embed": null },
+	{ "url": "javascript:alert(1)//youtu.be/dQw4w9WgXcQ", "provider": null, "embed": null },
+	{ "url": "//youtu.be/dQw4w9WgXcQ", "provider": null, "embed": null },
+	{ "url": "https://vimeo.com/about", "provider": null, "embed": null },
+	{ "url": "https://vimeo.com/76979871/not-a-hash", "provider": null, "embed": null },
+	{ "url": "https://example.com/film.mp4", "provider": null, "embed": null },
+	{ "url": "", "provider": null, "embed": null }
+]

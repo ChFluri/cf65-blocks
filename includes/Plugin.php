@@ -10,12 +10,15 @@ declare( strict_types = 1 );
 namespace Cf65\Blocks;
 
 use Cf65\Blocks\Blocks\AccordionRenderer;
+use Cf65\Blocks\Blocks\CarouselRenderer;
 use Cf65\Blocks\Blocks\CountdownRenderer;
 use Cf65\Blocks\Blocks\ExpandRenderer;
 use Cf65\Blocks\Blocks\RevealRenderer;
+use Cf65\Blocks\Blocks\ScrollerRenderer;
 use Cf65\Blocks\Blocks\Registry;
 use Cf65\Blocks\Blocks\SeparatorRenderer;
 use Cf65\Blocks\Blocks\TabsRenderer;
+use Cf65\Blocks\Blocks\VideoPopupRenderer;
 use Cf65\Blocks\Cli\BenchCommand;
 use Cf65\Blocks\Conditions\ConditionalDisplay;
 use Cf65\Blocks\Conditions\ConditionRegistry;
@@ -64,6 +67,9 @@ final class Plugin {
 		( new ExpandRenderer() )->register_hooks();
 		( new RevealRenderer() )->register_hooks();
 		( new CountdownRenderer() )->register_hooks();
+		( new CarouselRenderer() )->register_hooks();
+		( new ScrollerRenderer() )->register_hooks();
+		( new VideoPopupRenderer() )->register_hooks();
 		( new IconRenderer() )->register_hooks();
 		( new StyleRenderer( new CssGenerator(), null, new CssCache() ) )->register_hooks();
 		( new DynamicRenderer( $resolver ) )->register_hooks();

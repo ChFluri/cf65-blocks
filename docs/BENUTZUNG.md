@@ -23,8 +23,9 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Personen und Zeitleiste](#314-personen-und-zeitleiste)
    - [Aufklappen und Tabs](#315-aufklappen-und-tabs)
    - [Zahlen und Fortschritt](#316-zahlen-und-fortschritt)
-   - [Dynamische Werte](#317-dynamische-werte)
-   - [Bedingte Anzeige](#318-bedingte-anzeige)
+   - [Carousel, Scroller und Video](#317-carousel-scroller-und-video)
+   - [Dynamische Werte](#318-dynamische-werte)
+   - [Bedingte Anzeige](#319-bedingte-anzeige)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -134,7 +135,7 @@ Spezifität: Die Grundstile der Blöcke stehen in `:where()` (Spezifität 0), da
 | Ort | Einstellung | Hinweis |
 |---|---|---|
 | Werkzeugleiste | Überschriftenebene (H1–H6) | Standard: H2 |
-| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Beitragstitel, siehe [3.17](#317-dynamische-werte) |
+| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Beitragstitel, siehe [3.18](#318-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv; Links, Zentriert, Rechts, Blocksatz |
 | Style → Typografie | Schriftgrösse | responsiv |
 | Style → Farben | Text, Text (Hover) | |
@@ -148,7 +149,7 @@ Textabsatz (`<p>`) mit denselben Einstellungen wie die Überschrift, ohne Ebene/
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Datum, siehe [3.17](#317-dynamische-werte) |
+| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Datum, siehe [3.18](#318-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv; inkl. Blocksatz |
 | Style → Typografie | Schriftgrösse | responsiv |
 | Style → Farben | Text, Text (Hover) | |
@@ -167,7 +168,7 @@ Link-Button. Der Text wird direkt im Button bearbeitet; erlaubt sind **fett** un
 | Ort | Einstellung | Hinweis |
 |---|---|---|
 | Layout → Link | URL | siehe unten; bei dynamischem Link die Fallback-URL |
-| Layout → Link | Dynamischer Wert | *Link zum Beitrag* des aktuellen Beitrags, siehe [3.17](#317-dynamische-werte) |
+| Layout → Link | Dynamischer Wert | *Link zum Beitrag* des aktuellen Beitrags, siehe [3.18](#318-dynamische-werte) |
 | Werkzeugleiste | Dynamischer Wert | Platzhalter in der Beschriftung, z. B. Beitragstitel |
 | Layout → Link | In neuem Tab öffnen | setzt `target="_blank"` und `rel="noopener"` |
 | Layout → Ausrichtung | Textausrichtung | responsiv; Links, Zentriert, Rechts (Position des Buttons) |
@@ -188,7 +189,7 @@ Nach dem Einfügen erscheint ein Platzhalter mit *Hochladen*, *Mediathek* und *U
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Layout → Bild | Dynamischer Wert | *Beitragsbild* des aktuellen Beitrags, siehe [3.17](#317-dynamische-werte) |
+| Layout → Bild | Dynamischer Wert | *Beitragsbild* des aktuellen Beitrags, siehe [3.18](#318-dynamische-werte) |
 | Layout → Bild | Alternativtext | wird aus der Mediathek übernommen; leer lassen bei rein dekorativen Bildern |
 | Layout → Ausrichtung | Textausrichtung | responsiv; richtet Bild und Bildunterschrift aus |
 | Style → Grösse & Form | Breite | responsiv |
@@ -271,7 +272,7 @@ Kurzer Text über oder unter einer Überschrift (Dachzeile). Grundstil: kleiner,
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, siehe [3.17](#317-dynamische-werte) |
+| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, siehe [3.18](#318-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv |
 | Style → Typografie, Farben | Schriftgrösse, Text, Text (Hover) | wie beim Text-Block |
 | Style → Schreibweise | Gross-/Kleinschreibung | Normal, GROSSBUCHSTABEN, kleinbuchstaben, Wortanfänge Gross |
@@ -470,7 +471,7 @@ Setzt das Theme eigene Farben für Überschriften, gilt die weisse Textfarbe dor
 
 #### Zahlen-Box (`cf65/number-box`)
 
-Kennzahl wie „250+“ oder „98 %“ mit Titel und Text. Die Zahl wird direkt in den Block getippt und kann einen Platzhalter enthalten (siehe 3.17).
+Kennzahl wie „250+“ oder „98 %“ mit Titel und Text. Die Zahl wird direkt in den Block getippt und kann einen Platzhalter enthalten (siehe 3.18).
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
@@ -606,7 +607,7 @@ Count Up, Fortschrittsbalken und Fortschrittskreis zählen bzw. füllen sich ein
 
 #### Count Up (`cf65/count-up`)
 
-Grosse Zahl, die beim Sichtbarwerden hochzählt. Die Zahl wird direkt getippt, mit Text davor oder danach, z. B. „CHF 1'200+“ oder „98 %“; gezählt wird die erste Zahl darin, Tausendertrennzeichen und Dezimalstellen bleiben erhalten. Ein Platzhalter (siehe [3.17](#317-dynamische-werte)) ist möglich, z. B. eine Zahl aus einem Feld. Für Zahl mit Titel und Text gibt es die Zahlen-Box (3.13).
+Grosse Zahl, die beim Sichtbarwerden hochzählt. Die Zahl wird direkt getippt, mit Text davor oder danach, z. B. „CHF 1'200+“ oder „98 %“; gezählt wird die erste Zahl darin, Tausendertrennzeichen und Dezimalstellen bleiben erhalten. Ein Platzhalter (siehe [3.18](#318-dynamische-werte)) ist möglich, z. B. eine Zahl aus einem Feld. Für Zahl mit Titel und Text gibt es die Zahlen-Box (3.13).
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
@@ -662,7 +663,63 @@ Der Editor zeigt eine laufende Vorschau. Ein abgelaufener Countdown mit „Block
 
 Der Countdown ist ein dynamischer Block: Er speichert kein HTML, sondern wird bei jedem Aufruf neu gerendert (keine Blockfehler bei Updates).
 
-### 3.17 Dynamische Werte
+### 3.17 Carousel, Scroller und Video
+
+Blöcke für Inhalte nebeneinander und für Videos. Carousel und Scroller scrollen nativ: Wischen auf dem Handy, Trackpad, Shift + Mausrad oder Pfeiltasten (nach einem Klick in den Bereich bzw. mit der Tab-Taste). Ohne JavaScript bleiben beide waagrecht scrollbar, nur Pfeile und Punkte fehlen. Die Skripte laden nur auf Seiten mit dem jeweiligen Block.
+
+#### Carousel (`cf65/carousel`) und Folie (`cf65/carousel-slide`)
+
+Eine Folie aufs Mal, mit Pfeilen und Punkten zum Wechseln. Eine Folie kann beliebige Blöcke enthalten. Im Editor steht unter dem Carousel eine Leiste mit den Nummern der Folien: Ein Klick zeigt die Folie, **+** fügt eine hinzu, *Folie auswählen* wählt den Folien-Block (zum Verschieben oder Löschen).
+
+| Ort | Einstellung | Hinweis |
+|---|---|---|
+| Layout → Carousel | Bezeichnung | für Screenreader, z. B. „Kundenstimmen“; leer = „Carousel“ |
+| Layout → Carousel | Pfeile, Punkte | je an/aus, Standard beide an; bei nur einer Folie gibt es keine |
+| Layout → Carousel | Abstand zwischen Folien | responsiv, Standard `1em` (sichtbar beim Wischen) |
+| Style → Farben | Pfeile, Pfeile-Hintergrund, Punkte, aktiver Punkt, Text | |
+| Folie: Layout → Folie | Inhalt senkrecht | oben (Standard), Mitte, unten; gilt, wenn eine andere Folie höher ist |
+
+Alle Folien sind so hoch wie die höchste. Am Anfang und am Ende sind „Vorherige“ bzw. „Nächste“ abgeschwächt; es gibt kein automatisches Weiterlaufen und keine Endlosschleife. Für Screenreader ist das Carousel eine benannte Region, jede Folie heisst „1 von 3“ usw.; der aktive Punkt ist markiert, und ein Wechsel wird angesagt.
+
+#### Horizontal Scroller (`cf65/horizontal-scroller`)
+
+Beliebige Blöcke in einer waagrecht scrollbaren Reihe, z. B. Karten oder Logos. Jeder Block darin ist ein Element der Reihe; ein neuer Scroller enthält vier Karten. Rechts angeschnittene Elemente zeigen, dass es weitergeht.
+
+| Ort | Einstellung | Hinweis |
+|---|---|---|
+| Layout → Scroller | Bezeichnung | für Screenreader, z. B. „Neue Produkte“ |
+| Layout → Scroller | Pfeile | Standard aus; erscheinen nur, wenn der Inhalt breiter ist als der Bereich |
+| Layout → Scroller | Breite je Element | responsiv, Standard `280px` (höchstens die volle Breite) |
+| Layout → Scroller | Abstand | responsiv, Standard `1em` |
+| Layout → Scroller | Einrasten | am Anfang (Standard), in der Mitte, frei |
+| Layout → Scroller | Scrollbalken | Standard, schmal, ausgeblendet; ausgeblendet nur zusammen mit Pfeilen empfohlen |
+| Style → Farben | Pfeile, Pfeile-Hintergrund, Text | |
+
+Ein Pfeil scrollt um rund vier Fünftel der sichtbaren Breite.
+
+#### Video Popup (`cf65/video-popup`)
+
+Vorschaubild mit Play-Button. Ein Klick öffnet das Video in einem Popup über der Seite. Möglich sind:
+
+- **YouTube** (`youtube.com/watch?v=…`, `youtu.be/…`, Shorts, Live): abgespielt über `youtube-nocookie.com`. Eine Startzeit in der Adresse (`t=90`, `t=1m30s`) bleibt erhalten.
+- **Vimeo** (`vimeo.com/…`, auch nicht gelistete Videos mit Hash): abgespielt mit `dnt=1` (ohne Tracking).
+- **Video aus der Mediathek** (MP4, WebM …): abgespielt im Browser-Player.
+
+**Datenschutz:** Bis zum Klick gibt es keine Verbindung zu YouTube oder Vimeo, auch nicht im Editor. Das Vorschaubild kommt aus der Mediathek, nicht vom Anbieter. Erst der Klick lädt den Player, beim Schliessen wird er wieder entfernt. Ob dafür ein Hinweis in der Datenschutzerklärung nötig ist, entscheidet die Website.
+
+| Ort | Einstellung | Hinweis |
+|---|---|---|
+| Layout → Video | Adresse | YouTube- oder Vimeo-Adresse; ein Hinweis darunter zeigt, ob sie erkannt ist |
+| Layout → Video | Video aus der Mediathek | ersetzt die Adresse |
+| Layout → Video | Beschriftung | für Screenreader, Standard „Video abspielen“; auch Titel des Popups |
+| Layout → Video | Seitenverhältnis | 16:9 (Standard), 21:9, 4:3, 1:1, 9:16; gilt für Vorschau und Popup |
+| Layout → Vorschaubild | Bild wählen, Bild entfernen | ohne Bild: dunkle Fläche mit Play-Button |
+| Style → Grösse & Form | Grösse Play-Button, Eckenradius | Standard `4.5rem` bzw. eckig |
+| Style → Farben | Play-Symbol, Play-Button | Standard weiss auf halbtransparentem Schwarz |
+
+Das Popup schliesst mit Escape, dem Kreuz oben rechts oder einem Klick neben das Video; danach steht der Fokus wieder auf dem Vorschaubild. Ein Klick mit gedrückter Strg-/Cmd- oder Shift-Taste öffnet das Video wie ein normaler Link beim Anbieter. Ohne JavaScript und bei nicht erkannten Adressen ist der Block ein gewöhnlicher Link auf die Adresse (kein Popup).
+
+### 3.18 Dynamische Werte
 
 Bild und Button können ihren Wert aus dem **aktuellen Beitrag** holen, etwa das Beitragsbild, ein ACF- oder Pods-Bild, den Link zum Beitrag oder ein ACF-Link-Feld. Im **Query Loop** gilt das pro Eintrag. So lässt sich ein Teaser einmal gestalten, und jeder Eintrag zeigt seine eigenen Werte.
 
@@ -746,7 +803,7 @@ Verhalten:
 - Im Editor gibt es keine Vorschau, denn ein Template gehört zu keinem bestimmten Begriff. Der Platzhalter zeigt „Wert erst auf der Archivseite“.
 - Die bedingte Anzeige kann Felder des Begriffs ebenfalls vergleichen, z. B. „Anzeigen, wenn das ACF-Feld *Banner* der Kategorie nicht leer ist“.
 
-### 3.18 Bedingte Anzeige
+### 3.19 Bedingte Anzeige
 
 Jeder Block lässt sich nur unter bestimmten Bedingungen ausgeben, z. B. nur für angemeldete Besucher, nur im Dezember oder nur, wenn ein ACF- oder Pods-Feld gefüllt ist. Das gilt für alle cf65-Blöcke und ebenso für WordPress-Blöcke wie Absatz, Gruppe oder Bild.
 

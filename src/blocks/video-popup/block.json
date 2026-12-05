@@ -1,0 +1,72 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/video-popup",
+	"version": "0.1.0",
+	"title": "Video Popup (cf65)",
+	"category": "cf65-blocks",
+	"icon": "video-alt3",
+	"description": "Vorschaubild mit Play-Button; das Video (YouTube, Vimeo oder Mediathek) öffnet sich in einem Popup. Der Player lädt erst beim Klick.",
+	"keywords": [ "video", "popup", "lightbox", "youtube", "vimeo" ],
+	"textdomain": "cf65-blocks",
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"markupVersion": { "type": "number", "default": 1 },
+		"videoUrl": { "type": "string" },
+		"mediaId": { "type": "number" },
+		"imageId": { "type": "number" },
+		"imageUrl": { "type": "string" },
+		"width": { "type": "number" },
+		"height": { "type": "number" },
+		"label": { "type": "string", "default": "Video abspielen" },
+		"aspectRatio": {
+			"type": "string",
+			"enum": [ "16/9", "4/3", "1/1", "9/16", "21/9" ]
+		},
+		"borderRadius": { "type": "string" },
+		"playSize": { "type": "string" },
+		"playColor": { "type": "string" },
+		"playBackground": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"interactivity": true,
+		"cf65": {
+			"panels": [ "margin", "shadow" ],
+			"urls": { "videoUrl": "image", "imageUrl": "image" },
+			"styles": [
+				{
+					"attr": "aspectRatio",
+					"property": "--cf65-video-ratio",
+					"type": "enum",
+					"values": [ "16/9", "4/3", "1/1", "9/16", "21/9" ]
+				},
+				{
+					"attr": "borderRadius",
+					"property": "--cf65-video-radius",
+					"type": "length"
+				},
+				{
+					"attr": "playSize",
+					"property": "--cf65-video-play-size",
+					"type": "length"
+				},
+				{
+					"attr": "playColor",
+					"property": "--cf65-video-play",
+					"type": "color"
+				},
+				{
+					"attr": "playBackground",
+					"property": "--cf65-video-play-bg",
+					"type": "color"
+				}
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style-index.css"
+}

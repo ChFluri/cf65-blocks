@@ -1,0 +1,156 @@
+// Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
+// Die Spur scrollt waagrecht und rastet je Folie ein – auch ohne
+// JavaScript. Pfeile und Punkte (.cf65-carousel__controls) ergänzt der
+// Server; ohne JavaScript bleiben sie verborgen.
+:where(.cf65-carousel) {
+	--cf65-carousel-gap: 1em;
+	--cf65-carousel-arrow: currentcolor;
+	--cf65-carousel-arrow-bg: transparent;
+	--cf65-carousel-dot: currentcolor;
+	--cf65-carousel-dot-active: currentcolor;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75em;
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+:where(.cf65-carousel__track) {
+	display: flex;
+	gap: var(--cf65-carousel-gap);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+}
+
+:where(.cf65-carousel__track):focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+}
+
+// Mit Bedienelementen braucht es keinen Scrollbalken.
+:where(.cf65-carousel:has(> .cf65-carousel__controls)) > :where(.cf65-carousel__track) {
+	scrollbar-width: none;
+}
+
+:where(.cf65-carousel:has(> .cf65-carousel__controls)) > :where(.cf65-carousel__track)::-webkit-scrollbar {
+	display: none;
+}
+
+:where(.cf65-carousel-slide) {
+	display: flex;
+	flex: 0 0 100%;
+	flex-direction: column;
+	gap: 1em;
+	box-sizing: border-box;
+	min-width: 0;
+	scroll-snap-align: start;
+	scroll-snap-stop: always;
+}
+
+:where(.cf65-carousel-slide) > * {
+	margin-block: 0;
+}
+
+:where(.cf65-carousel__controls) {
+	display: flex;
+	gap: 0.5em;
+	align-items: center;
+	justify-content: center;
+}
+
+:where(.cf65-carousel__arrow) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5em;
+	height: 2.5em;
+	padding: 0;
+	border: 1px solid currentcolor;
+	border-radius: 50%;
+	color: var(--cf65-carousel-arrow);
+	background-color: var(--cf65-carousel-arrow-bg);
+	font: inherit;
+	cursor: pointer;
+}
+
+:where(.cf65-carousel__arrow) svg {
+	width: 1.25em;
+	height: 1.25em;
+}
+
+:where(.cf65-carousel__arrow[aria-disabled="true"]) {
+	opacity: 0.35;
+	cursor: default;
+}
+
+:where(.cf65-carousel__dots) {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+// Klickfläche 24 × 24 px (WCAG 2.5.8), sichtbar ein kleiner Punkt.
+:where(.cf65-carousel__dot) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	color: var(--cf65-carousel-dot);
+	background: none;
+	cursor: pointer;
+}
+
+:where(.cf65-carousel__dot)::before {
+	content: "";
+	width: 10px;
+	height: 10px;
+	border: 1px solid currentcolor;
+	border-radius: 50%;
+	box-sizing: border-box;
+}
+
+:where(.cf65-carousel__dot[aria-current="true"]) {
+	color: var(--cf65-carousel-dot-active);
+}
+
+:where(.cf65-carousel__dot[aria-current="true"])::before {
+	background-color: currentcolor;
+}
+
+:where(.cf65-carousel__arrow, .cf65-carousel__dot):focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+}
+
+// Ein Pfeil-Icon (nach rechts) für beide Richtungen; RTL spiegelt.
+:where(.cf65-carousel__arrow.is-prev) svg {
+	transform: scaleX(-1);
+}
+
+:where([dir="rtl"]) :where(.cf65-carousel__arrow.is-next) svg {
+	transform: scaleX(-1);
+}
+
+:where([dir="rtl"]) :where(.cf65-carousel__arrow.is-prev) svg {
+	transform: none;
+}
+
+@media (scripting: none) {
+
+	.cf65-carousel > .cf65-carousel__controls {
+		display: none;
+	}
+}
+
+// Editor: Leiste zum Umschalten der Folien.
+:where(.cf65-carousel__editor-nav) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	align-items: center;
+	justify-content: center;
+}

@@ -124,6 +124,18 @@ import progressBarSave from './progress-bar/save';
 import progressCircleMetadata from './progress-circle/block.json';
 import progressCircleDeprecated from './progress-circle/deprecated';
 import progressCircleSave from './progress-circle/save';
+import carouselMetadata from './carousel/block.json';
+import carouselDeprecated from './carousel/deprecated';
+import carouselSave from './carousel/save';
+import carouselSlideMetadata from './carousel-slide/block.json';
+import carouselSlideDeprecated from './carousel-slide/deprecated';
+import carouselSlideSave from './carousel-slide/save';
+import horizontalScrollerMetadata from './horizontal-scroller/block.json';
+import horizontalScrollerDeprecated from './horizontal-scroller/deprecated';
+import horizontalScrollerSave from './horizontal-scroller/save';
+import videoPopupMetadata from './video-popup/block.json';
+import videoPopupDeprecated from './video-popup/deprecated';
+import videoPopupSave from './video-popup/save';
 import { withPanels } from '../extensions/panels/definitions';
 
 const DEFINITIONS = [
@@ -318,6 +330,26 @@ const DEFINITIONS = [
 		metadata: progressCircleMetadata,
 		save: progressCircleSave,
 		deprecated: progressCircleDeprecated,
+	},
+	{
+		metadata: carouselMetadata,
+		save: carouselSave,
+		deprecated: carouselDeprecated,
+	},
+	{
+		metadata: carouselSlideMetadata,
+		save: carouselSlideSave,
+		deprecated: carouselSlideDeprecated,
+	},
+	{
+		metadata: horizontalScrollerMetadata,
+		save: horizontalScrollerSave,
+		deprecated: horizontalScrollerDeprecated,
+	},
+	{
+		metadata: videoPopupMetadata,
+		save: videoPopupSave,
+		deprecated: videoPopupDeprecated,
 	},
 ];
 

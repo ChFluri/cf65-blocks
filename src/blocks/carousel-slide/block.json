@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/carousel-slide",
+	"version": "0.1.0",
+	"title": "Folie (cf65)",
+	"category": "cf65-blocks",
+	"parent": [ "cf65/carousel" ],
+	"icon": "slides",
+	"description": "Eine Folie des Carousels mit beliebigem Inhalt.",
+	"textdomain": "cf65-blocks",
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"markupVersion": { "type": "number", "default": 1 },
+		"verticalAlign": {
+			"type": "string",
+			"enum": [ "start", "center", "end" ]
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"reusable": false,
+		"cf65": {
+			"panels": [ "padding", "border", "backgroundColor" ],
+			"styles": [
+				{
+					"attr": "verticalAlign",
+					"property": "justify-content",
+					"type": "enum",
+					"values": [ "start", "center", "end" ]
+				}
+			]
+		}
+	},
+	"editorScript": "file:./index.js"
+}

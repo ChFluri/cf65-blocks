@@ -1,0 +1,100 @@
+// Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
+// Jedes Kind der Spur ist ein Element der Reihe. Die Pfeile
+// (.cf65-scroller__arrows) ergänzt der Server nur auf Wunsch; ohne
+// JavaScript bleiben sie verborgen.
+:where(.cf65-scroller) {
+	--cf65-scroller-item: 280px;
+	--cf65-scroller-gap: 1em;
+	--cf65-scroller-snap: start;
+	--cf65-scroller-scrollbar: auto;
+	--cf65-scroller-arrow: currentcolor;
+	--cf65-scroller-arrow-bg: transparent;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75em;
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+:where(.cf65-scroller__track) {
+	display: flex;
+	gap: var(--cf65-scroller-gap);
+	align-items: stretch;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x proximity;
+	scrollbar-width: var(--cf65-scroller-scrollbar);
+}
+
+:where(.cf65-scroller__track):focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+}
+
+:where(.cf65-scroller__track) > * {
+	flex: 0 0 var(--cf65-scroller-item);
+	box-sizing: border-box;
+	max-width: 100%;
+	min-width: 0;
+	margin-block: 0;
+	scroll-snap-align: var(--cf65-scroller-snap);
+}
+
+:where(.cf65-scroller__arrows) {
+	display: flex;
+	gap: 0.5em;
+	justify-content: flex-end;
+}
+
+:where(.cf65-scroller.is-static) > :where(.cf65-scroller__arrows) {
+	display: none;
+}
+
+:where(.cf65-scroller__arrow) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5em;
+	height: 2.5em;
+	padding: 0;
+	border: 1px solid currentcolor;
+	border-radius: 50%;
+	color: var(--cf65-scroller-arrow);
+	background-color: var(--cf65-scroller-arrow-bg);
+	font: inherit;
+	cursor: pointer;
+}
+
+:where(.cf65-scroller__arrow) svg {
+	width: 1.25em;
+	height: 1.25em;
+}
+
+:where(.cf65-scroller__arrow.is-prev) svg {
+	transform: scaleX(-1);
+}
+
+:where([dir="rtl"]) :where(.cf65-scroller__arrow.is-next) svg {
+	transform: scaleX(-1);
+}
+
+:where([dir="rtl"]) :where(.cf65-scroller__arrow.is-prev) svg {
+	transform: none;
+}
+
+:where(.cf65-scroller__arrow[aria-disabled="true"]) {
+	opacity: 0.35;
+	cursor: default;
+}
+
+:where(.cf65-scroller__arrow):focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+}
+
+@media (scripting: none) {
+
+	.cf65-scroller > .cf65-scroller__arrows {
+		display: none;
+	}
+}

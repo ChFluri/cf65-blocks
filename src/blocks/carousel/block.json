@@ -1,0 +1,73 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/carousel",
+	"version": "0.1.0",
+	"title": "Carousel (cf65)",
+	"category": "cf65-blocks",
+	"icon": "slides",
+	"description": "Folien nebeneinander zum Wischen, mit Pfeilen und Punkten. Ohne JavaScript bleibt eine waagrecht scrollbare Liste.",
+	"keywords": [ "carousel", "karussell", "slider", "folien", "slideshow" ],
+	"textdomain": "cf65-blocks",
+	"allowedBlocks": [ "cf65/carousel-slide" ],
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"markupVersion": { "type": "number", "default": 1 },
+		"label": { "type": "string", "default": "" },
+		"showArrows": { "type": "boolean", "default": true },
+		"showDots": { "type": "boolean", "default": true },
+		"gap": { "type": "object" },
+		"arrowColor": { "type": "string" },
+		"arrowBackground": { "type": "string" },
+		"dotColor": { "type": "string" },
+		"dotActiveColor": { "type": "string" },
+		"textColor": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"interactivity": true,
+		"cf65": {
+			"panels": [
+				"margin",
+				"padding",
+				"border",
+				"shadow",
+				"backgroundColor"
+			],
+			"styles": [
+				{
+					"attr": "gap",
+					"property": "--cf65-carousel-gap",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "arrowColor",
+					"property": "--cf65-carousel-arrow",
+					"type": "color"
+				},
+				{
+					"attr": "arrowBackground",
+					"property": "--cf65-carousel-arrow-bg",
+					"type": "color"
+				},
+				{
+					"attr": "dotColor",
+					"property": "--cf65-carousel-dot",
+					"type": "color"
+				},
+				{
+					"attr": "dotActiveColor",
+					"property": "--cf65-carousel-dot-active",
+					"type": "color"
+				},
+				{ "attr": "textColor", "property": "color", "type": "color" }
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style-index.css"
+}

@@ -1,0 +1,119 @@
+// Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
+// Vorschau: Bild (oder Fläche) im Seitenverhältnis mit Play-Button in der
+// Mitte. Das Popup (<dialog>) ergänzt der Server.
+:where(.cf65-video-popup) {
+	--cf65-video-ratio: 16/9;
+	--cf65-video-radius: 0;
+	--cf65-video-play-size: 4.5rem;
+	--cf65-video-play: #fff;
+	--cf65-video-play-bg: rgba(0, 0, 0, 0.6);
+	box-sizing: border-box;
+}
+
+:where(.cf65-video-popup__link) {
+	display: block;
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: var(--cf65-video-ratio);
+	border-radius: var(--cf65-video-radius);
+	background-color: #1e1e1e;
+	color: inherit;
+}
+
+:where(.cf65-video-popup__link) img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+:where(.cf65-video-popup__play) {
+	display: flex;
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	align-items: center;
+	justify-content: center;
+	width: var(--cf65-video-play-size);
+	height: var(--cf65-video-play-size);
+	border-radius: 50%;
+	color: var(--cf65-video-play);
+	background-color: var(--cf65-video-play-bg);
+	transition: transform 0.2s ease;
+}
+
+:where(.cf65-video-popup__play) svg {
+	width: 50%;
+	height: 50%;
+	fill: currentcolor;
+}
+
+:where(.cf65-video-popup__link):hover :where(.cf65-video-popup__play),
+:where(.cf65-video-popup__link):focus-visible :where(.cf65-video-popup__play) {
+	transform: scale(1.1);
+}
+
+:where(.cf65-video-popup__link):focus-visible {
+	outline: 3px solid currentcolor;
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:where(.cf65-video-popup__play) {
+		transition: none;
+	}
+}
+
+// Popup.
+:where(.cf65-video-popup__dialog) {
+	box-sizing: border-box;
+	width: min(90vw, 1200px, calc(85vh * var(--cf65-video-ratio)));
+	max-width: none;
+	max-height: none;
+	padding: 0;
+	overflow: visible;
+	border: 0;
+	background: #000;
+}
+
+:where(.cf65-video-popup__dialog)::backdrop {
+	background-color: rgba(0, 0, 0, 0.85);
+}
+
+:where(.cf65-video-popup__frame) {
+	aspect-ratio: var(--cf65-video-ratio);
+}
+
+:where(.cf65-video-popup__frame) > :where(iframe, video) {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+:where(.cf65-video-popup__close) {
+	display: inline-flex;
+	position: absolute;
+	inset-block-end: 100%;
+	inset-inline-end: 0;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 0;
+	color: #fff;
+	background: none;
+	cursor: pointer;
+}
+
+:where(.cf65-video-popup__close) svg {
+	width: 1.75rem;
+	height: 1.75rem;
+}
+
+:where(.cf65-video-popup__close):focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: -2px;
+}
