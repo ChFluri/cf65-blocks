@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/map",
+	"version": "0.1.0",
+	"title": "Karte (cf65)",
+	"category": "cf65-blocks",
+	"icon": "location-alt",
+	"description": "OpenStreetMap-Karte mit Markierung. Lädt erst auf Klick; bis dahin keine Verbindung zu OpenStreetMap.",
+	"keywords": [ "karte", "map", "openstreetmap", "osm", "standort", "anfahrt" ],
+	"textdomain": "cf65-blocks",
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"markupVersion": { "type": "number", "default": 1 },
+		"lat": { "type": "number" },
+		"lng": { "type": "number" },
+		"zoom": { "type": "number", "default": 15 },
+		"address": { "type": "string", "default": "" },
+		"linkText": {
+			"type": "string",
+			"default": "Auf OpenStreetMap öffnen"
+		},
+		"scrollZoom": { "type": "boolean", "default": false },
+		"height": { "type": "object" },
+		"placeholderBackground": { "type": "string" },
+		"textColor": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"interactivity": true,
+		"cf65": {
+			"panels": [ "margin", "border", "shadow" ],
+			"styles": [
+				{
+					"attr": "height",
+					"property": "--cf65-map-height",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "placeholderBackground",
+					"property": "--cf65-map-bg",
+					"type": "color"
+				},
+				{ "attr": "textColor", "property": "color", "type": "color" }
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style-index.css"
+}

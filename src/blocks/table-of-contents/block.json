@@ -1,0 +1,70 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/table-of-contents",
+	"version": "0.1.0",
+	"title": "Inhaltsverzeichnis (cf65)",
+	"category": "cf65-blocks",
+	"icon": "list-view",
+	"description": "Listet die Überschriften des Beitrags als Links auf; bleibt automatisch aktuell. Überschriften ohne Anker erhalten beim Anzeigen eine ID.",
+	"keywords": [ "inhaltsverzeichnis", "table of contents", "toc", "inhalt", "überschriften" ],
+	"textdomain": "cf65-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"title": { "type": "string", "default": "Inhalt" },
+		"showTitle": { "type": "boolean", "default": true },
+		"minLevel": { "type": "number", "default": 2 },
+		"maxLevel": { "type": "number", "default": 3 },
+		"indent": { "type": "object" },
+		"itemGap": { "type": "object" },
+		"titleColor": { "type": "string" },
+		"linkColor": { "type": "string" },
+		"linkHoverColor": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"cf65": {
+			"panels": [
+				"margin",
+				"padding",
+				"border",
+				"shadow",
+				"backgroundColor"
+			],
+			"styles": [
+				{
+					"attr": "indent",
+					"property": "--cf65-toc-indent",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "itemGap",
+					"property": "--cf65-toc-gap",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "titleColor",
+					"property": "--cf65-toc-title",
+					"type": "color"
+				},
+				{
+					"attr": "linkColor",
+					"property": "--cf65-toc-link",
+					"type": "color"
+				},
+				{
+					"attr": "linkHoverColor",
+					"property": "--cf65-toc-link-hover",
+					"type": "color"
+				}
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

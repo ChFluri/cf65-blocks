@@ -1,0 +1,45 @@
+// Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
+// Liste und IDs der Überschriften ergänzt der Server (TocRenderer).
+:where(.cf65-toc) {
+	--cf65-toc-indent: 1.25em;
+	--cf65-toc-gap: 0.35em;
+	--cf65-toc-title: inherit;
+	--cf65-toc-link: inherit;
+	--cf65-toc-link-hover: var(--cf65-toc-link);
+	box-sizing: border-box;
+}
+
+:where(.cf65-toc__title) {
+	margin-block-end: 0.5em;
+	color: var(--cf65-toc-title);
+	font-weight: 700;
+}
+
+:where(.cf65-toc__list) {
+	display: flex;
+	flex-direction: column;
+	gap: var(--cf65-toc-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+:where(.cf65-toc__list .cf65-toc__list) {
+	margin-block-start: var(--cf65-toc-gap);
+	padding-inline-start: var(--cf65-toc-indent);
+}
+
+:where(.cf65-toc__list) a {
+	color: var(--cf65-toc-link);
+}
+
+:where(.cf65-toc__list) a:hover,
+:where(.cf65-toc__list) a:focus-visible {
+	color: var(--cf65-toc-link-hover);
+}
+
+:where(.cf65-toc__empty) {
+	margin: 0;
+	opacity: 0.7;
+	font-style: italic;
+}

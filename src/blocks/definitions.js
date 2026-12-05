@@ -136,6 +136,9 @@ import horizontalScrollerSave from './horizontal-scroller/save';
 import videoPopupMetadata from './video-popup/block.json';
 import videoPopupDeprecated from './video-popup/deprecated';
 import videoPopupSave from './video-popup/save';
+import mapMetadata from './map/block.json';
+import mapDeprecated from './map/deprecated';
+import mapSave from './map/save';
 import { withPanels } from '../extensions/panels/definitions';
 
 const DEFINITIONS = [
@@ -350,6 +353,11 @@ const DEFINITIONS = [
 		metadata: videoPopupMetadata,
 		save: videoPopupSave,
 		deprecated: videoPopupDeprecated,
+	},
+	{
+		metadata: mapMetadata,
+		save: mapSave,
+		deprecated: mapDeprecated,
 	},
 ];
 

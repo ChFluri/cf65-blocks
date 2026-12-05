@@ -24,8 +24,9 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Aufklappen und Tabs](#315-aufklappen-und-tabs)
    - [Zahlen und Fortschritt](#316-zahlen-und-fortschritt)
    - [Carousel, Scroller und Video](#317-carousel-scroller-und-video)
-   - [Dynamische Werte](#318-dynamische-werte)
-   - [Bedingte Anzeige](#319-bedingte-anzeige)
+   - [Inhaltsverzeichnis und Karte](#318-inhaltsverzeichnis-und-karte)
+   - [Dynamische Werte](#319-dynamische-werte)
+   - [Bedingte Anzeige](#320-bedingte-anzeige)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -135,7 +136,7 @@ Spezifität: Die Grundstile der Blöcke stehen in `:where()` (Spezifität 0), da
 | Ort | Einstellung | Hinweis |
 |---|---|---|
 | Werkzeugleiste | Überschriftenebene (H1–H6) | Standard: H2 |
-| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Beitragstitel, siehe [3.18](#318-dynamische-werte) |
+| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Beitragstitel, siehe [3.19](#319-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv; Links, Zentriert, Rechts, Blocksatz |
 | Style → Typografie | Schriftgrösse | responsiv |
 | Style → Farben | Text, Text (Hover) | |
@@ -149,7 +150,7 @@ Textabsatz (`<p>`) mit denselben Einstellungen wie die Überschrift, ohne Ebene/
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Datum, siehe [3.18](#318-dynamische-werte) |
+| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Datum, siehe [3.19](#319-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv; inkl. Blocksatz |
 | Style → Typografie | Schriftgrösse | responsiv |
 | Style → Farben | Text, Text (Hover) | |
@@ -168,7 +169,7 @@ Link-Button. Der Text wird direkt im Button bearbeitet; erlaubt sind **fett** un
 | Ort | Einstellung | Hinweis |
 |---|---|---|
 | Layout → Link | URL | siehe unten; bei dynamischem Link die Fallback-URL |
-| Layout → Link | Dynamischer Wert | *Link zum Beitrag* des aktuellen Beitrags, siehe [3.18](#318-dynamische-werte) |
+| Layout → Link | Dynamischer Wert | *Link zum Beitrag* des aktuellen Beitrags, siehe [3.19](#319-dynamische-werte) |
 | Werkzeugleiste | Dynamischer Wert | Platzhalter in der Beschriftung, z. B. Beitragstitel |
 | Layout → Link | In neuem Tab öffnen | setzt `target="_blank"` und `rel="noopener"` |
 | Layout → Ausrichtung | Textausrichtung | responsiv; Links, Zentriert, Rechts (Position des Buttons) |
@@ -189,7 +190,7 @@ Nach dem Einfügen erscheint ein Platzhalter mit *Hochladen*, *Mediathek* und *U
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Layout → Bild | Dynamischer Wert | *Beitragsbild* des aktuellen Beitrags, siehe [3.18](#318-dynamische-werte) |
+| Layout → Bild | Dynamischer Wert | *Beitragsbild* des aktuellen Beitrags, siehe [3.19](#319-dynamische-werte) |
 | Layout → Bild | Alternativtext | wird aus der Mediathek übernommen; leer lassen bei rein dekorativen Bildern |
 | Layout → Ausrichtung | Textausrichtung | responsiv; richtet Bild und Bildunterschrift aus |
 | Style → Grösse & Form | Breite | responsiv |
@@ -272,7 +273,7 @@ Kurzer Text über oder unter einer Überschrift (Dachzeile). Grundstil: kleiner,
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, siehe [3.18](#318-dynamische-werte) |
+| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, siehe [3.19](#319-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv |
 | Style → Typografie, Farben | Schriftgrösse, Text, Text (Hover) | wie beim Text-Block |
 | Style → Schreibweise | Gross-/Kleinschreibung | Normal, GROSSBUCHSTABEN, kleinbuchstaben, Wortanfänge Gross |
@@ -471,7 +472,7 @@ Setzt das Theme eigene Farben für Überschriften, gilt die weisse Textfarbe dor
 
 #### Zahlen-Box (`cf65/number-box`)
 
-Kennzahl wie „250+“ oder „98 %“ mit Titel und Text. Die Zahl wird direkt in den Block getippt und kann einen Platzhalter enthalten (siehe 3.18).
+Kennzahl wie „250+“ oder „98 %“ mit Titel und Text. Die Zahl wird direkt in den Block getippt und kann einen Platzhalter enthalten (siehe 3.19).
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
@@ -607,7 +608,7 @@ Count Up, Fortschrittsbalken und Fortschrittskreis zählen bzw. füllen sich ein
 
 #### Count Up (`cf65/count-up`)
 
-Grosse Zahl, die beim Sichtbarwerden hochzählt. Die Zahl wird direkt getippt, mit Text davor oder danach, z. B. „CHF 1'200+“ oder „98 %“; gezählt wird die erste Zahl darin, Tausendertrennzeichen und Dezimalstellen bleiben erhalten. Ein Platzhalter (siehe [3.18](#318-dynamische-werte)) ist möglich, z. B. eine Zahl aus einem Feld. Für Zahl mit Titel und Text gibt es die Zahlen-Box (3.13).
+Grosse Zahl, die beim Sichtbarwerden hochzählt. Die Zahl wird direkt getippt, mit Text davor oder danach, z. B. „CHF 1'200+“ oder „98 %“; gezählt wird die erste Zahl darin, Tausendertrennzeichen und Dezimalstellen bleiben erhalten. Ein Platzhalter (siehe [3.19](#319-dynamische-werte)) ist möglich, z. B. eine Zahl aus einem Feld. Für Zahl mit Titel und Text gibt es die Zahlen-Box (3.13).
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
@@ -719,7 +720,45 @@ Vorschaubild mit Play-Button. Ein Klick öffnet das Video in einem Popup über d
 
 Das Popup schliesst mit Escape, dem Kreuz oben rechts oder einem Klick neben das Video; danach steht der Fokus wieder auf dem Vorschaubild. Ein Klick mit gedrückter Strg-/Cmd- oder Shift-Taste öffnet das Video wie ein normaler Link beim Anbieter. Ohne JavaScript und bei nicht erkannten Adressen ist der Block ein gewöhnlicher Link auf die Adresse (kein Popup).
 
-### 3.18 Dynamische Werte
+### 3.18 Inhaltsverzeichnis und Karte
+
+#### Inhaltsverzeichnis (`cf65/table-of-contents`)
+
+Listet die Überschriften des Beitrags als Links auf, untergeordnete Ebenen eingerückt. Die Liste entsteht bei jedem Seitenaufruf aus dem fertigen Inhalt und ist darum immer aktuell. Es zählen alle Überschriften im Inhalt (auch aus anderen Blöcken, z. B. Accordion-Titel), aber nur die angezeigten: Überschriften in ausgeblendeten Blöcken (Bedingte Anzeige) fehlen.
+
+Überschriften ohne HTML-Anker erhalten beim Anzeigen eine ID aus ihrem Text (z. B. „Über uns“ → `#uber-uns`; doppelte Titel bekommen `-2`, `-3` …). Wer einen Link von aussen braucht, der stabil bleibt, auch wenn sich der Titel ändert, setzt besser einen eigenen Anker (Überschrift → Erweitert → HTML-Anker). Links auf Überschriften in einem Tab öffnen den Tab.
+
+| Ort | Einstellung | Hinweis |
+|---|---|---|
+| Layout → Inhaltsverzeichnis | Titel anzeigen, Titel | Standard an, „Inhalt“; der Titel ist auch die Bezeichnung für Screenreader |
+| Layout → Inhaltsverzeichnis | Von Ebene, Bis Ebene | H2–H6, Standard H2 bis H3 |
+| Layout → Inhaltsverzeichnis | Einzug je Ebene, Abstand zwischen Einträgen | responsiv; Standard `1.25em` bzw. `0.35em` |
+| Style → Farben | Titel, Links, Links Hover | |
+
+Im Editor zeigt der Block eine Vorschau aus den Überschrift-Blöcken (cf65 und WordPress). Gibt es keine passenden Überschriften, erscheint auf der Website nichts. Der Block wirkt nur im Inhalt eines Beitrags oder einer Seite, nicht in Templates ausserhalb des Inhalts. Er ist ein dynamischer Block (speichert kein HTML).
+
+#### Karte (`cf65/map`)
+
+Karte von OpenStreetMap mit einer Markierung, z. B. für die Anfahrt. Kein API-Schlüssel nötig.
+
+**Datenschutz:** Auf der Website steht zuerst ein Platzhalter mit Adresse, dem Knopf „Karte laden“, einem kurzen Hinweis und dem Link „Auf OpenStreetMap öffnen“. Bis zum Klick gibt es keine Verbindung zu OpenStreetMap. Erst dann laden die Kartenbibliothek Leaflet (aus dem Plugin, nicht von fremden Servern) und die Kartenbilder von `tile.openstreetmap.org`. Auch im Editor wird keine Karte angezeigt.
+
+| Ort | Einstellung | Hinweis |
+|---|---|---|
+| Layout → Standort | Adresse | mehrzeilig; erscheint im Platzhalter und beim Klick auf die Markierung |
+| Layout → Standort | Koordinaten suchen | sucht die Adresse bei OpenStreetMap (Nominatim) und setzt die Koordinaten; schickt dafür die Adresse an OpenStreetMap |
+| Layout → Standort | Koordinaten (Breite, Länge) | von Hand, z. B. `47.3769, 8.5417` (aus einer Kartenanwendung kopiert) |
+| Layout → Standort | Zoom | 1–19, Standard 15 |
+| Layout → Karte | Höhe | responsiv, Standard `400px` |
+| Layout → Karte | Zoomen mit dem Mausrad | Standard aus: Die Seite scrollt normal weiter, gezoomt wird mit + / − |
+| Layout → Karte | Linktext | Standard „Auf OpenStreetMap öffnen“ |
+| Style → Farben | Hintergrund (Platzhalter), Text | |
+
+Ohne Koordinaten zeigt die Website nichts an. Nach dem Laden liegt der Fokus auf der Karte; sie lässt sich mit den Pfeiltasten verschieben und mit + / − zoomen. Auf Touch-Geräten scrollt ein Finger die Seite, die Karte bewegt man mit zwei Fingern. Ohne JavaScript bleibt der Platzhalter mit dem Link.
+
+Die Kartenbilder von OpenStreetMap sind für Websites mit üblichem Verkehr frei nutzbar (Nutzungsbedingungen: <https://operations.osmfoundation.org/policies/tiles/>). Die Quellenangabe „© OpenStreetMap“ steht unten rechts in der Karte und muss bleiben.
+
+### 3.19 Dynamische Werte
 
 Bild und Button können ihren Wert aus dem **aktuellen Beitrag** holen, etwa das Beitragsbild, ein ACF- oder Pods-Bild, den Link zum Beitrag oder ein ACF-Link-Feld. Im **Query Loop** gilt das pro Eintrag. So lässt sich ein Teaser einmal gestalten, und jeder Eintrag zeigt seine eigenen Werte.
 
@@ -803,7 +842,7 @@ Verhalten:
 - Im Editor gibt es keine Vorschau, denn ein Template gehört zu keinem bestimmten Begriff. Der Platzhalter zeigt „Wert erst auf der Archivseite“.
 - Die bedingte Anzeige kann Felder des Begriffs ebenfalls vergleichen, z. B. „Anzeigen, wenn das ACF-Feld *Banner* der Kategorie nicht leer ist“.
 
-### 3.19 Bedingte Anzeige
+### 3.20 Bedingte Anzeige
 
 Jeder Block lässt sich nur unter bestimmten Bedingungen ausgeben, z. B. nur für angemeldete Besucher, nur im Dezember oder nur, wenn ein ACF- oder Pods-Feld gefüllt ist. Das gilt für alle cf65-Blöcke und ebenso für WordPress-Blöcke wie Absatz, Gruppe oder Bild.
 
@@ -939,6 +978,10 @@ add_filter( 'cf65_blocks/auto_recovery', '__return_false' );
 - **Grösse:** CSS-Variable `--cf65-icon-size` (Standard `1.5em`), Basis-CSS in `src/styles/_icon-slot.scss`.
 
 Gleiches Prinzip beim **Trenner**: Formen in `includes/Blocks/shapes.json`, eingesetzt von `Blocks\SeparatorRenderer`.
+
+### Mitgelieferte Bibliotheken
+
+- **Leaflet 1.9.4** (BSD-2-Clause) unter `assets/vendor/leaflet/`: unverändert aus dem npm-Paket (`leaflet.js`, `leaflet.css`, Marker-Bilder, Lizenz). Herkunft und Integritäts-Hash stehen in `README.txt`. Geladen wird es nur von der Karte, und erst nach „Karte laden“ (`src/blocks/map/view.js`); die Adressen gibt `Blocks\MapRenderer` im Interactivity-Kontext mit.
 
 ### Style-Panels und Style-Map
 
