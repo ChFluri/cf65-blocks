@@ -1,0 +1,170 @@
+@use "../../styles/reveal";
+
+// Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
+// Raster wie Feature Grid: Spalten pro Gerät über Variablen (block.json
+// "deviceVar"); ohne eigene Angabe Desktop 3, Tablet wie Desktop (sonst 2),
+// Mobil 1. Zurückgesetzt pro Block, damit Verschachtelte nicht erben.
+:where(.cf65-posts) {
+	--cf65-columns: initial;
+	--cf65-columns-tablet: initial;
+	--cf65-columns-mobile: initial;
+	box-sizing: border-box;
+}
+
+:where(.cf65-posts__grid) {
+	display: grid;
+	grid-template-columns: repeat(var(--cf65-columns, 3), minmax(0, 1fr));
+	gap: var(--cf65-posts-gap, 2em);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (max-width: 1024px) {
+
+	:where(.cf65-posts__grid) {
+		grid-template-columns: repeat(var(--cf65-columns-tablet, var(--cf65-columns, 2)), minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 767px) {
+
+	:where(.cf65-posts__grid) {
+		grid-template-columns: repeat(var(--cf65-columns-mobile, 1), minmax(0, 1fr));
+	}
+}
+
+:where(.cf65-posts__item) {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	margin: 0;
+	padding: var(--cf65-posts-item-padding, 0);
+	border-radius: var(--cf65-posts-item-radius, 0);
+	background: var(--cf65-posts-item-bg, transparent);
+	border: 1px solid var(--cf65-posts-item-border, transparent);
+	box-sizing: border-box;
+}
+
+:where(.cf65-posts__item) > * {
+	flex-grow: 1;
+}
+
+// Karte bzw. Listeneintrag.
+:where(.cf65-posts__card) {
+	display: flex;
+	flex-direction: column;
+	gap: 1em;
+	height: 100%;
+}
+
+:where(.cf65-posts__image, .cf65-posts__inline-image) {
+	display: block;
+}
+
+:where(.cf65-posts__image) img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: var(--cf65-posts-ratio, 16 / 9);
+	object-fit: cover;
+	border-radius: var(--cf65-posts-item-radius, 0);
+}
+
+:where(.cf65-posts__body) {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.5em;
+}
+
+:where(.cf65-posts__body) > * {
+	margin: 0;
+}
+
+:where(.cf65-posts__title) {
+	color: var(--cf65-posts-title, inherit);
+}
+
+:where(.cf65-posts__title) a {
+	color: inherit;
+	text-decoration: none;
+}
+
+:where(.cf65-posts__title) a:hover,
+:where(.cf65-posts__title) a:focus-visible {
+	text-decoration: underline;
+}
+
+:where(.cf65-posts__meta) {
+	color: var(--cf65-posts-meta, inherit);
+	font-size: 0.875em;
+	opacity: 0.85;
+}
+
+:where(.cf65-posts__meta) a {
+	color: inherit;
+}
+
+:where(.cf65-posts__button) {
+	align-self: flex-start;
+	margin-top: auto;
+	color: var(--cf65-posts-button, inherit);
+	font-weight: 600;
+}
+
+// Liste: Bild links ab Tablet.
+@media (min-width: 768px) {
+
+	:where(.cf65-posts.is-layout-list) :where(.cf65-posts__card.has-image) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		align-items: start;
+		gap: 1.5em;
+	}
+}
+
+// Seitenzahlen.
+:where(.cf65-posts__pagination) {
+	margin-top: var(--cf65-posts-gap, 2em);
+}
+
+:where(.cf65-posts__pagination) ul {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+:where(.cf65-posts__page) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2.5em;
+	min-height: 2.5em;
+	padding: 0 0.5em;
+	box-sizing: border-box;
+}
+
+:where(.cf65-posts__page:not(.is-gap)) {
+	border: 1px solid currentcolor;
+	border-radius: 4px;
+	color: var(--cf65-posts-button, inherit);
+	text-decoration: none;
+}
+
+// Volle Spezifität: Link-Farben des Themes dürfen die Schrift auf dem
+// gefüllten Hintergrund nicht überschreiben (Farbe über die Variable).
+.cf65-posts__page.is-current {
+	background: var(--cf65-posts-button, #1e1e1e);
+	border-color: var(--cf65-posts-button, #1e1e1e);
+	color: #fff;
+}
+
+// Editor: Vorschauen des Item-Templates anklickbar.
+:where(.editor-styles-wrapper .cf65-posts__item[role="button"]) {
+	cursor: pointer;
+}

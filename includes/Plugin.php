@@ -26,8 +26,12 @@ use Cf65\Blocks\Conditions\ConditionalDisplay;
 use Cf65\Blocks\Conditions\ConditionRegistry;
 use Cf65\Blocks\Conditions\Evaluator;
 use Cf65\Blocks\Debug\DebugMode;
+use Cf65\Blocks\Dynamic\DynamicRegistry;
 use Cf65\Blocks\Dynamic\DynamicRenderer;
 use Cf65\Blocks\Icons\IconRenderer;
+use Cf65\Blocks\Posts\PostsRenderer;
+use Cf65\Blocks\Posts\RestController as PostsRestController;
+use Cf65\Blocks\Posts\SortFields;
 use Cf65\Blocks\Dynamic\Resolver;
 use Cf65\Blocks\Dynamic\RestController;
 use Cf65\Blocks\Security\AttributeGuard;
@@ -57,7 +61,9 @@ final class Plugin {
 		}
 		self::$booted = true;
 
-		$resolver   = new Resolver();
+		$registry   = new DynamicRegistry();
+		$resolver   = new Resolver( $registry );
+		$sort       = new SortFields( $registry );
 		$conditions = new ConditionRegistry();
 
 		( new DebugMode() )->register_hooks();
@@ -74,6 +80,8 @@ final class Plugin {
 		( new VideoPopupRenderer() )->register_hooks();
 		( new MapRenderer( PLUGIN_FILE ) )->register_hooks();
 		( new TocRenderer() )->register_hooks();
+		( new PostsRenderer( $sort ) )->register_hooks();
+		( new PostsRestController( $sort ) )->register_hooks();
 		( new IconRenderer() )->register_hooks();
 		( new StyleRenderer( new CssGenerator(), null, new CssCache() ) )->register_hooks();
 		( new DynamicRenderer( $resolver ) )->register_hooks();

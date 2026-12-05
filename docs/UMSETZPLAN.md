@@ -305,7 +305,7 @@ Ein gemeinsames **Extension-System** hängt Attribute und Inspector-Panels an al
 - Quelle: alle Post-Typen mit `show_in_rest` (inkl. ACF/Pods-CPTs), Taxonomie-Filter, Autor, Includes/Excludes, Aktuellen Post ausschliessen, Sortierung (auch nach Meta-Feld), Offset, Anzahl.
 - Layout-Varianten (Liste, Grid, Masonry, Karten), Elemente ein-/ausblendbar und sortierbar.
 - **Item-Template mit InnerBlocks** (Option): beliebige cf65-Blöcke mit „Current Post"-Dynamik im Item → gleiches Prinzip wie Query Loop.
-- „Load more" via Interactivity API + REST `cf65-blocks/v1/posts`; Pagination-Block (numerisch / Prev-Next) via Block-Kontext.
+- ~~„Load more" via Interactivity API + REST `cf65-blocks/v1/posts`; Pagination-Block (numerisch / Prev-Next) via Block-Kontext.~~ Entschieden 2026-12-05 (E13): Seitenzahlen als Einstellung im Posts-Block, Seiten über URL-Parameter, ohne JS und ohne öffentliche Route.
 - Ebenso volle Unterstützung des Core-Query-Loops (Kontext `postId`).
 
 ---
@@ -411,7 +411,7 @@ Zeitmessung mit `hrtime()`; Blockzeiten über `pre_render_block` / `render_block
 | **3 – Conditional Display** (≈ 1,5 Wo.) | Engine, alle Regeln inkl. Feldwert-Vergleich ACF/Pods, UI-Builder, Core-Block-Support | E2E-Tests je Regeltyp · **umgesetzt 2026-12-03** (Feldvergleich ACF/Pods/Post-Meta, Pods seit 2026-12-04; Einstellung für Core-Blöcke vorerst per Filter, Seite in Phase 8) |
 | **4 – Blöcke Welle 1** (≈ 4 Wo.) | statische/Layout-Blöcke: Hero, Card, Feature, Feature Grid, Icon, Icon Box, Icon Label, Icon List, Image Box, Divider, Separator, Spacer, Subtitle, Blockquote, Icon Button, Social Buttons, CTA, Notification, Number Box, Price, Pricing Box, Team Member, Testimonial, Timeline | 24 Blöcke inkl. Layout-Varianten, alle dynamisch bindbar |
 | **5 – Blöcke Welle 2** (≈ 3 Wo.) | interaktiv (Interactivity API): Accordion, Tabs, Carousel, Horizontal Scroller, Expand, Count Up, Countdown, Progress Bar, Progress Circle, Video Popup, Table of Contents, Map | barrierefrei (ARIA, Tastatur), Skripte nur bei Bedarf · **5A umgesetzt 2026-12-04:** Accordion (`<details>`, ohne Skript), Tabs, Mehr anzeigen (Interactivity API) · **5B umgesetzt 2026-12-04:** Count Up, Fortschrittsbalken, Fortschrittskreis (Store `cf65/reveal`), Countdown (dynamisch, festes Datum) · **5C umgesetzt 2026-12-05:** Carousel (scroll-snap, Pfeile + Punkte), Horizontal Scroller, Video Popup (Player erst beim Klick) · **5D umgesetzt 2026-12-05:** Inhaltsverzeichnis (dynamisch, IDs automatisch), Karte (OpenStreetMap/Leaflet, erst auf Klick) |
-| **6 – Posts & Pagination** (≈ 2 Wo.) | Posts-Block, Item-Template, Load more, Pagination-Block | CPTs aus ACF/Pods abfragbar, Meta-Sortierung |
+| **6 – Posts & Pagination** (≈ 2 Wo.) | Posts-Block, Item-Template, Load more, Pagination-Block | CPTs aus ACF/Pods abfragbar, Meta-Sortierung · **umgesetzt 2026-12-05:** Posts-Block (dynamisch) mit Karte, Liste und Item-Template, Raster mit Spalten pro Gerät, Filter, Sortierung auch nach ACF-/Pods-/Meta-Feldern, Seitenzahlen über eigene URL-Parameter (ohne JS); Load more und eigener Pagination-Block entfallen (E13) |
 | **7 – Advanced Options** (≈ 2 Wo.) | Motion Effects, Transform, Shape Divider, Blob-Shapes, Icon-Verläufe, Guided Custom CSS | Performance-Budget eingehalten |
 | **8 – Global Styling** (≈ 2 Wo.) | Farben, Typografie, Block-Styles, Copy/Paste, Icon-Library, Einstellungsseite | Änderungen wirken site-weit ohne Neuspeichern der Seiten |
 | **9 – Agency Tools** (≈ 1,5 Wo.) | Role Manager, Block CSS Customizer, Import/Export, WP-CLI, Font Awesome Pro | |
@@ -438,3 +438,4 @@ Gesamt grob **27–29 Wochen** für eine Person; Phase 2 und 4 lassen sich nach 
 | E10 | Debug-Modus | ✅ Konstante oder Einstellung, Ausgabe nur für Admins, No-Op im Normalbetrieb (Kap. 8) |
 | E11 | Felder von ACF-Optionsseiten / Pods-Settings-Pods (Quelle Site/Options) | ✅ nur **freigegebene** Felder (per Filter, später Häkchen in den Einstellungen, Phase 8) – sie enthalten oft interne Werte wie API-Schlüssel (2026-12-04) |
 | E12 | Pods-Traversal (`relation.feld`) | ✅ **später**, als eigener Schritt nach den Quellen (mehrstufiger Picker, Objektprüfung je Stufe) (2026-12-04) |
+| E13 | Posts: Nachladen und Pagination | ✅ Seitenzahlen als **Einstellung im Posts-Block** (Ohne/Seitenzahlen), Seiten über eigene URL-Parameter pro Block, ohne JavaScript; **kein** Load more, kein Endlos-Scrollen, kein eigener Pagination-Block und **keine öffentliche REST-Route**. Anordnung nur Raster (kein Masonry). Feste Layouts plus Item-Template (2026-12-05) |

@@ -1,0 +1,157 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/posts",
+	"version": "0.1.0",
+	"title": "Beiträge (cf65)",
+	"category": "cf65-blocks",
+	"icon": "grid-view",
+	"description": "Beiträge oder eigene Inhaltstypen als Raster: als Karte, Liste oder mit eigenem Item-Template. Filter, Sortierung (auch nach Feldern) und Seitenzahlen.",
+	"keywords": [ "beiträge", "posts", "query", "loop", "liste", "raster", "blog" ],
+	"textdomain": "cf65-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"postType": { "type": "string", "default": "post" },
+		"perPage": { "type": "number", "default": 6 },
+		"offset": { "type": "number", "default": 0 },
+		"orderBy": {
+			"type": "string",
+			"default": "date",
+			"enum": [
+				"date",
+				"modified",
+				"title",
+				"menu_order",
+				"rand",
+				"comment_count",
+				"meta"
+			]
+		},
+		"order": {
+			"type": "string",
+			"default": "desc",
+			"enum": [ "asc", "desc" ]
+		},
+		"metaKey": { "type": "string", "default": "" },
+		"metaType": {
+			"type": "string",
+			"default": "text",
+			"enum": [ "text", "number" ]
+		},
+		"taxQuery": { "type": "object" },
+		"authors": { "type": "array" },
+		"include": { "type": "array" },
+		"exclude": { "type": "array" },
+		"excludeCurrent": { "type": "boolean", "default": true },
+		"pagination": {
+			"type": "string",
+			"default": "none",
+			"enum": [ "none", "numbers" ]
+		},
+		"layout": {
+			"type": "string",
+			"default": "card",
+			"enum": [ "card", "list", "template" ]
+		},
+		"elements": {
+			"type": "array",
+			"default": [ "image", "title", "date", "excerpt", "button" ]
+		},
+		"titleLevel": { "type": "number", "default": 3 },
+		"excerptLength": { "type": "number", "default": 20 },
+		"imageSize": {
+			"type": "string",
+			"default": "medium_large",
+			"enum": [ "thumbnail", "medium", "medium_large", "large", "full" ]
+		},
+		"buttonText": { "type": "string", "default": "Weiterlesen" },
+		"noResults": {
+			"type": "string",
+			"default": "Keine Beiträge gefunden."
+		},
+		"columns": { "type": "object" },
+		"gap": { "type": "object" },
+		"imageRatio": {
+			"type": "string",
+			"enum": [ "16/9", "3/2", "4/3", "1/1", "auto" ]
+		},
+		"itemPadding": { "type": "object" },
+		"itemRadius": { "type": "string" },
+		"itemBackground": { "type": "string" },
+		"itemBorderColor": { "type": "string" },
+		"titleColor": { "type": "string" },
+		"metaColor": { "type": "string" },
+		"textColor": { "type": "string" },
+		"buttonColor": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"cf65": {
+			"panels": [ "margin", "padding", "backgroundColor" ],
+			"styles": [
+				{
+					"attr": "columns",
+					"property": "--cf65-columns",
+					"type": "enum",
+					"values": [ "1", "2", "3", "4", "5", "6" ],
+					"responsive": true,
+					"deviceVar": true
+				},
+				{
+					"attr": "gap",
+					"property": "--cf65-posts-gap",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "imageRatio",
+					"property": "--cf65-posts-ratio",
+					"type": "enum",
+					"values": [ "16/9", "3/2", "4/3", "1/1", "auto" ]
+				},
+				{
+					"attr": "itemPadding",
+					"property": "--cf65-posts-item-padding",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "itemRadius",
+					"property": "--cf65-posts-item-radius",
+					"type": "length"
+				},
+				{
+					"attr": "itemBackground",
+					"property": "--cf65-posts-item-bg",
+					"type": "color"
+				},
+				{
+					"attr": "itemBorderColor",
+					"property": "--cf65-posts-item-border",
+					"type": "color"
+				},
+				{
+					"attr": "titleColor",
+					"property": "--cf65-posts-title",
+					"type": "color"
+				},
+				{
+					"attr": "metaColor",
+					"property": "--cf65-posts-meta",
+					"type": "color"
+				},
+				{ "attr": "textColor", "property": "color", "type": "color" },
+				{
+					"attr": "buttonColor",
+					"property": "--cf65-posts-button",
+					"type": "color"
+				}
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

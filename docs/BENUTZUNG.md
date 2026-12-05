@@ -25,8 +25,9 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Zahlen und Fortschritt](#316-zahlen-und-fortschritt)
    - [Carousel, Scroller und Video](#317-carousel-scroller-und-video)
    - [Inhaltsverzeichnis und Karte](#318-inhaltsverzeichnis-und-karte)
-   - [Dynamische Werte](#319-dynamische-werte)
-   - [Bedingte Anzeige](#320-bedingte-anzeige)
+   - [Beiträge](#319-beiträge-cf65posts)
+   - [Dynamische Werte](#320-dynamische-werte)
+   - [Bedingte Anzeige](#321-bedingte-anzeige)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -136,7 +137,7 @@ Spezifität: Die Grundstile der Blöcke stehen in `:where()` (Spezifität 0), da
 | Ort | Einstellung | Hinweis |
 |---|---|---|
 | Werkzeugleiste | Überschriftenebene (H1–H6) | Standard: H2 |
-| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Beitragstitel, siehe [3.19](#319-dynamische-werte) |
+| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Beitragstitel, siehe [3.20](#320-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv; Links, Zentriert, Rechts, Blocksatz |
 | Style → Typografie | Schriftgrösse | responsiv |
 | Style → Farben | Text, Text (Hover) | |
@@ -150,7 +151,7 @@ Textabsatz (`<p>`) mit denselben Einstellungen wie die Überschrift, ohne Ebene/
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Datum, siehe [3.19](#319-dynamische-werte) |
+| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Datum, siehe [3.20](#320-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv; inkl. Blocksatz |
 | Style → Typografie | Schriftgrösse | responsiv |
 | Style → Farben | Text, Text (Hover) | |
@@ -169,7 +170,7 @@ Link-Button. Der Text wird direkt im Button bearbeitet; erlaubt sind **fett** un
 | Ort | Einstellung | Hinweis |
 |---|---|---|
 | Layout → Link | URL | siehe unten; bei dynamischem Link die Fallback-URL |
-| Layout → Link | Dynamischer Wert | *Link zum Beitrag* des aktuellen Beitrags, siehe [3.19](#319-dynamische-werte) |
+| Layout → Link | Dynamischer Wert | *Link zum Beitrag* des aktuellen Beitrags, siehe [3.20](#320-dynamische-werte) |
 | Werkzeugleiste | Dynamischer Wert | Platzhalter in der Beschriftung, z. B. Beitragstitel |
 | Layout → Link | In neuem Tab öffnen | setzt `target="_blank"` und `rel="noopener"` |
 | Layout → Ausrichtung | Textausrichtung | responsiv; Links, Zentriert, Rechts (Position des Buttons) |
@@ -190,7 +191,7 @@ Nach dem Einfügen erscheint ein Platzhalter mit *Hochladen*, *Mediathek* und *U
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Layout → Bild | Dynamischer Wert | *Beitragsbild* des aktuellen Beitrags, siehe [3.19](#319-dynamische-werte) |
+| Layout → Bild | Dynamischer Wert | *Beitragsbild* des aktuellen Beitrags, siehe [3.20](#320-dynamische-werte) |
 | Layout → Bild | Alternativtext | wird aus der Mediathek übernommen; leer lassen bei rein dekorativen Bildern |
 | Layout → Ausrichtung | Textausrichtung | responsiv; richtet Bild und Bildunterschrift aus |
 | Style → Grösse & Form | Breite | responsiv |
@@ -273,7 +274,7 @@ Kurzer Text über oder unter einer Überschrift (Dachzeile). Grundstil: kleiner,
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, siehe [3.19](#319-dynamische-werte) |
+| Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, siehe [3.20](#320-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv |
 | Style → Typografie, Farben | Schriftgrösse, Text, Text (Hover) | wie beim Text-Block |
 | Style → Schreibweise | Gross-/Kleinschreibung | Normal, GROSSBUCHSTABEN, kleinbuchstaben, Wortanfänge Gross |
@@ -472,7 +473,7 @@ Setzt das Theme eigene Farben für Überschriften, gilt die weisse Textfarbe dor
 
 #### Zahlen-Box (`cf65/number-box`)
 
-Kennzahl wie „250+“ oder „98 %“ mit Titel und Text. Die Zahl wird direkt in den Block getippt und kann einen Platzhalter enthalten (siehe 3.19).
+Kennzahl wie „250+“ oder „98 %“ mit Titel und Text. Die Zahl wird direkt in den Block getippt und kann einen Platzhalter enthalten (siehe 3.20).
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
@@ -608,7 +609,7 @@ Count Up, Fortschrittsbalken und Fortschrittskreis zählen bzw. füllen sich ein
 
 #### Count Up (`cf65/count-up`)
 
-Grosse Zahl, die beim Sichtbarwerden hochzählt. Die Zahl wird direkt getippt, mit Text davor oder danach, z. B. „CHF 1'200+“ oder „98 %“; gezählt wird die erste Zahl darin, Tausendertrennzeichen und Dezimalstellen bleiben erhalten. Ein Platzhalter (siehe [3.19](#319-dynamische-werte)) ist möglich, z. B. eine Zahl aus einem Feld. Für Zahl mit Titel und Text gibt es die Zahlen-Box (3.13).
+Grosse Zahl, die beim Sichtbarwerden hochzählt. Die Zahl wird direkt getippt, mit Text davor oder danach, z. B. „CHF 1'200+“ oder „98 %“; gezählt wird die erste Zahl darin, Tausendertrennzeichen und Dezimalstellen bleiben erhalten. Ein Platzhalter (siehe [3.20](#320-dynamische-werte)) ist möglich, z. B. eine Zahl aus einem Feld. Für Zahl mit Titel und Text gibt es die Zahlen-Box (3.13).
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
@@ -758,7 +759,44 @@ Ohne Koordinaten zeigt die Website nichts an. Nach dem Laden liegt der Fokus auf
 
 Die Kartenbilder von OpenStreetMap sind für Websites mit üblichem Verkehr frei nutzbar (Nutzungsbedingungen: <https://operations.osmfoundation.org/policies/tiles/>). Die Quellenangabe „© OpenStreetMap“ steht unten rechts in der Karte und muss bleiben.
 
-### 3.19 Dynamische Werte
+### 3.19 Beiträge (`cf65/posts`)
+
+Zeigt Beiträge, Seiten oder eigene Inhaltstypen (auch aus ACF oder Pods) als Raster, z. B. „Neueste Beiträge“, „Weitere Projekte“ oder eine Teamliste. Der Block wird bei jedem Seitenaufruf auf dem Server zusammengestellt und zeigt immer den aktuellen Stand.
+
+**Darstellung** (Layout → Darstellung → Layout):
+
+- **Karte:** Bild oben, darunter die Elemente.
+- **Liste:** Bild links, Text rechts (ab Tablet; mobil untereinander). Meist mit 1 Spalte.
+- **Eigenes Item-Template:** Sie gestalten einen Eintrag mit beliebigen Blöcken, der für jeden Beitrag wiederholt wird. Beim ersten Mal stehen Vorlagen zur Wahl („Karte“, „Titel, Datum, Auszug“, „Nur Titel und Link“). Werte des jeweiligen Beitrags kommen über *Dynamischer Wert* (Quelle „Aktueller Beitrag“, siehe [3.20](#320-dynamische-werte)): Platzhalter im Text (Titel, Datum, Auszug), Beitragsbild beim Bild, Link zum Beitrag beim Button. Im Editor ist der erste Eintrag bearbeitbar, die anderen sind Vorschauen. Ein Klick auf eine Vorschau macht sie bearbeitbar. Text-Platzhalter zeigen im Editor ihre Bezeichnung („Titel“), auf der Website den Wert.
+
+Bei Karte und Liste wählen Sie unter *Elemente und Reihenfolge* aus Beitragsbild, Titel, Datum, Autor, Kategorien, Auszug und Button und ordnen sie mit den Pfeilen. Datum, Autor und Kategorien direkt hintereinander erscheinen in einer Zeile. Das Bild ist nicht fokussierbar, weil der Titel schon zum Beitrag verlinkt. Der Button heisst für Screenreader „Weiterlesen: <Titel>“.
+
+| Ort | Einstellung | Hinweis |
+|---|---|---|
+| Layout → Abfrage | Inhaltstyp | alle öffentlichen Typen ausser Medien; ein Wechsel setzt die Filter zurück |
+| Layout → Abfrage | Anzahl pro Seite | 1–50, Standard 6 |
+| Layout → Abfrage | Überspringen | 0–100, z. B. wenn ein anderer Block die ersten Beiträge schon zeigt |
+| Layout → Abfrage | Sortieren nach, Reihenfolge | Datum, Zuletzt geändert, Titel, Reihenfolge (Seiten), Anzahl Kommentare, Zufällig, Feld |
+| Layout → Abfrage | Feld, Vergleich | nur bei „Feld“: Felder von ACF, Pods oder registrierte Meta-Felder des Inhaltstyps; „Als Zahl“ für Zahlen und Datumswerte wie `20261205` |
+| Layout → Abfrage | Seitenzahlen | Ohne (Standard) oder Seitenzahlen unter dem Raster |
+| Layout → Filter | Begriffe pro Taxonomie | z. B. Kategorien, Schlagwörter; mehrere Taxonomien müssen alle zutreffen, innerhalb einer genügt ein Begriff |
+| Layout → Filter | Autoren | |
+| Layout → Filter | Nur diese Beiträge, Beiträge ausschliessen | IDs, durch Komma getrennt |
+| Layout → Filter | Aktuellen Beitrag ausschliessen | Standard an (z. B. „Weitere Beiträge“ unter einem Beitrag) |
+| Layout → Darstellung | Elemente, Überschrift-Ebene der Titel, Länge des Auszugs, Bildgrösse, Button-Text | nur Karte und Liste; Auszug 5–100 Wörter, Standard 20 |
+| Layout → Darstellung | Text ohne Beiträge | Standard „Keine Beiträge gefunden.“; leer: Block erscheint gar nicht |
+| Layout → Darstellung | Spalten, Abstand | responsiv; Standard Desktop 3, Tablet 2, Mobil 1 |
+| Style → Einträge | Bildformat | 16:9 (Standard), 3:2, 4:3, 1:1, Original |
+| Style → Einträge | Innenabstand, Eckenradius | pro Eintrag |
+| Style → Farben | Eintrag (Hintergrund, Rahmen), Titel, Datum/Autor, Text, Button/Seitenzahlen | |
+
+**Seitenzahlen:** Jede Seite hat eine eigene Adresse, z. B. `…/news/?cf65-page-ab12cd34=2#cf65-posts-ab12cd34`. Das funktioniert ohne JavaScript, mit Seiten-Caches und mit mehreren Blöcken auf einer Seite (jeder Block hat seinen eigenen Parameter). Der Link springt an den Anfang des Blocks. Hat der Block einen eigenen HTML-Anker, wird dieser verwendet. Gezeigt werden erste und letzte Seite, die aktuelle und je eine daneben, dazwischen „…“.
+
+**Was nie erscheint:** Entwürfe, private und passwortgeschützte Beiträge, auch nicht für angemeldete Redakteure. Sortiert wird nur nach Feldern, die der Editor zur Auswahl anbietet. Ein von Hand eingetragener anderer Meta-Schlüssel wird ignoriert (Sortierung nach Datum).
+
+Der Block kann auch im Query Loop oder in Templates stehen. „Aktueller Beitrag“ ist dann der Beitrag, der gerade angezeigt wird. Ein Posts-Block im Item-Template eines anderen wird höchstens eine Ebene tief ausgegeben.
+
+### 3.20 Dynamische Werte
 
 Bild und Button können ihren Wert aus dem **aktuellen Beitrag** holen, etwa das Beitragsbild, ein ACF- oder Pods-Bild, den Link zum Beitrag oder ein ACF-Link-Feld. Im **Query Loop** gilt das pro Eintrag. So lässt sich ein Teaser einmal gestalten, und jeder Eintrag zeigt seine eigenen Werte.
 
@@ -842,7 +880,7 @@ Verhalten:
 - Im Editor gibt es keine Vorschau, denn ein Template gehört zu keinem bestimmten Begriff. Der Platzhalter zeigt „Wert erst auf der Archivseite“.
 - Die bedingte Anzeige kann Felder des Begriffs ebenfalls vergleichen, z. B. „Anzeigen, wenn das ACF-Feld *Banner* der Kategorie nicht leer ist“.
 
-### 3.20 Bedingte Anzeige
+### 3.21 Bedingte Anzeige
 
 Jeder Block lässt sich nur unter bestimmten Bedingungen ausgeben, z. B. nur für angemeldete Besucher, nur im Dezember oder nur, wenn ein ACF- oder Pods-Feld gefüllt ist. Das gilt für alle cf65-Blöcke und ebenso für WordPress-Blöcke wie Absatz, Gruppe oder Bild.
 
@@ -1004,6 +1042,16 @@ Gleiches Prinzip beim **Trenner**: Formen in `includes/Blocks/shapes.json`, eing
 - **Provider `acf`:** nur wenn ACF aktiv ist. Felder aus `acf_get_field_groups( [ 'post_type' => … ] )` bzw. `[ 'taxonomy' => … ]`, gelesen mit dem Selektor `<ID>` bzw. `term_<ID>`, gebunden über den **Feldnamen**. Bilder werden als Attachment-ID gelesen (unformatiert), Textfelder formatiert (`get_field( …, true )`), Relationen und Seitenlinks über die Objektprüfung gefiltert. Ist ACF deaktiviert, bleiben Bindungen gespeichert und liefern keinen Wert.
 - **Provider `pods`:** nur wenn Pods aktiv ist. Felder aus `pods_api()->load_pod( [ 'name' => <Post-Typ/Taxonomie> ] )` (nur Pods vom Typ `post_type` bzw. `taxonomy`), gebunden über den **Feldnamen**, gefiltert mit `pods_permission()`. Werte über `pods( <Post-Typ>, <ID> )`: Text mit `display()`, Rohwert (`raw`) mit `field( …, null, true )`, Bilder und Beitragsrelationen mit `output => ids`; Relationen über die Objektprüfung gefiltert. Alle Pods-Aufrufe liegen in `PodsGateway`.
 - **REST** (nur mit `edit_posts`): `GET /wp-json/cf65-blocks/v1/dynamic/fields?kind=image|link|text&postType=…` liefert die Feldgruppen je Quelle und Provider (`source`, `sourceLabel`, `id`, `label`, `fields`); im Template-Editor schickt der Editor zusätzlich `template=<slug>`, `POST /wp-json/cf65-blocks/v1/dynamic/preview` mit `{ kind, postId, postType, bindings }` die aufgelösten Werte. Die Vorschau unterliegt derselben Objektprüfung wie das Frontend.
+
+### Posts-Block
+
+- **Ausgabe:** `Posts\PostsRenderer` (Render-Callback über `block_type_metadata_settings`, `skip_inner_blocks`). Die Abfrage baut `Posts\QueryBuilder` aus den Attributen. Sie enthält immer `post_status=publish` und `has_password=false`. Post-Typen sind öffentlich und haben `show_in_rest` (ohne Anhänge), Taxonomien müssen zum Typ gehören. Obergrenzen: 50 pro Seite, Offset 100, 1000 Seiten, 50 IDs pro Liste. Ohne Seitenzahlen gilt `no_found_rows`.
+- **Meta-Sortierung:** nur Schlüssel aus `Posts\SortFields` (Provider `acf`, `pods`, `meta` des Post-Typs, Name `^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$`, also keine geschützten `_`-Schlüssel). Benannte Meta-Klausel `cf65_sort` mit `EXISTS` oder `NOT EXISTS`, damit Beiträge ohne Wert nicht wegfallen. Zweitsortierung Datum absteigend.
+- **Feste Layouts:** `Posts\ItemRenderer`, Markup `<ul class="cf65-posts__grid" role="list"><li class="cf65-posts__item"><article class="cf65-posts__card">…`.
+- **Item-Template:** Die Innenblöcke werden pro Beitrag mit Kontext `postId`/`postType` gerendert (wie `core/post-template`, inklusive globalem `$post`). Verschachtelung höchstens 2 Ebenen.
+- **Seitenzahlen:** `Posts\Pagination`, Parameter `cf65-page-<uniqueId>` (Wert `^[1-9][0-9]{0,3}$`, sonst Seite 1). Die aktuelle Seite ist `<a aria-current="page">` ohne `href`.
+- **REST** (nur mit `edit_posts`, nur für den Editor): `GET /wp-json/cf65-blocks/v1/posts/sort-fields?postType=…` liefert `[{ name, label }]`, `POST /wp-json/cf65-blocks/v1/posts/preview` mit `{ attributes, postId }` die IDs der ersten Seite (`[{ id, type }]`). Eine öffentliche Route gibt es nicht.
+- **Editor:** Karte und Liste über `ServerSideRender` (POST), Item-Template über `BlockContextProvider` und `__experimentalUseBlockPreview` (wie `core/post-template`).
 
 ### Bedingte Anzeige
 
