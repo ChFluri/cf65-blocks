@@ -15,7 +15,7 @@ declare( strict_types = 1 );
 namespace Cf65\Blocks\Security;
 
 /**
- * Validiert Farben, Längen, Enums und Block-IDs.
+ * Validiert Farben, Längen, Winkel, Zahlen, Enums und Block-IDs.
  */
 final class Sanitizer {
 
@@ -26,6 +26,8 @@ final class Sanitizer {
 	private const COLOR_KEYWORDS = array( 'transparent', 'currentcolor' );
 	private const CSS_VARIABLE   = '/^var\(--[a-z0-9-]{1,72}\)$/D';
 	private const LENGTH         = '/^-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:px|em|rem|%|vw|vh)$/D';
+	private const ANGLE          = '/^-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:deg|turn)$/D';
+	private const NUMBER         = '/^-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/D';
 	private const UNIQUE_ID      = '/^[a-z0-9]{4,16}$/D';
 
 	/** Erlaubte Schemata für Links. */
@@ -69,6 +71,38 @@ final class Sanitizer {
 		}
 		/** @var string $value */
 		if ( '0' === $value || self::matches( self::LENGTH, $value ) || self::matches( self::CSS_VARIABLE, $value ) ) {
+			return $value;
+		}
+		return null;
+	}
+
+	/**
+	 * Winkel in `deg` oder `turn`, `0` oder CSS-Variable.
+	 *
+	 * @param mixed $value Rohwert.
+	 */
+	public static function angle( mixed $value ): ?string {
+		if ( ! self::is_candidate( $value ) ) {
+			return null;
+		}
+		/** @var string $value */
+		if ( '0' === $value || self::matches( self::ANGLE, $value ) || self::matches( self::CSS_VARIABLE, $value ) ) {
+			return $value;
+		}
+		return null;
+	}
+
+	/**
+	 * Zahl ohne Einheit (z. B. Skalierung) oder CSS-Variable.
+	 *
+	 * @param mixed $value Rohwert.
+	 */
+	public static function number( mixed $value ): ?string {
+		if ( ! self::is_candidate( $value ) ) {
+			return null;
+		}
+		/** @var string $value */
+		if ( self::matches( self::NUMBER, $value ) || self::matches( self::CSS_VARIABLE, $value ) ) {
 			return $value;
 		}
 		return null;

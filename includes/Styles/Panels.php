@@ -10,6 +10,9 @@
  * - Einträge in `supports.cf65.styles`
  * - Bindungen in `supports.cf65.dynamic`
  *
+ * Panels mit `"auto": true` (Transform, Motion) erhält jeder cf65-Block mit
+ * Attribut `uniqueId`; sie werden an `supports.cf65.panels` angehängt.
+ *
  * Damit gelten CSS-Generator, AttributeGuard, CSS-Cache und Dynamic Content
  * ohne weiteren Code auch für Panel-Attribute. Spiegel: src/extensions/panels.
  *
@@ -72,17 +75,26 @@ final class Panels {
 		if ( ! \is_string( $name ) || ! \str_starts_with( $name, Registry::BLOCK_PREFIX ) ) {
 			return $metadata;
 		}
-		$supports = \is_array( $metadata['supports'] ?? null ) ? $metadata['supports'] : array();
-		$cf65     = \is_array( $supports['cf65'] ?? null ) ? $supports['cf65'] : array();
-		$panels   = \is_array( $cf65['panels'] ?? null ) ? $cf65['panels'] : array();
+		$supports    = \is_array( $metadata['supports'] ?? null ) ? $metadata['supports'] : array();
+		$cf65        = \is_array( $supports['cf65'] ?? null ) ? $supports['cf65'] : array();
+		$panels      = \is_array( $cf65['panels'] ?? null ) ? \array_values( $cf65['panels'] ) : array();
+		$attributes  = \is_array( $metadata['attributes'] ?? null ) ? $metadata['attributes'] : array();
+		$definitions = self::definitions();
+
+		// Automatische Panels (Tab „Erweitert“) für jeden Block mit uniqueId.
+		if ( \array_key_exists( 'uniqueId', $attributes ) ) {
+			foreach ( $definitions as $name => $definition ) {
+				if ( true === ( $definition['auto'] ?? null ) && ! \in_array( $name, $panels, true ) ) {
+					$panels[] = $name;
+				}
+			}
+		}
 		if ( array() === $panels ) {
 			return $metadata;
 		}
 
-		$attributes  = \is_array( $metadata['attributes'] ?? null ) ? $metadata['attributes'] : array();
-		$styles      = \is_array( $cf65['styles'] ?? null ) ? $cf65['styles'] : array();
-		$dynamic     = \is_array( $cf65['dynamic'] ?? null ) ? $cf65['dynamic'] : array();
-		$definitions = self::definitions();
+		$styles  = \is_array( $cf65['styles'] ?? null ) ? $cf65['styles'] : array();
+		$dynamic = \is_array( $cf65['dynamic'] ?? null ) ? $cf65['dynamic'] : array();
 
 		foreach ( $panels as $panel ) {
 			$definition = \is_string( $panel ) ? ( $definitions[ $panel ] ?? null ) : null;
@@ -104,6 +116,7 @@ final class Panels {
 			}
 		}
 
+		$cf65['panels'] = $panels;
 		$cf65['styles'] = $styles;
 		if ( array() !== $dynamic ) {
 			$cf65['dynamic'] = $dynamic;

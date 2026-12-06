@@ -89,7 +89,7 @@ final class PanelsTest extends TestCase {
 			foreach ( $definition['styles'] as $entry ) {
 				self::assertArrayHasKey( $entry['attr'], $definition['attributes'], $name );
 			}
-			self::assertContains( $definition['tab'], array( 'layout', 'style' ), $name );
+			self::assertContains( $definition['tab'], array( 'layout', 'style', 'advanced' ), $name );
 		}
 	}
 

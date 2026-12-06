@@ -11,7 +11,10 @@
 		{ "attr": "plainVar", "property": "margin", "type": "length", "responsive": true, "deviceVar": true },
 		{ "attr": "bgImage", "property": "background-image", "type": "image" },
 		{ "attr": "gapTop", "property": "margin-top", "type": "length", "responsive": true, "boost": true },
-		{ "attr": "gridColumns", "property": "--cf65-columns", "type": "enum", "values": [ "1", "2", "3", "4", "5", "6" ], "responsive": true, "deviceVar": true }
+		{ "attr": "gridColumns", "property": "--cf65-columns", "type": "enum", "values": [ "1", "2", "3", "4", "5", "6" ], "responsive": true, "deviceVar": true },
+		{ "attr": "rotate", "property": "--cf65-rotate", "type": "angle", "responsive": true },
+		{ "attr": "rotateHover", "property": "--cf65-rotate", "type": "angle", "state": "hover" },
+		{ "attr": "scale", "property": "--cf65-scale", "type": "number", "responsive": true }
 	],
 	"cases": [
 		{
@@ -187,6 +190,18 @@
 			"uniqueId": "abc12345",
 			"attributes": { "gridColumns": { "desktop": "4", "tablet": "7", "mobile": "1" } },
 			"expected": ".cf65-abc12345{--cf65-columns:4}@media (max-width:767px){.cf65-abc12345{--cf65-columns-mobile:1}}"
+		},
+		{
+			"name": "Winkel und Zahl: gültige Werte pro Gerät und Hover",
+			"uniqueId": "abc12345",
+			"attributes": { "rotate": { "desktop": "15deg", "mobile": "-0.25turn" }, "rotateHover": "0", "scale": { "desktop": "1.1", "tablet": ".9" } },
+			"expected": ".cf65-abc12345{--cf65-rotate:15deg;--cf65-scale:1.1}.cf65-abc12345:hover{--cf65-rotate:0}@media (max-width:1024px){.cf65-abc12345{--cf65-scale:.9}}@media (max-width:767px){.cf65-abc12345{--cf65-rotate:-0.25turn}}"
+		},
+		{
+			"name": "Winkel und Zahl: ungültige Werte entfallen",
+			"uniqueId": "abc12345",
+			"attributes": { "rotate": { "desktop": "15", "tablet": "15rad", "mobile": "1deg;color:red" }, "rotateHover": "10px", "scale": { "desktop": "1.1x", "tablet": "1e3", "mobile": "var(--scale)" } },
+			"expected": "@media (max-width:767px){.cf65-abc12345{--cf65-scale:var(--scale)}}"
 		}
 	]
 }

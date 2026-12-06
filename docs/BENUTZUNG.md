@@ -1,6 +1,6 @@
 # cf65 Blocks – Benutzung
 
-Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.0-dev). Beschrieben sind nur Funktionen, die im Plugin bereits umgesetzt sind. Dynamic Content gibt es bisher aus dem aktuellen Beitrag (WordPress-Felder, Post-Meta, ACF) für Bild, Button-Link, Hintergrundbild und Platzhalter im Text. Pods, weitere Quellen, Formatierung, Conditional Display, Motion Effects und Custom CSS folgen (siehe [UMSETZPLAN.md](UMSETZPLAN.md)).
+Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.0-dev). Beschrieben sind nur Funktionen, die im Plugin bereits umgesetzt sind. Dynamic Content gibt es bisher aus dem aktuellen Beitrag (WordPress-Felder, Post-Meta, ACF) für Bild, Button-Link, Hintergrundbild und Platzhalter im Text. Pods, weitere Quellen, Formatierung, Conditional Display, Transform und Motion Effects sind inzwischen dazugekommen; Custom CSS folgt (siehe [UMSETZPLAN.md](UMSETZPLAN.md)).
 
 ## Inhalt
 
@@ -28,6 +28,7 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Beiträge](#319-beiträge-cf65posts)
    - [Dynamische Werte](#320-dynamische-werte)
    - [Bedingte Anzeige](#321-bedingte-anzeige)
+   - [Transformieren und Bewegungseffekte](#322-transformieren-und-bewegungseffekte)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -930,6 +931,51 @@ Verhalten:
 
 > **Keine Zugriffskontrolle für vertrauliche Inhalte:** Ausgeblendete Inhalte stehen weiterhin im gespeicherten Beitrag. Wer den Beitrag bearbeiten darf, sieht sie, ebenso die WordPress-Suche. Ist das Plugin deaktiviert, erscheinen alle Blöcke wieder für alle. Für echte Mitgliederbereiche ein Plugin mit Zugriffsschutz verwenden.
 
+### 3.22 Transformieren und Bewegungseffekte
+
+Jeder cf65-Block (ausser dem Icon-Listen-Eintrag) hat im Tab **Erweitert** die Bereiche **Transformieren** und **Bewegungseffekte**.
+
+#### Transformieren
+
+Verschiebt, dreht, skaliert oder neigt den ganzen Block, ohne den Platz um ihn herum zu verändern.
+
+| Einstellung | Wirkung | Pro Gerät |
+|---|---|---|
+| Verschieben waagrecht / senkrecht | Länge, z. B. `-10px` oder `5%` | ja |
+| Drehen | Grad, −180 bis 180 | ja |
+| Skalieren | Faktor, z. B. `1.1` = 10 % grösser | ja |
+| Neigen waagrecht / senkrecht | Grad, −60 bis 60 | ja |
+| Ursprung | Punkt, um den gedreht und skaliert wird (Standard: Mitte) | nein |
+
+Oben im Bereich wechselt **Normal / Hover**. Unter *Hover* stehen Verschieben, Drehen und Skalieren für den Zustand beim Darüberfahren mit der Maus; der Übergang dauert 0,3 s (bei „Bewegung reduzieren“ ohne Übergang). Nicht gesetzte Hover-Werte bleiben wie im Normalzustand. **Transformieren zurücksetzen** entfernt alle Werte.
+
+Die Transformation ist im Editor sofort sichtbar.
+
+#### Bewegungseffekte
+
+Unter **Effekt** wählen:
+
+- **Beim Einblenden:** Der Block erscheint mit einer Animation, sobald er ins Bild kommt, und zwar einmal pro Seitenaufruf.
+  - **Art:** *Einblenden*, *Von unten* (Standard), *Von oben*, *Von links*, *Von rechts*, *Heranzoomen*, *Herauszoomen*, *Eindrehen* oder *Eigene Werte* (Startposition waagrecht/senkrecht, Skalierung, Drehung und Deckkraft frei wählbar).
+  - **Dauer** 100–3000 ms (Standard 600), **Verzögerung** 0–3000 ms (z. B. gestaffelt für mehrere Karten), **Verlauf** (*Abbremsen*, *Weich*, *Beschleunigen*, *Gleichmässig*, *Mit Überschwingen* …).
+- **Beim Scrollen:** Der Block verändert sich, während er durch das Fenster läuft: von unten hereinkommend (Anfang) über die Fenstermitte bis oben hinaus (Ende).
+  - **Senkrecht / waagrecht verschieben** (px): Der Block startet um diesen Wert versetzt und endet um denselben Wert in Gegenrichtung (Parallax). Positiv senkrecht: Er läuft schneller als die Seite.
+  - **Drehen** (Grad): von −Wert über 0 (Fenstermitte) bis +Wert.
+  - **Deckkraft**, **Skalieren** und **Unschärfe**: jeweils *Beim Hereinkommen*, *Beim Hinausgehen* oder *Beides*. In der Fenstermitte ist der Block immer normal. Für Skalieren und Unschärfe lässt sich der Wert am Rand einstellen (Standard 0,8 bzw. 8 px).
+
+Für beide Arten: **Ausschalten auf** Desktop, Tablet oder Mobil (mindestens ein Gerät bleibt an). **Vorschau abspielen** zeigt die Bewegung einmal im Editor; sonst bewegt sich im Editor nichts, damit die Bearbeitung ruhig bleibt.
+
+Verhalten:
+
+| Situation | Ergebnis |
+|---|---|
+| Besucher hat im System „Bewegung reduzieren“ eingestellt | Keine Bewegung, der Block steht sofort da (auch keine Hover-Übergänge). |
+| JavaScript abgeschaltet | Keine Bewegung, der Block steht sofort da. |
+| Browser kann Scroll-Animationen in CSS (`animation-timeline`) | Scroll-Effekte laufen ganz ohne Skript. Sonst (z. B. Firefox) rechnet ein kleines Skript mit. |
+| Seite ohne Bewegungseffekte | Weder Skript noch Stylesheet werden geladen. Für Transformieren allein wird nur das Stylesheet geladen (rund 3 KB). |
+
+> **Hinweis:** Transformieren und Bewegungseffekte wirken zusammen. Andere Seitenteile, die sich auf denselben Block beziehen (z. B. eigenes CSS mit `transform` am Block), können sie überschreiben. Bewegungen sollten den Inhalt unterstützen, nicht von ihm ablenken: sparsam einsetzen.
+
 ## 4. Erlaubte Werte
 
 Das Plugin prüft alle Stilwerte im Editor und **beim Speichern nochmals auf dem Server**, auch bei Inhalten über REST-API oder Import. Ungültige Werte werden verworfen, es entsteht dann kein CSS dafür.
@@ -938,6 +984,9 @@ Das Plugin prüft alle Stilwerte im Editor und **beim Speichern nochmals auf dem
 |---|---|---|
 | Farbe | Hex (3/4/6/8 Stellen), `rgb()`/`rgba()`, `hsl()`/`hsla()`, `transparent`, `currentcolor`, CSS-Variable | `#0a7`, `rgba(0,0,0,.5)`, `var(--wp--preset--color--primary)` |
 | Länge | Zahl mit `px`, `em`, `rem`, `%`, `vw`, `vh`; `0`; CSS-Variable | `1.5rem`, `-10px`, `var(--abstand-gross)` |
+| Winkel | Zahl mit `deg` oder `turn`; `0`; CSS-Variable | `15deg`, `-0.25turn` |
+| Zahl | Zahl ohne Einheit (Punkt als Dezimaltrennzeichen); CSS-Variable | `1.1`, `.9` |
+| Bewegungseffekte | nur bekannte Felder; Zahlen werden auf ihren Bereich begrenzt (z. B. Dauer 100–5000 ms) | – |
 | Link-URL | `http`, `https`, `mailto`, `tel`, relativ; max. 2048 Zeichen | `https://example.com`, `mailto:info@example.com` |
 | Bild-URL | `http`, `https`, relativ | `/wp-content/uploads/bild.jpg` |
 | Hintergrundbild | wie Bild-URL, zusätzlich ohne runde Klammern; als Objekt `{ url, id? }` gespeichert | `{"url":"/wp-content/uploads/hero.jpg","id":12}` |
@@ -1025,7 +1074,8 @@ Gleiches Prinzip beim **Trenner**: Formen in `includes/Blocks/shapes.json`, eing
 
 - **Panels** wählt ein Block in `block.json` unter `supports.cf65.panels`, z. B. `[ "margin", "padding", "border", "shadow", "backgroundColor", "backgroundImage" ]`. Die Definitionen stehen in `includes/Styles/panels.json`. PHP (`Styles\Panels::apply()` über den Filter `block_type_metadata`) und JS (`withPanels()` in `src/extensions/panels/definitions.js`) ergänzen daraus Attribute (Präfix `style…`, bestehende bleiben), Einträge in `supports.cf65.styles` und Bindungen in `supports.cf65.dynamic`. Generator, Guard, CSS-Cache, Payload-Tests und Dynamic Content gelten damit ohne weiteren Code.
 - **Editor:** Die Panels erscheinen per Slot/Fill am Ende der Tabs *Layout* und *Style* (`LayoutPanels`, `StylePanels` aus `src/components/inspector-tabs.js`).
-- **Style-Map-Einträge** (`supports.cf65.styles`): `attr`, `property`, `type` (`color`, `length`, `enum`, `image`), optional `values` (enum), `responsive`, `state: "hover"`, `selector` (Nachfahre, z. B. `" .cf65-icon"`), `hoverScope`, `deviceVar` und neu `boost` (Blockklasse dreifach, Spezifität 0,3,0).
+- **Automatische Panels:** Panels mit `"auto": true` (bisher `transform` und `motion`, Tab `advanced`) erhält jeder cf65-Block mit Attribut `uniqueId` ohne Eintrag in `block.json`; `Panels::apply()` hängt sie an `supports.cf65.panels` an.
+- **Style-Map-Einträge** (`supports.cf65.styles`): `attr`, `property`, `type` (`color`, `length`, `angle`, `number`, `enum`, `image`), optional `values` (enum), `responsive`, `state: "hover"`, `selector` (Nachfahre, z. B. `" .cf65-icon"`), `hoverScope`, `deviceVar` und neu `boost` (Blockklasse dreifach, Spezifität 0,3,0).
 - **Typ `image`:** Wert `{ url, id? }`; Ausgabe `url(…)` ohne Anführungszeichen. URL wie bei Bildern geprüft, zusätzlich ohne runde Klammern; der Guard normalisiert das Objekt.
 - **Dynamisches Hintergrundbild:** Bindung `dynamic.styleBackgroundImage` (`kind: image`, `style: background-image`). Der Renderer setzt `style="background-image:url(…)"` auf das erste Element des Blocks; ohne Wert bleibt das statische Bild aus dem CSS.
 
@@ -1079,6 +1129,20 @@ Gleiches Prinzip beim **Trenner**: Formen in `includes/Blocks/shapes.json`, eing
   Der Callback muss `true` zurückgeben, damit die Regel zutrifft. Eine Ausnahme im Callback blendet den Block aus (mit `WP_DEBUG` im Log). Aus dem Editor wird nie PHP ausgeführt.
 - **Debug:** Kennzahlen `conditions` (Prüfungen, Zeit) und `conditions_hidden`.
 
+### Transform und Motion Effects
+
+- **Transform:** Panel `transform` in `includes/Styles/panels.json`. Attribute `styleTranslateX`, `styleTranslateY`, `styleRotate`, `styleScale`, `styleSkewX`, `styleSkewY` (responsiv), `styleTransformOrigin` sowie `styleTranslateXHover`, `styleTranslateYHover`, `styleRotateHover`, `styleScaleHover`. Der CSS-Generator schreibt sie als Variablen `--cf65-tf-x`, `--cf65-tf-y`, `--cf65-tf-rotate`, `--cf65-tf-scale`, `--cf65-tf-skew-x`, `--cf65-tf-skew-y` (Hover über `:hover`). `Advanced\AdvancedRenderer` (`render_block`) ergänzt am ersten Element die Klasse `cf65-transform` (wendet die Variablen als `transform` an) und bei Hover-Werten `cf65-transform-hover` (Übergang). Die Variablen sind per `@property` nicht vererbt.
+- **Motion:** Attribut `cf65Motion` (Panel `motion`), z. B.
+
+  ```json
+  { "type": "entrance", "preset": "zoom-in", "duration": 800, "delay": 200, "easing": "back", "off": [ "mobile" ] }
+  { "type": "scroll", "scrollY": 120, "scrollOpacity": "in-out", "scrollScale": "in", "scrollScaleValue": 0.8 }
+  ```
+
+  Felder Einblenden: `preset` (`fade`, `from-bottom`, `from-top`, `from-left`, `from-right`, `zoom-in`, `zoom-out`, `rotate`, `custom`), bei `custom` `x`, `y` (Länge), `scale` (0–3), `rotate` (−360–360), `opacity` (0–1); `duration` und `delay` (ms), `easing` (`ease-out`, `ease`, `ease-in`, `ease-in-out`, `linear`, `back`). Felder Scrollen: `scrollX`, `scrollY` (px, ±500), `scrollRotate` (Grad, ±360), `scrollOpacity`, `scrollScale`, `scrollBlur` (`in`, `out`, `in-out`), `scrollScaleValue` (0.1–3), `scrollBlurValue` (1–50 px). `off`: Liste aus `desktop`, `tablet`, `mobile`.
+- **Prüfung und Ausgabe:** `Advanced\Motion::sanitize()` (Guard beim Speichern) und `Motion::output()` (Klassen `cf65-motion-in` bzw. `cf65-motion-scroll`, `cf65-motion-off-<gerät>`, Variablen `--cf65-m-*` bzw. `--cf65-s-*` im `style`-Attribut); Spiegel in `src/advanced/motion.js`, gemeinsame Fälle in `tests/fixtures/motion/cases.json`.
+- **Assets:** `build/advanced/index.css` (Handle `cf65-blocks-advanced`) bei Transform oder Motion, `build/advanced/motion.js` (Handle `cf65-blocks-motion`, `defer`, ohne Abhängigkeiten) nur bei Motion. Einblenden: IntersectionObserver setzt `is-cf65-in`. Scrollen: CSS `animation-timeline: view()`, sonst setzt das Skript `--cf65-p` (0–1) und die Klasse `cf65-motion-js`. Alles Bewegte steht in `@media (scripting: enabled) and (prefers-reduced-motion: no-preference)`. Messpunkt `cf65-motion` per `performance.measure`.
+
 ### Gespeicherte Daten
 
 | Ort | Schlüssel | Inhalt |
@@ -1092,6 +1156,7 @@ Blöcke aus Templates, Patterns oder anderen Beiträgen (z. B. im Query Loop) re
 
 - Geprüft werden nur Attribute, die ein Block in seiner `block.json` deklariert. Unbekannte Attribute bleiben erhalten, werden aber nie ausgegeben. So gehen bei einem Downgrade keine Daten verloren.
 - Blöcke können einzelne Attribute an eine Berechtigung binden (`supports.cf65.capabilities`). Fehlt sie dem speichernden Benutzer, wird das Attribut entfernt. Kein Phase-1-Block nutzt das bisher; vorgesehen ist es für Custom CSS.
+- Bewegungseffekte (`cf65Motion`) werden an cf65-Blöcken geprüft: unbekannte Felder fallen weg, Zahlen werden begrenzt, ein unbekannter Typ entfernt das Attribut.
 - Bedingungen (`cf65Conditions`) werden an jedem Block geprüft, auch an WordPress-Blöcken (siehe *Bedingte Anzeige* oben).
 - Bindungen (`dynamic`) werden nur auf ihre Struktur geprüft: bekannte Schlüssel, gültige Kennungen, deklarierte Attribute. Bindungen an nicht verfügbare Provider bleiben erhalten, damit z. B. ein vorübergehend deaktiviertes ACF keine Bindungen löscht.
 - Texte in Blöcken (RichText) filtert WordPress wie üblich über kses.

@@ -1,0 +1,265 @@
+// Transform und Motion Effects (UMSETZPLAN Kap. 4.5, 4.7).
+// Klassen und Variablen setzt der Server (includes/Advanced/AdvancedRenderer)
+// bzw. im Editor src/advanced/index.js. Frontend: build/advanced/index.css,
+// nur geladen, wenn ein Block Transform oder Motion nutzt; Editor: über
+// src/editor/index.js.
+// Transform nutzt `transform`, Motion die einzelnen Eigenschaften
+// `translate`, `scale`, `rotate` – beide wirken also zusammen.
+
+// Nicht vererbt: verschachtelte Blöcke übernehmen keine Werte der Eltern.
+@property --cf65-tf-x {
+	syntax: "<length-percentage>";
+	inherits: false;
+	initial-value: 0;
+}
+
+@property --cf65-tf-y {
+	syntax: "<length-percentage>";
+	inherits: false;
+	initial-value: 0;
+}
+
+@property --cf65-tf-rotate {
+	syntax: "<angle>";
+	inherits: false;
+	initial-value: 0deg;
+}
+
+@property --cf65-tf-scale {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 1;
+}
+
+@property --cf65-tf-skew-x {
+	syntax: "<angle>";
+	inherits: false;
+	initial-value: 0deg;
+}
+
+@property --cf65-tf-skew-y {
+	syntax: "<angle>";
+	inherits: false;
+	initial-value: 0deg;
+}
+
+.cf65-transform {
+	transform:
+		translate(var(--cf65-tf-x, 0), var(--cf65-tf-y, 0))
+		rotate(var(--cf65-tf-rotate, 0deg))
+		scale(var(--cf65-tf-scale, 1))
+		skew(var(--cf65-tf-skew-x, 0deg), var(--cf65-tf-skew-y, 0deg));
+}
+
+.cf65-transform-hover {
+	transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.cf65-transform-hover {
+		transition: none;
+	}
+}
+
+// Einblenden: Startwerte → eigener Zustand (ohne `to`: Endwert = Block).
+@keyframes cf65-motion-in {
+
+	from {
+		translate: var(--cf65-m-x, 0px) var(--cf65-m-y, 0px);
+		scale: var(--cf65-m-scale, 1);
+		rotate: var(--cf65-m-rotate, 0deg);
+		opacity: var(--cf65-m-opacity, 1);
+	}
+}
+
+// Scrollen: Weg durch das Fenster (0 % = Block kommt unten herein,
+// 50 % = Mitte, 100 % = Block verlässt oben das Fenster).
+@keyframes cf65-ms-move {
+
+	from {
+		translate: var(--cf65-s-x0, 0px) var(--cf65-s-y0, 0px);
+	}
+
+	to {
+		translate: var(--cf65-s-x1, 0px) var(--cf65-s-y1, 0px);
+	}
+}
+
+@keyframes cf65-ms-rotate {
+
+	from {
+		rotate: var(--cf65-s-r0, 0deg);
+	}
+
+	to {
+		rotate: var(--cf65-s-r1, 0deg);
+	}
+}
+
+@keyframes cf65-ms-fade-in {
+
+	from {
+		opacity: 0;
+	}
+
+	50% {
+		opacity: 1;
+	}
+}
+
+@keyframes cf65-ms-fade-out {
+
+	50% {
+		opacity: 1;
+	}
+
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes cf65-ms-fade-in-out {
+
+	from,
+	to {
+		opacity: 0;
+	}
+
+	50% {
+		opacity: 1;
+	}
+}
+
+@keyframes cf65-ms-scale-in {
+
+	from {
+		scale: var(--cf65-s-scale, 0.8);
+	}
+
+	50% {
+		scale: 1;
+	}
+}
+
+@keyframes cf65-ms-scale-out {
+
+	50% {
+		scale: 1;
+	}
+
+	to {
+		scale: var(--cf65-s-scale, 0.8);
+	}
+}
+
+@keyframes cf65-ms-scale-in-out {
+
+	from,
+	to {
+		scale: var(--cf65-s-scale, 0.8);
+	}
+
+	50% {
+		scale: 1;
+	}
+}
+
+@keyframes cf65-ms-blur-in {
+
+	from {
+		filter: blur(var(--cf65-s-blur, 8px));
+	}
+
+	50% {
+		filter: blur(0);
+	}
+}
+
+@keyframes cf65-ms-blur-out {
+
+	50% {
+		filter: blur(0);
+	}
+
+	to {
+		filter: blur(var(--cf65-s-blur, 8px));
+	}
+}
+
+@keyframes cf65-ms-blur-in-out {
+
+	from,
+	to {
+		filter: blur(var(--cf65-s-blur, 8px));
+	}
+
+	50% {
+		filter: blur(0);
+	}
+}
+
+// Nur mit JavaScript (sonst bliebe ein Block im Startzustand stehen) und
+// ohne „Bewegung reduzieren“.
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+
+	.cf65-motion-in {
+		animation: cf65-motion-in var(--cf65-m-duration, 600ms) var(--cf65-m-easing, ease-out) var(--cf65-m-delay, 0ms) backwards paused;
+	}
+
+	.cf65-motion-in.is-cf65-in {
+		animation-play-state: running;
+	}
+
+	@supports (animation-timeline: view()) {
+
+		.cf65-motion-scroll {
+			animation-name: var(--cf65-s-anim);
+			animation-duration: auto;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: view();
+		}
+	}
+
+	// Ohne Scroll-Timeline: Skript setzt den Fortschritt (--cf65-p, 0–1).
+	.cf65-motion-scroll.cf65-motion-js {
+		animation-name: var(--cf65-s-anim);
+		animation-duration: 1s;
+		animation-timing-function: linear;
+		animation-fill-mode: both;
+		animation-play-state: paused;
+		animation-delay: calc(var(--cf65-p, 0) * -1s);
+	}
+
+	// Editor: Vorschau spielt den Weg in 2 s ab.
+	.cf65-motion-scroll.cf65-motion-preview {
+		animation-name: var(--cf65-s-anim);
+		animation-duration: 2s;
+		animation-timing-function: linear;
+		animation-fill-mode: both;
+		animation-timeline: auto;
+	}
+}
+
+// Pro Gerät abgeschaltet (Breakpoints wie der CSS-Generator).
+@media (min-width: 1025px) {
+
+	.cf65-motion-off-desktop.cf65-motion-off-desktop {
+		animation-name: none;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+
+	.cf65-motion-off-tablet.cf65-motion-off-tablet {
+		animation-name: none;
+	}
+}
+
+@media (max-width: 767px) {
+
+	.cf65-motion-off-mobile.cf65-motion-off-mobile {
+		animation-name: none;
+	}
+}

@@ -6,10 +6,12 @@
  * byte-identisches CSS erzeugen (tests/fixtures/css/cases.json).
  */
 import {
+	sanitizeAngle,
 	sanitizeColor,
 	sanitizeCssImage,
 	sanitizeEnum,
 	sanitizeLength,
+	sanitizeNumber,
 	sanitizeUniqueId,
 } from '../security/sanitize';
 
@@ -26,17 +28,17 @@ const SELECTOR_SUFFIX = /^(?: [a-z0-9_-]+| \.[a-z0-9_-]+)*$/;
 
 /**
  * @typedef {Object} StyleEntry
- * @property {string}                          attr         Attributname.
- * @property {string}                          property     CSS-Eigenschaft.
- * @property {'color'|'length'|'enum'|'image'} type         Werttyp.
- * @property {string[]}                        [values]     Erlaubte Werte bei `enum`.
- * @property {boolean}                         [responsive] Wert pro Gerät.
- * @property {'hover'}                         [state]      Zustand.
- * @property {string}                          [selector]   Unterselektor, z. B. " .cf65-icon".
- * @property {'block'|'selector'}              [hoverScope] Hover auf dem Block (Standard) oder dem Unterselektor.
- * @property {boolean}                         [boost]      Klasse dreifach (Spezifität 0,3,0).
- * @property {boolean}                         [deviceVar]  Nur für `--`-Variablen: Tablet/Mobil schreiben
- *                                                          `<name>-tablet` / `<name>-mobile`.
+ * @property {string}                                           attr         Attributname.
+ * @property {string}                                           property     CSS-Eigenschaft.
+ * @property {'color'|'length'|'angle'|'number'|'enum'|'image'} type         Werttyp.
+ * @property {string[]}                                         [values]     Erlaubte Werte bei `enum`.
+ * @property {boolean}                                          [responsive] Wert pro Gerät.
+ * @property {'hover'}                                          [state]      Zustand.
+ * @property {string}                                           [selector]   Unterselektor, z. B. " .cf65-icon".
+ * @property {'block'|'selector'}                               [hoverScope] Hover auf dem Block (Standard) oder dem Unterselektor.
+ * @property {boolean}                                          [boost]      Klasse dreifach (Spezifität 0,3,0).
+ * @property {boolean}                                          [deviceVar]  Nur für `--`-Variablen: Tablet/Mobil schreiben
+ *                                                                           `<name>-tablet` / `<name>-mobile`.
  */
 
 /**
@@ -50,6 +52,10 @@ function sanitizeValue( entry, value ) {
 			return sanitizeColor( value );
 		case 'length':
 			return sanitizeLength( value );
+		case 'angle':
+			return sanitizeAngle( value );
+		case 'number':
+			return sanitizeNumber( value );
 		case 'enum':
 			return sanitizeEnum( value, entry.values );
 		case 'image':

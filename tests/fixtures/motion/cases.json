@@ -1,0 +1,101 @@
+{
+	"$comment": "Gemeinsame Fälle für Motion Effects. PHP (Advanced\\Motion) und JS (src/advanced/motion.js) müssen für `input` exakt `sanitized` (sanitize) und `output` (Klassen + Inline-Variablen) liefern; null = kein Effekt.",
+	"cases": [
+		{
+			"name": "kein Objekt",
+			"input": "entrance",
+			"sanitized": null,
+			"output": null
+		},
+		{
+			"name": "unbekannter Typ",
+			"input": { "type": "parallax" },
+			"sanitized": null,
+			"output": null
+		},
+		{
+			"name": "Einblenden ohne Angaben: Vorlage „von unten“",
+			"input": { "type": "entrance" },
+			"sanitized": { "type": "entrance" },
+			"output": { "classes": [ "cf65-motion-in" ], "style": "--cf65-m-y:40px;--cf65-m-opacity:0" }
+		},
+		{
+			"name": "Einblenden: Vorlage, Dauer, Verzögerung, Easing",
+			"input": { "type": "entrance", "preset": "zoom-in", "duration": 1200, "delay": 300, "easing": "back" },
+			"sanitized": { "type": "entrance", "preset": "zoom-in", "duration": 1200, "delay": 300, "easing": "back" },
+			"output": { "classes": [ "cf65-motion-in" ], "style": "--cf65-m-scale:0.8;--cf65-m-opacity:0;--cf65-m-duration:1200ms;--cf65-m-delay:300ms;--cf65-m-easing:cubic-bezier(.34,1.56,.64,1)" }
+		},
+		{
+			"name": "Einblenden: Drehen",
+			"input": { "type": "entrance", "preset": "rotate", "duration": 600, "easing": "ease-out" },
+			"sanitized": { "type": "entrance", "preset": "rotate", "duration": 600, "easing": "ease-out" },
+			"output": { "classes": [ "cf65-motion-in" ], "style": "--cf65-m-rotate:-15deg;--cf65-m-opacity:0" }
+		},
+		{
+			"name": "Einblenden: eigene Werte",
+			"input": { "type": "entrance", "preset": "custom", "x": "-10vw", "y": "0", "scale": 1.25, "rotate": 7.5, "opacity": 0.333333, "easing": "linear" },
+			"sanitized": { "type": "entrance", "preset": "custom", "x": "-10vw", "y": "0", "scale": 1.25, "rotate": 7.5, "opacity": 0.333333, "easing": "linear" },
+			"output": { "classes": [ "cf65-motion-in" ], "style": "--cf65-m-x:-10vw;--cf65-m-scale:1.25;--cf65-m-rotate:7.5deg;--cf65-m-opacity:0.333;--cf65-m-easing:linear" }
+		},
+		{
+			"name": "Einblenden: eigene Werte ohne Deckkraft blenden von 0 ein",
+			"input": { "type": "entrance", "preset": "custom" },
+			"sanitized": { "type": "entrance", "preset": "custom" },
+			"output": { "classes": [ "cf65-motion-in" ], "style": "--cf65-m-opacity:0" }
+		},
+		{
+			"name": "Einblenden: Werte werden begrenzt und gerundet",
+			"input": { "type": "entrance", "preset": "custom", "scale": 9, "rotate": -720, "opacity": 1, "duration": 20, "delay": 99999, "x": "10px;color:red", "y": 40 },
+			"sanitized": { "type": "entrance", "preset": "custom", "scale": 3, "rotate": -360, "opacity": 1, "duration": 100, "delay": 5000 },
+			"output": { "classes": [ "cf65-motion-in" ], "style": "--cf65-m-scale:3;--cf65-m-rotate:-360deg;--cf65-m-duration:100ms;--cf65-m-delay:5000ms" }
+		},
+		{
+			"name": "Einblenden: ungültige Felder und Scroll-Felder entfallen",
+			"input": { "type": "entrance", "preset": "explode", "easing": "bounce", "duration": "600", "scale": null, "scrollY": 100, "extra": "<script>" },
+			"sanitized": { "type": "entrance" },
+			"output": { "classes": [ "cf65-motion-in" ], "style": "--cf65-m-y:40px;--cf65-m-opacity:0" }
+		},
+		{
+			"name": "Geräte abschalten",
+			"input": { "type": "entrance", "preset": "fade", "off": [ "mobile", "desktop", "mobile", "watch", 3 ] },
+			"sanitized": { "type": "entrance", "preset": "fade", "off": [ "desktop", "mobile" ] },
+			"output": { "classes": [ "cf65-motion-in", "cf65-motion-off-desktop", "cf65-motion-off-mobile" ], "style": "--cf65-m-opacity:0" }
+		},
+		{
+			"name": "alle Geräte aus = kein Effekt",
+			"input": { "type": "entrance", "off": [ "desktop", "tablet", "mobile" ] },
+			"sanitized": null,
+			"output": null
+		},
+		{
+			"name": "Scrollen ohne Effekt",
+			"input": { "type": "scroll", "scrollY": 0 },
+			"sanitized": { "type": "scroll", "scrollY": 0 },
+			"output": null
+		},
+		{
+			"name": "Scrollen: verschieben und drehen",
+			"input": { "type": "scroll", "scrollY": 120, "scrollX": -40.6, "scrollRotate": 45 },
+			"sanitized": { "type": "scroll", "scrollX": -41, "scrollY": 120, "scrollRotate": 45 },
+			"output": { "classes": [ "cf65-motion-scroll" ], "style": "--cf65-s-anim:cf65-ms-move,cf65-ms-rotate;--cf65-s-x0:-41px;--cf65-s-x1:41px;--cf65-s-y0:120px;--cf65-s-y1:-120px;--cf65-s-r0:-45deg;--cf65-s-r1:45deg" }
+		},
+		{
+			"name": "Scrollen: Deckkraft, Skalieren und Unschärfe mit Standardwerten",
+			"input": { "type": "scroll", "scrollOpacity": "in-out", "scrollScale": "in", "scrollBlur": "out", "off": [ "tablet" ] },
+			"sanitized": { "type": "scroll", "scrollOpacity": "in-out", "scrollScale": "in", "scrollBlur": "out", "off": [ "tablet" ] },
+			"output": { "classes": [ "cf65-motion-scroll", "cf65-motion-off-tablet" ], "style": "--cf65-s-anim:cf65-ms-fade-in-out,cf65-ms-scale-in,cf65-ms-blur-out;--cf65-s-scale:0.8;--cf65-s-blur:8px" }
+		},
+		{
+			"name": "Scrollen: eigene Stärken, begrenzt",
+			"input": { "type": "scroll", "scrollScale": "out", "scrollScaleValue": 1.5, "scrollBlur": "in", "scrollBlurValue": 80, "scrollY": -999 },
+			"sanitized": { "type": "scroll", "scrollY": -500, "scrollScale": "out", "scrollScaleValue": 1.5, "scrollBlur": "in", "scrollBlurValue": 50 },
+			"output": { "classes": [ "cf65-motion-scroll" ], "style": "--cf65-s-anim:cf65-ms-move,cf65-ms-scale-out,cf65-ms-blur-in;--cf65-s-y0:-500px;--cf65-s-y1:500px;--cf65-s-scale:1.5;--cf65-s-blur:50px" }
+		},
+		{
+			"name": "Scrollen: Einblende-Felder und ungültige Modi entfallen",
+			"input": { "type": "scroll", "preset": "fade", "scrollOpacity": "sometimes", "scrollRotate": 10 },
+			"sanitized": { "type": "scroll", "scrollRotate": 10 },
+			"output": { "classes": [ "cf65-motion-scroll" ], "style": "--cf65-s-anim:cf65-ms-rotate;--cf65-s-r0:-10deg;--cf65-s-r1:10deg" }
+		}
+	]
+}

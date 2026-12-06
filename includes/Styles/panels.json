@@ -1,5 +1,5 @@
 {
-	"$comment": "Gemeinsame Style-Panels (UMSETZPLAN Kap. 4.2). Blöcke wählen sie über supports.cf65.panels in block.json; PHP (Styles/Panels.php) und JS (src/extensions/panels) ergänzen daraus Attribute, supports.cf65.styles und supports.cf65.dynamic. Werte gelten für das äussere Element des Blocks.",
+	"$comment": "Gemeinsame Style-Panels (UMSETZPLAN Kap. 4.2). Blöcke wählen sie über supports.cf65.panels in block.json; PHP (Styles/Panels.php) und JS (src/extensions/panels) ergänzen daraus Attribute, supports.cf65.styles und supports.cf65.dynamic. Werte gelten für das äussere Element des Blocks. Panels mit \"auto\": true erhält jeder cf65-Block mit uniqueId (Tab „Erweitert“).",
 	"margin": {
 		"tab": "layout",
 		"attributes": {
@@ -78,5 +78,43 @@
 		"dynamic": {
 			"styleBackgroundImage": { "kind": "image", "style": "background-image" }
 		}
+	},
+	"transform": {
+		"tab": "advanced",
+		"auto": true,
+		"attributes": {
+			"styleTranslateX": { "type": "object" },
+			"styleTranslateY": { "type": "object" },
+			"styleRotate": { "type": "object" },
+			"styleScale": { "type": "object" },
+			"styleSkewX": { "type": "object" },
+			"styleSkewY": { "type": "object" },
+			"styleTransformOrigin": { "type": "string" },
+			"styleTranslateXHover": { "type": "string" },
+			"styleTranslateYHover": { "type": "string" },
+			"styleRotateHover": { "type": "string" },
+			"styleScaleHover": { "type": "string" }
+		},
+		"styles": [
+			{ "attr": "styleTranslateX", "property": "--cf65-tf-x", "type": "length", "responsive": true },
+			{ "attr": "styleTranslateY", "property": "--cf65-tf-y", "type": "length", "responsive": true },
+			{ "attr": "styleRotate", "property": "--cf65-tf-rotate", "type": "angle", "responsive": true },
+			{ "attr": "styleScale", "property": "--cf65-tf-scale", "type": "number", "responsive": true },
+			{ "attr": "styleSkewX", "property": "--cf65-tf-skew-x", "type": "angle", "responsive": true },
+			{ "attr": "styleSkewY", "property": "--cf65-tf-skew-y", "type": "angle", "responsive": true },
+			{ "attr": "styleTransformOrigin", "property": "transform-origin", "type": "enum", "values": [ "center center", "top left", "top center", "top right", "center left", "center right", "bottom left", "bottom center", "bottom right" ] },
+			{ "attr": "styleTranslateXHover", "property": "--cf65-tf-x", "type": "length", "state": "hover" },
+			{ "attr": "styleTranslateYHover", "property": "--cf65-tf-y", "type": "length", "state": "hover" },
+			{ "attr": "styleRotateHover", "property": "--cf65-tf-rotate", "type": "angle", "state": "hover" },
+			{ "attr": "styleScaleHover", "property": "--cf65-tf-scale", "type": "number", "state": "hover" }
+		]
+	},
+	"motion": {
+		"tab": "advanced",
+		"auto": true,
+		"attributes": {
+			"cf65Motion": { "type": "object" }
+		},
+		"styles": []
 	}
 }

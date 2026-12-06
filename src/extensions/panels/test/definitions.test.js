@@ -49,16 +49,69 @@ describe( 'withPanels', () => {
 	} );
 
 	it( 'kennt Tabs und gültige Panels', () => {
+		// Mit uniqueId: automatische Panels „transform“ und „motion“.
 		expect( blockPanels( METADATA ) ).toEqual( [
 			'margin',
 			'border',
 			'backgroundImage',
+			'transform',
+			'motion',
 		] );
 		expect( panelTabs( METADATA ) ).toEqual( {
 			layout: true,
 			style: true,
 		} );
 		expect( Object.keys( PANELS ) ).not.toContain( '$comment' );
+	} );
+
+	it( 'automatische Panels wie Panels::apply() (AdvancedTest)', () => {
+		const result = withPanels( {
+			name: 'cf65/test',
+			attributes: { uniqueId: { type: 'string' } },
+			supports: { cf65: { panels: [ 'motion', 'margin' ] } },
+		} );
+		expect( result.supports.cf65.panels ).toEqual( [
+			'motion',
+			'margin',
+			'transform',
+		] );
+		expect( result.attributes ).toHaveProperty( 'cf65Motion' );
+		expect( result.attributes ).toHaveProperty( 'styleScaleHover' );
+
+		const plain = {
+			name: 'cf65/plain',
+			attributes: { text: { type: 'string' } },
+		};
+		expect( withPanels( plain ) ).toBe( plain );
+		expect(
+			blockPanels( {
+				...plain,
+				name: 'core/paragraph',
+				attributes: { uniqueId: {} },
+			} )
+		).toEqual( [] );
+	} );
+
+	it( 'Transform-CSS wie der PHP-Test (AdvancedTest)', () => {
+		const map = withPanels( {
+			name: 'cf65/test',
+			attributes: { uniqueId: { type: 'string' } },
+		} ).supports.cf65.styles;
+		expect(
+			generateCss( 'abcd1234', map, {
+				styleTranslateY: { desktop: '-10px', mobile: '0' },
+				styleRotate: { desktop: '5deg' },
+				styleScale: { tablet: '0.9' },
+				styleTransformOrigin: 'top left',
+				styleScaleHover: '1.05',
+				styleSkewX: { desktop: '10px' },
+			} )
+		).toBe(
+			'.cf65-abcd1234{--cf65-tf-y:-10px;--cf65-tf-rotate:5deg;transform-origin:top left}' +
+				'.cf65-abcd1234:hover{--cf65-tf-scale:1.05}' +
+				'@media (max-width:1024px){.cf65-abcd1234{--cf65-tf-scale:0.9}}' +
+				'@media (max-width:767px){.cf65-abcd1234{--cf65-tf-y:0}}'
+		);
 	} );
 
 	it( 'erzeugt dasselbe CSS wie der PHP-Test (PanelsTest)', () => {

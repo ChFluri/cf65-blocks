@@ -14,6 +14,8 @@ const FUNCTION_COLOR = /^(?:rgba?|hsla?)\([0-9., %/]+\)$/;
 const COLOR_KEYWORDS = [ 'transparent', 'currentcolor' ];
 const CSS_VARIABLE = /^var\(--[a-z0-9-]{1,72}\)$/;
 const LENGTH = /^-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:px|em|rem|%|vw|vh)$/;
+const ANGLE = /^-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:deg|turn)$/;
+const NUMBER = /^-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/;
 const UNIQUE_ID = /^[a-z0-9]{4,16}$/;
 
 /**
@@ -59,6 +61,31 @@ export function sanitizeLength( value ) {
 		return value;
 	}
 	return null;
+}
+
+/**
+ * @param {unknown} value Winkel in `deg`/`turn`, `0` oder CSS-Variable.
+ * @return {string|null} Bereinigter Wert oder null.
+ */
+export function sanitizeAngle( value ) {
+	if ( ! isCandidate( value ) ) {
+		return null;
+	}
+	if ( value === '0' || ANGLE.test( value ) || CSS_VARIABLE.test( value ) ) {
+		return value;
+	}
+	return null;
+}
+
+/**
+ * @param {unknown} value Zahl ohne Einheit oder CSS-Variable.
+ * @return {string|null} Bereinigter Wert oder null.
+ */
+export function sanitizeNumber( value ) {
+	if ( ! isCandidate( value ) ) {
+		return null;
+	}
+	return NUMBER.test( value ) || CSS_VARIABLE.test( value ) ? value : null;
 }
 
 /**

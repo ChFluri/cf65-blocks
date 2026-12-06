@@ -9,6 +9,7 @@ declare( strict_types = 1 );
 
 namespace Cf65\Blocks;
 
+use Cf65\Blocks\Advanced\AdvancedRenderer;
 use Cf65\Blocks\Blocks\AccordionRenderer;
 use Cf65\Blocks\Blocks\CarouselRenderer;
 use Cf65\Blocks\Blocks\CountdownRenderer;
@@ -83,6 +84,7 @@ final class Plugin {
 		( new PostsRenderer( $sort ) )->register_hooks();
 		( new PostsRestController( $sort ) )->register_hooks();
 		( new IconRenderer() )->register_hooks();
+		( new AdvancedRenderer( PLUGIN_FILE ) )->register_hooks();
 		( new StyleRenderer( new CssGenerator(), null, new CssCache() ) )->register_hooks();
 		( new DynamicRenderer( $resolver ) )->register_hooks();
 		( new RestController( $resolver ) )->register_hooks();

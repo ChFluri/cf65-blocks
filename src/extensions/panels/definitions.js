@@ -14,14 +14,42 @@ export const PANELS = Object.fromEntries(
 );
 
 /**
+ * Panels mit `auto: true`: jeder cf65-Block mit `uniqueId` erhält sie.
+ */
+export const AUTO_PANELS = Object.keys( PANELS ).filter(
+	( name ) => PANELS[ name ].auto === true
+);
+
+/**
+ * Gewählte Panels inkl. automatischer (Reihenfolge wie Panels::apply()).
+ *
+ * @param {Object} metadata block.json bzw. Blocktyp.
+ * @return {string[]} Panelnamen (auch unbekannte).
+ */
+function panelNames( metadata ) {
+	const list = metadata?.supports?.cf65?.panels;
+	const names = Array.isArray( list ) ? [ ...list ] : [];
+	if (
+		typeof metadata?.name === 'string' &&
+		metadata.name.startsWith( 'cf65/' ) &&
+		metadata.attributes &&
+		'uniqueId' in metadata.attributes
+	) {
+		for ( const name of AUTO_PANELS ) {
+			if ( ! names.includes( name ) ) {
+				names.push( name );
+			}
+		}
+	}
+	return names;
+}
+
+/**
  * @param {Object} metadata block.json bzw. Blocktyp.
  * @return {string[]} Gewählte, bekannte Panels.
  */
 export function blockPanels( metadata ) {
-	const list = metadata?.supports?.cf65?.panels;
-	return Array.isArray( list )
-		? list.filter( ( name ) => PANELS[ name ] )
-		: [];
+	return panelNames( metadata ).filter( ( name ) => PANELS[ name ] );
 }
 
 /**
@@ -31,7 +59,8 @@ export function blockPanels( metadata ) {
  * @return {Object} Neue Metadaten (unverändert ohne Panels).
  */
 export function withPanels( metadata ) {
-	const names = blockPanels( metadata );
+	const all = panelNames( metadata );
+	const names = all.filter( ( name ) => PANELS[ name ] );
 	if ( ! names.length ) {
 		return metadata;
 	}
@@ -66,6 +95,7 @@ export function withPanels( metadata ) {
 			...metadata.supports,
 			cf65: {
 				...cf65,
+				panels: all,
 				styles,
 				...( Object.keys( dynamic ).length ? { dynamic } : {} ),
 			},
@@ -77,12 +107,15 @@ export function withPanels( metadata ) {
  * Welche Tabs Panels eines Blocks füllen.
  *
  * @param {Object} metadata Blocktyp.
- * @return {{layout: boolean, style: boolean}} Tabs.
+ * @return {{layout: boolean, style: boolean}} Tabs („Erweitert“ ist immer da).
  */
 export function panelTabs( metadata ) {
 	const tabs = { layout: false, style: false };
 	for ( const name of blockPanels( metadata ) ) {
-		tabs[ PANELS[ name ].tab === 'layout' ? 'layout' : 'style' ] = true;
+		const { tab } = PANELS[ name ];
+		if ( tab === 'layout' || tab === 'style' ) {
+			tabs[ tab ] = true;
+		}
 	}
 	return tabs;
 }

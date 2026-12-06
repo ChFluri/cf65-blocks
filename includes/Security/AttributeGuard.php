@@ -30,6 +30,7 @@ declare( strict_types = 1 );
 
 namespace Cf65\Blocks\Security;
 
+use Cf65\Blocks\Advanced\Motion;
 use Cf65\Blocks\Blocks\Registry;
 use Cf65\Blocks\Conditions\Rules;
 use Cf65\Blocks\Dynamic\Binding;
@@ -161,7 +162,17 @@ final class AttributeGuard {
 			}
 		}
 
-		// 6. Rechte.
+		// 6. Bewegungseffekte.
+		if ( \array_key_exists( Motion::ATTRIBUTE, $attributes ) ) {
+			$motion = Motion::sanitize( $attributes[ Motion::ATTRIBUTE ] );
+			if ( null === $motion ) {
+				unset( $attributes[ Motion::ATTRIBUTE ] );
+			} else {
+				$attributes[ Motion::ATTRIBUTE ] = $motion;
+			}
+		}
+
+		// 7. Rechte.
 		$capabilities = \is_array( $cf65['capabilities'] ?? null ) ? $cf65['capabilities'] : array();
 		return $this->capabilities->filter( $attributes, $capabilities );
 	}
@@ -274,6 +285,8 @@ final class AttributeGuard {
 		return match ( $entry['type'] ?? null ) {
 			'color'  => Sanitizer::color( $value ),
 			'length' => Sanitizer::length( $value ),
+			'angle'  => Sanitizer::angle( $value ),
+			'number' => Sanitizer::number( $value ),
 			'enum'   => Sanitizer::enum( $value, \is_array( $entry['values'] ?? null ) ? $entry['values'] : array() ),
 			default  => null,
 		};
