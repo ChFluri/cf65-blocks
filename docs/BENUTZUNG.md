@@ -29,6 +29,7 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Dynamische Werte](#320-dynamische-werte)
    - [Bedingte Anzeige](#321-bedingte-anzeige)
    - [Transformieren und Bewegungseffekte](#322-transformieren-und-bewegungseffekte)
+   - [Formen am Rand, Bildformen und Icon-Verläufe](#323-formen-am-rand-bildformen-und-icon-verläufe)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -261,7 +262,7 @@ Dekorative Form als Übergang zwischen Abschnitten, z. B. unten an einem farbige
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Layout → Form | Form | Welle, Kurve, Schräge, Dreieck |
+| Layout → Form | Form | Welle, Kurve, Schräge, Dreieck, Wellen, Berge, Zickzack, Pfeil, Wolken, Schwung, Buch, Pyramiden |
 | Layout → Form | Höhe | responsiv; Standard `80px` |
 | Layout → Form | Horizontal / Vertikal spiegeln | vertikal gespiegelt passt die Form an den oberen Rand eines Abschnitts |
 | Style → Farben | Form | Standard: Textfarbe |
@@ -313,7 +314,8 @@ Icons übernehmen die Textfarbe; die Grösse steuert jeweils *Icon-Grösse* bzw.
 | Layout → Ausrichtung | Textausrichtung | responsiv |
 | Style → Grösse | Grösse | responsiv |
 | Style → Farben | Icon, Icon (Hover), Form | *Form* = Hintergrund hinter dem Icon |
-| Style → Hintergrundform | Innenabstand, Eckenradius | z. B. `12px` und `50%` für einen Kreis |
+| Style → Hintergrundform | Form, Innenabstand, Eckenradius | Form: Kreis, Quadrat, Abgerundet oder Blob ([3.23](#323-formen-am-rand-bildformen-und-icon-verläufe)); ohne Form z. B. `12px` und `50%` für einen Kreis |
+| Style → Verläufe | Icon, Form | Farbverläufe für Icon und Hintergrundform |
 
 #### Icon mit Text (`cf65/icon-label`)
 
@@ -976,6 +978,41 @@ Verhalten:
 
 > **Hinweis:** Transformieren und Bewegungseffekte wirken zusammen. Andere Seitenteile, die sich auf denselben Block beziehen (z. B. eigenes CSS mit `transform` am Block), können sie überschreiben. Bewegungen sollten den Inhalt unterstützen, nicht von ihm ablenken: sparsam einsetzen.
 
+### 3.23 Formen am Rand, Bildformen und Icon-Verläufe
+
+#### Formen am Rand (Shape Divider)
+
+Abschnitts-Blöcke erhalten im Tab **Style** den Bereich **Formen am Rand**: **Hero**, **Spalten**, **Spalte**, **Karte**, **Call to Action**, **Feature** und **Carousel-Folie**. Damit endet ein Abschnitt oben oder unten mit einer Welle, Schräge usw. statt mit einer geraden Kante.
+
+- Oben **Oben / Unten** wählen; ein Punkt (•) zeigt, wo schon Lagen sind.
+- **Lage hinzufügen**: bis zu **drei Lagen pro Rand**. Spätere Lagen liegen vorne; eine neue Lage übernimmt die Werte der vorherigen mit halber Deckkraft (für den typischen Mehrschicht-Effekt).
+
+| Einstellung pro Lage | Hinweis |
+|---|---|
+| Form | Welle, Kurve, Schräge, Dreieck, Wellen, Berge, Zickzack, Pfeil, Wolken, Schwung, Buch, Pyramiden (dieselben Formen wie beim [Trenner](#38-trenner-cf65separator)) |
+| Farbe | meist die Hintergrundfarbe des angrenzenden Abschnitts; ohne Farbe weiss |
+| Deckkraft | 0–1 |
+| Höhe | responsiv; Standard `80px` |
+| Waagrecht spiegeln, Umkehren | *Umkehren* stellt die Form auf den Kopf (z. B. Welle von oben statt von unten) |
+
+Die Formen liegen über dem Inhalt am Rand des Blocks; genügend Innenabstand oben bzw. unten einplanen. Sie sind für Screenreader ausgeblendet und im Editor sofort sichtbar.
+
+#### Bildform (Blob-Maske)
+
+**Bild**, **Bild-Box** und **Team-Mitglied** haben im Tab **Style** den Bereich **Bildform**: Das Bild wird in eine von **12 organischen Formen** (Blob 1–12) geschnitten. Bei der Bild-Box wird die ganze Box geformt. Am besten wirken quadratische Bilder; andere Seitenverhältnisse verzerren die Form entsprechend. *Keine (rechteckig)* schaltet die Form ab.
+
+#### Icon: Hintergrundform und Verläufe
+
+Im **Icon**-Block (auch in Icon-Box, Feature usw., die ihn enthalten):
+
+| Ort | Einstellung | Hinweis |
+|---|---|---|
+| Style → Hintergrundform | Form | *Keine*, *Kreis*, *Quadrat*, *Abgerundet*, *Blob* (mit Auswahl Blob 1–12). Der Hintergrund kommt aus *Farben → Form* oder dem Verlauf. Mit Form entfällt der Eckenradius. |
+| Style → Verläufe | Icon | Farbverlauf über das Icon: Start-, Endfarbe und Winkel (Standard 135°) |
+| Style → Verläufe | Form | Farbverlauf als Hintergrund der Form |
+
+Ein Verlauf braucht beide Farben; fehlt eine, wirkt er noch nicht und wird beim Speichern nicht übernommen. Der Icon-Verlauf wirkt bei allen Icons des Sets (gefüllte und Kontur-Icons).
+
 ## 4. Erlaubte Werte
 
 Das Plugin prüft alle Stilwerte im Editor und **beim Speichern nochmals auf dem Server**, auch bei Inhalten über REST-API oder Import. Ungültige Werte werden verworfen, es entsteht dann kein CSS dafür.
@@ -987,6 +1024,9 @@ Das Plugin prüft alle Stilwerte im Editor und **beim Speichern nochmals auf dem
 | Winkel | Zahl mit `deg` oder `turn`; `0`; CSS-Variable | `15deg`, `-0.25turn` |
 | Zahl | Zahl ohne Einheit (Punkt als Dezimaltrennzeichen); CSS-Variable | `1.1`, `.9` |
 | Bewegungseffekte | nur bekannte Felder; Zahlen werden auf ihren Bereich begrenzt (z. B. Dauer 100–5000 ms) | – |
+| Formen am Rand | Ränder `top`/`bottom`, je höchstens 3 Lagen; Form aus der Liste, Farbe und Höhe wie oben, Deckkraft 0–1 | – |
+| Bildform, Blob | nur Namen aus der mitgelieferten Liste | `blob-03` |
+| Farbverlauf | beide Farben wie oben, Winkel 0–360 (ganzzahlig gerundet) | `{"from":"#f00","to":"#00f","angle":90}` |
 | Link-URL | `http`, `https`, `mailto`, `tel`, relativ; max. 2048 Zeichen | `https://example.com`, `mailto:info@example.com` |
 | Bild-URL | `http`, `https`, relativ | `/wp-content/uploads/bild.jpg` |
 | Hintergrundbild | wie Bild-URL, zusätzlich ohne runde Klammern; als Objekt `{ url, id? }` gespeichert | `{"url":"/wp-content/uploads/hero.jpg","id":12}` |
@@ -1064,7 +1104,7 @@ add_filter( 'cf65_blocks/auto_recovery', '__return_false' );
 - **Ersatz-Icon:** Platzhalter ohne `data-cf65-icon` füllt ein Elternblock mit `supports.cf65.iconFallback` (Attributname, z. B. `"icon"` bei der Icon-Liste); gelesen aus `WP_Block::$attributes`, damit auch Standardwerte greifen.
 - **Grösse:** CSS-Variable `--cf65-icon-size` (Standard `1.5em`), Basis-CSS in `src/styles/_icon-slot.scss`.
 
-Gleiches Prinzip beim **Trenner**: Formen in `includes/Blocks/shapes.json`, eingesetzt von `Blocks\SeparatorRenderer`.
+Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `includes/Blocks/shapes.json` (geladen über `Advanced\Shapes`), eingesetzt von `Blocks\SeparatorRenderer` bzw. `Advanced\AdvancedRenderer`.
 
 ### Mitgelieferte Bibliotheken
 
@@ -1143,6 +1183,21 @@ Gleiches Prinzip beim **Trenner**: Formen in `includes/Blocks/shapes.json`, eing
 - **Prüfung und Ausgabe:** `Advanced\Motion::sanitize()` (Guard beim Speichern) und `Motion::output()` (Klassen `cf65-motion-in` bzw. `cf65-motion-scroll`, `cf65-motion-off-<gerät>`, Variablen `--cf65-m-*` bzw. `--cf65-s-*` im `style`-Attribut); Spiegel in `src/advanced/motion.js`, gemeinsame Fälle in `tests/fixtures/motion/cases.json`.
 - **Assets:** `build/advanced/index.css` (Handle `cf65-blocks-advanced`) bei Transform oder Motion, `build/advanced/motion.js` (Handle `cf65-blocks-motion`, `defer`, ohne Abhängigkeiten) nur bei Motion. Einblenden: IntersectionObserver setzt `is-cf65-in`. Scrollen: CSS `animation-timeline: view()`, sonst setzt das Skript `--cf65-p` (0–1) und die Klasse `cf65-motion-js`. Alles Bewegte steht in `@media (scripting: enabled) and (prefers-reduced-motion: no-preference)`. Messpunkt `cf65-motion` per `performance.measure`.
 
+### Shape Divider, Blob-Masken und Icon-Verläufe
+
+- **Formen:** `Advanced\Shapes` lädt `includes/Blocks/shapes.json` (Divider/Trenner, viewBox `0 0 1000 100`) und `includes/Advanced/blobs.json` (Blobs, viewBox `0 0 200 200`); Pfade nur mit erlaubten Zeichen. Spiegel: `src/advanced/shapes.js`. Eine neue Form ist ein Eintrag in der JSON-Datei (und eine Beschriftung in `shapes.js`).
+- **Divider:** Panel `dividers` (Tab Style, Attribut `cf65Dividers`), in `block.json` unter `supports.cf65.panels` gewählt. Format:
+
+  ```json
+  { "top": [ { "shape": "curve", "color": "#fff" } ],
+    "bottom": [ { "shape": "waves", "color": "#0a7", "opacity": 0.5, "height": { "desktop": "120px", "mobile": "60px" }, "flipX": true, "invert": true } ] }
+  ```
+
+  `Advanced\Dividers` prüft (`sanitize()`) und baut das Markup: `<div class="cf65-dividers cf65-dividers--bottom" aria-hidden="true">` mit einem `<svg class="cf65-dividers__layer">` pro Lage (`fill`, `opacity`, Höhe als `--cf65-dv-h`, `--cf65-dv-h-t`, `--cf65-dv-h-m`), eingesetzt vor dem schliessenden Tag des Blocks; der Block erhält `cf65-has-dividers` (`position: relative`). Im Editor per Portal in das Block-Element. Gemeinsame Fälle: `tests/fixtures/advanced/dividers.json`.
+- **Blob-Maske:** Panel `blob` (Attribut `styleBlob`, Blob-Name). Klasse `cf65-blob` und Variable `--cf65-blob` (`url("data:image/svg+xml,…")`) am Block; CSS-`mask-image` auf dem Bild (bei der Bild-Box auf dem ganzen Block).
+- **Icon:** Attribute von `cf65/icon`: `shapeType` (`circle`, `square`, `rounded`, `blob`), `shapeBlob`, `iconGradient`, `shapeGradient` (`{ from, to, angle? }`). `Advanced\IconStyle::output()` liefert die Klassen `cf65-icon--shape-<form>`, `has-icon-gradient`, `has-shape-gradient` und die Variablen `--cf65-icon-paint` (`url(#cf65-ig-<uniqueId>)`), `--cf65-blob`, `--cf65-shape-bg` (`linear-gradient(…)`). Der Icon-Verlauf ist ein SVG-`linearGradient` (`userSpaceOnUse`, Endpunkte in Prozent wie bei CSS-Winkeln), den der Renderer als unsichtbares `<svg class="cf65-icon-defs">` nach dem öffnenden Tag einsetzt; er färbt `fill` bzw. `stroke` der Icons mit `currentColor`. Spiegel: `src/advanced/icon-style.js`, Fälle: `tests/fixtures/advanced/icon-style.json`.
+- **Assets:** dasselbe Stylesheet `build/advanced/index.css`, nur auf Seiten mit einer dieser Optionen; kein Skript.
+
 ### Gespeicherte Daten
 
 | Ort | Schlüssel | Inhalt |
@@ -1157,6 +1212,7 @@ Blöcke aus Templates, Patterns oder anderen Beiträgen (z. B. im Query Loop) re
 - Geprüft werden nur Attribute, die ein Block in seiner `block.json` deklariert. Unbekannte Attribute bleiben erhalten, werden aber nie ausgegeben. So gehen bei einem Downgrade keine Daten verloren.
 - Blöcke können einzelne Attribute an eine Berechtigung binden (`supports.cf65.capabilities`). Fehlt sie dem speichernden Benutzer, wird das Attribut entfernt. Kein Phase-1-Block nutzt das bisher; vorgesehen ist es für Custom CSS.
 - Bewegungseffekte (`cf65Motion`) werden an cf65-Blöcken geprüft: unbekannte Felder fallen weg, Zahlen werden begrenzt, ein unbekannter Typ entfernt das Attribut.
+- Formen am Rand (`cf65Dividers`), Bildformen (`styleBlob`, `shapeBlob`), Icon-Formen (`shapeType`) und Verläufe (`iconGradient`, `shapeGradient`) werden ebenso geprüft; ungültige Teile fallen weg, ein ganz ungültiger Wert entfernt das Attribut.
 - Bedingungen (`cf65Conditions`) werden an jedem Block geprüft, auch an WordPress-Blöcken (siehe *Bedingte Anzeige* oben).
 - Bindungen (`dynamic`) werden nur auf ihre Struktur geprüft: bekannte Schlüssel, gültige Kennungen, deklarierte Attribute. Bindungen an nicht verfügbare Provider bleiben erhalten, damit z. B. ein vorübergehend deaktiviertes ACF keine Bindungen löscht.
 - Texte in Blöcken (RichText) filtert WordPress wie üblich über kses.

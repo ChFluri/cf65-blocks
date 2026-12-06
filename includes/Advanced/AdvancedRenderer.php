@@ -9,6 +9,10 @@
  *   Klasse `cf65-transform` (bzw. `cf65-transform-hover` für den Übergang)
  *   dazu, die die Variablen anwendet.
  * - Motion: Klassen und Variablen aus Motion::output().
+ * - Shape Divider: SVG-Lagen vor dem schliessenden Tag (Dividers).
+ * - Blob-Maske: Klasse `cf65-blob` und Variable `--cf65-blob` (Shapes).
+ * - Icon-Block: Verläufe und Hintergrundform (IconStyle), SVG-Verlauf nach
+ *   dem öffnenden Tag.
  *
  * Das gespeicherte Markup bleibt unverändert (Kap. 2.2, Schicht 1).
  *
@@ -20,6 +24,7 @@ declare( strict_types = 1 );
 namespace Cf65\Blocks\Advanced;
 
 use Cf65\Blocks\Blocks\Registry;
+use Cf65\Blocks\Blocks\TabsRenderer;
 use Cf65\Blocks\Security\Sanitizer;
 use Cf65\Blocks\Styles\Panels;
 
@@ -87,6 +92,75 @@ final class AdvancedRenderer {
 	}
 
 	/**
+	 * Was ein Block zur Laufzeit erhält (rein, ohne HTML-API testbar).
+	 *
+	 * @param string       $name       Blockname.
+	 * @param array<mixed> $attributes Attribute.
+	 * @return array{classes: list<string>, style: string, prepend: string, append: string, script: bool}|null Null = nichts zu tun.
+	 */
+	public static function decoration( string $name, array $attributes ): ?array {
+		$classes = array();
+		$style   = array();
+		$prepend = '';
+		$append  = '';
+
+		$transform = self::transform_state( $attributes );
+		if ( $transform['normal'] || $transform['hover'] ) {
+			$classes[] = 'cf65-transform';
+		}
+		if ( $transform['hover'] ) {
+			$classes[] = 'cf65-transform-hover';
+		}
+
+		$motion = Motion::output( $attributes[ Motion::ATTRIBUTE ] ?? null );
+		if ( null !== $motion ) {
+			$classes = \array_merge( $classes, $motion['classes'] );
+			$style[] = $motion['style'];
+		}
+
+		$blob = Shapes::blob_url( $attributes['styleBlob'] ?? null );
+		if ( null !== $blob ) {
+			$classes[] = 'cf65-blob';
+			$style[]   = '--cf65-blob:' . $blob;
+		}
+
+		$dividers = Dividers::markup( $attributes[ Dividers::ATTRIBUTE ] ?? null );
+		if ( '' !== $dividers ) {
+			$classes[] = 'cf65-has-dividers';
+			$append    = $dividers;
+		}
+
+		if ( IconStyle::BLOCK === $name ) {
+			$icon    = IconStyle::output( $attributes );
+			$classes = \array_merge( $classes, $icon['classes'] );
+			$style[] = $icon['style'];
+			$prepend = $icon['defs'];
+		}
+
+		if ( array() === $classes ) {
+			return null;
+		}
+		return array(
+			'classes' => $classes,
+			'style'   => \implode( ';', \array_filter( $style, static fn ( string $part ): bool => '' !== $part ) ),
+			'prepend' => $prepend,
+			'append'  => $append,
+			'script'  => null !== $motion,
+		);
+	}
+
+	/**
+	 * HTML vor dem letzten schliessenden Tag einsetzen (Ende des Blocks).
+	 *
+	 * @param string $html   HTML.
+	 * @param string $insert Einzusetzen.
+	 */
+	public static function insert_before_close_tag( string $html, string $insert ): string {
+		$position = \strrpos( $html, '</' );
+		return false === $position ? $html : \substr_replace( $html, $insert, $position, 0 );
+	}
+
+	/**
 	 * `render_block`-Filter.
 	 *
 	 * @param string       $content Gerendertes HTML.
@@ -98,9 +172,8 @@ final class AdvancedRenderer {
 			return $content;
 		}
 		$attributes = \is_array( $block['attrs'] ?? null ) ? $block['attrs'] : array();
-		$transform  = self::transform_state( $attributes );
-		$motion     = Motion::output( $attributes[ Motion::ATTRIBUTE ] ?? null );
-		if ( ! $transform['normal'] && ! $transform['hover'] && null === $motion ) {
+		$decoration = self::decoration( $name, $attributes );
+		if ( null === $decoration ) {
 			return $content;
 		}
 
@@ -108,25 +181,24 @@ final class AdvancedRenderer {
 		if ( ! $tags->next_tag() ) {
 			return $content;
 		}
-		if ( $transform['normal'] || $transform['hover'] ) {
-			$tags->add_class( 'cf65-transform' );
+		foreach ( $decoration['classes'] as $class ) {
+			$tags->add_class( $class );
 		}
-		if ( $transform['hover'] ) {
-			$tags->add_class( 'cf65-transform-hover' );
+		if ( '' !== $decoration['style'] ) {
+			$style = $tags->get_attribute( 'style' );
+			$style = \is_string( $style ) ? \rtrim( \trim( $style ), ';' ) : '';
+			$tags->set_attribute( 'style', ( '' === $style ? '' : $style . ';' ) . $decoration['style'] );
 		}
-		if ( null !== $motion ) {
-			foreach ( $motion['classes'] as $class ) {
-				$tags->add_class( $class );
-			}
-			if ( '' !== $motion['style'] ) {
-				$style = $tags->get_attribute( 'style' );
-				$style = \is_string( $style ) ? \rtrim( \trim( $style ), ';' ) : '';
-				$tags->set_attribute( 'style', ( '' === $style ? '' : $style . ';' ) . $motion['style'] );
-			}
+		$html = $tags->get_updated_html();
+		if ( '' !== $decoration['prepend'] ) {
+			$html = TabsRenderer::insert_after_open_tag( $html, $decoration['prepend'] );
+		}
+		if ( '' !== $decoration['append'] ) {
+			$html = self::insert_before_close_tag( $html, $decoration['append'] );
 		}
 
-		$this->enqueue( null !== $motion );
-		return $tags->get_updated_html();
+		$this->enqueue( $decoration['script'] );
+		return $html;
 	}
 
 	/**

@@ -1,65 +1,130 @@
 /**
- * Editor-Erweiterung Transform und Motion Effects (UMSETZPLAN Kap. 4.5,
- * 4.7) für cf65-Blöcke mit den automatischen Panels „transform“ und
- * „motion“ (includes/Styles/panels.json).
+ * Editor-Erweiterung der erweiterten Optionen (UMSETZPLAN Kap. 4.5, 4.7)
+ * für cf65-Blöcke mit den Panels „transform“, „motion“ (automatisch),
+ * „dividers“ und „blob“ (includes/Styles/panels.json).
  *
- * - Panels im Tab „Erweitert“.
- * - Klassen `cf65-transform`/`cf65-transform-hover` am Block, damit die
- *   Werte aus dem Block-CSS (CSS-Generator) auch im Editor wirken.
- * - Bewegung nur als Vorschau (Knopf im Panel): Der Block erhält dann kurz
- *   die Klassen und Variablen wie im Frontend.
+ * - Panels Transform/Motion im Tab „Erweitert“, Divider/Bildform im Tab
+ *   „Style“.
+ * - Klassen und Variablen am Block wie im Frontend (AdvancedRenderer),
+ *   damit Transform, Blob-Maske und Divider auch im Editor wirken.
+ * - Divider-SVGs per Portal in das Block-Element (das gespeicherte Markup
+ *   enthält sie nicht).
+ * - Bewegung nur als Vorschau (Knopf im Panel).
  */
 import { getBlockType } from '@wordpress/blocks';
 import { createHigherOrderComponent } from '@wordpress/compose';
+import {
+	createPortal,
+	useLayoutEffect,
+	useRef,
+	useState,
+} from '@wordpress/element';
 import { addFilter } from '@wordpress/hooks';
 
-import { AdvancedPanels } from '../components/inspector-tabs';
+import { AdvancedPanels, StylePanels } from '../components/inspector-tabs';
 import { blockPanels } from '../extensions/panels/definitions';
-import { ATTRIBUTE, previewOutput } from './motion';
+import { BlobPanel, DividersPanel } from './controls';
+import {
+	ATTRIBUTE as DIVIDERS,
+	DividersMarkup,
+	sanitizeDividers,
+} from './dividers';
+import { ATTRIBUTE as MOTION, previewOutput } from './motion';
 import { MotionPanel, TransformPanel } from './panels';
 import { usePreview } from './preview';
+import { blobUrl } from './shapes';
 import { transformClasses } from './transform';
+
+const PANELS = [ 'transform', 'motion', 'dividers', 'blob' ];
 
 /**
  * @param {string} name Blockname.
- * @return {{transform: boolean, motion: boolean}} Unterstützte Panels.
+ * @return {Object<string, boolean>} Unterstützte Panels.
  */
 function supported( name ) {
 	const panels =
 		typeof name === 'string' && name.startsWith( 'cf65/' )
 			? blockPanels( getBlockType( name ) )
 			: [];
-	return {
-		transform: panels.includes( 'transform' ),
-		motion: panels.includes( 'motion' ),
-	};
+	return Object.fromEntries(
+		PANELS.map( ( panel ) => [ panel, panels.includes( panel ) ] )
+	);
+}
+
+/**
+ * @param {Object<string, boolean>} support Unterstützte Panels.
+ * @return {boolean} Mindestens eines.
+ */
+const any = ( support ) => Object.values( support ).some( Boolean );
+
+/**
+ * Divider-SVGs im Block-Element (Editor-Iframe). Ein leeres `<style>` dient
+ * als Anker, um das Dokument des Iframes zu finden.
+ *
+ * @param {Object}  props
+ * @param {string}  props.clientId Block.
+ * @param {unknown} props.value    Attribut `cf65Dividers`.
+ * @return {Element|null} Portal.
+ */
+function DividersPortal( { clientId, value } ) {
+	const anchor = useRef();
+	const [ target, setTarget ] = useState( null );
+	useLayoutEffect( () => {
+		setTarget(
+			anchor.current?.ownerDocument.getElementById(
+				`block-${ clientId }`
+			) ?? null
+		);
+	}, [ clientId ] );
+	return (
+		<>
+			<style ref={ anchor } />
+			{ target &&
+				createPortal( <DividersMarkup value={ value } />, target ) }
+		</>
+	);
 }
 
 const withAdvancedPanels = createHigherOrderComponent(
 	( BlockEdit ) => ( props ) => {
-		const { name, isSelected } = props;
-		const support = isSelected ? supported( name ) : null;
-		if ( ! support || ( ! support.transform && ! support.motion ) ) {
+		const { name, isSelected, attributes, setAttributes, clientId } = props;
+		const support = supported( name );
+		if ( ! any( support ) ) {
 			return <BlockEdit { ...props } />;
 		}
+		const panelProps = { attributes, setAttributes };
+		const dividers =
+			support.dividers && sanitizeDividers( attributes[ DIVIDERS ] );
 		return (
 			<>
 				<BlockEdit { ...props } />
-				<AdvancedPanels.Fill>
-					{ support.motion && (
-						<MotionPanel
-							clientId={ props.clientId }
-							attributes={ props.attributes }
-							setAttributes={ props.setAttributes }
-						/>
-					) }
-					{ support.transform && (
-						<TransformPanel
-							attributes={ props.attributes }
-							setAttributes={ props.setAttributes }
-						/>
-					) }
-				</AdvancedPanels.Fill>
+				{ dividers && (
+					<DividersPortal
+						clientId={ clientId }
+						value={ attributes[ DIVIDERS ] }
+					/>
+				) }
+				{ isSelected && (
+					<>
+						<StylePanels.Fill>
+							{ support.dividers && (
+								<DividersPanel { ...panelProps } />
+							) }
+							{ support.blob && <BlobPanel { ...panelProps } /> }
+						</StylePanels.Fill>
+						<AdvancedPanels.Fill>
+							{ support.motion && (
+								<MotionPanel
+									clientId={ clientId }
+									{ ...panelProps }
+								/>
+							) }
+							{ support.transform && (
+								<TransformPanel { ...panelProps } />
+							) }
+						</AdvancedPanels.Fill>
+					</>
+				) }
 			</>
 		);
 	},
@@ -67,36 +132,50 @@ const withAdvancedPanels = createHigherOrderComponent(
 );
 
 /**
- * Block mit Transform-Klassen und ggf. laufender Vorschau.
+ * Block mit Klassen/Variablen und ggf. laufender Bewegungs-Vorschau.
  *
  * @param {Object}                     props
  * @param {(props: Object) => Element} props.BlockListBlock Originalkomponente.
  * @param {Object}                     props.blockProps     Props des Blocks.
+ * @param {Object<string, boolean>}    props.support        Unterstützte Panels.
  * @return {Element} Block.
  */
-function AdvancedBlock( { BlockListBlock, blockProps } ) {
+function AdvancedBlock( { BlockListBlock, blockProps, support } ) {
+	const { attributes } = blockProps;
 	const playing = usePreview( blockProps.clientId );
-	const preview = playing
-		? previewOutput( blockProps.attributes[ ATTRIBUTE ] )
-		: null;
-	const classes = [
-		blockProps.className,
-		...transformClasses( blockProps.attributes ),
+	const preview =
+		playing && support.motion
+			? previewOutput( attributes[ MOTION ] )
+			: null;
+	const blob = support.blob ? blobUrl( attributes.styleBlob ) : null;
+	const dividers =
+		support.dividers && sanitizeDividers( attributes[ DIVIDERS ] );
+
+	const added = [
+		...( support.transform ? transformClasses( attributes ) : [] ),
 		...( preview?.classes ?? [] ),
-	].filter( Boolean );
-	if ( classes.length === ( blockProps.className ? 1 : 0 ) ) {
+		...( blob ? [ 'cf65-blob' ] : [] ),
+		...( dividers ? [ 'cf65-has-dividers' ] : [] ),
+	];
+	if ( ! added.length ) {
 		return <BlockListBlock { ...blockProps } />;
 	}
-	const wrapperProps = preview
+	const vars = {
+		...( preview?.vars ?? {} ),
+		...( blob ? { '--cf65-blob': blob } : {} ),
+	};
+	const wrapperProps = Object.keys( vars ).length
 		? {
 				...blockProps.wrapperProps,
-				style: { ...blockProps.wrapperProps?.style, ...preview.vars },
+				style: { ...blockProps.wrapperProps?.style, ...vars },
 			}
 		: blockProps.wrapperProps;
 	return (
 		<BlockListBlock
 			{ ...blockProps }
-			className={ classes.join( ' ' ) }
+			className={ [ blockProps.className, ...added ]
+				.filter( Boolean )
+				.join( ' ' ) }
 			wrapperProps={ wrapperProps }
 		/>
 	);
@@ -105,13 +184,14 @@ function AdvancedBlock( { BlockListBlock, blockProps } ) {
 const withAdvancedClasses = createHigherOrderComponent(
 	( BlockListBlock ) => ( props ) => {
 		const support = supported( props.name );
-		if ( ! support.transform && ! support.motion ) {
+		if ( ! any( support ) ) {
 			return <BlockListBlock { ...props } />;
 		}
 		return (
 			<AdvancedBlock
 				BlockListBlock={ BlockListBlock }
 				blockProps={ props }
+				support={ support }
 			/>
 		);
 	},

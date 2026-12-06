@@ -32,7 +32,8 @@
 				"border",
 				"shadow",
 				"backgroundColor",
-				"backgroundImage"
+				"backgroundImage",
+				"dividers"
 			],
 			"styles": [
 				{

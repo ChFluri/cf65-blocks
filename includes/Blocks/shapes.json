@@ -1,7 +1,15 @@
 {
-	"$comment": "Formen für cf65/separator (viewBox 0 0 1000 100, gefüllt ist der untere Teil). Gelesen von PHP (Blocks/SeparatorRenderer.php) und JS (src/blocks/separator). Erste Form = Standard.",
+	"$comment": "Formen für cf65/separator und die Shape Divider (viewBox 0 0 1000 100, gefüllt ist der untere Teil). Gelesen von PHP (Blocks/SeparatorRenderer.php, Advanced/Dividers.php) und JS (src/blocks/separator, src/advanced/dividers.js). Erste Form = Standard. Beschriftungen: src/advanced/shapes.js.",
 	"wave": "M0 50C166 0 333 0 500 50S833 100 1000 50V100H0Z",
 	"curve": "M0 100Q500 -60 1000 100Z",
 	"slant": "M0 100L1000 0V100Z",
-	"triangle": "M0 100L500 0L1000 100Z"
+	"triangle": "M0 100L500 0L1000 100Z",
+	"waves": "M0 60C83 30 167 30 250 60S417 90 500 60S667 30 750 60S917 90 1000 60V100H0Z",
+	"mountains": "M0 100V70L120 30L240 65L380 10L520 60L650 25L800 70L900 40L1000 60V100Z",
+	"zigzag": "M0 100V70L25 40L50 70L75 40L100 70L125 40L150 70L175 40L200 70L225 40L250 70L275 40L300 70L325 40L350 70L375 40L400 70L425 40L450 70L475 40L500 70L525 40L550 70L575 40L600 70L625 40L650 70L675 40L700 70L725 40L750 70L775 40L800 70L825 40L850 70L875 40L900 70L925 40L950 70L975 40L1000 70V100Z",
+	"arrow": "M0 80H460L500 20L540 80H1000V100H0Z",
+	"clouds": "M0 100V70A60 60 0 0 1 110 50A70 70 0 0 1 250 45A60 60 0 0 1 370 55A80 80 0 0 1 530 40A60 60 0 0 1 650 55A70 70 0 0 1 790 45A60 60 0 0 1 900 55A60 60 0 0 1 1000 60V100Z",
+	"swoosh": "M0 100C400 100 600 0 1000 10V100Z",
+	"book": "M0 30Q250 30 500 100Q750 30 1000 30V100H0Z",
+	"pyramids": "M0 100L125 40L250 100L375 20L500 100L625 40L750 100L875 20L1000 100Z"
 }

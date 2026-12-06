@@ -1,0 +1,63 @@
+{
+	"$comment": "Gemeinsame Fälle für Icon-Verläufe und -Formen. PHP (Advanced::IconStyle::output) und JS (src/advanced/icon-style.js iconStyleOutput) müssen für `attributes` exakt `classes` und `style` liefern; `%blob-NN%` steht für Shapes::blob_url('blob-NN'). `line` = Endpunkte des SVG-Verlaufs (x1, y1, x2, y2) für `angle`; `gradient` = Fälle für die Bereinigung eines Verlaufs.",
+	"cases": [
+		{
+			"name": "ohne Angaben",
+			"attributes": {},
+			"classes": [],
+			"style": ""
+		},
+		{
+			"name": "Icon-Verlauf mit Winkel",
+			"attributes": { "uniqueId": "abc123", "iconGradient": { "from": "#ff0000", "to": "#0000ff", "angle": 90 } },
+			"classes": [ "has-icon-gradient" ],
+			"style": "--cf65-icon-paint:url(#cf65-ig-abc123)"
+		},
+		{
+			"name": "Icon-Verlauf ohne uniqueId wirkt nicht",
+			"attributes": { "iconGradient": { "from": "#ff0000", "to": "#0000ff" } },
+			"classes": [],
+			"style": ""
+		},
+		{
+			"name": "Form Kreis mit Verlauf (Standardwinkel)",
+			"attributes": { "shapeType": "circle", "shapeGradient": { "from": "transparent", "to": "rgba(0,0,0,.5)" } },
+			"classes": [ "cf65-icon--shape-circle", "has-shape-gradient" ],
+			"style": "--cf65-shape-bg:linear-gradient(135deg,transparent,rgba(0,0,0,.5))"
+		},
+		{
+			"name": "Blob mit Name",
+			"attributes": { "shapeType": "blob", "shapeBlob": "blob-02" },
+			"classes": [ "cf65-icon--shape-blob" ],
+			"style": "--cf65-blob:%blob-02%"
+		},
+		{
+			"name": "Blob ohne gültigen Namen: erste Form",
+			"attributes": { "shapeType": "blob", "shapeBlob": "blob-99" },
+			"classes": [ "cf65-icon--shape-blob" ],
+			"style": "--cf65-blob:%blob-01%"
+		},
+		{
+			"name": "alles zusammen, unbekannte Form",
+			"attributes": { "uniqueId": "x1y2", "shapeType": "hexagon", "iconGradient": { "from": "#fff", "to": "#000", "angle": 0 }, "shapeGradient": { "from": "#fff", "to": "#000", "angle": 400 } },
+			"classes": [ "has-icon-gradient", "has-shape-gradient" ],
+			"style": "--cf65-icon-paint:url(#cf65-ig-x1y2);--cf65-shape-bg:linear-gradient(360deg,#fff,#000)"
+		}
+	],
+	"lines": [
+		{ "angle": 0, "line": [ "50%", "100%", "50%", "0%" ] },
+		{ "angle": 90, "line": [ "0%", "50%", "100%", "50%" ] },
+		{ "angle": 135, "line": [ "14.64%", "14.64%", "85.36%", "85.36%" ] },
+		{ "angle": 180, "line": [ "50%", "0%", "50%", "100%" ] },
+		{ "angle": 30, "line": [ "25%", "93.3%", "75%", "6.7%" ] }
+	],
+	"gradients": [
+		{ "input": "red", "output": null },
+		{ "input": [ "#fff", "#000" ], "output": null },
+		{ "input": { "from": "#fff" }, "output": null },
+		{ "input": { "from": "#fff", "to": "javascript:x" }, "output": null },
+		{ "input": { "from": "#fff", "to": "#000", "angle": "45" }, "output": { "from": "#fff", "to": "#000" } },
+		{ "input": { "from": "#fff", "to": "#000", "angle": 22.5 }, "output": { "from": "#fff", "to": "#000", "angle": 23 } },
+		{ "input": { "from": "#fff", "to": "#000", "angle": -10 }, "output": { "from": "#fff", "to": "#000", "angle": 0 } }
+	]
+}

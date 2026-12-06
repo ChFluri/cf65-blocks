@@ -22,7 +22,7 @@
 		"className": true,
 		"reusable": false,
 		"cf65": {
-			"panels": [ "border", "shadow", "backgroundImage" ],
+			"panels": [ "border", "shadow", "backgroundImage", "dividers" ],
 			"styles": [
 				{
 					"attr": "width",

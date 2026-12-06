@@ -79,6 +79,20 @@
 			"styleBackgroundImage": { "kind": "image", "style": "background-image" }
 		}
 	},
+	"dividers": {
+		"tab": "style",
+		"attributes": {
+			"cf65Dividers": { "type": "object" }
+		},
+		"styles": []
+	},
+	"blob": {
+		"tab": "style",
+		"attributes": {
+			"styleBlob": { "type": "string" }
+		},
+		"styles": []
+	},
 	"transform": {
 		"tab": "advanced",
 		"auto": true,

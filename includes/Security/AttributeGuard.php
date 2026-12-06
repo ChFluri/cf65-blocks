@@ -30,7 +30,10 @@ declare( strict_types = 1 );
 
 namespace Cf65\Blocks\Security;
 
+use Cf65\Blocks\Advanced\Dividers;
+use Cf65\Blocks\Advanced\IconStyle;
 use Cf65\Blocks\Advanced\Motion;
+use Cf65\Blocks\Advanced\Shapes;
 use Cf65\Blocks\Blocks\Registry;
 use Cf65\Blocks\Conditions\Rules;
 use Cf65\Blocks\Dynamic\Binding;
@@ -162,19 +165,39 @@ final class AttributeGuard {
 			}
 		}
 
-		// 6. Bewegungseffekte.
-		if ( \array_key_exists( Motion::ATTRIBUTE, $attributes ) ) {
-			$motion = Motion::sanitize( $attributes[ Motion::ATTRIBUTE ] );
-			if ( null === $motion ) {
-				unset( $attributes[ Motion::ATTRIBUTE ] );
+		// 6. Erweiterte Optionen (Bewegung, Divider, Formen, Icon-Verläufe).
+		foreach ( self::structured() as $attr => $sanitize ) {
+			if ( ! \array_key_exists( $attr, $attributes ) ) {
+				continue;
+			}
+			$clean = $sanitize( $attributes[ $attr ] );
+			if ( null === $clean ) {
+				unset( $attributes[ $attr ] );
 			} else {
-				$attributes[ Motion::ATTRIBUTE ] = $motion;
+				$attributes[ $attr ] = $clean;
 			}
 		}
 
 		// 7. Rechte.
 		$capabilities = \is_array( $cf65['capabilities'] ?? null ) ? $cf65['capabilities'] : array();
 		return $this->capabilities->filter( $attributes, $capabilities );
+	}
+
+	/**
+	 * Attribute mit eigener Prüfung (Attribut → Prüffunktion, null = entfernen).
+	 *
+	 * @return array<string, \Closure(mixed): mixed>
+	 */
+	private static function structured(): array {
+		return array(
+			Motion::ATTRIBUTE   => Motion::sanitize( ... ),
+			Dividers::ATTRIBUTE => Dividers::sanitize( ... ),
+			'styleBlob'         => Shapes::blob_name( ... ),
+			'iconGradient'      => IconStyle::gradient( ... ),
+			'shapeGradient'     => IconStyle::gradient( ... ),
+			'shapeType'         => IconStyle::shape( ... ),
+			'shapeBlob'         => Shapes::blob_name( ... ),
+		);
 	}
 
 	/**

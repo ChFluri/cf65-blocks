@@ -263,3 +263,120 @@
 		animation-name: none;
 	}
 }
+
+// Shape Divider: Lagen am unteren Rand; der obere Rand ist gespiegelt.
+.cf65-has-dividers {
+	position: relative;
+}
+
+.cf65-dividers {
+	position: absolute;
+	right: 0;
+	left: 0;
+	z-index: 1;
+	height: 0;
+	line-height: 0;
+	pointer-events: none;
+}
+
+.cf65-dividers--bottom {
+	bottom: 0;
+}
+
+.cf65-dividers--top {
+	top: 0;
+	transform: scaleY(-1);
+}
+
+.cf65-dividers__layer {
+	position: absolute;
+	bottom: -1px;
+	left: 0;
+	display: block;
+	width: 100%;
+	height: var(--cf65-dv-h, 80px);
+	fill: #fff;
+}
+
+.cf65-dividers__layer.is-flip-x {
+	transform: scaleX(-1);
+}
+
+.cf65-dividers__layer.is-invert {
+	transform: scaleY(-1);
+}
+
+.cf65-dividers__layer.is-flip-x.is-invert {
+	transform: scale(-1);
+}
+
+@media (max-width: 1024px) {
+
+	.cf65-dividers__layer {
+		height: var(--cf65-dv-h-t, var(--cf65-dv-h, 80px));
+	}
+}
+
+@media (max-width: 767px) {
+
+	.cf65-dividers__layer {
+		height: var(--cf65-dv-h-m, var(--cf65-dv-h-t, var(--cf65-dv-h, 80px)));
+	}
+}
+
+// Blob-Maske (Bild, Bild-Box, Team-Mitglied).
+.cf65-image.cf65-blob img,
+.cf65-team-member.cf65-blob .cf65-image img,
+.cf65-image-box.cf65-blob {
+	mask-image: var(--cf65-blob);
+	mask-position: center;
+	mask-repeat: no-repeat;
+	mask-size: 100% 100%;
+}
+
+// Icon-Block: Hintergrundform und Verläufe.
+:where(.cf65-icon[class*="cf65-icon--shape-"]) .cf65-icon-slot {
+	padding: 0.5em;
+}
+
+.cf65-icon--shape-circle .cf65-icon-slot {
+	border-radius: 50%;
+}
+
+.cf65-icon--shape-square .cf65-icon-slot {
+	border-radius: 0;
+}
+
+.cf65-icon--shape-rounded .cf65-icon-slot {
+	border-radius: 0.25em;
+}
+
+.cf65-icon--shape-blob .cf65-icon-slot {
+	mask-image: var(--cf65-blob);
+	mask-position: center;
+	mask-repeat: no-repeat;
+	mask-size: 100% 100%;
+}
+
+:where(.cf65-icon--shape-blob) .cf65-icon-slot {
+	padding: 0.75em;
+}
+
+.has-shape-gradient .cf65-icon-slot {
+	background-image: var(--cf65-shape-bg);
+}
+
+.has-icon-gradient svg.cf65-icon[fill="currentColor"] {
+	fill: var(--cf65-icon-paint);
+}
+
+.has-icon-gradient svg.cf65-icon[stroke="currentColor"] {
+	stroke: var(--cf65-icon-paint);
+}
+
+.cf65-icon-defs {
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+}

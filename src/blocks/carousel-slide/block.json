@@ -23,7 +23,7 @@
 		"className": true,
 		"reusable": false,
 		"cf65": {
-			"panels": [ "padding", "border", "backgroundColor" ],
+			"panels": [ "padding", "border", "backgroundColor", "dividers" ],
 			"styles": [
 				{
 					"attr": "verticalAlign",

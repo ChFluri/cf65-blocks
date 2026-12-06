@@ -1,5 +1,6 @@
 /**
  * Phase 7A: Transform und Motion Effects (Tab „Erweitert“).
+ * Phase 7B: Shape Divider, Blob-Masken, Icon-Verläufe und -Formen.
  */
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
 
@@ -355,6 +356,254 @@ test.describe( 'Transform und Motion Effects', () => {
 		expect( attributes.attributes.cf65Motion ).toEqual( {
 			type: 'entrance',
 			preset: 'zoom-in',
+		} );
+	} );
+} );
+
+/**
+ * @param {string} id    uniqueId.
+ * @param {Object} attrs Weitere Attribute.
+ * @return {string} Markup eines Hero-Blocks mit Text.
+ */
+const heroBlock = ( id, attrs ) =>
+	`<!-- wp:cf65/hero ${ JSON.stringify( { uniqueId: id, ...attrs } ) } -->
+<section class="wp-block-cf65-hero cf65-block cf65-hero cf65-${ id }"><div class="cf65-hero__inner"><!-- wp:cf65/text {"uniqueId":"t${ id.slice(
+		1
+	) }","content":"Abschnitt"} -->
+<p class="wp-block-cf65-text cf65-block cf65-text cf65-t${ id.slice(
+		1
+	) }">Abschnitt</p>
+<!-- /wp:cf65/text --></div></section>
+<!-- /wp:cf65/hero -->`;
+
+/**
+ * @param {string} id    uniqueId.
+ * @param {Object} attrs Weitere Attribute.
+ * @return {string} Markup eines Icon-Blocks.
+ */
+const iconBlock = ( id, attrs ) =>
+	`<!-- wp:cf65/icon ${ JSON.stringify( {
+		uniqueId: id,
+		icon: 'heart',
+		size: { desktop: '48px' },
+		...attrs,
+	} ) } -->
+<div class="wp-block-cf65-icon cf65-block cf65-icon cf65-${ id }"><span class="cf65-icon-slot" data-cf65-icon="heart" aria-hidden="true"></span></div>
+<!-- /wp:cf65/icon -->`;
+
+const IMAGE_URL = '/wp-includes/images/w-logo-blue.png';
+
+test.describe( 'Formen und Verläufe', () => {
+	test.afterAll( async ( { requestUtils } ) => {
+		for ( const id of created.splice( 0 ) ) {
+			await requestUtils.rest( {
+				path: `/wp/v2/posts/${ id }`,
+				method: 'DELETE',
+				params: { force: true },
+			} );
+		}
+	} );
+
+	test( 'Shape Divider: Lagen oben und unten im Frontend', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		const post = await createPost( requestUtils, {
+			title: 'Divider',
+			content: heroBlock( 'd1v1d3r1', {
+				minHeight: { desktop: '400px' },
+				cf65Dividers: {
+					top: [ { shape: 'curve', color: '#ff0000' } ],
+					bottom: [
+						{
+							shape: 'waves',
+							color: '#00ff00',
+							opacity: 0.5,
+							height: { desktop: '120px' },
+						},
+						{ shape: 'waves', flipX: true },
+					],
+				},
+			} ),
+		} );
+		const { front, close } = await visit( page, post.id );
+		const hero = front.locator( '.cf65-d1v1d3r1' );
+
+		await expect( hero ).toHaveClass( /cf65-has-dividers/ );
+		expect( await css( hero, 'position' ) ).toBe( 'relative' );
+		// Gespeichertes Markup unverändert, SVG erst beim Rendern.
+		await expect( hero.locator( '> .cf65-dividers--top svg' ) ).toHaveCount(
+			1
+		);
+		const bottom = hero.locator( '> .cf65-dividers--bottom svg' );
+		await expect( bottom ).toHaveCount( 2 );
+		await expect( bottom.first() ).toHaveAttribute(
+			'style',
+			'fill:#00ff00;opacity:0.5;--cf65-dv-h:120px'
+		);
+		await expect( bottom.nth( 1 ) ).toHaveClass( /is-flip-x/ );
+		expect( await css( bottom.nth( 1 ), 'fill' ) ).toBe(
+			'rgb(255, 255, 255)'
+		);
+
+		// Unten bündig, 120px hoch; oben bündig am oberen Rand.
+		const box = await hero.boundingBox();
+		const layer = await bottom.first().boundingBox();
+		expect( Math.round( layer.height ) ).toBe( 120 );
+		expect(
+			Math.abs( layer.y + layer.height - ( box.y + box.height ) )
+		).toBeLessThanOrEqual( 1 );
+		const top = await hero
+			.locator( '> .cf65-dividers--top svg' )
+			.boundingBox();
+		expect( Math.abs( top.y - box.y ) ).toBeLessThanOrEqual( 1 );
+		expect( Math.round( top.height ) ).toBe( 80 );
+		await close();
+	} );
+
+	test( 'Blob-Maske am Bild', async ( { page, requestUtils } ) => {
+		const post = await createPost( requestUtils, {
+			title: 'Blob',
+			content: `<!-- wp:cf65/image {"uniqueId":"bl0b1m01","url":"${ IMAGE_URL }","styleBlob":"blob-03"} -->
+<figure class="wp-block-cf65-image cf65-block cf65-image cf65-bl0b1m01"><img src="${ IMAGE_URL }" alt=""/></figure>
+<!-- /wp:cf65/image -->`,
+		} );
+		const { front, close } = await visit( page, post.id );
+		const figure = front.locator( '.cf65-bl0b1m01' );
+
+		await expect( figure ).toHaveClass( /cf65-blob/ );
+		expect( await css( figure.locator( 'img' ), 'mask-image' ) ).toMatch(
+			/^url\("data:image\/svg\+xml,/
+		);
+		await close();
+	} );
+
+	test( 'Icon: Verlauf und Hintergrundform', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		const post = await createPost( requestUtils, {
+			title: 'Icon-Verlauf',
+			content: [
+				iconBlock( 'ic0ngr01', {
+					iconGradient: { from: '#ff0000', to: '#0000ff', angle: 90 },
+					shapeType: 'circle',
+					shapeGradient: { from: '#ffff00', to: '#00ffff' },
+				} ),
+				iconBlock( 'ic0ngr02', {
+					shapeType: 'blob',
+					shapeBlob: 'blob-05',
+				} ),
+			].join( '\n\n' ),
+		} );
+		const { front, close } = await visit( page, post.id );
+		const icon = front.locator( '.cf65-ic0ngr01' );
+
+		await expect( icon ).toHaveClass(
+			/has-icon-gradient.*cf65-icon--shape-circle.*has-shape-gradient/
+		);
+		const gradient = icon.locator( 'linearGradient#cf65-ig-ic0ngr01' );
+		await expect( gradient ).toHaveAttribute( 'x1', '0%' );
+		await expect( gradient ).toHaveAttribute( 'x2', '100%' );
+		// Das Herz ist ein Kontur-Icon: Verlauf auf `stroke`.
+		const svg = icon.locator( 'svg.cf65-icon' );
+		const paint =
+			( await svg.getAttribute( 'stroke' ) ) === 'currentColor'
+				? 'stroke'
+				: 'fill';
+		expect( await css( svg, paint ) ).toBe( 'url("#cf65-ig-ic0ngr01")' );
+		const slot = icon.locator( '.cf65-icon-slot' );
+		expect( await css( slot, 'border-radius' ) ).toBe( '50%' );
+		expect( await css( slot, 'background-image' ) ).toBe(
+			'linear-gradient(135deg, rgb(255, 255, 0), rgb(0, 255, 255))'
+		);
+
+		expect(
+			await css(
+				front.locator( '.cf65-ic0ngr02 .cf65-icon-slot' ),
+				'mask-image'
+			)
+		).toMatch( /^url\("data:image\/svg\+xml,/ );
+		await close();
+	} );
+
+	test( 'Guard: ungültige Formen und Verläufe werden entfernt', async ( {
+		requestUtils,
+	} ) => {
+		const post = await createPost( requestUtils, {
+			title: 'Guard Formen',
+			content: [
+				heroBlock( 'gd1v1d01', {
+					cf65Dividers: {
+						bottom: [
+							{ shape: 'wave', color: '"><script>x</script>' },
+						],
+						left: [ {} ],
+					},
+				} ),
+				iconBlock( 'gic0n001', {
+					shapeType: 'star',
+					shapeBlob: '../x',
+					iconGradient: { from: '#fff' },
+				} ),
+			].join( '\n\n' ),
+		} );
+		const saved = await requestUtils.rest( {
+			path: `/wp/v2/posts/${ post.id }`,
+			params: { context: 'edit' },
+		} );
+		expect( saved.content.raw ).toContain(
+			'"cf65Dividers":{"bottom":[{"shape":"wave"}]}'
+		);
+		expect( saved.content.raw ).not.toContain( 'script' );
+		expect( saved.content.raw ).not.toContain( 'shapeType' );
+		expect( saved.content.raw ).not.toContain( 'shapeBlob' );
+		expect( saved.content.raw ).not.toContain( 'iconGradient' );
+	} );
+
+	test( 'Editor: Divider hinzufügen und im Block sehen', async ( {
+		admin,
+		editor,
+		page,
+		requestUtils,
+	} ) => {
+		const post = await createPost( requestUtils, {
+			title: 'Divider Editor',
+			status: 'draft',
+			content: heroBlock( 'ed1v1d01', {
+				minHeight: { desktop: '300px' },
+			} ),
+		} );
+
+		await admin.editPost( post.id );
+		const hero = editor.canvas.locator( '.cf65-ed1v1d01' );
+		await editor.selectBlocks( hero );
+		await editor.openDocumentSettingsSidebar();
+		await page
+			.locator( '.interface-complementary-area' )
+			.getByRole( 'tab', { name: /^(Block)$/ } )
+			.click();
+		const sidebar = page.locator( '.cf65-inspector-tabs' );
+		await sidebar.getByRole( 'tab', { name: 'Style' } ).click();
+		await sidebar.getByRole( 'button', { name: 'Formen am Rand' } ).click();
+		await sidebar
+			.getByRole( 'button', { name: 'Lage hinzufügen' } )
+			.click();
+		await sidebar
+			.getByRole( 'combobox', { name: 'Form' } )
+			.selectOption( 'mountains' );
+
+		await expect( hero ).toHaveClass( /cf65-has-dividers/ );
+		await expect(
+			hero.locator( '> .cf65-dividers--bottom svg' )
+		).toHaveCount( 1 );
+
+		const block = await page.evaluate( () =>
+			window.wp.data.select( 'core/block-editor' ).getSelectedBlock()
+		);
+		expect( block.isValid ).toBe( true );
+		expect( block.attributes.cf65Dividers ).toEqual( {
+			bottom: [ { height: { desktop: '80px' }, shape: 'mountains' } ],
 		} );
 	} );
 } );

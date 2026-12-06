@@ -6,6 +6,7 @@ import {
 import { PanelBody, SelectControl, ToggleControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
+import { DIVIDER_OPTIONS } from '../../advanced/shapes';
 import InspectorTabs from '../../components/inspector-tabs';
 import ResponsiveLength from '../../components/responsive-length';
 import { withPanels } from '../../extensions/panels/definitions';
@@ -16,12 +17,7 @@ import { SeparatorShape, separatorClassName, shapeName } from './save';
 
 const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
 
-const DESIGN_OPTIONS = [
-	{ label: __( 'Welle', 'cf65-blocks' ), value: 'wave' },
-	{ label: __( 'Kurve', 'cf65-blocks' ), value: 'curve' },
-	{ label: __( 'Schräge', 'cf65-blocks' ), value: 'slant' },
-	{ label: __( 'Dreieck', 'cf65-blocks' ), value: 'triangle' },
-];
+const DESIGN_OPTIONS = DIVIDER_OPTIONS;
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
 	const { uniqueId } = attributes;

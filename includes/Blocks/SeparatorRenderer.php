@@ -13,19 +13,14 @@ declare( strict_types = 1 );
 
 namespace Cf65\Blocks\Blocks;
 
+use Cf65\Blocks\Advanced\Shapes;
+
 /**
  * `render_block`-Filter für den Trenner.
  */
 final class SeparatorRenderer {
 
 	public const BLOCK = 'cf65/separator';
-
-	/**
-	 * Formen (Name → Pfad).
-	 *
-	 * @var array<string, string>|null
-	 */
-	private static ?array $shapes = null;
 
 	/**
 	 * Hooks registrieren.
@@ -40,17 +35,7 @@ final class SeparatorRenderer {
 	 * @return array<string, string>
 	 */
 	public static function shapes(): array {
-		if ( null === self::$shapes ) {
-			$json         = \file_get_contents( __DIR__ . '/shapes.json' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Lokale Plugin-Datei.
-			$data         = \is_string( $json ) ? \json_decode( $json, true ) : null;
-			self::$shapes = array();
-			foreach ( \is_array( $data ) ? $data : array() as $name => $path ) {
-				if ( \is_string( $name ) && ! \str_starts_with( $name, '$' ) && \is_string( $path ) && 1 === \preg_match( '/^[MLHVCSQTAZmlhvcsqtaz0-9 .,\-]+$/D', $path ) ) {
-					self::$shapes[ $name ] = $path;
-				}
-			}
-		}
-		return self::$shapes;
+		return Shapes::dividers();
 	}
 
 	/**

@@ -13,6 +13,7 @@ namespace Cf65\Blocks\Tests\Unit\Advanced;
 
 use Brain\Monkey\Functions;
 use Cf65\Blocks\Advanced\AdvancedRenderer;
+use Cf65\Blocks\Advanced\Shapes;
 use Cf65\Blocks\Security\AttributeGuard;
 use Cf65\Blocks\Security\CapabilityGuard;
 use Cf65\Blocks\Styles\CssGenerator;
@@ -134,6 +135,121 @@ final class AdvancedTest extends TestCase {
 						'preset' => 'fade',
 						'evil'   => '<script>',
 					),
+				)
+			)
+		);
+	}
+
+	public function test_section_blocks_get_dividers_and_image_blocks_blob(): void {
+		$types = BlockTypes::all();
+		foreach ( array( 'hero', 'columns', 'column', 'card', 'call-to-action', 'feature', 'carousel-slide' ) as $block ) {
+			self::assertContains( 'dividers', $types[ 'cf65/' . $block ]['supports']['cf65']['panels'], $block );
+			self::assertArrayHasKey( 'cf65Dividers', $types[ 'cf65/' . $block ]['attributes'], $block );
+		}
+		foreach ( array( 'image', 'image-box', 'team-member' ) as $block ) {
+			self::assertContains( 'blob', $types[ 'cf65/' . $block ]['supports']['cf65']['panels'], $block );
+			self::assertArrayHasKey( 'styleBlob', $types[ 'cf65/' . $block ]['attributes'], $block );
+		}
+		self::assertNotContains( 'dividers', $types['cf65/text']['supports']['cf65']['panels'] ?? array() );
+	}
+
+	public function test_decoration(): void {
+		Functions\stubEscapeFunctions();
+
+		self::assertNull( AdvancedRenderer::decoration( 'cf65/text', array() ) );
+		self::assertNull( AdvancedRenderer::decoration( 'cf65/text', array( 'styleBlob' => 'nope' ) ) );
+
+		$blob = AdvancedRenderer::decoration( 'cf65/image', array( 'styleBlob' => 'blob-02' ) );
+		self::assertNotNull( $blob );
+		self::assertSame( array( 'cf65-blob' ), $blob['classes'] );
+		self::assertSame( '--cf65-blob:' . Shapes::blob_url( 'blob-02' ), $blob['style'] );
+		self::assertFalse( $blob['script'] );
+
+		$section = AdvancedRenderer::decoration(
+			'cf65/hero',
+			array(
+				'cf65Dividers' => array( 'top' => array( array( 'shape' => 'wave' ) ) ),
+				'cf65Motion'   => array(
+					'type'   => 'entrance',
+					'preset' => 'fade',
+				),
+			)
+		);
+		self::assertNotNull( $section );
+		self::assertSame( array( 'cf65-motion-in', 'cf65-has-dividers' ), $section['classes'] );
+		self::assertStringStartsWith( '<div class="cf65-dividers cf65-dividers--top"', $section['append'] );
+		self::assertSame( '', $section['prepend'] );
+		self::assertTrue( $section['script'] );
+
+		$icon = AdvancedRenderer::decoration(
+			'cf65/icon',
+			array(
+				'uniqueId'     => 'abc123',
+				'shapeType'    => 'circle',
+				'iconGradient' => array(
+					'from' => '#fff',
+					'to'   => '#000',
+				),
+			)
+		);
+		self::assertNotNull( $icon );
+		self::assertSame( array( 'has-icon-gradient', 'cf65-icon--shape-circle' ), $icon['classes'] );
+		self::assertSame( '--cf65-icon-paint:url(#cf65-ig-abc123)', $icon['style'] );
+		self::assertStringStartsWith( '<svg class="cf65-icon-defs"', $icon['prepend'] );
+
+		self::assertNull(
+			AdvancedRenderer::decoration( 'cf65/text', array( 'shapeType' => 'circle' ) ),
+			'Icon-Formen nur für cf65/icon'
+		);
+	}
+
+	public function test_insert_before_close_tag(): void {
+		self::assertSame( '<div><p>a</p>X</div>', AdvancedRenderer::insert_before_close_tag( '<div><p>a</p></div>', 'X' ) );
+		self::assertSame( 'text', AdvancedRenderer::insert_before_close_tag( 'text', 'X' ) );
+	}
+
+	public function test_guard_sanitizes_dividers_blob_and_icon(): void {
+		$guard = new AttributeGuard( new CapabilityGuard( static fn (): bool => true ), BlockTypes::resolver() );
+
+		self::assertSame(
+			array( 'cf65Dividers' => array( 'bottom' => array( array( 'shape' => 'wave' ) ) ) ),
+			$guard->sanitize_attributes(
+				'cf65/hero',
+				array(
+					'cf65Dividers' => array(
+						'bottom' => array(
+							array(
+								'shape' => 'wave',
+								'color' => '"><script>',
+							),
+						),
+						'left'   => array( array() ),
+					),
+				)
+			)
+		);
+		self::assertSame( array(), $guard->sanitize_attributes( 'cf65/image', array( 'styleBlob' => '../../x' ) ) );
+		self::assertSame(
+			array(
+				'shapeType'    => 'blob',
+				'shapeBlob'    => 'blob-04',
+				'iconGradient' => array(
+					'from'  => '#fff',
+					'to'    => '#000',
+					'angle' => 45,
+				),
+			),
+			$guard->sanitize_attributes(
+				'cf65/icon',
+				array(
+					'shapeType'     => 'blob',
+					'shapeBlob'     => 'blob-04',
+					'iconGradient'  => array(
+						'from'  => '#fff',
+						'to'    => '#000',
+						'angle' => 45.2,
+					),
+					'shapeGradient' => array( 'from' => '#fff' ),
 				)
 			)
 		);

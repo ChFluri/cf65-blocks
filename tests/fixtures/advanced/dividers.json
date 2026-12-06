@@ -1,0 +1,63 @@
+{
+	"$comment": "Gemeinsame Fälle für Shape Divider. PHP (Advanced::Dividers) und JS (src/advanced/dividers.js) müssen für `input` exakt `sanitized` und `layers` liefern; in `layers` steht statt des Pfads der Formname (`shape`), der Test löst ihn über shapes.json auf.",
+	"cases": [
+		{
+			"name": "kein Objekt",
+			"input": "wave",
+			"sanitized": null,
+			"layers": {}
+		},
+		{
+			"name": "Liste statt Objekt",
+			"input": [ { "shape": "wave" } ],
+			"sanitized": null,
+			"layers": {}
+		},
+		{
+			"name": "leere Ränder",
+			"input": { "top": [], "bottom": "wave" },
+			"sanitized": null,
+			"layers": {}
+		},
+		{
+			"name": "leere Lage: erste Form, weiss",
+			"input": { "bottom": [ {} ] },
+			"sanitized": { "bottom": [ [] ] },
+			"layers": { "bottom": [ { "shape": "wave", "classes": [ "cf65-dividers__layer" ], "style": "" } ] }
+		},
+		{
+			"name": "alle Felder",
+			"input": { "top": [ { "shape": "waves", "color": "#ff0000", "opacity": 0.5, "height": { "desktop": "80px", "tablet": "60px", "mobile": "40px" }, "flipX": true, "invert": true } ] },
+			"sanitized": { "top": [ { "shape": "waves", "color": "#ff0000", "opacity": 0.5, "height": { "desktop": "80px", "tablet": "60px", "mobile": "40px" }, "flipX": true, "invert": true } ] },
+			"layers": { "top": [ { "shape": "waves", "classes": [ "cf65-dividers__layer", "is-flip-x", "is-invert" ], "style": "fill:#ff0000;opacity:0.5;--cf65-dv-h:80px;--cf65-dv-h-t:60px;--cf65-dv-h-m:40px" } ] }
+		},
+		{
+			"name": "ungültige Felder werden verworfen",
+			"input": { "bottom": [ { "shape": "star", "color": "url(x)", "opacity": "0.5", "height": { "desktop": "80", "mobile": "2rem", "wide": "9px" }, "flipX": "yes", "invert": 1 } ] },
+			"sanitized": { "bottom": [ { "height": { "mobile": "2rem" } } ] },
+			"layers": { "bottom": [ { "shape": "wave", "classes": [ "cf65-dividers__layer" ], "style": "--cf65-dv-h-m:2rem" } ] }
+		},
+		{
+			"name": "Deckkraft begrenzt, 1 ohne Ausgabe",
+			"input": { "bottom": [ { "opacity": 2 }, { "opacity": -1 }, { "opacity": 0.25 } ] },
+			"sanitized": { "bottom": [ { "opacity": 1 }, { "opacity": 0 }, { "opacity": 0.25 } ] },
+			"layers": { "bottom": [
+				{ "shape": "wave", "classes": [ "cf65-dividers__layer" ], "style": "" },
+				{ "shape": "wave", "classes": [ "cf65-dividers__layer" ], "style": "opacity:0" },
+				{ "shape": "wave", "classes": [ "cf65-dividers__layer" ], "style": "opacity:0.25" }
+			] }
+		},
+		{
+			"name": "höchstens drei Lagen, ungültige Lagen fallen weg",
+			"input": { "top": [ { "shape": "curve" }, "x", { "shape": "slant" }, { "shape": "book" } ], "bottom": [ { "shape": "clouds", "color": "var(--wp--preset--color--base)" } ], "left": [ {} ] },
+			"sanitized": { "top": [ { "shape": "curve" }, { "shape": "slant" } ], "bottom": [ { "shape": "clouds", "color": "var(--wp--preset--color--base)" } ] },
+			"layers": {
+				"top": [
+					{ "shape": "curve", "classes": [ "cf65-dividers__layer" ], "style": "" },
+					{ "shape": "slant", "classes": [ "cf65-dividers__layer" ], "style": "" }
+				],
+				"bottom": [ { "shape": "clouds", "classes": [ "cf65-dividers__layer" ], "style": "fill:var(--wp--preset--color--base)" } ]
+			}
+		}
+	]
+}

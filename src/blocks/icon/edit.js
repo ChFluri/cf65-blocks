@@ -3,9 +3,12 @@ import {
 	PanelColorSettings,
 	useBlockProps,
 } from '@wordpress/block-editor';
-import { PanelBody, TextControl } from '@wordpress/components';
+import { PanelBody, SelectControl, TextControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
+import { GradientControl } from '../../advanced/controls';
+import { IconGradientDefs, iconStyleOutput } from '../../advanced/icon-style';
+import { BLOB_OPTIONS } from '../../advanced/shapes';
 import InspectorTabs from '../../components/inspector-tabs';
 import LengthControl from '../../components/length-control';
 import ResponsiveLength from '../../components/responsive-length';
@@ -19,14 +22,28 @@ import metadata from './block.json';
 
 const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
 
+const SHAPE_OPTIONS = [
+	{ value: '', label: __( 'Eigene (Eckenradius)', 'cf65-blocks' ) },
+	{ value: 'circle', label: __( 'Kreis', 'cf65-blocks' ) },
+	{ value: 'square', label: __( 'Quadrat', 'cf65-blocks' ) },
+	{ value: 'rounded', label: __( 'Abgerundet', 'cf65-blocks' ) },
+	{ value: 'blob', label: __( 'Blob', 'cf65-blocks' ) },
+];
+
 export default function Edit( { attributes, setAttributes, clientId } ) {
 	const { uniqueId, icon, label } = attributes;
 
 	useUniqueId( clientId, uniqueId, setAttributes );
 
 	const css = useBlockCss( uniqueId, STYLE_MAP, attributes );
+	// Verläufe und Hintergrundform wie im Frontend (AdvancedRenderer).
+	const decor = iconStyleOutput( attributes );
 	const blockProps = useBlockProps( {
-		className: blockClassName( 'icon', uniqueId ),
+		className: [
+			blockClassName( 'icon', uniqueId ),
+			...decor.classes,
+		].join( ' ' ),
+		style: decor.vars,
 	} );
 	const props = { attributes, setAttributes };
 
@@ -106,6 +123,37 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							<PanelBody
 								title={ __( 'Hintergrundform', 'cf65-blocks' ) }
 							>
+								<SelectControl
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+									label={ __( 'Form', 'cf65-blocks' ) }
+									value={ attributes.shapeType ?? '' }
+									options={ SHAPE_OPTIONS }
+									onChange={ ( next ) =>
+										setAttributes( {
+											shapeType: next || undefined,
+										} )
+									}
+									help={ __(
+										'Sichtbar mit einer Formfarbe oder einem Verlauf.',
+										'cf65-blocks'
+									) }
+								/>
+								{ attributes.shapeType === 'blob' && (
+									<SelectControl
+										__nextHasNoMarginBottom
+										__next40pxDefaultSize
+										label={ __( 'Blob', 'cf65-blocks' ) }
+										value={
+											attributes.shapeBlob ??
+											BLOB_OPTIONS[ 0 ].value
+										}
+										options={ BLOB_OPTIONS }
+										onChange={ ( next ) =>
+											setAttributes( { shapeBlob: next } )
+										}
+									/>
+								) }
 								<LengthControl
 									label={ __(
 										'Innenabstand',
@@ -116,11 +164,37 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 										setAttributes( { shapePadding: next } )
 									}
 								/>
-								<LengthControl
-									label={ __( 'Eckenradius', 'cf65-blocks' ) }
-									value={ attributes.shapeRadius }
+								{ ! attributes.shapeType && (
+									<LengthControl
+										label={ __(
+											'Eckenradius',
+											'cf65-blocks'
+										) }
+										value={ attributes.shapeRadius }
+										onChange={ ( next ) =>
+											setAttributes( {
+												shapeRadius: next,
+											} )
+										}
+									/>
+								) }
+							</PanelBody>
+							<PanelBody
+								title={ __( 'Verläufe', 'cf65-blocks' ) }
+								initialOpen={ false }
+							>
+								<GradientControl
+									label={ __( 'Icon', 'cf65-blocks' ) }
+									value={ attributes.iconGradient }
 									onChange={ ( next ) =>
-										setAttributes( { shapeRadius: next } )
+										setAttributes( { iconGradient: next } )
+									}
+								/>
+								<GradientControl
+									label={ __( 'Form', 'cf65-blocks' ) }
+									value={ attributes.shapeGradient }
+									onChange={ ( next ) =>
+										setAttributes( { shapeGradient: next } )
 									}
 								/>
 							</PanelBody>
@@ -131,6 +205,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 			{ css && <style>{ css }</style> }
 			<div { ...blockProps }>
+				<IconGradientDefs gradient={ decor.iconGradient } />
 				<IconSlot name={ icon } label={ label } edit />
 			</div>
 		</>

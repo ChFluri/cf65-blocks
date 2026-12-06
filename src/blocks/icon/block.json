@@ -20,7 +20,11 @@
 		"colorHover": { "type": "string" },
 		"shapeColor": { "type": "string" },
 		"shapePadding": { "type": "string" },
-		"shapeRadius": { "type": "string" }
+		"shapeRadius": { "type": "string" },
+		"shapeType": { "type": "string" },
+		"shapeBlob": { "type": "string" },
+		"shapeGradient": { "type": "object" },
+		"iconGradient": { "type": "object" }
 	},
 	"supports": {
 		"html": false,

@@ -43,10 +43,30 @@ final class MotionTest extends TestCase {
 	}
 
 	public function test_sanitized_value_is_stable(): void {
-		foreach ( array( array( 'type' => 'scroll', 'scrollScaleValue' => 1.0 ), array( 'type' => 'entrance', 'opacity' => 0.5 ) ) as $input ) {
+		foreach ( array(
+			array(
+				'type'             => 'scroll',
+				'scrollScaleValue' => 1.0,
+			),
+			array(
+				'type'    => 'entrance',
+				'opacity' => 0.5,
+			),
+		) as $input ) {
 			$once = Motion::sanitize( $input );
 			self::assertSame( $once, Motion::sanitize( $once ) );
 		}
-		self::assertSame( array( 'type' => 'scroll', 'scrollScaleValue' => 1 ), Motion::sanitize( array( 'type' => 'scroll', 'scrollScaleValue' => 1.0 ) ) );
+		self::assertSame(
+			array(
+				'type'             => 'scroll',
+				'scrollScaleValue' => 1,
+			),
+			Motion::sanitize(
+				array(
+					'type'             => 'scroll',
+					'scrollScaleValue' => 1.0,
+				)
+			)
+		);
 	}
 }

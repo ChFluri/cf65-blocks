@@ -6,7 +6,7 @@
 	"title": "Trenner (cf65)",
 	"category": "cf65-blocks",
 	"icon": "chart-area",
-	"description": "Dekorative Form (Welle, Kurve, Schräge, Dreieck) als Übergang zwischen Abschnitten.",
+	"description": "Dekorative Form (z. B. Welle, Kurve, Schräge, Berge, Wolken) als Übergang zwischen Abschnitten.",
 	"keywords": [ "trenner", "separator", "welle", "form", "shape" ],
 	"textdomain": "cf65-blocks",
 	"attributes": {

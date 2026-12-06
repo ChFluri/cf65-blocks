@@ -25,7 +25,7 @@ final class SeparatorRendererTest extends TestCase {
 	public function test_shapes_are_loaded_and_valid(): void {
 		$shapes = SeparatorRenderer::shapes();
 
-		self::assertSame( array( 'wave', 'curve', 'slant', 'triangle' ), \array_keys( $shapes ) );
+		self::assertSame( array( 'wave', 'curve', 'slant', 'triangle', 'waves', 'mountains', 'zigzag', 'arrow', 'clouds', 'swoosh', 'book', 'pyramids' ),\array_keys( $shapes ) );
 	}
 
 	public function test_svg_is_inserted_into_the_wrapper(): void {
