@@ -63,14 +63,16 @@
 		"vitest": "^5.1.1"
 	},
 	"scripts": {
-		"build": "npm run build:editor && npm run build:blocks && npm run build:advanced",
+		"build": "npm run build:editor && npm run build:blocks && npm run build:advanced && npm run build:settings",
 		"build:editor": "wp-scripts build index=./index.js --webpack-src-dir=src/editor --output-path=build/editor",
 		"build:blocks": "node bin/blocks.mjs build",
 		"build:advanced": "wp-scripts build motion=./view.js index=./style.js --webpack-src-dir=src/advanced --output-path=build/advanced",
+		"build:settings": "wp-scripts build index=./index.js --webpack-src-dir=src/settings --output-path=build/settings",
 		"icons": "node bin/icons.mjs",
 		"start:editor": "wp-scripts start index=./index.js --webpack-src-dir=src/editor --output-path=build/editor",
 		"start:blocks": "node bin/blocks.mjs start",
 		"start:advanced": "wp-scripts start motion=./view.js index=./style.js --webpack-src-dir=src/advanced --output-path=build/advanced",
+		"start:settings": "wp-scripts start index=./index.js --webpack-src-dir=src/settings --output-path=build/settings",
 		"lint": "npm run lint:js && npm run lint:css && npm run lint:pkg",
 		"lint:js": "wp-scripts lint-js src tests bin",
 		"lint:css": "wp-scripts lint-style \"src/**/*.scss\" --allow-empty-input",

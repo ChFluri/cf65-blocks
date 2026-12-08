@@ -45,6 +45,9 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Icon-Verläufe und Hintergrundformen** (Phase 7B): Icon-Block mit Form Kreis, Quadrat, Abgerundet oder Blob sowie Farbverläufen (zwei Farben, Winkel) für Icon und Form; Icon-Verlauf als SVG-`linearGradient` zur Laufzeit (`Advanced\IconStyle`). Wirkt auch in Blöcken, die den Icon-Block enthalten.
 - Prüfung aller neuen Attribute im AttributeGuard; PHP und JS mit gemeinsamen Testfällen (`tests/fixtures/advanced/`).
 - **Eigenes CSS** (Phase 7C): Bereich „Eigenes CSS“ (Tab „Erweitert“) für alle cf65-Blöcke mit `uniqueId`: Textfeld mit Selektorliste (`supports.cf65.selectors`), Live-Vorschau, Hinweis auf nicht ausgegebene Teile. Jede Regel gilt nur für den Block; `@import`, `@font-face`, `@keyframes` und externe `url()` sind gesperrt (`Advanced\CustomCss`). Ändern nur mit `unfiltered_html`; ohne Berechtigung bleibt gespeichertes CSS beim Speichern erhalten, neues entfällt.
+- **Einstellungsseite** (Phase 8A) unter Einstellungen → cf65 Blocks: globale Farben, globale Typografie, Schalter für Auto-Reparatur, Bedingte Anzeige an anderen Blöcken und Debug-Modus. REST-Route `cf65-blocks/v1/settings` nur mit `manage_options`.
+- **Globale Farben** (Phase 8A): eine Palette als CSS-Variablen `--cf65-color-<name>` in der Farbauswahl aller Blöcke; Änderungen wirken ohne Neuspeichern.
+- **Globale Typografie** (Phase 8A) für Überschrift 1–6, Untertitel, Text und Button von cf65: Schriftart (Theme, Schriftbibliothek, System), Grösse pro Gerät, Stärke, Zeilenhöhe, Zeichenabstand, Schreibweise, Farbe.
 - Style-Panels: Panels mit `"auto": true` erhält jeder cf65-Block mit `uniqueId` automatisch.
 
 ### Geändert

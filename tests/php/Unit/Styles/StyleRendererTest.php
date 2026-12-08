@@ -33,7 +33,7 @@ final class StyleRendererTest extends TestCase {
 
 	public function test_adds_inline_css_and_keeps_markup(): void {
 		Functions\when( 'wp_style_is' )->justReturn( false );
-		Functions\expect( 'wp_register_style' )->once()->with( StyleRenderer::HANDLE, false, array(), \Mockery::type( 'string' ) );
+		Functions\expect( 'wp_register_style' )->once()->with( StyleRenderer::HANDLE, false, array( 'cf65-blocks-global' ), \Mockery::type( 'string' ) );
 		Functions\expect( 'wp_enqueue_style' )->once()->with( StyleRenderer::HANDLE );
 		Functions\expect( 'wp_add_inline_style' )->once()->with( StyleRenderer::HANDLE, '.cf65-abcd1234{color:#ff0000}' );
 

@@ -15,6 +15,7 @@ namespace Cf65\Blocks\Styles;
 use Cf65\Blocks\Advanced\CustomCss;
 use Cf65\Blocks\Blocks\Registry;
 use Cf65\Blocks\Debug\Profiling;
+use Cf65\Blocks\Settings\GlobalStyles;
 use const Cf65\Blocks\VERSION;
 
 /**
@@ -134,7 +135,8 @@ final class StyleRenderer {
 		$this->printed[ $hash ] = true;
 
 		if ( ! \wp_style_is( self::HANDLE, 'registered' ) ) {
-			\wp_register_style( self::HANDLE, false, array(), VERSION );
+			// Nach den globalen Stilen, damit Einstellungen am Block gewinnen.
+			\wp_register_style( self::HANDLE, false, array( GlobalStyles::HANDLE ), VERSION );
 		}
 		\wp_enqueue_style( self::HANDLE );
 		\wp_add_inline_style( self::HANDLE, $css );

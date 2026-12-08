@@ -1,0 +1,45 @@
+// Einstellungsseite „cf65 Blocks“.
+#cf65-blocks-settings {
+	max-width: 900px;
+}
+
+.cf65-settings__body {
+	margin: 16px 0;
+	border: 1px solid #dcdcde;
+	background: #fff;
+}
+
+.cf65-settings__tab {
+	padding: 16px;
+
+	.components-panel__body {
+		margin-top: -1px;
+		border: 1px solid #e0e0e0;
+	}
+}
+
+.cf65-settings__colors li {
+	display: grid;
+	grid-template-columns: auto 1fr 1fr auto;
+	gap: 12px;
+	align-items: center;
+}
+
+.cf65-settings__add {
+	display: flex;
+	gap: 8px;
+	align-items: flex-end;
+}
+
+.cf65-settings__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 16px;
+	align-items: end;
+	margin-bottom: 16px;
+}
+
+.cf65-settings__toggles {
+	display: grid;
+	gap: 16px;
+}

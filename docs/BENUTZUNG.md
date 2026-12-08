@@ -31,6 +31,7 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Transformieren und Bewegungseffekte](#322-transformieren-und-bewegungseffekte)
    - [Formen am Rand, Bildformen und Icon-Verläufe](#323-formen-am-rand-bildformen-und-icon-verläufe)
    - [Eigenes CSS](#324-eigenes-css)
+   - [Einstellungen, globale Farben und Typografie](#325-einstellungen-globale-farben-und-typografie)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -1043,6 +1044,28 @@ Jeder cf65-Block mit eigener Block-ID (alle ausser dem Icon-Listen-Eintrag) hat 
 
 **Berechtigung:** Ändern dürfen nur Benutzer mit `unfiltered_html`, normalerweise Administratoren und Redakteure (in Multisite nur Super-Admins). Speichert jemand ohne diese Berechtigung, bleibt vorhandenes CSS unverändert; neues, geändertes oder gelöschtes CSS wird verworfen.
 
+### 3.25 Einstellungen, globale Farben und Typografie
+
+Unter **Einstellungen → cf65 Blocks** (nur Administratoren) liegen die Vorgaben für die ganze Website. Änderungen gelten nach **Speichern** sofort überall; Beiträge müssen nicht neu gespeichert werden.
+
+#### Farben
+
+- **Neue Farbe** benennen und **Farbe hinzufügen**, danach auf das Farbfeld klicken und den Farbton wählen.
+- Die Farben erscheinen im Editor in der Farbauswahl aller Blöcke, nach den Farben des Themes.
+- Wird eine Farbe umbenannt, bleibt ihre Variable (z. B. `var(--cf65-color-primaer)`) gleich. Wird sie **entfernt**, verlieren Blöcke, die sie verwenden, diese Farbe.
+
+#### Typografie
+
+Für **Überschrift 1–6**, **Untertitel**, **Text** und **Button**: Schriftart, Schriftgrösse pro Gerät, Stärke, Schreibweise, Zeilenhöhe, Zeichenabstand und Farbe. Ein Punkt (•) zeigt, wo etwas eingestellt ist.
+
+- Gilt nur für die gleichnamigen cf65-Blöcke, nicht für WordPress-Blöcke und Theme-Titel.
+- Einstellungen am einzelnen Block haben Vorrang.
+- Zur Wahl stehen die Schriften des Themes, der WordPress-Schriftbibliothek und des Systems. Google Fonts lassen sich in der Schriftbibliothek installieren und werden dann vom eigenen Server geladen.
+
+#### Allgemein
+
+Schalter für die automatische Reparatur, die bedingte Anzeige an Blöcken ausserhalb von cf65 und den Debug-Modus. **Achtung:** Ohne bedingte Anzeige an anderen Blöcken werden dort ausgeblendete Inhalte für alle sichtbar.
+
 ## 4. Erlaubte Werte
 
 Das Plugin prüft alle Stilwerte im Editor und **beim Speichern nochmals auf dem Server**, auch bei Inhalten über REST-API oder Import. Ungültige Werte werden verworfen, es entsteht dann kein CSS dafür.
@@ -1073,7 +1096,7 @@ cf65-Blöcke sind so gebaut, dass Plugin-Updates keine Meldung „Dieser Block e
 - Ist ein cf65-Block trotzdem ungültig, etwa weil das HTML von Hand bearbeitet wurde, baut der Editor ihn beim Öffnen **automatisch und ohne Datenverlust neu auf**. Es erscheint der Hinweis *„… cf65-Block wurde automatisch repariert. Bitte speichern, um die Reparatur zu übernehmen.“* Erst das Speichern schreibt die Reparatur in den Beitrag.
 - Blöcke anderer Plugins oder von WordPress selbst werden nie automatisch verändert.
 
-Die automatische Reparatur lässt sich per Filter abschalten (siehe [Kapitel 7](#7-für-entwickler-hooks-und-gespeicherte-daten)).
+Die automatische Reparatur lässt sich unter *Einstellungen → cf65 Blocks → Allgemein* oder per Filter abschalten (siehe [Kapitel 7](#7-für-entwickler-hooks-und-gespeicherte-daten)).
 
 ## 6. Debug-Modus und Benchmark
 
@@ -1086,7 +1109,7 @@ Der Debug-Modus misst, wie viel Zeit die cf65-Blöcke beim Ausgeben einer Seite 
 define( 'CF65_BLOCKS_DEBUG', true );
 ```
 
-oder die Option `cf65_blocks_debug` auf `1` setzen (z. B. `wp option update cf65_blocks_debug 1`). Eine Einstellungsseite dafür gibt es noch nicht.
+oder die Option `cf65_blocks_debug` auf `1` setzen (z. B. `wp option update cf65_blocks_debug 1`). Am einfachsten geht es unter *Einstellungen → cf65 Blocks → Allgemein*.
 
 Die Messwerte sehen nur Benutzer mit der Berechtigung `manage_options` (Administratoren). Andere Besucher merken nichts.
 
@@ -1241,6 +1264,8 @@ Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `inc
 |---|---|---|
 | Post-Meta | `_cf65_blocks_css` | Vorberechnetes CSS der cf65-Blöcke eines Beitrags, wird beim Speichern aktualisiert. Nach Plugin-Updates wird er automatisch ungültig und neu berechnet. Löschen ist jederzeit gefahrlos. |
 | Option | `cf65_blocks_debug` | Debug-Modus (optional) |
+| Option | `cf65_blocks_global` | Globale Farben und Typografie |
+| Option | `cf65_blocks_options` | Schalter der Einstellungsseite; Filter im Code haben Vorrang |
 
 Blöcke aus Templates, Patterns oder anderen Beiträgen (z. B. im Query Loop) rendern korrekt. Ihr CSS wird bei Bedarf direkt berechnet.
 
