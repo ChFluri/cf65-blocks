@@ -1,0 +1,222 @@
+{
+	"$comment": "Gemeinsame Fälle für Advanced/CustomCss.php und src/advanced/custom-css.js. Block-ID immer abcd1234.",
+	"cases": [
+		{
+			"name": "Block selbst",
+			"input": "& { color: red; }",
+			"css": ".cf65-abcd1234{color:red}"
+		},
+		{
+			"name": "Teil im Block",
+			"input": ".t { color: red }",
+			"css": ".cf65-abcd1234 .t{color:red}"
+		},
+		{
+			"name": "Hover am Block, Teil innen",
+			"input": "&:hover .t, &::before{color:red;top:0}",
+			"css": ".cf65-abcd1234:hover .t,.cf65-abcd1234::before{color:red;top:0}"
+		},
+		{
+			"name": "Komma in Klammern",
+			"input": ":is(a, b) > c{top:0}",
+			"css": ".cf65-abcd1234 :is(a, b) > c{top:0}"
+		},
+		{
+			"name": "Kind-Kombinator",
+			"input": "> .a{top:0} & > .b{top:0}",
+			"css": ".cf65-abcd1234 > .a{top:0}.cf65-abcd1234 > .b{top:0}"
+		},
+		{
+			"name": "Geschwister innerhalb",
+			"input": ".a + .b, & .a ~ .b{top:0}",
+			"css": ".cf65-abcd1234 .a + .b,.cf65-abcd1234 .a ~ .b{top:0}"
+		},
+		{
+			"name": "Geschwister des Blocks gesperrt",
+			"input": "& + p{top:0} &~p{top:0} &:hover + p{top:0} + p{top:0} &>+p{top:0}",
+			"css": ""
+		},
+		{
+			"name": "Klasse verlängern gesperrt",
+			"input": "&-x{top:0} &x{top:0} &*{top:0}",
+			"css": ""
+		},
+		{
+			"name": "& nur am Anfang",
+			"input": "body &{top:0} :not(&){top:0} &&{top:0}",
+			"css": ""
+		},
+		{
+			"name": "body bleibt im Block",
+			"input": "body{top:0}",
+			"css": ".cf65-abcd1234 body{top:0}"
+		},
+		{
+			"name": "nth-child",
+			"input": "li:nth-child(2n+1){top:0}",
+			"css": ".cf65-abcd1234 li:nth-child(2n+1){top:0}"
+		},
+		{
+			"name": "Media Query",
+			"input": "@media (max-width: 600px) { & { top: 0 } .a{left:0} }",
+			"css": "@media (max-width: 600px){.cf65-abcd1234{top:0}.cf65-abcd1234 .a{left:0}}"
+		},
+		{
+			"name": "verschachteltes Media gesperrt",
+			"input": "@media print{@media screen{a{top:0}} b{top:0}}",
+			"css": "@media print{.cf65-abcd1234 b{top:0}}"
+		},
+		{
+			"name": "Media mit < gesperrt",
+			"input": "@media (width <= 600px){a{top:0}}",
+			"css": ""
+		},
+		{
+			"name": "gesperrte At-Regeln",
+			"input": "@import url(/a.css); @font-face{font-family:x;src:url(/a.woff)} @keyframes k{from{top:0}to{top:1px}} @supports (top:0){a{top:0}} @charset 'x'; b{top:0}",
+			"css": ".cf65-abcd1234 b{top:0}"
+		},
+		{
+			"name": "@mediax ist kein Media",
+			"input": "@mediax (a){a{top:0}}",
+			"css": ""
+		},
+		{
+			"name": "Verschachtelung gesperrt",
+			"input": "a{top:0; b{left:0}} c{top:0}",
+			"css": ".cf65-abcd1234 c{top:0}"
+		},
+		{
+			"name": "externe url gesperrt",
+			"input": "a{background:url(https://evil.test/x);top:0} b{background:url(//evil.test/x)} c{background:url('//evil.test')} d{background:url(data:image/png;base64,AA)}",
+			"css": ".cf65-abcd1234 a{top:0}"
+		},
+		{
+			"name": "lokale url",
+			"input": "a{background:url(/x.png) no-repeat} b{background:URL( \"/y.png?a=1&b=2\" )} c{filter:url(#f)}",
+			"css": ".cf65-abcd1234 a{background:url(/x.png) no-repeat}.cf65-abcd1234 b{background:URL( \"/y.png?a=1&b=2\" )}.cf65-abcd1234 c{filter:url(#f)}"
+		},
+		{
+			"name": "lokale und externe url gemischt",
+			"input": "a{background:url(/a.png),url(//evil.test/b)}",
+			"css": ""
+		},
+		{
+			"name": "maskierte url gesperrt",
+			"input": "a{background:u\\72l(//evil.test)} b{background:url(/\\evil.test)} c{background:url(/**/ //evil.test)}",
+			"css": ""
+		},
+		{
+			"name": "ladende Funktionen gesperrt",
+			"input": "a{background:image-set(\"https://e.test/x\" 1x)} b{background:-webkit-image-set(\"x\" 1x)} c{background:src(\"x\")} d{width:expression(alert(1))} e{--x:image(\"x\")}",
+			"css": ""
+		},
+		{
+			"name": "gesperrte Eigenschaften",
+			"input": "a{behavior:none;-moz-binding:none;top:0}",
+			"css": ".cf65-abcd1234 a{top:0}"
+		},
+		{
+			"name": "Ausbruch aus style",
+			"input": "a{content:\"</style><script>\"} b</style>{top:0} c{top:0</style>} d[x=\"</style>\"]{top:0}",
+			"css": ""
+		},
+		{
+			"name": "Zeichenkette mit Syntax",
+			"input": "a::before{content:\"};{ /* x */ \\201C\";top:0}",
+			"css": ".cf65-abcd1234 a::before{content:\"};{ /* x */ \\201C\";top:0}"
+		},
+		{
+			"name": "url in Zeichenkette ist Text",
+			"input": "a{content:'url(//x) ; }'}",
+			"css": ".cf65-abcd1234 a{content:'url(//x) ; }'}"
+		},
+		{
+			"name": "Anführungszeichen über url hinweg",
+			"input": "a{content:\"url(\"x\")\" url(//evil.test) \"\"}",
+			"css": ""
+		},
+		{
+			"name": "Kommentare",
+			"input": "/* a{top:0} */ b/**/{/* x: y; */top:0/*'*/}",
+			"css": ".cf65-abcd1234 b{top:0}"
+		},
+		{
+			"name": "Kommentar trennt nicht zu url",
+			"input": "a{background:ur/**/l(//evil.test)}",
+			"css": ".cf65-abcd1234 a{background:ur l(//evil.test)}"
+		},
+		{
+			"name": "offener Kommentar",
+			"input": "a{top:0} /* b{top:0}",
+			"css": ".cf65-abcd1234 a{top:0}"
+		},
+		{
+			"name": "offene Zeichenkette",
+			"input": "a{content:\"x} b{top:0}",
+			"css": ".cf65-abcd1234 b{top:0}"
+		},
+		{
+			"name": "offene Regel",
+			"input": "a{top:0} b{top:0",
+			"css": ".cf65-abcd1234 a{top:0}"
+		},
+		{
+			"name": "verirrte Klammer",
+			"input": "} a{top:0}",
+			"css": ".cf65-abcd1234 a{top:0}"
+		},
+		{
+			"name": "unpaarige Klammern",
+			"input": "a{width:calc(1px} b(c{top:0} d[x{top:0} e{top:0)}",
+			"css": ""
+		},
+		{
+			"name": "leer bleibt leer",
+			"input": "& { } .a{;;}",
+			"css": ""
+		},
+		{
+			"name": "ohne Selektor",
+			"input": "{top:0} ,a{top:0} a,{top:0}",
+			"css": ""
+		},
+		{
+			"name": "Variablen und important",
+			"input": "&{--Meine-Farbe:#f00;color:var(--Meine-Farbe)!important;grid-area:1 / 2;width:calc(100% - 2 * 1rem)}",
+			"css": ".cf65-abcd1234{--Meine-Farbe:#f00;color:var(--Meine-Farbe)!important;grid-area:1 / 2;width:calc(100% - 2 * 1rem)}"
+		},
+		{
+			"name": "Attribut-Selektor",
+			"input": "a[href^=\"https:\"]{top:0}",
+			"css": ".cf65-abcd1234 a[href^=\"https:\"]{top:0}"
+		},
+		{
+			"name": "Zeilenenden",
+			"input": "a,\r\nb {\r\n\ttop : 0 ;\r\n}",
+			"css": ".cf65-abcd1234 a,.cf65-abcd1234 b{top:0}"
+		},
+		{
+			"name": "geschütztes Leerzeichen ungültig",
+			"input": "a {top:0} b{top:0}",
+			"css": ".cf65-abcd1234 b{top:0}"
+		},
+		{
+			"name": "Steuerzeichen",
+			"input": "a{top:0}\u0001",
+			"css": ""
+		},
+		{
+			"name": "kein Text",
+			"input": [
+				"a{top:0}"
+			],
+			"css": ""
+		},
+		{
+			"name": "Umlaute in Zeichenkette",
+			"input": "a{content:\"Grösse\"}",
+			"css": ".cf65-abcd1234 a{content:\"Grösse\"}"
+		}
+	]
+}

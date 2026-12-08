@@ -28,6 +28,12 @@
 		"className": true,
 		"align": [ "wide", "full" ],
 		"cf65": {
+			"selectors": {
+				"Inhalt": ".cf65-hero__inner",
+				"Titel": ".cf65-heading",
+				"Text": ".cf65-text",
+				"Button": ".cf65-button__link"
+			},
 			"panels": [
 				"margin",
 				"padding",

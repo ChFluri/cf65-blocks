@@ -42,6 +42,11 @@
 		"className": true,
 		"interactivity": true,
 		"cf65": {
+			"selectors": {
+				"Leiste": ".cf65-tabs__list",
+				"Reiter": ".cf65-tabs__tab",
+				"Inhalt": ".cf65-tab__content"
+			},
 			"panels": [
 				"margin",
 				"padding",

@@ -163,3 +163,24 @@
 .cf65-conditions > .components-button.is-secondary {
 	margin-bottom: 12px;
 }
+
+// Eigenes CSS (Tab „Erweitert“).
+.cf65-custom-css__selectors {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-bottom: 12px;
+}
+
+.cf65-custom-css textarea {
+	font-family: Menlo, Consolas, monaco, monospace;
+	font-size: 12px;
+	tab-size: 2;
+	white-space: pre;
+	overflow-x: auto;
+}
+
+.cf65-custom-css__ignored {
+	margin: 4px 0 0;
+	overflow-wrap: anywhere;
+}

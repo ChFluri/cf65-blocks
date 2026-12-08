@@ -44,7 +44,7 @@ final class AdvancedTest extends TestCase {
 				'supports'   => array( 'cf65' => array( 'panels' => array( 'motion', 'margin' ) ) ),
 			)
 		);
-		self::assertSame( array( 'motion', 'margin', 'transform' ), $metadata['supports']['cf65']['panels'] );
+		self::assertSame( array( 'motion', 'margin', 'transform', 'customCss' ), $metadata['supports']['cf65']['panels'] );
 
 		$plain = array(
 			'name'       => 'cf65/plain',

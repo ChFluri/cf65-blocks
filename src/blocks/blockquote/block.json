@@ -27,6 +27,10 @@
 		"anchor": true,
 		"className": true,
 		"cf65": {
+			"selectors": {
+				"Zitat": ".cf65-blockquote__text",
+				"Quelle": ".cf65-blockquote__cite"
+			},
 			"panels": [ "margin", "padding", "shadow", "backgroundColor" ],
 			"inlineDynamic": true,
 			"styles": [

@@ -36,6 +36,10 @@
 		"anchor": true,
 		"className": true,
 		"cf65": {
+			"selectors": {
+				"Link": ".cf65-social-buttons__link",
+				"Icon": ".cf65-icon-slot"
+			},
 			"panels": [ "margin" ],
 			"styles": [
 				{

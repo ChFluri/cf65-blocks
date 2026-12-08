@@ -4,8 +4,9 @@
  *
  * Blöcke deklarieren in `supports.cf65.capabilities` Attribute, die nur
  * Benutzer mit einer bestimmten Berechtigung setzen dürfen, z. B.
- * `{ "customCss": "unfiltered_html" }`. Fehlt die Berechtigung, wird das
- * Attribut beim Speichern entfernt – serverseitig, unabhängig vom Editor.
+ * `{ "customCss": "unfiltered_html" }`. Fehlt die Berechtigung, gilt beim
+ * Speichern der bisher gespeicherte Wert; gibt es keinen, wird das Attribut
+ * entfernt – serverseitig, unabhängig vom Editor.
  *
  * @package Cf65\Blocks
  */
@@ -15,7 +16,7 @@ declare( strict_types = 1 );
 namespace Cf65\Blocks\Security;
 
 /**
- * Entfernt Attribute, für die dem aktuellen Benutzer die Berechtigung fehlt.
+ * Setzt Attribute zurück, für die dem aktuellen Benutzer die Berechtigung fehlt.
  */
 final class CapabilityGuard {
 
@@ -31,15 +32,25 @@ final class CapabilityGuard {
 	 *
 	 * @param array<string, mixed> $attributes   Attribute.
 	 * @param array<mixed>         $capabilities Map Attribut → Berechtigung.
+	 * @param \Closure|null        $stored       Liefert die bisher gespeicherten Attribute
+	 *                                           desselben Blocks (nur bei Bedarf aufgerufen).
 	 * @return array<string, mixed> Gefilterte Attribute.
 	 */
-	public function filter( array $attributes, array $capabilities ): array {
+	public function filter( array $attributes, array $capabilities, ?\Closure $stored = null ): array {
 		foreach ( $capabilities as $attr => $capability ) {
-			if ( ! \is_string( $attr ) || ! \array_key_exists( $attr, $attributes ) ) {
+			if ( ! \is_string( $attr ) ) {
 				continue;
 			}
-			// Ungültige Deklaration → sicherheitshalber entfernen.
-			if ( ! \is_string( $capability ) || '' === $capability || ! $this->can( $capability ) ) {
+			// Ungültige Deklaration → wie fehlende Berechtigung.
+			if ( \is_string( $capability ) && '' !== $capability && $this->can( $capability ) ) {
+				continue;
+			}
+			// Immer den gespeicherten Wert nehmen statt zu vergleichen: kses
+			// verändert Attribute beim Speichern (`>` → `&gt;`).
+			$previous = null !== $stored ? $stored() : array();
+			if ( \is_array( $previous ) && \array_key_exists( $attr, $previous ) ) {
+				$attributes[ $attr ] = $previous[ $attr ];
+			} else {
 				unset( $attributes[ $attr ] );
 			}
 		}

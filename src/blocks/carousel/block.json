@@ -29,6 +29,12 @@
 		"className": true,
 		"interactivity": true,
 		"cf65": {
+			"selectors": {
+				"Folie": ".cf65-carousel-slide",
+				"Spur": ".cf65-carousel__track",
+				"Pfeile": ".cf65-carousel__arrow",
+				"Punkte": ".cf65-carousel__dot"
+			},
 			"panels": [
 				"margin",
 				"padding",

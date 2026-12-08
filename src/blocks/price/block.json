@@ -30,6 +30,12 @@
 		"anchor": true,
 		"className": true,
 		"cf65": {
+			"selectors": {
+				"Betrag": ".cf65-price__amount",
+				"Währung": ".cf65-price__currency",
+				"Zeitraum": ".cf65-price__period",
+				"Alter Preis": ".cf65-price__old"
+			},
 			"panels": [ "margin", "padding", "backgroundColor" ],
 			"inlineDynamic": true,
 			"styles": [

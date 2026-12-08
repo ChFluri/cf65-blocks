@@ -90,6 +90,16 @@
 		"anchor": true,
 		"className": true,
 		"cf65": {
+			"selectors": {
+				"Beitrag": ".cf65-posts__item",
+				"Karte": ".cf65-posts__card",
+				"Bild": ".cf65-posts__image",
+				"Titel": ".cf65-posts__title",
+				"Meta": ".cf65-posts__meta",
+				"Auszug": ".cf65-posts__excerpt",
+				"Button": ".cf65-posts__button",
+				"Seitenzahlen": ".cf65-posts__pagination"
+			},
 			"panels": [ "margin", "padding", "backgroundColor" ],
 			"styles": [
 				{

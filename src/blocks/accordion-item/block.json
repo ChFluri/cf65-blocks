@@ -30,6 +30,12 @@
 		"className": true,
 		"reusable": false,
 		"cf65": {
+			"selectors": {
+				"Titelzeile": ".cf65-accordion-item__summary",
+				"Titel": ".cf65-accordion-item__title",
+				"Icon": ".cf65-icon-slot",
+				"Inhalt": ".cf65-accordion-item__content"
+			},
 			"panels": [ "border", "shadow", "backgroundColor" ],
 			"inlineDynamic": true
 		}

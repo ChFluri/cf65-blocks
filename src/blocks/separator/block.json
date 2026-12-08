@@ -23,6 +23,9 @@
 		"anchor": true,
 		"className": true,
 		"cf65": {
+			"selectors": {
+				"Form": "svg"
+			},
 			"panels": [ "margin", "backgroundColor" ],
 			"styles": [
 				{

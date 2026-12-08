@@ -40,6 +40,12 @@
 		"className": true,
 		"interactivity": true,
 		"cf65": {
+			"selectors": {
+				"Feld": ".cf65-countdown__unit",
+				"Zahl": ".cf65-countdown__number",
+				"Beschriftung": ".cf65-countdown__label",
+				"Text nach Ablauf": ".cf65-countdown__expired"
+			},
 			"panels": [
 				"margin",
 				"padding",

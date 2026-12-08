@@ -68,6 +68,7 @@ export function withPanels( metadata ) {
 	const attributes = { ...( metadata.attributes ?? {} ) };
 	const styles = [ ...( cf65.styles ?? [] ) ];
 	const dynamic = { ...( cf65.dynamic ?? {} ) };
+	const capabilities = { ...( cf65.capabilities ?? {} ) };
 
 	for ( const name of names ) {
 		const definition = PANELS[ name ];
@@ -79,6 +80,7 @@ export function withPanels( metadata ) {
 			}
 		}
 		styles.push( ...( definition.styles ?? [] ) );
+		Object.assign( capabilities, definition.capabilities );
 		for ( const [ attr, spec ] of Object.entries(
 			definition.dynamic ?? {}
 		) ) {
@@ -98,6 +100,9 @@ export function withPanels( metadata ) {
 				panels: all,
 				styles,
 				...( Object.keys( dynamic ).length ? { dynamic } : {} ),
+				...( Object.keys( capabilities ).length
+					? { capabilities }
+					: {} ),
 			},
 		},
 	};

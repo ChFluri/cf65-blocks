@@ -27,6 +27,11 @@
 		"anchor": true,
 		"className": true,
 		"cf65": {
+			"selectors": {
+				"Eintrag": ".cf65-icon-list-item",
+				"Icon": ".cf65-icon-slot",
+				"Text": ".cf65-icon-list-item__text"
+			},
 			"panels": [ "margin", "padding", "border", "backgroundColor" ],
 			"iconFallback": "icon",
 			"styles": [

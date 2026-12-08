@@ -26,6 +26,11 @@
 		"anchor": true,
 		"className": true,
 		"cf65": {
+			"selectors": {
+				"Icon": ".cf65-icon",
+				"Titel": ".cf65-heading",
+				"Text": ".cf65-text"
+			},
 			"panels": [
 				"margin",
 				"padding",

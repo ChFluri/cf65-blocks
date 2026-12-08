@@ -29,11 +29,13 @@ final class RegistryTest extends TestCase {
 
 	public function test_auto_recovery_is_enabled_by_default(): void {
 		Functions\when( 'get_option' )->justReturn( false );
+		Functions\when( 'current_user_can' )->justReturn( true );
 
 		self::assertSame(
 			array(
 				'autoRecovery' => true,
 				'debug'        => false,
+				'customCss'    => true,
 			),
 			( new Registry( __DIR__ ) )->editor_config()
 		);
@@ -41,12 +43,14 @@ final class RegistryTest extends TestCase {
 
 	public function test_auto_recovery_can_be_disabled_by_filter(): void {
 		Functions\when( 'get_option' )->justReturn( false );
+		Functions\when( 'current_user_can' )->justReturn( true );
 		Filters\expectApplied( 'cf65_blocks/auto_recovery' )->once()->with( true )->andReturn( 0 );
 
 		self::assertSame(
 			array(
 				'autoRecovery' => false,
 				'debug'        => false,
+				'customCss'    => true,
 			),
 			( new Registry( __DIR__ ) )->editor_config()
 		);

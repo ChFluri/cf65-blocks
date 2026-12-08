@@ -27,6 +27,11 @@
 		"anchor": true,
 		"className": true,
 		"cf65": {
+			"selectors": {
+				"Titel": ".cf65-toc__title",
+				"Liste": ".cf65-toc__list",
+				"Links": "a"
+			},
 			"panels": [
 				"margin",
 				"padding",

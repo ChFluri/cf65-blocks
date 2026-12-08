@@ -24,6 +24,13 @@
 		"anchor": true,
 		"className": true,
 		"cf65": {
+			"selectors": {
+				"Badge": ".cf65-pricing-box__badge",
+				"Titel": ".cf65-heading",
+				"Betrag": ".cf65-price__amount",
+				"Liste": ".cf65-icon-list",
+				"Button": ".cf65-button__link"
+			},
 			"panels": [
 				"margin",
 				"padding",

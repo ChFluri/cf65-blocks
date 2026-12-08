@@ -32,6 +32,9 @@
 		"anchor": true,
 		"className": true,
 		"cf65": {
+			"selectors": {
+				"Button": ".cf65-button__link"
+			},
 			"panels": [ "margin" ],
 			"inlineDynamic": true,
 			"urls": { "url": "link" },

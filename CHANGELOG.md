@@ -44,10 +44,12 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Bildform** (Phase 7B): Blob-Masken (12 eigene Formen, `includes/Advanced/blobs.json`) für Bild, Bild-Box und Team-Mitglied über CSS `mask-image`; Attribut `styleBlob`.
 - **Icon-Verläufe und Hintergrundformen** (Phase 7B): Icon-Block mit Form Kreis, Quadrat, Abgerundet oder Blob sowie Farbverläufen (zwei Farben, Winkel) für Icon und Form; Icon-Verlauf als SVG-`linearGradient` zur Laufzeit (`Advanced\IconStyle`). Wirkt auch in Blöcken, die den Icon-Block enthalten.
 - Prüfung aller neuen Attribute im AttributeGuard; PHP und JS mit gemeinsamen Testfällen (`tests/fixtures/advanced/`).
+- **Eigenes CSS** (Phase 7C): Bereich „Eigenes CSS“ (Tab „Erweitert“) für alle cf65-Blöcke mit `uniqueId`: Textfeld mit Selektorliste (`supports.cf65.selectors`), Live-Vorschau, Hinweis auf nicht ausgegebene Teile. Jede Regel gilt nur für den Block; `@import`, `@font-face`, `@keyframes` und externe `url()` sind gesperrt (`Advanced\CustomCss`). Ändern nur mit `unfiltered_html`; ohne Berechtigung bleibt gespeichertes CSS beim Speichern erhalten, neues entfällt.
 - Style-Panels: Panels mit `"auto": true` erhält jeder cf65-Block mit `uniqueId` automatisch.
 
 ### Geändert
 
+- **CapabilityGuard** entfernt geschützte Attribute ohne Berechtigung nicht mehr pauschal, sondern behält den gespeicherten Wert desselben Blocks.
 - Trenner (`cf65/separator`): 12 statt 4 Formen (neu Wellen, Berge, Zickzack, Pfeil, Wolken, Schwung, Buch, Pyramiden), dieselben wie bei den Formen am Rand.
 - Icon-Block: Der Eckenradius erscheint nur, wenn keine Hintergrundform gewählt ist.
 - Dynamic Content in Templates: Die Felder von „Aktueller Beitrag“ richten sich nach dem Template-Slug (`single` → Beiträge, `page` → Seiten, `single-<typ>`/`archive-<typ>` → Typ); in allgemeinen Templates erscheinen die Felder aller öffentlichen Post-Typen. Bisher bot der Picker in Templates nur die WordPress-Felder an, ohne Post-Typ listete ACF zudem auch Feldgruppen von Taxonomien.

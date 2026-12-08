@@ -39,6 +39,12 @@
 		"anchor": true,
 		"className": true,
 		"cf65": {
+			"selectors": {
+				"Eintrag": ".cf65-accordion-item",
+				"Titelzeile": ".cf65-accordion-item__summary",
+				"Titel": ".cf65-accordion-item__title",
+				"Inhalt": ".cf65-accordion-item__content"
+			},
 			"panels": [
 				"margin",
 				"padding",

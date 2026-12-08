@@ -130,5 +130,16 @@
 			"cf65Motion": { "type": "object" }
 		},
 		"styles": []
+	},
+	"customCss": {
+		"tab": "advanced",
+		"auto": true,
+		"attributes": {
+			"customCss": { "type": "string" }
+		},
+		"styles": [],
+		"capabilities": {
+			"customCss": "unfiltered_html"
+		}
 	}
 }

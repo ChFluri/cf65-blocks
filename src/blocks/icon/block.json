@@ -31,6 +31,10 @@
 		"anchor": true,
 		"className": true,
 		"cf65": {
+			"selectors": {
+				"Icon": ".cf65-icon-slot",
+				"SVG": "svg"
+			},
 			"panels": [ "margin" ],
 			"styles": [
 				{

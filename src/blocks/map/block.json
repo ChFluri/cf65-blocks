@@ -31,6 +31,13 @@
 		"className": true,
 		"interactivity": true,
 		"cf65": {
+			"selectors": {
+				"Platzhalter": ".cf65-map__placeholder",
+				"Adresse": ".cf65-map__address",
+				"Karte": ".cf65-map__canvas",
+				"Knopf": ".cf65-map__load",
+				"Link": ".cf65-map__link"
+			},
 			"panels": [ "margin", "border", "shadow" ],
 			"styles": [
 				{

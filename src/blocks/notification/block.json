@@ -38,6 +38,11 @@
 		"anchor": true,
 		"className": true,
 		"cf65": {
+			"selectors": {
+				"Icon": ".cf65-icon-slot",
+				"Inhalt": ".cf65-notification__content",
+				"Schliessen": ".cf65-notification__close"
+			},
 			"panels": [
 				"margin",
 				"padding",

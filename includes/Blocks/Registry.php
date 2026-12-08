@@ -141,7 +141,7 @@ final class Registry {
 	/**
 	 * Konfiguration für das Editor-Skript.
 	 *
-	 * @return array{autoRecovery: bool, debug: bool}
+	 * @return array{autoRecovery: bool, debug: bool, customCss: bool}
 	 */
 	public function editor_config(): array {
 		/**
@@ -154,6 +154,8 @@ final class Registry {
 		return array(
 			'autoRecovery' => (bool) $auto_recovery,
 			'debug'        => DebugMode::is_active_for_current_user(),
+			// Nur für die Anzeige; durchgesetzt wird es beim Speichern (CapabilityGuard).
+			'customCss'    => \current_user_can( 'unfiltered_html' ),
 		);
 	}
 }

@@ -34,6 +34,12 @@
 		"className": true,
 		"interactivity": true,
 		"cf65": {
+			"selectors": {
+				"Wert": ".cf65-progress-circle__value",
+				"Kreis": ".cf65-progress-circle__track",
+				"Füllung": ".cf65-progress-circle__fill",
+				"Beschriftung": ".cf65-progress-circle__label"
+			},
 			"panels": [
 				"margin",
 				"padding",

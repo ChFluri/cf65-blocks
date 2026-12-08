@@ -26,6 +26,9 @@
 		"anchor": true,
 		"className": true,
 		"cf65": {
+			"selectors": {
+				"Links": "a"
+			},
 			"panels": [ "margin", "padding", "border", "shadow", "backgroundColor", "backgroundImage" ],
 			"inlineDynamic": true,
 			"styles": [

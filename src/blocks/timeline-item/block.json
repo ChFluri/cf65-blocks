@@ -20,6 +20,10 @@
 		"className": true,
 		"reusable": false,
 		"cf65": {
+			"selectors": {
+				"Titel": ".cf65-heading",
+				"Text": ".cf65-text"
+			},
 			"panels": [ "padding", "border", "shadow", "backgroundColor" ],
 			"styles": [
 				{

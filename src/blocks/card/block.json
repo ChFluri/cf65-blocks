@@ -21,6 +21,12 @@
 		"anchor": true,
 		"className": true,
 		"cf65": {
+			"selectors": {
+				"Bild": "img",
+				"Titel": ".cf65-heading",
+				"Text": ".cf65-text",
+				"Button": ".cf65-button__link"
+			},
 			"panels": [
 				"margin",
 				"padding",

@@ -30,6 +30,10 @@
 		"anchor": true,
 		"className": true,
 		"cf65": {
+			"selectors": {
+				"Bild": "img",
+				"Bildunterschrift": ".cf65-image__caption"
+			},
 			"panels": [ "margin", "blob" ],
 			"urls": { "url": "image" },
 			"dynamic": { "url": { "kind": "image", "tag": "img" } },

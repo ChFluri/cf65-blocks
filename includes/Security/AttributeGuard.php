@@ -15,7 +15,8 @@
  * - Bindungen im Attribut `dynamic`, nur für Attribute aus
  *   `supports.cf65.dynamic` ({@see Binding}: rein strukturell)
  * - `uniqueId`
- * - Rechte aus `supports.cf65.capabilities` ({@see CapabilityGuard})
+ * - Rechte aus `supports.cf65.capabilities` ({@see CapabilityGuard}); ohne
+ *   Berechtigung bleibt der bisher gespeicherte Wert desselben Blocks
  * - Bedingungen im Attribut `cf65Conditions` – an jedem Block, auch Core
  *   ({@see Rules})
  *
@@ -30,6 +31,7 @@ declare( strict_types = 1 );
 
 namespace Cf65\Blocks\Security;
 
+use Cf65\Blocks\Advanced\CustomCss;
 use Cf65\Blocks\Advanced\Dividers;
 use Cf65\Blocks\Advanced\IconStyle;
 use Cf65\Blocks\Advanced\Motion;
@@ -64,23 +66,24 @@ final class AttributeGuard {
 	 * Hooks registrieren.
 	 */
 	public function register_hooks(): void {
-		\add_filter( 'wp_insert_post_data', array( $this, 'filter_post_data' ), 20, 1 );
+		\add_filter( 'wp_insert_post_data', array( $this, 'filter_post_data' ), 20, 2 );
 	}
 
 	/**
 	 * `wp_insert_post_data`: Inhalt (geslasht) bereinigen.
 	 *
-	 * @param array<string, mixed> $data Post-Daten (geslasht).
+	 * @param array<string, mixed> $data    Post-Daten (geslasht).
+	 * @param array<mixed>         $postarr Übergebene Daten (`ID` bei Aktualisierung).
 	 * @return array<string, mixed>
 	 */
-	public function filter_post_data( array $data ): array {
+	public function filter_post_data( array $data, array $postarr = array() ): array {
 		$raw = $data['post_content'] ?? null;
-		if ( ! \is_string( $raw ) || ( ! \str_contains( $raw, '<!-- wp:' . Registry::BLOCK_PREFIX ) && ! \str_contains( $raw, Rules::ATTRIBUTE ) ) ) {
+		if ( ! \is_string( $raw ) || ( ! \str_contains( $raw, 'wp:' . Registry::BLOCK_PREFIX ) && ! \str_contains( $raw, Rules::ATTRIBUTE ) ) ) {
 			return $data;
 		}
 
 		$content   = \wp_unslash( $raw );
-		$sanitized = $this->sanitize_content( $content );
+		$sanitized = $this->sanitize_content( $content, static fn (): string => self::stored_content( $data, $postarr ) );
 		if ( $sanitized !== $content ) {
 			$data['post_content'] = \wp_slash( $sanitized );
 		}
@@ -91,11 +94,18 @@ final class AttributeGuard {
 	 * Bereinigt einen Post-Content. Unveränderter Inhalt wird unverändert
 	 * (byte-identisch) zurückgegeben.
 	 *
-	 * @param string $content Inhalt mit Block-Kommentaren.
+	 * @param string        $content Inhalt mit Block-Kommentaren.
+	 * @param \Closure|null $stored  Liefert den bisher gespeicherten Inhalt.
 	 */
-	public function sanitize_content( string $content ): string {
+	public function sanitize_content( string $content, ?\Closure $stored = null ): string {
 		$changed = false;
-		$blocks  = $this->walk( \parse_blocks( $content ), $changed, 0 );
+		$index   = null;
+		// Erst lesen, wenn eine Berechtigung fehlt; dann nur einmal.
+		$lookup = static function ( string $name, mixed $id ) use ( &$index, $stored ): array {
+			$index ??= self::index_blocks( null !== $stored ? (string) $stored() : '' );
+			return \is_string( $id ) ? ( $index[ $name . '|' . $id ] ?? array() ) : array();
+		};
+		$blocks = $this->walk( \parse_blocks( $content ), $changed, 0, $lookup );
 		return $changed ? \serialize_blocks( $blocks ) : $content;
 	}
 
@@ -104,9 +114,10 @@ final class AttributeGuard {
 	 *
 	 * @param string               $name       Blockname.
 	 * @param array<string, mixed> $attributes Attribute aus dem Block-Kommentar.
+	 * @param \Closure|null        $lookup     Gespeicherte Attribute zu (Blockname, uniqueId).
 	 * @return array<string, mixed>
 	 */
-	public function sanitize_attributes( string $name, array $attributes ): array {
+	public function sanitize_attributes( string $name, array $attributes, ?\Closure $lookup = null ): array {
 		$type = $this->resolve( $name );
 		if ( null === $type ) {
 			return $attributes;
@@ -165,7 +176,7 @@ final class AttributeGuard {
 			}
 		}
 
-		// 6. Erweiterte Optionen (Bewegung, Divider, Formen, Icon-Verläufe).
+		// 6. Erweiterte Optionen (Bewegung, Divider, Formen, Icon-Verläufe, eigenes CSS).
 		foreach ( self::structured() as $attr => $sanitize ) {
 			if ( ! \array_key_exists( $attr, $attributes ) ) {
 				continue;
@@ -180,7 +191,9 @@ final class AttributeGuard {
 
 		// 7. Rechte.
 		$capabilities = \is_array( $cf65['capabilities'] ?? null ) ? $cf65['capabilities'] : array();
-		return $this->capabilities->filter( $attributes, $capabilities );
+		$id           = $attributes['uniqueId'] ?? null;
+		$stored       = null !== $lookup ? static fn (): mixed => $lookup( $name, $id ) : null;
+		return $this->capabilities->filter( $attributes, $capabilities, $stored );
 	}
 
 	/**
@@ -190,14 +203,53 @@ final class AttributeGuard {
 	 */
 	private static function structured(): array {
 		return array(
-			Motion::ATTRIBUTE   => Motion::sanitize( ... ),
-			Dividers::ATTRIBUTE => Dividers::sanitize( ... ),
-			'styleBlob'         => Shapes::blob_name( ... ),
-			'iconGradient'      => IconStyle::gradient( ... ),
-			'shapeGradient'     => IconStyle::gradient( ... ),
-			'shapeType'         => IconStyle::shape( ... ),
-			'shapeBlob'         => Shapes::blob_name( ... ),
+			Motion::ATTRIBUTE    => Motion::sanitize( ... ),
+			Dividers::ATTRIBUTE  => Dividers::sanitize( ... ),
+			'styleBlob'          => Shapes::blob_name( ... ),
+			'iconGradient'       => IconStyle::gradient( ... ),
+			'shapeGradient'      => IconStyle::gradient( ... ),
+			'shapeType'          => IconStyle::shape( ... ),
+			'shapeBlob'          => Shapes::blob_name( ... ),
+			CustomCss::ATTRIBUTE => CustomCss::sanitize( ... ),
 		);
+	}
+
+	/**
+	 * Bisher gespeicherter Inhalt des Beitrags. Revisionen und automatische
+	 * Speicherungen gelten als Stand ihres Beitrags.
+	 *
+	 * @param array<string, mixed> $data    Post-Daten.
+	 * @param array<mixed>         $postarr Übergebene Daten.
+	 */
+	private static function stored_content( array $data, array $postarr ): string {
+		$id = 'revision' === ( $data['post_type'] ?? null ) ? ( $data['post_parent'] ?? 0 ) : ( $postarr['ID'] ?? 0 );
+		$id = \is_numeric( $id ) ? (int) $id : 0;
+		// 0 wäre für get_post() der aktuelle Beitrag der Seite.
+		$post = $id > 0 ? \get_post( $id ) : null;
+		return $post instanceof \WP_Post ? $post->post_content : '';
+	}
+
+	/**
+	 * Attribute aller cf65-Blöcke eines Inhalts nach Blockname und uniqueId.
+	 *
+	 * @param string $content Inhalt.
+	 * @return array<string, array<mixed>>
+	 */
+	private static function index_blocks( string $content ): array {
+		$index = array();
+		$queue = '' === $content ? array() : \parse_blocks( $content );
+		while ( array() !== $queue ) {
+			$block = \array_pop( $queue );
+			$name  = $block['blockName'] ?? null;
+			$id    = $block['attrs']['uniqueId'] ?? null;
+			if ( \is_string( $name ) && \str_starts_with( $name, Registry::BLOCK_PREFIX ) && \is_string( $id ) ) {
+				$index[ $name . '|' . $id ] = $block['attrs'];
+			}
+			foreach ( $block['innerBlocks'] ?? array() as $inner ) {
+				$queue[] = $inner;
+			}
+		}
+		return $index;
 	}
 
 	/**
@@ -206,9 +258,10 @@ final class AttributeGuard {
 	 * @param array<mixed> $blocks  Blöcke aus parse_blocks().
 	 * @param bool         $changed Wird auf true gesetzt, wenn sich etwas ändert.
 	 * @param int          $depth   Aktuelle Tiefe.
+	 * @param \Closure     $lookup  Gespeicherte Attribute zu (Blockname, uniqueId).
 	 * @return array<mixed>
 	 */
-	private function walk( array $blocks, bool &$changed, int $depth ): array {
+	private function walk( array $blocks, bool &$changed, int $depth, \Closure $lookup ): array {
 		if ( $depth > self::MAX_DEPTH ) {
 			return $blocks;
 		}
@@ -221,7 +274,7 @@ final class AttributeGuard {
 			/** @var array<string, mixed> $attrs */
 			$clean = $attrs;
 			if ( \is_string( $name ) && \str_starts_with( $name, Registry::BLOCK_PREFIX ) ) {
-				$clean = $this->sanitize_attributes( $name, $clean );
+				$clean = $this->sanitize_attributes( $name, $clean, $lookup );
 			}
 			if ( \is_string( $name ) && \array_key_exists( Rules::ATTRIBUTE, $clean ) ) {
 				$conditions = Rules::sanitize( $clean[ Rules::ATTRIBUTE ] );
@@ -236,7 +289,7 @@ final class AttributeGuard {
 				$changed        = true;
 			}
 			if ( \is_array( $block['innerBlocks'] ?? null ) && array() !== $block['innerBlocks'] ) {
-				$block['innerBlocks'] = $this->walk( $block['innerBlocks'], $changed, $depth + 1 );
+				$block['innerBlocks'] = $this->walk( $block['innerBlocks'], $changed, $depth + 1, $lookup );
 			}
 			$blocks[ $index ] = $block;
 		}

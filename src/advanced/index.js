@@ -1,15 +1,17 @@
 /**
  * Editor-Erweiterung der erweiterten Optionen (UMSETZPLAN Kap. 4.5, 4.7)
  * für cf65-Blöcke mit den Panels „transform“, „motion“ (automatisch),
- * „dividers“ und „blob“ (includes/Styles/panels.json).
+ * „customCss“ (automatisch), „dividers“ und „blob“
+ * (includes/Styles/panels.json).
  *
- * - Panels Transform/Motion im Tab „Erweitert“, Divider/Bildform im Tab
+ * - Panels Transform/Motion/Eigenes CSS im Tab „Erweitert“, Divider/Bildform im Tab
  *   „Style“.
  * - Klassen und Variablen am Block wie im Frontend (AdvancedRenderer),
  *   damit Transform, Blob-Maske und Divider auch im Editor wirken.
  * - Divider-SVGs per Portal in das Block-Element (das gespeicherte Markup
  *   enthält sie nicht).
  * - Bewegung nur als Vorschau (Knopf im Panel).
+ * - Eigenes CSS wirkt sofort, auch ohne ausgewählten Block.
  */
 import { getBlockType } from '@wordpress/blocks';
 import { createHigherOrderComponent } from '@wordpress/compose';
@@ -24,6 +26,8 @@ import { addFilter } from '@wordpress/hooks';
 import { AdvancedPanels, StylePanels } from '../components/inspector-tabs';
 import { blockPanels } from '../extensions/panels/definitions';
 import { BlobPanel, DividersPanel } from './controls';
+import { ATTRIBUTE as CUSTOM_CSS } from './custom-css';
+import { CustomCssPanel, CustomCssStyle } from './custom-css-panel';
 import {
 	ATTRIBUTE as DIVIDERS,
 	DividersMarkup,
@@ -35,7 +39,7 @@ import { usePreview } from './preview';
 import { blobUrl } from './shapes';
 import { transformClasses } from './transform';
 
-const PANELS = [ 'transform', 'motion', 'dividers', 'blob' ];
+const PANELS = [ 'transform', 'motion', 'dividers', 'blob', 'customCss' ];
 
 /**
  * @param {string} name Blockname.
@@ -104,6 +108,9 @@ const withAdvancedPanels = createHigherOrderComponent(
 						value={ attributes[ DIVIDERS ] }
 					/>
 				) }
+				{ support.customCss && attributes[ CUSTOM_CSS ] && (
+					<CustomCssStyle attributes={ attributes } />
+				) }
 				{ isSelected && (
 					<>
 						<StylePanels.Fill>
@@ -121,6 +128,13 @@ const withAdvancedPanels = createHigherOrderComponent(
 							) }
 							{ support.transform && (
 								<TransformPanel { ...panelProps } />
+							) }
+							{ support.customCss && (
+								<CustomCssPanel
+									key={ clientId }
+									name={ name }
+									{ ...panelProps }
+								/>
 							) }
 						</AdvancedPanels.Fill>
 					</>

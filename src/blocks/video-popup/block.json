@@ -34,6 +34,11 @@
 		"className": true,
 		"interactivity": true,
 		"cf65": {
+			"selectors": {
+				"Link": ".cf65-video-popup__link",
+				"Bild": "img",
+				"Abspielen": ".cf65-video-popup__play"
+			},
 			"panels": [ "margin", "shadow" ],
 			"urls": { "videoUrl": "image", "imageUrl": "image" },
 			"styles": [

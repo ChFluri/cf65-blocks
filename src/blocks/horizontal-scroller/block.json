@@ -34,6 +34,11 @@
 		"className": true,
 		"interactivity": true,
 		"cf65": {
+			"selectors": {
+				"Spur": ".cf65-scroller__track",
+				"Elemente": ".cf65-scroller__track > *",
+				"Pfeile": ".cf65-scroller__arrow"
+			},
 			"panels": [
 				"margin",
 				"padding",

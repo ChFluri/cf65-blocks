@@ -30,6 +30,12 @@
 		"className": true,
 		"interactivity": true,
 		"cf65": {
+			"selectors": {
+				"Beschriftung": ".cf65-progress-bar__label",
+				"Wert": ".cf65-progress-bar__value",
+				"Balken": ".cf65-progress-bar__track",
+				"Füllung": ".cf65-progress-bar__fill"
+			},
 			"panels": [
 				"margin",
 				"padding",

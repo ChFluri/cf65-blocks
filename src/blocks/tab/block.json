@@ -22,6 +22,9 @@
 		"className": true,
 		"reusable": false,
 		"cf65": {
+			"selectors": {
+				"Inhalt": ".cf65-tab__content"
+			},
 			"panels": [ "backgroundColor" ],
 			"inlineDynamic": true
 		}

@@ -9,8 +9,9 @@
  * - Attribute (bestehende gleichen Namens bleiben unverändert)
  * - Einträge in `supports.cf65.styles`
  * - Bindungen in `supports.cf65.dynamic`
+ * - Rechte in `supports.cf65.capabilities`
  *
- * Panels mit `"auto": true` (Transform, Motion) erhält jeder cf65-Block mit
+ * Panels mit `"auto": true` (Transform, Motion, Custom CSS) erhält jeder cf65-Block mit
  * Attribut `uniqueId`; sie werden an `supports.cf65.panels` angehängt.
  *
  * Damit gelten CSS-Generator, AttributeGuard, CSS-Cache und Dynamic Content
@@ -95,6 +96,7 @@ final class Panels {
 
 		$styles  = \is_array( $cf65['styles'] ?? null ) ? $cf65['styles'] : array();
 		$dynamic = \is_array( $cf65['dynamic'] ?? null ) ? $cf65['dynamic'] : array();
+		$rights  = \is_array( $cf65['capabilities'] ?? null ) ? $cf65['capabilities'] : array();
 
 		foreach ( $panels as $panel ) {
 			$definition = \is_string( $panel ) ? ( $definitions[ $panel ] ?? null ) : null;
@@ -114,12 +116,16 @@ final class Panels {
 					$dynamic[ $attr ] = $spec;
 				}
 			}
+			$rights = \array_merge( $rights, \is_array( $definition['capabilities'] ?? null ) ? $definition['capabilities'] : array() );
 		}
 
 		$cf65['panels'] = $panels;
 		$cf65['styles'] = $styles;
 		if ( array() !== $dynamic ) {
 			$cf65['dynamic'] = $dynamic;
+		}
+		if ( array() !== $rights ) {
+			$cf65['capabilities'] = $rights;
 		}
 		$supports['cf65']       = $cf65;
 		$metadata['supports']   = $supports;

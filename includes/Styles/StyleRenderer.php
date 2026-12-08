@@ -12,6 +12,7 @@ declare( strict_types = 1 );
 
 namespace Cf65\Blocks\Styles;
 
+use Cf65\Blocks\Advanced\CustomCss;
 use Cf65\Blocks\Blocks\Registry;
 use Cf65\Blocks\Debug\Profiling;
 use const Cf65\Blocks\VERSION;
@@ -90,17 +91,17 @@ final class StyleRenderer {
 	}
 
 	/**
-	 * Berechnet das CSS einer Blockinstanz (ohne Cache).
+	 * Berechnet das CSS einer Blockinstanz inkl. eigenem CSS (ohne Cache).
 	 *
 	 * @param string               $name       Blockname.
 	 * @param array<string, mixed> $attributes Attribute.
 	 */
 	public function css_for( string $name, array $attributes ): string {
 		$map = null !== $this->map_resolver ? ( $this->map_resolver )( $name ) : self::style_map( $name );
-		if ( ! \is_array( $map ) || array() === $map ) {
-			return '';
-		}
-		return $this->generator->generate( $attributes['uniqueId'] ?? null, $map, $attributes );
+		$id  = $attributes['uniqueId'] ?? null;
+		$css = \is_array( $map ) && array() !== $map ? $this->generator->generate( $id, $map, $attributes ) : '';
+		// Eigenes CSS zuletzt, damit es die Einstellungen überschreibt.
+		return $css . CustomCss::scope( $id, $attributes[ CustomCss::ATTRIBUTE ] ?? null );
 	}
 
 	/**

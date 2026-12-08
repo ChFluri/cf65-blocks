@@ -1,6 +1,6 @@
 # cf65 Blocks – Benutzung
 
-Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.0-dev). Beschrieben sind nur Funktionen, die im Plugin bereits umgesetzt sind. Dynamic Content gibt es bisher aus dem aktuellen Beitrag (WordPress-Felder, Post-Meta, ACF) für Bild, Button-Link, Hintergrundbild und Platzhalter im Text. Pods, weitere Quellen, Formatierung, Conditional Display, Transform und Motion Effects sind inzwischen dazugekommen; Custom CSS folgt (siehe [UMSETZPLAN.md](UMSETZPLAN.md)).
+Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.0-dev). Beschrieben sind nur Funktionen, die im Plugin bereits umgesetzt sind. Dynamic Content gibt es bisher aus dem aktuellen Beitrag (WordPress-Felder, Post-Meta, ACF) für Bild, Button-Link, Hintergrundbild und Platzhalter im Text. Pods, weitere Quellen, Formatierung, Conditional Display, Transform, Motion Effects und eigenes CSS sind inzwischen dazugekommen (Ausblick siehe [UMSETZPLAN.md](UMSETZPLAN.md)).
 
 ## Inhalt
 
@@ -30,6 +30,7 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Bedingte Anzeige](#321-bedingte-anzeige)
    - [Transformieren und Bewegungseffekte](#322-transformieren-und-bewegungseffekte)
    - [Formen am Rand, Bildformen und Icon-Verläufe](#323-formen-am-rand-bildformen-und-icon-verläufe)
+   - [Eigenes CSS](#324-eigenes-css)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -1013,6 +1014,35 @@ Im **Icon**-Block (auch in Icon-Box, Feature usw., die ihn enthalten):
 
 Ein Verlauf braucht beide Farben; fehlt eine, wirkt er noch nicht und wird beim Speichern nicht übernommen. Der Icon-Verlauf wirkt bei allen Icons des Sets (gefüllte und Kontur-Icons).
 
+### 3.24 Eigenes CSS
+
+Jeder cf65-Block mit eigener Block-ID (alle ausser dem Icon-Listen-Eintrag) hat im Tab **Erweitert** den Bereich **Eigenes CSS**. Was dort steht, gilt **nur für diesen einen Block** und ist im Editor sofort sichtbar.
+
+1. Über dem Textfeld auf einen Teil des Blocks klicken, z. B. *Titel* oder *Ganzer Block*. Die passende Regel wird am Ende eingefügt.
+2. Zwischen den Klammern die gewünschten Eigenschaften schreiben.
+
+```css
+& {
+	border-left: 4px solid #0a7;
+}
+
+&:hover .cf65-heading {
+	color: #0a7;
+}
+
+@media (max-width: 767px) {
+	& { border-left: 0; }
+}
+```
+
+- `&` steht für den Block selbst (nur am Anfang eines Selektors). Selektoren ohne `&` suchen innerhalb des Blocks.
+- Eigenes CSS kommt nach den Einstellungen des Blocks und überschreibt sie bei gleicher Spezifität, auch die Werte für Tablet und Mobil. Hilft das nicht, `!important` ergänzen.
+- **Erlaubt:** normale Regeln, Zustände wie `:hover`, `@media`, Bilder der eigenen Website (`url(/wp-content/…)`).
+- **Nicht erlaubt:** `@import`, `@font-face`, `@keyframes` und andere `@`-Regeln, fremde Adressen in `url()` (auch die eigene Website nur als Pfad, ohne `https://`), verschachtelte Regeln, Geschwister des Blocks (`& + p`), das Zeichen `<` (bei Media Queries `max-width` verwenden). Solche Teile werden nicht ausgegeben; ein Hinweis unter dem Feld nennt sie.
+- Höchstens 20 000 Zeichen (Umlaute zählen doppelt).
+
+**Berechtigung:** Ändern dürfen nur Benutzer mit `unfiltered_html`, normalerweise Administratoren und Redakteure (in Multisite nur Super-Admins). Speichert jemand ohne diese Berechtigung, bleibt vorhandenes CSS unverändert; neues, geändertes oder gelöschtes CSS wird verworfen.
+
 ## 4. Erlaubte Werte
 
 Das Plugin prüft alle Stilwerte im Editor und **beim Speichern nochmals auf dem Server**, auch bei Inhalten über REST-API oder Import. Ungültige Werte werden verworfen, es entsteht dann kein CSS dafür.
@@ -1198,6 +1228,13 @@ Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `inc
 - **Icon:** Attribute von `cf65/icon`: `shapeType` (`circle`, `square`, `rounded`, `blob`), `shapeBlob`, `iconGradient`, `shapeGradient` (`{ from, to, angle? }`). `Advanced\IconStyle::output()` liefert die Klassen `cf65-icon--shape-<form>`, `has-icon-gradient`, `has-shape-gradient` und die Variablen `--cf65-icon-paint` (`url(#cf65-ig-<uniqueId>)`), `--cf65-blob`, `--cf65-shape-bg` (`linear-gradient(…)`). Der Icon-Verlauf ist ein SVG-`linearGradient` (`userSpaceOnUse`, Endpunkte in Prozent wie bei CSS-Winkeln), den der Renderer als unsichtbares `<svg class="cf65-icon-defs">` nach dem öffnenden Tag einsetzt; er färbt `fill` bzw. `stroke` der Icons mit `currentColor`. Spiegel: `src/advanced/icon-style.js`, Fälle: `tests/fixtures/advanced/icon-style.json`.
 - **Assets:** dasselbe Stylesheet `build/advanced/index.css`, nur auf Seiten mit einer dieser Optionen; kein Skript.
 
+### Eigenes CSS
+
+- **Attribut:** `customCss` (Text), automatisches Panel `customCss` in `panels.json`. Gespeichert wird die Eingabe, geprüft wird bei jeder Ausgabe: `Advanced\CustomCss::scope()` zerlegt den Text, lässt nur ausdrücklich Erlaubtes durch und setzt jede Regel neu zusammen, begrenzt auf `.cf65-<id>`. `StyleRenderer::css_for()` hängt das Ergebnis an das Block-CSS an (damit auch im CSS-Cache).
+- **Spiegel:** `src/advanced/custom-css.js` (Vorschau und Hinweise), gemeinsame Fälle: `tests/fixtures/advanced/custom-css.json`.
+- **Selektorliste:** `supports.cf65.selectors` in `block.json`, Beschriftung → Selektor, z. B. `{ "Titel": ".cf65-heading" }`. *Ganzer Block* (`&`) ist immer dabei.
+- **Rechte:** `capabilities` im Panel → `supports.cf65.capabilities`. Ohne Berechtigung setzt `CapabilityGuard` den Wert aus dem gespeicherten Beitrag ein (gleicher Blockname und gleiche `uniqueId`; bei Revisionen aus dem zugehörigen Beitrag).
+
 ### Gespeicherte Daten
 
 | Ort | Schlüssel | Inhalt |
@@ -1210,7 +1247,7 @@ Blöcke aus Templates, Patterns oder anderen Beiträgen (z. B. im Query Loop) re
 ### Sicherheit beim Speichern
 
 - Geprüft werden nur Attribute, die ein Block in seiner `block.json` deklariert. Unbekannte Attribute bleiben erhalten, werden aber nie ausgegeben. So gehen bei einem Downgrade keine Daten verloren.
-- Blöcke können einzelne Attribute an eine Berechtigung binden (`supports.cf65.capabilities`). Fehlt sie dem speichernden Benutzer, wird das Attribut entfernt. Kein Phase-1-Block nutzt das bisher; vorgesehen ist es für Custom CSS.
+- Blöcke können einzelne Attribute an eine Berechtigung binden (`supports.cf65.capabilities`). Fehlt sie dem speichernden Benutzer, gilt der bisher gespeicherte Wert desselben Blocks; gibt es keinen, wird das Attribut entfernt. Genutzt wird das für eigenes CSS (`customCss`: `unfiltered_html`).
 - Bewegungseffekte (`cf65Motion`) werden an cf65-Blöcken geprüft: unbekannte Felder fallen weg, Zahlen werden begrenzt, ein unbekannter Typ entfernt das Attribut.
 - Formen am Rand (`cf65Dividers`), Bildformen (`styleBlob`, `shapeBlob`), Icon-Formen (`shapeType`) und Verläufe (`iconGradient`, `shapeGradient`) werden ebenso geprüft; ungültige Teile fallen weg, ein ganz ungültiger Wert entfernt das Attribut.
 - Bedingungen (`cf65Conditions`) werden an jedem Block geprüft, auch an WordPress-Blöcken (siehe *Bedingte Anzeige* oben).
