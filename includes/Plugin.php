@@ -36,6 +36,7 @@ use Cf65\Blocks\Posts\SortFields;
 use Cf65\Blocks\Dynamic\Resolver;
 use Cf65\Blocks\Dynamic\RestController;
 use Cf65\Blocks\Security\AttributeGuard;
+use Cf65\Blocks\Settings\BlockStyles;
 use Cf65\Blocks\Settings\GlobalStyles;
 use Cf65\Blocks\Settings\SettingsPage;
 use Cf65\Blocks\Styles\CssCache;
@@ -87,6 +88,7 @@ final class Plugin {
 		( new PostsRestController( $sort ) )->register_hooks();
 		( new IconRenderer() )->register_hooks();
 		( new AdvancedRenderer( PLUGIN_FILE ) )->register_hooks();
+		( new BlockStyles() )->register_hooks();
 		( new GlobalStyles() )->register_hooks();
 		( new SettingsPage( PLUGIN_FILE ) )->register_hooks();
 		( new StyleRenderer( new CssGenerator(), null, new CssCache() ) )->register_hooks();

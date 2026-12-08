@@ -20,6 +20,7 @@ const TABS = [
 ];
 
 export const LayoutPanels = createSlotFill( 'Cf65InspectorLayoutPanels' );
+export const StyleTopPanels = createSlotFill( 'Cf65InspectorStyleTopPanels' );
 export const StylePanels = createSlotFill( 'Cf65InspectorStylePanels' );
 export const AdvancedPanels = createSlotFill( 'Cf65InspectorAdvancedPanels' );
 
@@ -43,6 +44,7 @@ export default function InspectorTabs( { layout, style, advanced } ) {
 		),
 		style: ( style || withPanels.style ) && (
 			<>
+				<StyleTopPanels.Slot />
 				{ style }
 				<StylePanels.Slot />
 			</>

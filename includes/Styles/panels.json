@@ -141,5 +141,13 @@
 		"capabilities": {
 			"customCss": "unfiltered_html"
 		}
+	},
+	"blockStyle": {
+		"tab": "style",
+		"auto": true,
+		"attributes": {
+			"cf65Style": { "type": "string" }
+		},
+		"styles": []
 	}
 }

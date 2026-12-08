@@ -39,6 +39,7 @@ use Cf65\Blocks\Advanced\Shapes;
 use Cf65\Blocks\Blocks\Registry;
 use Cf65\Blocks\Conditions\Rules;
 use Cf65\Blocks\Dynamic\Binding;
+use Cf65\Blocks\Settings\BlockStyles;
 use Cf65\Blocks\Styles\CssGenerator;
 
 /**
@@ -203,14 +204,15 @@ final class AttributeGuard {
 	 */
 	private static function structured(): array {
 		return array(
-			Motion::ATTRIBUTE    => Motion::sanitize( ... ),
-			Dividers::ATTRIBUTE  => Dividers::sanitize( ... ),
-			'styleBlob'          => Shapes::blob_name( ... ),
-			'iconGradient'       => IconStyle::gradient( ... ),
-			'shapeGradient'      => IconStyle::gradient( ... ),
-			'shapeType'          => IconStyle::shape( ... ),
-			'shapeBlob'          => Shapes::blob_name( ... ),
-			CustomCss::ATTRIBUTE => CustomCss::sanitize( ... ),
+			Motion::ATTRIBUTE      => Motion::sanitize( ... ),
+			Dividers::ATTRIBUTE    => Dividers::sanitize( ... ),
+			'styleBlob'            => Shapes::blob_name( ... ),
+			'iconGradient'         => IconStyle::gradient( ... ),
+			'shapeGradient'        => IconStyle::gradient( ... ),
+			'shapeType'            => IconStyle::shape( ... ),
+			'shapeBlob'            => Shapes::blob_name( ... ),
+			CustomCss::ATTRIBUTE   => CustomCss::sanitize( ... ),
+			BlockStyles::ATTRIBUTE => Sanitizer::unique_id( ... ),
 		);
 	}
 

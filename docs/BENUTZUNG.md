@@ -32,6 +32,7 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Formen am Rand, Bildformen und Icon-Verläufe](#323-formen-am-rand-bildformen-und-icon-verläufe)
    - [Eigenes CSS](#324-eigenes-css)
    - [Einstellungen, globale Farben und Typografie](#325-einstellungen-globale-farben-und-typografie)
+   - [Block-Stile und Stile kopieren](#326-block-stile-und-stile-kopieren)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -1066,6 +1067,31 @@ Für **Überschrift 1–6**, **Untertitel**, **Text** und **Button**: Schriftart
 
 Schalter für die automatische Reparatur, die bedingte Anzeige an Blöcken ausserhalb von cf65 und den Debug-Modus. **Achtung:** Ohne bedingte Anzeige an anderen Blöcken werden dort ausgeblendete Inhalte für alle sichtbar.
 
+### 3.26 Block-Stile und Stile kopieren
+
+#### Block-Stile
+
+Im Tab **Style** steht zuoberst der Bereich **Block-Stil**. Ein Stil ist ein gespeichertes Aussehen für einen Blocktyp, z. B. «Button Primär».
+
+1. Einen Block wie gewünscht gestalten, unter *Als neuen Stil speichern* einen Namen eingeben und **Stil speichern** klicken. Der Block folgt danach dem Stil.
+2. Bei anderen Blöcken desselben Typs den Stil unter **Stil** wählen.
+
+| Knopf | Wirkung |
+|---|---|
+| Eigene Werte entfernen | Der Block übernimmt wieder alles vom Stil. Vorher haben seine eigenen Werte Vorrang, auch pro Gerät. |
+| Vom Stil lösen | Der Block behält sein Aussehen, folgt dem Stil aber nicht mehr. |
+| Stil überall aktualisieren | Übernimmt die eigenen Werte dieses Blocks in den Stil. Wirkt sofort auf der ganzen Website, auch wenn der Beitrag noch nicht gespeichert ist. |
+| Umbenennen, Stil löschen | Nach dem Löschen verlieren alle Blöcke, die den Stil verwenden, dieses Aussehen. |
+
+Stile anwenden können alle, die Beiträge bearbeiten. Erstellen, ändern und löschen dürfen nur Benutzer mit `edit_theme_options`, normalerweise Administratoren. Nicht Teil eines Stils sind Inhalte, Bilder, Formen am Rand, Transformieren, Bewegungseffekte und eigenes CSS.
+
+#### Stile kopieren und einfügen
+
+In der Werkzeugleiste des Blocks öffnet das Pinsel-Symbol **Stile kopieren** und **Stile einfügen**. Das geht auch zwischen Beiträgen im selben Browser.
+
+- **Gleicher Blocktyp:** Das ganze Aussehen wird ersetzt, inklusive Block-Stil, Formen am Rand, Bildform und Icon-Verläufen.
+- **Anderer Blocktyp:** Übernommen wird nur, was beide kennen (z. B. Abstände, Rahmen); der Rest bleibt.
+
 ## 4. Erlaubte Werte
 
 Das Plugin prüft alle Stilwerte im Editor und **beim Speichern nochmals auf dem Server**, auch bei Inhalten über REST-API oder Import. Ungültige Werte werden verworfen, es entsteht dann kein CSS dafür.
@@ -1265,6 +1291,7 @@ Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `inc
 | Post-Meta | `_cf65_blocks_css` | Vorberechnetes CSS der cf65-Blöcke eines Beitrags, wird beim Speichern aktualisiert. Nach Plugin-Updates wird er automatisch ungültig und neu berechnet. Löschen ist jederzeit gefahrlos. |
 | Option | `cf65_blocks_debug` | Debug-Modus (optional) |
 | Option | `cf65_blocks_global` | Globale Farben und Typografie |
+| Option | `cf65_blocks_styles` | Block-Stile; Blöcke verweisen mit dem Attribut `cf65Style` darauf |
 | Option | `cf65_blocks_options` | Schalter der Einstellungsseite; Filter im Code haben Vorrang |
 
 Blöcke aus Templates, Patterns oder anderen Beiträgen (z. B. im Query Loop) rendern korrekt. Ihr CSS wird bei Bedarf direkt berechnet.

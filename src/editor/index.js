@@ -6,6 +6,7 @@
  * (`window.cf65BlocksConfig`, siehe Registry::enqueue_editor_assets()).
  */
 import { registerAdvanced } from '../advanced';
+import { registerBlockStyles } from '../block-styles';
 import { registerConditions } from '../conditions';
 import { registerDynamicFormat } from '../dynamic/format';
 import { registerPanels } from '../extensions/panels';
@@ -20,6 +21,7 @@ registerDynamicFormat();
 registerPanels();
 registerConditions();
 registerAdvanced();
+registerBlockStyles();
 
 if ( config.autoRecovery !== false ) {
 	startAutoRecovery();

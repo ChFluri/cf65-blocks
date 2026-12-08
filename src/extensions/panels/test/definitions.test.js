@@ -49,7 +49,7 @@ describe( 'withPanels', () => {
 	} );
 
 	it( 'kennt Tabs und gültige Panels', () => {
-		// Mit uniqueId: automatische Panels „transform“, „motion“ und „customCss“.
+		// Mit uniqueId: automatische Panels „transform“, „motion“, „customCss“ und „blockStyle“.
 		expect( blockPanels( METADATA ) ).toEqual( [
 			'margin',
 			'border',
@@ -57,6 +57,7 @@ describe( 'withPanels', () => {
 			'transform',
 			'motion',
 			'customCss',
+			'blockStyle',
 		] );
 		expect( panelTabs( METADATA ) ).toEqual( {
 			layout: true,
@@ -76,6 +77,7 @@ describe( 'withPanels', () => {
 			'margin',
 			'transform',
 			'customCss',
+			'blockStyle',
 		] );
 		expect( result.supports.cf65.capabilities ).toEqual( {
 			customCss: 'unfiltered_html',

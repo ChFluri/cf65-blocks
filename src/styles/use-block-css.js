@@ -5,8 +5,10 @@
  * jede Neuberechnung mit `performance.measure` erfasst
  * (DevTools → Performance bzw. `performance.getEntriesByName`).
  */
+import { useSelect } from '@wordpress/data';
 import { useMemo } from '@wordpress/element';
 
+import { ATTRIBUTE, mergeStyle, STORE } from '../block-styles/attributes';
 import { generateCss } from './generator';
 
 export const MEASURE_NAME = 'cf65-css';
@@ -47,8 +49,20 @@ export function measuredCss( uniqueId, map, attributes ) {
  * @return {string} CSS.
  */
 export default function useBlockCss( uniqueId, map, attributes ) {
+	// Werte des Block-Stils (wie BlockStyles::merge() im Frontend).
+	const styleId = attributes[ ATTRIBUTE ];
+	const style = useSelect(
+		( select ) =>
+			styleId ? select( STORE )?.getStyle( styleId ) : undefined,
+		[ styleId ]
+	);
 	return useMemo(
-		() => measuredCss( uniqueId, map, attributes ),
-		[ uniqueId, map, attributes ]
+		() =>
+			measuredCss(
+				uniqueId,
+				map,
+				mergeStyle( attributes, style?.attributes )
+			),
+		[ uniqueId, map, attributes, style ]
 	);
 }

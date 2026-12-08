@@ -1,0 +1,29 @@
+{
+	"$comment": "Gemeinsame Fälle für Settings/BlockStyles.php (merge_values) und src/block-styles/attributes.js (mergeStyle).",
+	"cases": [
+		{
+			"name": "fehlende Werte kommen vom Stil",
+			"block": { "content": "x" },
+			"style": { "textColor": "#ff0000", "fontSize": { "desktop": "20px" } },
+			"merged": { "content": "x", "textColor": "#ff0000", "fontSize": { "desktop": "20px" } }
+		},
+		{
+			"name": "eigene Werte gewinnen",
+			"block": { "textColor": "#00ff00" },
+			"style": { "textColor": "#ff0000" },
+			"merged": { "textColor": "#00ff00" }
+		},
+		{
+			"name": "pro Gerät einzeln",
+			"block": { "fontSize": { "desktop": "30px" } },
+			"style": { "fontSize": { "desktop": "20px", "mobile": "10px" } },
+			"merged": { "fontSize": { "desktop": "30px", "mobile": "10px" } }
+		},
+		{
+			"name": "verschiedene Typen: eigener Wert bleibt",
+			"block": { "fontSize": "30px" },
+			"style": { "fontSize": { "desktop": "20px" } },
+			"merged": { "fontSize": "30px" }
+		}
+	]
+}

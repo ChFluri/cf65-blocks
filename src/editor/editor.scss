@@ -184,3 +184,18 @@
 	margin: 4px 0 0;
 	overflow-wrap: anywhere;
 }
+
+// Block-Stil (Tab „Style“).
+.cf65-block-style__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 12px;
+}
+
+.cf65-block-style__new {
+	display: grid;
+	gap: 8px;
+	justify-items: start;
+	margin-top: 16px;
+}

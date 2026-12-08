@@ -15,6 +15,7 @@ namespace Cf65\Blocks\Styles;
 use Cf65\Blocks\Advanced\CustomCss;
 use Cf65\Blocks\Blocks\Registry;
 use Cf65\Blocks\Debug\Profiling;
+use Cf65\Blocks\Settings\BlockStyles;
 use Cf65\Blocks\Settings\GlobalStyles;
 use const Cf65\Blocks\VERSION;
 
@@ -69,8 +70,10 @@ final class StyleRenderer {
 
 		$attributes = \is_array( $block['attrs'] ?? null ) ? $block['attrs'] : array();
 		/** @var array<string, mixed> $attributes */
-		$profiler = Profiling::get();
-		$start    = $profiler->enabled() ? \hrtime( true ) : 0;
+		// Vor dem Cache-Schlüssel: ein geänderter Block-Stil ergibt einen neuen.
+		$attributes = BlockStyles::merge( $attributes );
+		$profiler   = Profiling::get();
+		$start      = $profiler->enabled() ? \hrtime( true ) : 0;
 
 		$css = $this->cache?->get( CssCache::key( $name, $attributes ) );
 		if ( null !== $css ) {
