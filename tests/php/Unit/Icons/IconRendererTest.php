@@ -55,7 +55,8 @@ final class IconRendererTest extends TestCase {
 
 		self::assertSame( '0 0 24 24', IconLibrary::view_box( null ) );
 		self::assertSame( '0 0 640 512', IconLibrary::view_box( '0 0 640 512' ) );
-		foreach ( array( '0 0 0 24', '-1 0 24 24', '0 0 24 24"><script>', '0 0 99999 24', array( '0 0 24 24' ) ) as $bad ) {
+		self::assertSame( '0 -960 960.5 960', IconLibrary::view_box( '0 -960 960.5 960' ) );
+		foreach ( array( '0 0 0 24', '0 0 24', '0 0 -24 24', '0 0 24 24"><script>', '0 0 99999 24', array( '0 0 24 24' ) ) as $bad ) {
 			self::assertSame( '0 0 24 24', IconLibrary::view_box( $bad ) );
 		}
 	}

@@ -1,49 +1,55 @@
 /**
- * Mitgelieferte Icons (includes/Icons/icons.json, erzeugt von bin/icons.mjs).
+ * Mitgelieferte Icons (includes/Icons/icons.json, erzeugt von bin/icons.mjs)
+ * und eigene Icons (Einstellungsseite).
  *
  * Im Editor rendert `IconSvg` dasselbe SVG wie IconLibrary::svg() auf dem
  * Server. Gespeichert wird nur der Platzhalter `IconSlot` (ohne SVG).
  */
 import data from '../../includes/Icons/icons.json';
+import { IconShapes } from './svg';
 
 export const ICONS = data.icons;
 export const SLOT_CLASS = 'cf65-icon-slot';
 
 const NAME = /^[a-z0-9][a-z0-9-]{0,63}$/;
-const VIEW_BOX = /^0 0 [1-9]\d{0,3} [1-9]\d{0,3}$/;
-export const DEFAULT_VIEW_BOX = '0 0 24 24';
+const CUSTOM_PREFIX = 'custom-';
 
 /**
- * viewBox eines Icons (wie IconLibrary::view_box()).
+ * Eigene Icons (CustomIcons::editor_data()). Erst beim Aufruf gelesen, weil
+ * Block-Skripte vor den Daten geladen sein können.
  *
- * @param {unknown} value Wert aus icons.json.
- * @return {string} viewBox.
+ * @return {Object} Icons nach Name.
  */
-export function viewBox( value ) {
-	return typeof value === 'string' && VIEW_BOX.test( value )
-		? value
-		: DEFAULT_VIEW_BOX;
+const customIcons = () => globalThis.cf65BlocksIcons ?? {};
+
+/**
+ * Ob ein Name zu einem eigenen Icon gehört – auch zu einem gelöschten.
+ *
+ * @param {unknown} name Icon-Name.
+ * @return {boolean} true für `custom-…`.
+ */
+const isCustomName = ( name ) =>
+	typeof name === 'string' &&
+	name.startsWith( CUSTOM_PREFIX ) &&
+	NAME.test( name );
+
+/**
+ * @param {unknown} name Icon-Name.
+ * @return {Object|undefined} Icon-Daten.
+ */
+function getIcon( name ) {
+	const icons = isCustomName( name ) ? customIcons() : ICONS;
+	return typeof name === 'string' && Object.hasOwn( icons, name )
+		? icons[ name ]
+		: undefined;
 }
-const ALLOWED = {
-	path: [ 'd' ],
-	circle: [ 'cx', 'cy', 'r' ],
-	ellipse: [ 'cx', 'cy', 'rx', 'ry' ],
-	rect: [ 'x', 'y', 'width', 'height', 'rx', 'ry' ],
-	line: [ 'x1', 'y1', 'x2', 'y2' ],
-	polyline: [ 'points' ],
-	polygon: [ 'points' ],
-};
 
 /**
  * @param {unknown} name Icon-Name.
  * @return {boolean} true, wenn das Icon existiert.
  */
 export function hasIcon( name ) {
-	return (
-		typeof name === 'string' &&
-		NAME.test( name ) &&
-		Object.prototype.hasOwnProperty.call( ICONS, name )
-	);
+	return getIcon( name ) !== undefined;
 }
 
 /**
@@ -53,21 +59,22 @@ export function hasIcon( name ) {
  * @return {string} Name.
  */
 export function iconLabel( name ) {
-	return ICONS[ name ]?.l ?? name;
+	return getIcon( name )?.l ?? name;
 }
 
 /**
  * Icons einer Gruppe, optional gefiltert.
  *
- * @param {'general'|'brands'} group  Gruppe.
- * @param {string}             [term] Suchbegriff.
+ * @param {'general'|'brands'|'custom'} group  Gruppe.
+ * @param {string}                      [term] Suchbegriff.
  * @return {string[]} Namen.
  */
 export function iconNames( group, term = '' ) {
 	const query = term.trim().toLowerCase();
-	return Object.keys( ICONS ).filter(
+	const icons = group === 'custom' ? customIcons() : ICONS;
+	return Object.keys( icons ).filter(
 		( name ) =>
-			ICONS[ name ].g === group &&
+			icons[ name ].g === group &&
 			( ! query ||
 				name.includes( query ) ||
 				iconLabel( name ).toLowerCase().includes( query ) )
@@ -82,43 +89,8 @@ export function iconNames( group, term = '' ) {
  * @return {Element|null} SVG.
  */
 export function IconSvg( { name } ) {
-	if ( ! hasIcon( name ) ) {
-		return null;
-	}
-	const icon = ICONS[ name ];
-	const paint =
-		icon.t === 'f'
-			? { fill: 'currentColor' }
-			: {
-					fill: 'none',
-					stroke: 'currentColor',
-					strokeWidth: 2,
-					strokeLinecap: 'round',
-					strokeLinejoin: 'round',
-				};
-	return (
-		<svg
-			className="cf65-icon"
-			viewBox={ viewBox( icon.v ) }
-			aria-hidden="true"
-			focusable="false"
-			{ ...paint }
-		>
-			{ icon.e.map( ( [ tag, attrs ], index ) => {
-				const Tag = ALLOWED[ tag ] ? tag : null;
-				if ( ! Tag ) {
-					return null;
-				}
-				const props = {};
-				for ( const key of ALLOWED[ tag ] ) {
-					if ( attrs[ key ] !== undefined ) {
-						props[ key ] = attrs[ key ];
-					}
-				}
-				return <Tag key={ index } { ...props } />;
-			} ) }
-		</svg>
-	);
+	const icon = getIcon( name );
+	return icon ? <IconShapes icon={ icon } /> : null;
 }
 
 /**
@@ -132,7 +104,10 @@ export function slotProps( name, label ) {
 	const text = typeof label === 'string' ? label.trim() : '';
 	return {
 		className: SLOT_CLASS,
-		'data-cf65-icon': hasIcon( name ) ? name : undefined,
+		// Eigene Icons unabhängig davon, ob es sie (noch) gibt: Das gespeicherte
+		// Markup darf sich durch Löschen nicht ändern.
+		'data-cf65-icon':
+			isCustomName( name ) || hasIcon( name ) ? name : undefined,
 		...( text
 			? { role: 'img', 'aria-label': text }
 			: { 'aria-hidden': 'true' } ),

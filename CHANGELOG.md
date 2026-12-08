@@ -50,6 +50,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Globale Typografie** (Phase 8A) für Überschrift 1–6, Untertitel, Text und Button von cf65: Schriftart (Theme, Schriftbibliothek, System), Grösse pro Gerät, Stärke, Zeilenhöhe, Zeichenabstand, Schreibweise, Farbe.
 - **Block-Stile** (Phase 8B): Aussehen eines Blocks unter einem Namen speichern und auf andere Blöcke gleichen Typs anwenden (Tab „Style“). Änderungen am Stil wirken überall ohne Neuspeichern, eigene Werte am Block haben Vorrang. REST-Route `cf65-blocks/v1/block-styles` nur mit `edit_theme_options`.
 - **Stile kopieren und einfügen** (Phase 8B) in der Block-Werkzeugleiste, auch zwischen Beiträgen und verschiedenen Blocktypen.
+- **Eigene Icons** (Phase 8C): SVG-Dateien unter *Einstellungen → cf65 Blocks → Icons* hochladen und in jeder Icon-Auswahl verwenden. Übernommen werden nur Formen und geprüfte Werte, nie die Datei selbst. REST-Route `cf65-blocks/v1/icons` nur mit `manage_options`.
 - Style-Panels: Panels mit `"auto": true` erhält jeder cf65-Block mit `uniqueId` automatisch.
 
 ### Geändert

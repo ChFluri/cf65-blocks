@@ -93,7 +93,8 @@ final class IconRenderer {
 			if ( $position < 0 || $position > \strlen( $html ) || ! \str_starts_with( \substr( $html, $position ), '</span>' ) ) {
 				continue;
 			}
-			$svg = IconLibrary::svg( $slot['icon'] ?? $fallback );
+			// Auch bei gelöschten eigenen Icons greift das Icon des Elternblocks.
+			$svg = IconLibrary::svg( IconLibrary::has( $slot['icon'] ) ? $slot['icon'] : $fallback );
 			if ( '' !== $svg ) {
 				$html = \substr_replace( $html, $svg, $position, 0 );
 			}

@@ -1,5 +1,5 @@
 /**
- * Icon-Auswahl mit Suche (Gruppen „Allgemein“ und „Marken“).
+ * Icon-Auswahl mit Suche (Gruppen „Allgemein“, „Marken“ und „Eigene“).
  */
 import {
 	BaseControl,
@@ -88,7 +88,7 @@ export default function IconPicker( {
 								__( 'Icon wählen', 'cf65-blocks' )
 							) }
 						</Button>
-						{ allowReset && hasIcon( value ) && (
+						{ allowReset && value && (
 							<Button
 								variant="tertiary"
 								size="small"
@@ -120,6 +120,17 @@ export default function IconPicker( {
 									name: 'brands',
 									title: __( 'Marken', 'cf65-blocks' ),
 								},
+								...( iconNames( 'custom' ).length
+									? [
+											{
+												name: 'custom',
+												title: __(
+													'Eigene',
+													'cf65-blocks'
+												),
+											},
+										]
+									: [] ),
 							] }
 						>
 							{ ( tab ) => grid( tab.name, onClose ) }

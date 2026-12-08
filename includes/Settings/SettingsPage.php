@@ -13,6 +13,7 @@ declare( strict_types = 1 );
 namespace Cf65\Blocks\Settings;
 
 use Cf65\Blocks\Debug\DebugMode;
+use Cf65\Blocks\Icons\CustomIcons;
 
 /**
  * Seite, Route und allgemeine Optionen.
@@ -190,6 +191,7 @@ final class SettingsPage {
 			'debug'       => (bool) \get_option( DebugMode::OPTION, false ),
 			'debugForced' => \defined( 'CF65_BLOCKS_DEBUG' ) && true === \constant( 'CF65_BLOCKS_DEBUG' ),
 			'fonts'       => GlobalStyles::fonts(),
+			'icons'       => (object) CustomIcons::all(),
 		);
 	}
 }

@@ -1,6 +1,7 @@
 <?php
 /**
- * Mitgelieferte Icons (Lucide, Simple Icons) aus icons.json.
+ * Mitgelieferte Icons (Lucide, Simple Icons) aus icons.json und eigene Icons
+ * ({@see CustomIcons}).
  *
  * Icons liegen strukturiert vor (`[tag, { attr: wert }]`). Das SVG wird hier
  * aus einer Whitelist von Elementen und Attributen zusammengesetzt und
@@ -22,7 +23,8 @@ final class IconLibrary {
 
 	public const DEFAULT_VIEW_BOX = '0 0 24 24';
 
-	private const ALLOWED = array(
+	/** Elemente und ihre Geometrie-Attribute. */
+	public const ALLOWED = array(
 		'path'     => array( 'd' ),
 		'circle'   => array( 'cx', 'cy', 'r' ),
 		'ellipse'  => array( 'cx', 'cy', 'rx', 'ry' ),
@@ -32,7 +34,23 @@ final class IconLibrary {
 		'polygon'  => array( 'points' ),
 	);
 
-	private const VALUE = '/^[0-9a-zA-Z .,\-]{1,8000}$/D';
+	private const VALUE = '/^[0-9a-zA-Z .,\-]{1,20000}$/D';
+
+	/** Darstellung einzelner Formen (nur eigene Icons, {@see SvgImporter}). */
+	private const EXTRA = array(
+		'fill'            => '/^none$/D',
+		'fill-opacity'    => '/^(?:0|1|0\.\d{1,3})$/D',
+		'fill-rule'       => '/^evenodd$/D',
+		'opacity'         => '/^(?:0|1|0\.\d{1,3})$/D',
+		'stroke'          => '/^currentColor$/D',
+		'stroke-linecap'  => '/^(?:round|square)$/D',
+		'stroke-linejoin' => '/^(?:round|bevel)$/D',
+		'stroke-opacity'  => '/^(?:0|1|0\.\d{1,3})$/D',
+		'stroke-width'    => '/^\d{1,4}(?:\.\d{1,3})?$/D',
+		'transform'       => '/^(?:(?:matrix|translate|scale|rotate|skewX|skewY) ?\([0-9eE .,+\-]{1,150}\)[ ,]*){1,20}$/D',
+	);
+
+	private const VIEW_BOX = '/^(?:-?\d{1,4}(?:\.\d{1,3})? ){2}[1-9]\d{0,3}(?:\.\d{1,3})? [1-9]\d{0,3}(?:\.\d{1,3})?$/D';
 
 	/**
 	 * Icons nach Name.
@@ -63,12 +81,25 @@ final class IconLibrary {
 	}
 
 	/**
+	 * Ein Icon, auch ein eigenes.
+	 *
+	 * @param mixed $name Name.
+	 * @return array<string, mixed>|null
+	 */
+	private static function get( mixed $name ): ?array {
+		if ( ! \is_string( $name ) ) {
+			return null;
+		}
+		return ( CustomIcons::is_name( $name ) ? CustomIcons::all() : self::all() )[ $name ] ?? null;
+	}
+
+	/**
 	 * Ob es ein Icon gibt.
 	 *
 	 * @param mixed $name Name.
 	 */
 	public static function has( mixed $name ): bool {
-		return \is_string( $name ) && isset( self::all()[ $name ] );
+		return null !== self::get( $name );
 	}
 
 	/**
@@ -77,11 +108,10 @@ final class IconLibrary {
 	 * @param mixed $name Name.
 	 */
 	public static function svg( mixed $name ): string {
-		if ( ! self::has( $name ) ) {
+		$icon = self::get( $name );
+		if ( null === $icon ) {
 			return '';
 		}
-		/** @var string $name */
-		$icon = self::all()[ $name ];
 
 		$body = '';
 		foreach ( \is_array( $icon['e'] ?? null ) ? $icon['e'] : array() as $element ) {
@@ -99,13 +129,40 @@ final class IconLibrary {
 	}
 
 	/**
-	 * Die viewBox eines Icons: Standard 24×24, sonst `0 0 <breite> <höhe>`
-	 * (z. B. Font-Awesome-Marken).
+	 * Die viewBox eines Icons: Standard 24×24, sonst vier geprüfte Zahlen.
 	 *
-	 * @param mixed $value Wert aus icons.json.
+	 * @param mixed $value Wert aus den Icon-Daten.
 	 */
 	public static function view_box( mixed $value ): string {
-		return \is_string( $value ) && 1 === \preg_match( '/^0 0 [1-9]\d{0,3} [1-9]\d{0,3}$/D', $value ) ? $value : self::DEFAULT_VIEW_BOX;
+		return \is_string( $value ) && self::is_view_box( $value ) ? $value : self::DEFAULT_VIEW_BOX;
+	}
+
+	/**
+	 * Ob eine viewBox gültig ist.
+	 *
+	 * @param string $value Wert.
+	 */
+	public static function is_view_box( string $value ): bool {
+		return 1 === \preg_match( self::VIEW_BOX, $value );
+	}
+
+	/**
+	 * Ob ein Geometriewert erlaubt ist.
+	 *
+	 * @param string $value Wert.
+	 */
+	public static function is_value( string $value ): bool {
+		return 1 === \preg_match( self::VALUE, $value );
+	}
+
+	/**
+	 * Ob ein Darstellungswert erlaubt ist.
+	 *
+	 * @param string $attr  Attribut.
+	 * @param string $value Wert.
+	 */
+	public static function is_valid( string $attr, string $value ): bool {
+		return isset( self::EXTRA[ $attr ] ) && 1 === \preg_match( self::EXTRA[ $attr ], $value );
 	}
 
 	/**
@@ -122,7 +179,13 @@ final class IconLibrary {
 		$html  = '<' . $tag;
 		foreach ( self::ALLOWED[ $tag ] as $attr ) {
 			$value = $attrs[ $attr ] ?? null;
-			if ( \is_string( $value ) && 1 === \preg_match( self::VALUE, $value ) ) {
+			if ( \is_string( $value ) && self::is_value( $value ) ) {
+				$html .= ' ' . $attr . '="' . \esc_attr( $value ) . '"';
+			}
+		}
+		foreach ( \array_keys( self::EXTRA ) as $attr ) {
+			$value = $attrs[ $attr ] ?? null;
+			if ( \is_string( $value ) && self::is_valid( $attr, $value ) ) {
 				$html .= ' ' . $attr . '="' . \esc_attr( $value ) . '"';
 			}
 		}

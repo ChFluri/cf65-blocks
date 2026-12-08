@@ -13,6 +13,7 @@ import { createRoot, useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 import ColorsTab from './colors-tab';
+import IconsTab from './icons-tab';
 import TypographyTab from './typography-tab';
 import './settings.scss';
 
@@ -21,6 +22,7 @@ const PATH = '/cf65-blocks/v1/settings';
 const TABS = [
 	{ name: 'colors', title: __( 'Farben', 'cf65-blocks' ) },
 	{ name: 'typography', title: __( 'Typografie', 'cf65-blocks' ) },
+	{ name: 'icons', title: __( 'Icons', 'cf65-blocks' ) },
 	{ name: 'general', title: __( 'Allgemein', 'cf65-blocks' ) },
 ];
 
@@ -150,6 +152,17 @@ function App() {
 					fonts={ data.fonts }
 					onChange={ ( typography ) =>
 						changeGlobal( { typography } )
+					}
+				/>
+			) }
+			{ name === 'icons' && (
+				<IconsTab
+					icons={ data.icons }
+					onChange={ ( update ) =>
+						setData( ( current ) => ( {
+							...current,
+							icons: update( current.icons ),
+						} ) )
 					}
 				/>
 			) }

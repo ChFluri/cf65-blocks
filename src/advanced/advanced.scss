@@ -370,7 +370,8 @@
 	fill: var(--cf65-icon-paint);
 }
 
-.has-icon-gradient svg.cf65-icon[stroke="currentColor"] {
+.has-icon-gradient svg.cf65-icon[stroke="currentColor"],
+.has-icon-gradient svg.cf65-icon [stroke="currentColor"] {
 	stroke: var(--cf65-icon-paint);
 }
 

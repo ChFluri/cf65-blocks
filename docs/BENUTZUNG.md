@@ -33,6 +33,7 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Eigenes CSS](#324-eigenes-css)
    - [Einstellungen, globale Farben und Typografie](#325-einstellungen-globale-farben-und-typografie)
    - [Block-Stile und Stile kopieren](#326-block-stile-und-stile-kopieren)
+   - [Eigene Icons](#327-eigene-icons)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -305,7 +306,7 @@ Leere Quelle wird nicht ausgegeben. Markup: `<blockquote>` mit `<p class="cf65-b
 
 ### 3.11 Icon-Blöcke
 
-Alle Icon-Blöcke nutzen dasselbe mitgelieferte Set: **168 allgemeine Icons** (Lucide) und **20 Marken-Icons** (Simple Icons, LinkedIn aus Font Awesome Free). Ausgewählt wird über **Icon wählen**: ein Fenster mit Suche (englische Namen, z. B. `phone`, `mail`, `check`) und den Reitern *Allgemein* und *Marken*.
+Alle Icon-Blöcke nutzen dasselbe mitgelieferte Set: **168 allgemeine Icons** (Lucide) und **20 Marken-Icons** (Simple Icons, LinkedIn aus Font Awesome Free). Ausgewählt wird über **Icon wählen**: ein Fenster mit Suche (englische Namen, z. B. `phone`, `mail`, `check`) und den Reitern *Allgemein* und *Marken*. Eigene SVG-Icons erscheinen im Reiter *Eigene* (siehe [Eigene Icons](#327-eigene-icons)).
 
 Icons übernehmen die Textfarbe; die Grösse steuert jeweils *Icon-Grösse* bzw. *Grösse* (responsiv, Standard `1.5em`).
 
@@ -1092,6 +1093,16 @@ In der Werkzeugleiste des Blocks öffnet das Pinsel-Symbol **Stile kopieren** un
 - **Gleicher Blocktyp:** Das ganze Aussehen wird ersetzt, inklusive Block-Stil, Formen am Rand, Bildform und Icon-Verläufen.
 - **Anderer Blocktyp:** Übernommen wird nur, was beide kennen (z. B. Abstände, Rahmen); der Rest bleibt.
 
+### 3.27 Eigene Icons
+
+Unter **Einstellungen → cf65 Blocks → Icons** laden Administratoren SVG-Dateien hoch (auch mehrere zugleich). Die Icons stehen danach in jeder Icon-Auswahl im Reiter **Eigene**; der Name entspricht dem Dateinamen. Der Editor muss dafür neu geladen werden.
+
+- **Einfarbig:** Eigene Icons übernehmen wie alle anderen die Farbe und Verläufe des Blocks. Mehrfarbige Dateien werden einfarbig, die Seite weist darauf hin. Füllungen, Konturen, Linienstärken und Transparenz bleiben erhalten. Farbverläufe wirken am besten bei Dateien, deren viewBox bei `0 0` beginnt.
+- **Nicht möglich:** Text, eingebettete Bilder und verknüpfte Elemente (`use`). Solche Dateien werden mit einer Meldung abgelehnt; im Grafikprogramm vorher in Pfade umwandeln. Masken, Schnittpfade und Filter entfallen.
+- **Grenzen:** 100 KB pro Datei, 200 Icons.
+- **Löschen:** wirkt sofort. Blöcke mit dem Icon bleiben gültig, zeigen aber keines mehr (Icon-Listen das Icon der Liste).
+- **Austauschen:** Icon löschen und eine Datei mit demselben Namen hochladen. Alle Blöcke zeigen dann das neue.
+
 ## 4. Erlaubte Werte
 
 Das Plugin prüft alle Stilwerte im Editor und **beim Speichern nochmals auf dem Server**, auch bei Inhalten über REST-API oder Import. Ungültige Werte werden verworfen, es entsteht dann kein CSS dafür.
@@ -1180,6 +1191,7 @@ add_filter( 'cf65_blocks/auto_recovery', '__return_false' );
 - **Set:** `includes/Icons/icons.json`, erzeugt mit `npm run icons` (`bin/icons.mjs`) aus `lucide-static`, `simple-icons` und – für Marken, die Simple Icons nicht führt – `@fortawesome/free-brands-svg-icons`. Die Auswahl steht im Skript (`GENERAL`, `BRANDS`, `FA_BRANDS`); Font-Awesome-Icons haben eine eigene viewBox (Schlüssel `v`); Lizenzen in `includes/Icons/LICENSES.md`. Die Markenfarben für die Social Buttons erzeugt das Skript als `src/blocks/social-buttons/_brands.scss`.
 - **Speichern:** nur der Platzhalter `<span class="cf65-icon-slot" data-cf65-icon="star" aria-hidden="true"></span>` (mit Beschriftung `role="img" aria-label="…"`). SVG wird nie gespeichert, weil kses `<svg>` bei Benutzern ohne `unfiltered_html` entfernt.
 - **Ausgabe:** `Icons\IconRenderer` (`render_block`) setzt das SVG in leere Platzhalter ein. `Icons\IconLibrary` baut es aus einer Whitelist von Elementen (`path`, `circle`, `rect` …) und Attributen und escaped jeden Wert. Unbekannte Namen bleiben leer.
+- **Eigene Icons:** Option `cf65_blocks_icons`, Namen mit Präfix `custom-`, REST `cf65-blocks/v1/icons` (POST, DELETE; nur `manage_options`). `Icons\SvgImporter` übernimmt aus der hochgeladenen Datei nur Formen und geprüfte Werte; die Datei selbst wird weder gespeichert noch ausgegeben. `slotProps` schreibt `custom-…` auch für gelöschte Icons, damit Blöcke gültig bleiben.
 - **Ersatz-Icon:** Platzhalter ohne `data-cf65-icon` füllt ein Elternblock mit `supports.cf65.iconFallback` (Attributname, z. B. `"icon"` bei der Icon-Liste); gelesen aus `WP_Block::$attributes`, damit auch Standardwerte greifen.
 - **Grösse:** CSS-Variable `--cf65-icon-size` (Standard `1.5em`), Basis-CSS in `src/styles/_icon-slot.scss`.
 
@@ -1292,6 +1304,7 @@ Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `inc
 | Option | `cf65_blocks_debug` | Debug-Modus (optional) |
 | Option | `cf65_blocks_global` | Globale Farben und Typografie |
 | Option | `cf65_blocks_styles` | Block-Stile; Blöcke verweisen mit dem Attribut `cf65Style` darauf |
+| Option | `cf65_blocks_icons` | Eigene Icons |
 | Option | `cf65_blocks_options` | Schalter der Einstellungsseite; Filter im Code haben Vorrang |
 
 Blöcke aus Templates, Patterns oder anderen Beiträgen (z. B. im Query Loop) rendern korrekt. Ihr CSS wird bei Bedarf direkt berechnet.
