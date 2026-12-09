@@ -45,6 +45,7 @@ use Cf65\Blocks\Settings\GlobalStyles;
 use Cf65\Blocks\Settings\RoleManager;
 use Cf65\Blocks\Settings\SettingsPage;
 use Cf65\Blocks\Styles\CssCache;
+use Cf65\Blocks\Patterns\Patterns;
 use Cf65\Blocks\Styles\CssGenerator;
 use Cf65\Blocks\Styles\Panels;
 use Cf65\Blocks\Styles\StyleRenderer;
@@ -99,6 +100,7 @@ final class Plugin {
 		( new GlobalStyles() )->register_hooks();
 		( new RoleManager() )->register_hooks();
 		( new BlockCss() )->register_hooks();
+		( new Patterns( PLUGIN_DIR . '/patterns' ) )->register_hooks();
 		( new SettingsPage( PLUGIN_FILE ) )->register_hooks();
 		( new StyleRenderer( new CssGenerator(), null, new CssCache() ) )->register_hooks();
 		( new DynamicRenderer( $resolver ) )->register_hooks();

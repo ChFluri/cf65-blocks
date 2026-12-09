@@ -20,6 +20,7 @@
 		"html": false,
 		"anchor": true,
 		"className": true,
+		"align": [ "wide", "full" ],
 		"cf65": {
 			"selectors": {
 				"Spalte": ".cf65-column"

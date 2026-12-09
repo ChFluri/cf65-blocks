@@ -38,6 +38,7 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Block-CSS](#329-block-css)
    - [Import und Export der Einstellungen](#330-import-und-export-der-einstellungen)
    - [Font Awesome](#331-font-awesome)
+   - [Vorlagen (Patterns)](#332-vorlagen-patterns)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -1173,6 +1174,31 @@ Icons von Font Awesome lassen sich direkt in der Icon-Auswahl suchen, wenn die W
 - Duotone-Icons sind einfarbig mit halb transparenter zweiter Ebene.
 - Stile, die das Abo nicht umfasst, liefern keine Treffer.
 
+### 3.32 Vorlagen (Patterns)
+
+Fertige Abschnitte aus cf65-Blöcken liegen im Block-Inserter unter **Vorlagen → cf65 Blocks**. Ein Klick fügt den Abschnitt ein; danach lässt sich alles wie gewohnt bearbeiten.
+
+| Vorlage | Inhalt |
+|---|---|
+| Hero mit Überschrift und Button | Einstieg über die ganze Breite (dunkler Hintergrund) |
+| Leistungen mit Icons | drei Icon-Boxen |
+| Merkmal mit Liste | Text, Aufzählung und Button neben einem grossen Icon |
+| Handlungsaufforderung | dunkle Box mit Text und Button in einer Zeile |
+| Team | drei Teammitglieder (Foto im Editor wählen) |
+| Preise | drei Preisboxen, die mittlere hervorgehoben |
+| Häufige Fragen | Akkordeon mit vier Einträgen |
+| Kundenstimmen | drei Zitate |
+| Zahlen und Fakten | vier hochzählende Kennzahlen |
+| Ablauf in Schritten | Zeitstrahl mit vier Schritten |
+| Kontakt | Einleitung mit Social-Links, daneben Telefon, E-Mail, Adresse, Öffnungszeiten |
+| Neueste Beiträge | die drei neuesten Beiträge als Karten |
+
+- Die Vorlagen enthalten keine Bilder. Bei *Team* und *Kundenstimmen* zeigt der Editor einen Platzhalter für das Foto; ohne Foto erscheint auf der Website nichts.
+- Links zeigen auf `#` und müssen angepasst werden.
+- **Farben:** Hintergründe und Schrift nutzen die Theme-Farben *Basis* und *Kontrast* (`--wp--preset--color--base`/`contrast`), getönte Flächen ein leichtes Grau. Fehlen diese Farben im Theme, gelten die Standardfarben des Themes.
+- **Breite:** Viele Abschnitte sind auf *Weite Breite* gestellt. **Spalten**, **Feature-Raster**, **Feature** und **Call to Action** lassen sich dafür jetzt wie der Hero über die Werkzeugleiste auf weite oder volle Breite stellen.
+- Wer eine Vorlage zweimal einfügt, erhält automatisch neue Block-IDs; die Stile bleiben getrennt.
+
 ## 4. Erlaubte Werte
 
 Das Plugin prüft alle Stilwerte im Editor und **beim Speichern nochmals auf dem Server**, auch bei Inhalten über REST-API oder Import. Ungültige Werte werden verworfen, es entsteht dann kein CSS dafür.
@@ -1249,6 +1275,7 @@ In der lokalen Entwicklungsumgebung mit `npx wp-env run cli` voranstellen.
 | `cf65_blocks/dynamic/allow_field` | Filter (`bool`, Feld, Objekt, Bindung) | Einzelne Felder von der Ausgabe ausschliessen (gilt auch für Feldvergleiche der bedingten Anzeige) |
 | `cf65_blocks/conditions/register` | Action (`ConditionRegistry`) | Eigene Bedingungen registrieren |
 | `cf65_blocks/conditions/core_blocks` | Filter (`bool`, Standard `true`) | Bedingte Anzeige auch für WordPress-Blöcke und Blöcke anderer Plugins |
+| `cf65_blocks/patterns` | Filter (`list<string>`, Slugs) | Mitgelieferte Vorlagen einschränken; leeres Array schaltet alle ab |
 
 Beispiel:
 
@@ -1369,6 +1396,10 @@ Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `inc
 - **Spiegel:** `src/advanced/custom-css.js` (Vorschau und Hinweise), gemeinsame Fälle: `tests/fixtures/advanced/custom-css.json`.
 - **Selektorliste:** `supports.cf65.selectors` in `block.json`, Beschriftung → Selektor, z. B. `{ "Titel": ".cf65-heading" }`. *Ganzer Block* (`&`) ist immer dabei.
 - **Rechte:** `capabilities` im Panel → `supports.cf65.capabilities`. Ohne Berechtigung setzt `CapabilityGuard` den Wert aus dem gespeicherten Beitrag ein (gleicher Blockname und gleiche `uniqueId`; bei Revisionen aus dem zugehörigen Beitrag).
+
+### Vorlagen (Patterns)
+
+Das Markup liegt in `patterns/<slug>.html` und wird aus `src/patterns/definitions.js` mit den `save()`-Funktionen der Blöcke erzeugt: nach einer Änderung an den Definitionen oder an einem `save()` `npm run patterns` ausführen. Der Test `src/patterns/test/patterns.test.js` schlägt fehl, wenn eine Datei veraltet oder ein Block ungültig ist. `includes/Patterns/Patterns.php` registriert die Vorlagen (Name `cf65-blocks/<slug>`, Kategorie `cf65-blocks`) mit übersetzbaren Titeln; liegt `patterns/<locale>/<slug>.html` vor, wird diese Datei für die Sprache der Website verwendet.
 
 ### Gespeicherte Daten
 

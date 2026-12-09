@@ -32,7 +32,8 @@
 		"includes",
 		"build",
 		"assets",
-		"languages"
+		"languages",
+		"patterns"
 	],
 	"devDependencies": {
 		"@fortawesome/free-brands-svg-icons": "^7.3.1",
@@ -68,6 +69,7 @@
 		"build:advanced": "wp-scripts build motion=./view.js index=./style.js --webpack-src-dir=src/advanced --output-path=build/advanced",
 		"build:settings": "wp-scripts build index=./index.js --webpack-src-dir=src/settings --output-path=build/settings",
 		"icons": "node bin/icons.mjs",
+		"patterns": "vitest run src/patterns --update",
 		"start:editor": "wp-scripts start index=./index.js --webpack-src-dir=src/editor --output-path=build/editor",
 		"start:blocks": "node bin/blocks.mjs start",
 		"start:advanced": "wp-scripts start motion=./view.js index=./style.js --webpack-src-dir=src/advanced --output-path=build/advanced",

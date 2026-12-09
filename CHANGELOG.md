@@ -56,6 +56,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Import/Export der Einstellungen** (Phase 9B): Farben und Typografie, Block-Stile, eigene Icons, Rollen, Block-CSS und allgemeine Schalter als JSON-Datei; Bereiche wählbar, jeder Bereich wird beim Import ersetzt und neu geprüft (Icons als SVG neu eingelesen). REST `cf65-blocks/v1/settings/export` und `/settings/import` nur mit `manage_options`; WP-CLI `wp cf65 settings export|import`.
 - **Font Awesome** (Phase 9C): Verbindung über den API-Token des Font-Awesome-Kontos (*Einstellungen → cf65 Blocks → Icons*), Token bleibt auf dem Server. Reiter „Font Awesome“ in der Icon-Auswahl mit Suche und Stilwahl; gewählte Icons werden serverseitig als SVG geholt, geprüft und als eigenes Icon gespeichert. Pro-Icons mit Scope `svg_icons_pro`. Im Frontend kein Skript und keine Verbindung zu Font Awesome. REST `cf65-blocks/v1/fontawesome/*`.
 - Style-Panels: Panels mit `"auto": true` erhält jeder cf65-Block mit `uniqueId` automatisch.
+- **Vorlagen (Patterns)** (Phase 10B): 12 Abschnitte aus cf65-Blöcken in der Kategorie *cf65 Blocks* – Hero, Leistungen, Merkmal, Handlungsaufforderung, Team, Preise, Häufige Fragen, Kundenstimmen, Zahlen, Ablauf, Kontakt, Neueste Beiträge. Ohne Bilder, Farben aus den Theme-Farben *Basis*/*Kontrast*. Markup aus den `save()`-Funktionen erzeugt und getestet (`npm run patterns`); Filter `cf65_blocks/patterns`.
+- Spalten, Feature-Raster, Feature und Call to Action unterstützen weite und volle Breite (wie der Hero).
 
 ### Sicherheit
 
