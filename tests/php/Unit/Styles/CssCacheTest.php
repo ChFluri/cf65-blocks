@@ -162,6 +162,7 @@ final class CssCacheTest extends TestCase {
 				'css' => array( CssCache::key( 'cf65/heading', self::ATTRS ) => '.cf65-abcd1234{color:#00f}' ),
 			)
 		);
+		Functions\when( 'get_option' )->justReturn( array() );
 		Functions\when( 'wp_style_is' )->justReturn( true );
 		Functions\when( 'wp_enqueue_style' )->justReturn( true );
 		// Der Wert aus dem Cache (blau) wird ausgegeben, nicht neu berechnet (rot).
@@ -187,6 +188,7 @@ final class CssCacheTest extends TestCase {
 
 	public function test_renderer_falls_back_to_generator_on_miss(): void {
 		Functions\when( 'get_post_meta' )->justReturn( '' );
+		Functions\when( 'get_option' )->justReturn( array() );
 		Functions\when( 'wp_style_is' )->justReturn( true );
 		Functions\when( 'wp_enqueue_style' )->justReturn( true );
 		Functions\expect( 'wp_add_inline_style' )->once()->with( StyleRenderer::HANDLE, '.cf65-abcd1234{color:#ff0000}' );

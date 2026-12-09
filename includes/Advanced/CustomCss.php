@@ -83,10 +83,22 @@ final class CustomCss {
 	 */
 	public static function scope( mixed $unique_id, mixed $css ): string {
 		$id = Sanitizer::unique_id( $unique_id );
-		if ( null === $id || null === self::sanitize( $css ) || ! \is_string( $css ) ) {
+		return null === $id ? '' : self::scope_to( '.cf65-' . $id, $css );
+	}
+
+	/**
+	 * Geprüftes CSS, begrenzt auf einen festen Selektor (z. B. die Klasse
+	 * eines Blocktyps).
+	 *
+	 * @param string $scope Selektor (vom Aufrufer, nie aus der Eingabe).
+	 * @param mixed  $css   Eingabe (unvertrauenswürdig).
+	 * @return string CSS oder leerer String.
+	 */
+	public static function scope_to( string $scope, mixed $css ): string {
+		if ( null === self::sanitize( $css ) || ! \is_string( $css ) ) {
 			return '';
 		}
-		return ( new self( '.cf65-' . $id ) )->convert( $css );
+		return ( new self( $scope ) )->convert( $css );
 	}
 
 	/**

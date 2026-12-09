@@ -81,6 +81,74 @@ final class CustomIcons {
 	}
 
 	/**
+	 * Alle Icons für den Export: Name → Beschriftung und SVG. Beim Import
+	 * wird das SVG wie eine hochgeladene Datei neu eingelesen.
+	 *
+	 * @return array<string, array{label: string, svg: string}>
+	 */
+	public static function export(): array {
+		$list = array();
+		foreach ( self::all() as $name => $icon ) {
+			$svg = IconLibrary::svg( $name );
+			if ( '' !== $svg ) {
+				$list[ $name ] = array(
+					'label' => \is_string( $icon['l'] ?? null ) ? $icon['l'] : $name,
+					// Als eigenständige Datei lesbar (SvgImporter verlangt den Namensraum).
+					'svg'   => \substr_replace( $svg, '<svg xmlns="http://www.w3.org/2000/svg"', 0, 4 ),
+				);
+			}
+		}
+		return $list;
+	}
+
+	/**
+	 * Icons aus einem Export, jedes SVG neu eingelesen. Namen bleiben, damit
+	 * Blöcke mit diesen Icons weiter funktionieren.
+	 *
+	 * @param mixed $value Rohwert (Name → `{label, svg}`).
+	 * @return array{icons: array<string, array<string, mixed>>, errors: list<string>}
+	 */
+	public static function from_export( mixed $value ): array {
+		$icons  = array();
+		$errors = array();
+		foreach ( \is_array( $value ) ? $value : array() as $name => $entry ) {
+			$label = \is_array( $entry ) && \is_string( $entry['label'] ?? null ) ? \mb_substr( \trim( \sanitize_text_field( $entry['label'] ) ), 0, 60 ) : '';
+			$svg   = \is_array( $entry ) && \is_string( $entry['svg'] ?? null ) ? $entry['svg'] : '';
+			if ( \count( $icons ) >= self::MAX_ICONS ) {
+				$errors[] = \__( 'Es gibt zu viele eigene Icons; der Rest wurde übersprungen.', 'cf65-blocks' );
+				break;
+			}
+			$parsed = SvgImporter::parse( $svg );
+			if ( \is_string( $parsed ) ) {
+				/* translators: 1: Name des Icons, 2: Fehlermeldung. */
+				$errors[] = \sprintf( \__( 'Icon „%1$s“: %2$s', 'cf65-blocks' ), '' === $label ? (string) $name : $label, $parsed );
+				continue;
+			}
+			$name           = self::is_name( $name ) && ! isset( $icons[ $name ] ) ? (string) $name : self::unique_name( $label, \array_keys( $icons ) );
+			$icons[ $name ] = array(
+				'g' => 'custom',
+				't' => 'f',
+				'l' => '' === $label ? $name : $label,
+				'v' => $parsed['v'],
+				'e' => $parsed['e'],
+			);
+		}
+		return array(
+			'icons'  => $icons,
+			'errors' => $errors,
+		);
+	}
+
+	/**
+	 * Ersetzt alle Icons.
+	 *
+	 * @param array<string, array<string, mixed>> $icons Geprüfte Icons.
+	 */
+	public static function replace( array $icons ): void {
+		self::save( $icons );
+	}
+
+	/**
 	 * Icons für den Editor.
 	 */
 	public function editor_data(): void {

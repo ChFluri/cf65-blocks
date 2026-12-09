@@ -31,6 +31,16 @@ namespace {
 		public static function log( string $message ): void {}
 
 		public static function success( string $message ): void {}
+
+		public static function line( string $message = '' ): void {}
+
+		public static function warning( string $message ): void {}
+
+		/**
+		 * @param string               $question   Frage.
+		 * @param array<string, mixed> $assoc_args Optionen (`yes` überspringt).
+		 */
+		public static function confirm( string $question, array $assoc_args = array() ): void {}
 	}
 }
 

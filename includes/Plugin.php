@@ -23,6 +23,7 @@ use Cf65\Blocks\Blocks\TabsRenderer;
 use Cf65\Blocks\Blocks\TocRenderer;
 use Cf65\Blocks\Blocks\VideoPopupRenderer;
 use Cf65\Blocks\Cli\BenchCommand;
+use Cf65\Blocks\Cli\SettingsCommand;
 use Cf65\Blocks\Conditions\ConditionalDisplay;
 use Cf65\Blocks\Conditions\ConditionRegistry;
 use Cf65\Blocks\Conditions\Evaluator;
@@ -37,6 +38,7 @@ use Cf65\Blocks\Posts\SortFields;
 use Cf65\Blocks\Dynamic\Resolver;
 use Cf65\Blocks\Dynamic\RestController;
 use Cf65\Blocks\Security\AttributeGuard;
+use Cf65\Blocks\Settings\BlockCss;
 use Cf65\Blocks\Settings\BlockStyles;
 use Cf65\Blocks\Settings\GlobalStyles;
 use Cf65\Blocks\Settings\RoleManager;
@@ -94,6 +96,7 @@ final class Plugin {
 		( new BlockStyles() )->register_hooks();
 		( new GlobalStyles() )->register_hooks();
 		( new RoleManager() )->register_hooks();
+		( new BlockCss() )->register_hooks();
 		( new SettingsPage( PLUGIN_FILE ) )->register_hooks();
 		( new StyleRenderer( new CssGenerator(), null, new CssCache() ) )->register_hooks();
 		( new DynamicRenderer( $resolver ) )->register_hooks();
@@ -103,6 +106,7 @@ final class Plugin {
 
 		if ( \defined( 'WP_CLI' ) && \WP_CLI ) {
 			\WP_CLI::add_command( 'cf65', BenchCommand::class );
+			\WP_CLI::add_command( 'cf65 settings', SettingsCommand::class );
 		}
 
 		/**

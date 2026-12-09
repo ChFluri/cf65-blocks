@@ -52,6 +52,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Stile kopieren und einfügen** (Phase 8B) in der Block-Werkzeugleiste, auch zwischen Beiträgen und verschiedenen Blocktypen.
 - **Eigene Icons** (Phase 8C): SVG-Dateien unter *Einstellungen → cf65 Blocks → Icons* hochladen und in jeder Icon-Auswahl verwenden. Übernommen werden nur Formen und geprüfte Werte, nie die Datei selbst. REST-Route `cf65-blocks/v1/icons` nur mit `manage_options`.
 - **Role Manager** (Phase 9A): unter *Einstellungen → cf65 Blocks → Rollen* pro Rolle cf65-Blöcke für den Inserter sperren und Editor-Panels ausblenden (Dynamische Werte, Bedingte Anzeige, Block-Stile, Formen, Bewegung, Transformieren, Eigenes CSS). Bei mehreren Rollen gilt die grosszügigste; nur Editor-Oberfläche, Server-Prüfungen unverändert. Option `cf65_blocks_roles`.
+- **Block-CSS** (Phase 9B): eigenes CSS pro cf65-Blocktyp unter *Einstellungen → cf65 Blocks → Block-CSS*, gleiche Regeln und Selektorliste wie das eigene CSS am Block, begrenzt auf `.wp-block-cf65-<name>`; nur auf Seiten mit dem Block geladen, auch im Editor. Ändern nur mit `unfiltered_html`. Option `cf65_blocks_block_css`.
+- **Import/Export der Einstellungen** (Phase 9B): Farben und Typografie, Block-Stile, eigene Icons, Rollen, Block-CSS und allgemeine Schalter als JSON-Datei; Bereiche wählbar, jeder Bereich wird beim Import ersetzt und neu geprüft (Icons als SVG neu eingelesen). REST `cf65-blocks/v1/settings/export` und `/settings/import` nur mit `manage_options`; WP-CLI `wp cf65 settings export|import`.
 - Style-Panels: Panels mit `"auto": true` erhält jeder cf65-Block mit `uniqueId` automatisch.
 
 ### Geändert

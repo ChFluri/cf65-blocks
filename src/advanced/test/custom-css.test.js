@@ -8,6 +8,7 @@ import {
 	appendRule,
 	blockSelectors,
 	convertCss,
+	convertScopedCss,
 	MAX_BYTES,
 } from '../custom-css';
 
@@ -52,6 +53,22 @@ describe( 'convertCss', () => {
 		expect( convertCss( 'abcd1234', '& { top: 0; }\n' ).ignored ).toEqual(
 			[]
 		);
+	} );
+} );
+
+describe( 'convertScopedCss', () => {
+	it( 'begrenzt auf einen festen Selektor (CSS pro Blocktyp)', () => {
+		expect(
+			convertScopedCss(
+				'.wp-block-cf65-heading',
+				'& { margin: 0 } a:hover { color: red } & + p { top: 0 }'
+			)
+		).toEqual( {
+			css: '.wp-block-cf65-heading{margin:0}.wp-block-cf65-heading a:hover{color:red}',
+			ignored: [ '& + p' ],
+			invalid: false,
+		} );
+		expect( convertScopedCss( '.x', '' ).css ).toBe( '' );
 	} );
 } );
 

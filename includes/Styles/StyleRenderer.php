@@ -15,6 +15,7 @@ namespace Cf65\Blocks\Styles;
 use Cf65\Blocks\Advanced\CustomCss;
 use Cf65\Blocks\Blocks\Registry;
 use Cf65\Blocks\Debug\Profiling;
+use Cf65\Blocks\Settings\BlockCss;
 use Cf65\Blocks\Settings\BlockStyles;
 use Cf65\Blocks\Settings\GlobalStyles;
 use const Cf65\Blocks\VERSION;
@@ -66,6 +67,12 @@ final class StyleRenderer {
 		$name = $block['blockName'] ?? null;
 		if ( ! \is_string( $name ) || ! \str_starts_with( $name, Registry::BLOCK_PREFIX ) ) {
 			return $content;
+		}
+
+		// CSS des Blocktyps vor dem der Instanz: Einstellungen am Block gewinnen.
+		$type_css = BlockCss::css( $name );
+		if ( '' !== $type_css ) {
+			$this->add( $type_css );
 		}
 
 		$attributes = \is_array( $block['attrs'] ?? null ) ? $block['attrs'] : array();

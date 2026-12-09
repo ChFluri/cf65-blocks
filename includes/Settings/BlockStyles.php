@@ -256,6 +256,57 @@ final class BlockStyles {
 	}
 
 	/**
+	 * Alle Stile für den Export.
+	 *
+	 * @return list<array<string, mixed>>
+	 */
+	public static function export(): array {
+		return \array_map( self::for_json( ... ), \array_values( self::all() ) );
+	}
+
+	/**
+	 * Stile aus einem Export, neu geprüft: nur registrierte cf65-Blöcke,
+	 * nur erlaubte Werte. Stile ohne gültige Werte entfallen. IDs bleiben,
+	 * damit Blöcke mit diesen Stilen weiter funktionieren.
+	 *
+	 * @param mixed $value Rohwert (Liste).
+	 * @return array<string, array{id: string, block: string, name: string, attributes: array<string, mixed>}>
+	 */
+	public static function from_export( mixed $value ): array {
+		$styles = array();
+		foreach ( \is_array( $value ) ? $value : array() as $style ) {
+			if ( \count( $styles ) >= self::MAX_STYLES ) {
+				break;
+			}
+			$id    = \is_array( $style ) ? Sanitizer::unique_id( $style['id'] ?? null ) : null;
+			$block = \is_array( $style ) && \is_string( $style['block'] ?? null ) ? $style['block'] : '';
+			$name  = \is_array( $style ) && \is_string( $style['name'] ?? null ) ? \mb_substr( \trim( \sanitize_text_field( $style['name'] ) ), 0, 60 ) : '';
+			if ( null === $id || '' === $name || isset( $styles[ 's' . $id ] ) ) {
+				continue;
+			}
+			$attributes = self::sanitize( $block, $style['attributes'] ?? null );
+			if ( array() !== $attributes ) {
+				$styles[ 's' . $id ] = array(
+					'id'         => $id,
+					'block'      => $block,
+					'name'       => $name,
+					'attributes' => $attributes,
+				);
+			}
+		}
+		return $styles;
+	}
+
+	/**
+	 * Ersetzt alle Stile.
+	 *
+	 * @param array<string, array<string, mixed>> $styles Geprüfte Stile.
+	 */
+	public static function replace( array $styles ): void {
+		self::save( $styles );
+	}
+
+	/**
 	 * Nur erlaubte Attribute mit gültigen Werten.
 	 *
 	 * @param string $block      Blockname.

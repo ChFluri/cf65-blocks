@@ -2,7 +2,8 @@
 /**
  * Einstellungsseite „Einstellungen → cf65 Blocks“ und ihre REST-Route.
  *
- * Route `cf65-blocks/v1/settings` (GET, POST), nur mit `manage_options`.
+ * Routen `cf65-blocks/v1/settings` (GET, POST), `/settings/export` (GET) und
+ * `/settings/import` (POST), nur mit `manage_options`.
  * Alle Werte werden beim Speichern geprüft; unbekannte Schlüssel entfallen.
  *
  * @package Cf65\Blocks
@@ -146,12 +147,78 @@ final class SettingsPage {
 					'callback'            => array( $this, 'save' ),
 					'permission_callback' => $permission,
 					'args'                => array(
-						'global'  => array( 'type' => 'object' ),
-						'options' => array( 'type' => 'object' ),
-						'debug'   => array( 'type' => 'boolean' ),
-						'roles'   => array( 'type' => 'object' ),
+						'global'   => array( 'type' => 'object' ),
+						'options'  => array( 'type' => 'object' ),
+						'debug'    => array( 'type' => 'boolean' ),
+						'roles'    => array( 'type' => 'object' ),
+						'blockCss' => array( 'type' => 'object' ),
 					),
 				),
+			)
+		);
+		\register_rest_route(
+			'cf65-blocks/v1',
+			'/settings/export',
+			array(
+				'methods'             => 'GET',
+				'callback'            => static fn ( \WP_REST_Request $request ): \WP_REST_Response => new \WP_REST_Response( SettingsTransfer::export( SettingsTransfer::areas( $request->get_param( 'areas' ) ) ) ),
+				'permission_callback' => $permission,
+				'args'                => array(
+					'areas' => array(
+						'type'  => 'array',
+						'items' => array(
+							'type' => 'string',
+							'enum' => SettingsTransfer::AREAS,
+						),
+					),
+				),
+			)
+		);
+		\register_rest_route(
+			'cf65-blocks/v1',
+			'/settings/import',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( $this, 'import' ),
+				'permission_callback' => $permission,
+				'args'                => array(
+					'file'  => array(
+						'type'     => 'object',
+						'required' => true,
+					),
+					'areas' => array(
+						'type'     => 'array',
+						'required' => true,
+						'items'    => array(
+							'type' => 'string',
+							'enum' => SettingsTransfer::AREAS,
+						),
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Importiert eine Datei aus dem Export.
+	 *
+	 * @param \WP_REST_Request $request Anfrage.
+	 * @phpstan-param \WP_REST_Request<array<string, mixed>> $request
+	 */
+	public function import( \WP_REST_Request $request ): \WP_REST_Response|\WP_Error {
+		$areas = $request->get_param( 'areas' );
+		$areas = \is_array( $areas ) ? SettingsTransfer::areas( $areas ) : array();
+		if ( array() === $areas ) {
+			return new \WP_Error( 'cf65_no_areas', \__( 'Bitte mindestens einen Bereich wählen.', 'cf65-blocks' ), array( 'status' => 400 ) );
+		}
+		$report = SettingsTransfer::import( $request->get_param( 'file' ), $areas, \current_user_can( BlockCss::CAPABILITY ) );
+		if ( \is_string( $report ) ) {
+			return new \WP_Error( 'cf65_invalid_file', $report, array( 'status' => 400 ) );
+		}
+		return new \WP_REST_Response(
+			array(
+				'report'   => $report,
+				'settings' => $this->data(),
 			)
 		);
 	}
@@ -171,6 +238,10 @@ final class SettingsPage {
 		}
 		if ( $request->has_param( 'roles' ) ) {
 			\update_option( RoleManager::OPTION, RoleManager::sanitize( $request->get_param( 'roles' ), \array_column( RoleManager::roles(), 'slug' ) ) );
+		}
+		// Ohne `unfiltered_html` bleibt das gespeicherte CSS unverändert.
+		if ( $request->has_param( 'blockCss' ) && \current_user_can( BlockCss::CAPABILITY ) ) {
+			\update_option( BlockCss::OPTION, BlockCss::sanitize( $request->get_param( 'blockCss' ) ) );
 		}
 		if ( $request->has_param( 'debug' ) ) {
 			\update_option( DebugMode::OPTION, true === $request->get_param( 'debug' ) ? '1' : '0' );
@@ -199,6 +270,10 @@ final class SettingsPage {
 			'roles'       => (object) RoleManager::get(),
 			'roleList'    => RoleManager::roles(),
 			'blockList'   => RoleManager::blocks(),
+			'blockCss'    => (object) BlockCss::get(),
+			'cssBlocks'   => BlockCss::blocks(),
+			'canCss'      => \current_user_can( BlockCss::CAPABILITY ),
+			'areas'       => SettingsTransfer::AREAS,
 		);
 	}
 }

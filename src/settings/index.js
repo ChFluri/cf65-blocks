@@ -12,9 +12,11 @@ import {
 import { createRoot, useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
+import BlockCssTab from './block-css-tab';
 import ColorsTab from './colors-tab';
 import IconsTab from './icons-tab';
 import RolesTab from './roles-tab';
+import TransferTab from './transfer-tab';
 import TypographyTab from './typography-tab';
 import './settings.scss';
 
@@ -24,8 +26,10 @@ const TABS = [
 	{ name: 'colors', title: __( 'Farben', 'cf65-blocks' ) },
 	{ name: 'typography', title: __( 'Typografie', 'cf65-blocks' ) },
 	{ name: 'icons', title: __( 'Icons', 'cf65-blocks' ) },
+	{ name: 'blockCss', title: __( 'Block-CSS', 'cf65-blocks' ) },
 	{ name: 'roles', title: __( 'Rollen', 'cf65-blocks' ) },
 	{ name: 'general', title: __( 'Allgemein', 'cf65-blocks' ) },
+	{ name: 'transfer', title: __( 'Import/Export', 'cf65-blocks' ) },
 ];
 
 /**
@@ -120,12 +124,19 @@ function App() {
 	const save = async () => {
 		setSaving( true );
 		try {
-			const { global, options, debug, roles } = data;
+			const { global, options, debug, roles, blockCss, canCss } = data;
 			setData(
 				await apiFetch( {
 					path: PATH,
 					method: 'POST',
-					data: { global, options, debug, roles },
+					data: {
+						global,
+						options,
+						debug,
+						roles,
+						// Ohne Berechtigung ignoriert der Server das Feld ohnehin.
+						...( canCss ? { blockCss } : {} ),
+					},
 				} )
 			);
 			setDirty( false );
@@ -137,6 +148,18 @@ function App() {
 			setNotice( { status: 'error', message } );
 		}
 		setSaving( false );
+	};
+
+	const imported = ( settings, { messages } ) => {
+		setData( settings );
+		setDirty( false );
+		setNotice( {
+			status: messages.length ? 'warning' : 'success',
+			message: [
+				__( 'Einstellungen importiert.', 'cf65-blocks' ),
+				...messages,
+			].join( ' ' ),
+		} );
 	};
 
 	const tab = ( { name } ) => (
@@ -176,8 +199,24 @@ function App() {
 					onChange={ ( roles ) => change( { roles } ) }
 				/>
 			) }
+			{ name === 'blockCss' && (
+				<BlockCssTab
+					blockCss={ data.blockCss }
+					blocks={ data.cssBlocks }
+					canEdit={ data.canCss }
+					onChange={ ( blockCss ) => change( { blockCss } ) }
+				/>
+			) }
 			{ name === 'general' && (
 				<GeneralTab data={ data } onChange={ change } />
+			) }
+			{ name === 'transfer' && (
+				<TransferTab
+					areas={ data.areas }
+					canCss={ data.canCss }
+					dirty={ dirty }
+					onImported={ imported }
+				/>
 			) }
 		</div>
 	);

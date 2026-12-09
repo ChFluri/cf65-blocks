@@ -12,6 +12,7 @@ namespace Cf65\Blocks\Tests\Unit\Styles;
 use Brain\Monkey\Functions;
 use Cf65\Blocks\Styles\CssGenerator;
 use Cf65\Blocks\Styles\StyleRenderer;
+use Cf65\Blocks\Settings\BlockCss;
 use Cf65\Blocks\Tests\Unit\TestCase;
 
 final class StyleRendererTest extends TestCase {
@@ -23,6 +24,11 @@ final class StyleRendererTest extends TestCase {
 			'type'     => 'color',
 		),
 	);
+
+	protected function setUp(): void {
+		parent::setUp();
+		Functions\when( 'get_option' )->justReturn( array() );
+	}
 
 	private function renderer(): StyleRenderer {
 		return new StyleRenderer(

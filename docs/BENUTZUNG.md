@@ -35,6 +35,8 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Block-Stile und Stile kopieren](#326-block-stile-und-stile-kopieren)
    - [Eigene Icons](#327-eigene-icons)
    - [Rollen](#328-rollen)
+   - [Block-CSS](#329-block-css)
+   - [Import und Export der Einstellungen](#330-import-und-export-der-einstellungen)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -1114,6 +1116,45 @@ Unter **Einstellungen → cf65 Blocks → Rollen** legen Administratoren pro Ben
 - **Keine Rechteverwaltung:** Die Einstellung betrifft nur die Editor-Oberfläche. Was beim Speichern erlaubt ist (z. B. Eigenes CSS nur mit `unfiltered_html`), prüft der Server wie bisher. Inhalte über REST-API oder Import werden nicht nach Rollen gefiltert.
 - Nach einer Änderung muss der Editor neu geladen werden.
 
+### 3.29 Block-CSS
+
+Unter **Einstellungen → cf65 Blocks → Block-CSS** lässt sich für jeden cf65-Blocktyp eigenes CSS hinterlegen, das für **alle Blöcke dieses Typs** auf der ganzen Website gilt, z. B. ein einheitlicher Abstand für alle Überschriften (cf65).
+
+- **Eingabe** wie beim [eigenen CSS am Block](#324-eigenes-css): Block wählen, ein Klick auf **Ganzer Block** oder einen Teil (z. B. *Links*) fügt eine leere Regel ein. `&` steht für den Block selbst, Selektoren ohne `&` suchen innerhalb des Blocks. Es gelten dieselben Regeln: erlaubt sind normale Regeln, `:hover` u. Ä. und `@media`; `@import`, `@font-face`, `@keyframes` und externe `url()` werden ignoriert. Ein Hinweis unter dem Feld zeigt, was nicht ausgegeben wird.
+- **Wirkung:** Das CSS wird nur auf Seiten geladen, auf denen der Block vorkommt, und gilt auch im Editor. Einstellungen am einzelnen Block und dessen eigenes CSS haben bei gleicher Spezifität Vorrang.
+- **Berechtigung:** Ändern nur mit `unfiltered_html` (auf Multisite nur Super-Admins). Ohne diese Berechtigung ist das Feld schreibgeschützt; vorhandenes CSS bleibt beim Speichern erhalten.
+- Die Liste enthält alle cf65-Blöcke, auch Unterblöcke wie *Accordion-Eintrag* oder *Carousel-Folie*. Blöcke mit CSS sind mit „(mit CSS)“ markiert.
+
+### 3.30 Import und Export der Einstellungen
+
+Unter **Einstellungen → cf65 Blocks → Import/Export** werden die Einstellungen als JSON-Datei gespeichert und auf einer anderen Website wieder eingelesen.
+
+| Bereich | Inhalt |
+|---|---|
+| Farben und Typografie | globale Farbpalette und Typografie ([3.25](#325-einstellungen-globale-farben-und-typografie)) |
+| Block-Stile | gespeicherte Block-Stile ([3.26](#326-block-stile-und-stile-kopieren)) |
+| Eigene Icons | hochgeladene SVG-Icons ([3.27](#327-eigene-icons)) |
+| Rollen | Sperren des Role Managers ([3.28](#328-rollen)) |
+| Block-CSS | CSS pro Blocktyp ([3.29](#329-block-css)) |
+| Allgemein | Schalter im Tab *Allgemein* (ohne Debug-Modus) |
+
+- **Export:** Bereiche ankreuzen, **Datei herunterladen**. Exportiert wird der gespeicherte Stand.
+- **Import:** **Datei wählen …**, dann die gewünschten Bereiche ankreuzen und **Importieren und ersetzen**. Jeder gewählte Bereich wird **vollständig ersetzt**, nicht ergänzt. Nicht gewählte Bereiche bleiben unverändert. Ungespeicherte Änderungen auf der Seite müssen vorher gespeichert werden.
+- **Prüfung:** Alles wird beim Import neu geprüft wie bei einer Eingabe auf der Seite. Icons werden wie hochgeladene SVG-Dateien eingelesen; Block-Stile gelten nur für vorhandene cf65-Blöcke, Rollensperren nur für Rollen, die es auf der Website gibt. Ungültiges entfällt, die Meldung nach dem Import nennt übersprungene Icons. Block-CSS wird nur mit `unfiltered_html` übernommen.
+- Namen von Icons und IDs von Block-Stilen bleiben erhalten. Wurden Inhalte mit diesen Icons und Stilen ebenfalls übertragen, funktionieren sie auf der neuen Website.
+- Dateien aus einer neueren Plugin-Version werden abgelehnt.
+
+**Per WP-CLI** (ohne Rückfrage mit `--yes`; Block-CSS wird hier immer übernommen):
+
+```sh
+wp cf65 settings export cf65-einstellungen.json
+wp cf65 settings export --areas=global,styles > design.json
+wp cf65 settings import cf65-einstellungen.json --yes
+wp cf65 settings import design.json --areas=global
+```
+
+Bereiche: `global`, `styles`, `icons`, `roles`, `blockCss`, `options`. Ohne `--areas` alle (beim Import: alle, die in der Datei vorkommen). `-` als Datei liest von der Standardeingabe bzw. schreibt auf die Standardausgabe.
+
 ## 4. Erlaubte Werte
 
 Das Plugin prüft alle Stilwerte im Editor und **beim Speichern nochmals auf dem Server**, auch bei Inhalten über REST-API oder Import. Ungültige Werte werden verworfen, es entsteht dann kein CSS dafür.
@@ -1204,6 +1245,8 @@ add_filter( 'cf65_blocks/auto_recovery', '__return_false' );
 - **Ausgabe:** `Icons\IconRenderer` (`render_block`) setzt das SVG in leere Platzhalter ein. `Icons\IconLibrary` baut es aus einer Whitelist von Elementen (`path`, `circle`, `rect` …) und Attributen und escaped jeden Wert. Unbekannte Namen bleiben leer.
 - **Eigene Icons:** Option `cf65_blocks_icons`, Namen mit Präfix `custom-`, REST `cf65-blocks/v1/icons` (POST, DELETE; nur `manage_options`). `Icons\SvgImporter` übernimmt aus der hochgeladenen Datei nur Formen und geprüfte Werte; die Datei selbst wird weder gespeichert noch ausgegeben. `slotProps` schreibt `custom-…` auch für gelöschte Icons, damit Blöcke gültig bleiben.
 - **Role Manager:** Option `cf65_blocks_roles` speichert Sperrlisten pro Rolle (`{ "author": { "blocks": [...], "panels": [...] } }`), damit Neues automatisch erlaubt ist. `Settings\RoleManager` setzt für gesperrte Blöcke `supports.inserter = false` (`register_block_type_args`) und gibt die ausgeblendeten Panels als `hiddenPanels` an den Editor; `src/editor/roles.js` (`isPanelHidden`) blendet sie aus. Panel-Schlüssel: `dynamic`, `conditions`, `motion`, `transform`, `shapes`, `customCss`, `blockStyles`. Server-Prüfungen bleiben unverändert.
+- **Block-CSS:** Option `cf65_blocks_block_css` (Blockname → Text). `Settings\BlockCss` wandelt mit `CustomCss::scope_to()` um (Scope `.wp-block-cf65-<name>`, JS-Spiegel `convertScopedCss()`); `StyleRenderer` gibt es beim ersten Block des Typs vor dessen Instanz-CSS aus, im Editor lädt `enqueue_block_assets` alle Typen. Speichern über `cf65-blocks/v1/settings` nur mit `unfiltered_html`.
+- **Import/Export:** `Settings\SettingsTransfer` (Format `cf65-blocks-settings`, Version 1, Bereiche `areas`). REST `cf65-blocks/v1/settings/export` (GET, `areas[]`) und `/settings/import` (POST, `file`, `areas`), beide nur `manage_options`; WP-CLI `Cli\SettingsCommand`. Icons werden als SVG exportiert und beim Import mit `SvgImporter` neu eingelesen, Block-Stile mit `AttributeGuard` geprüft.
 - **Ersatz-Icon:** Platzhalter ohne `data-cf65-icon` füllt ein Elternblock mit `supports.cf65.iconFallback` (Attributname, z. B. `"icon"` bei der Icon-Liste); gelesen aus `WP_Block::$attributes`, damit auch Standardwerte greifen.
 - **Grösse:** CSS-Variable `--cf65-icon-size` (Standard `1.5em`), Basis-CSS in `src/styles/_icon-slot.scss`.
 
@@ -1317,6 +1360,7 @@ Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `inc
 | Option | `cf65_blocks_global` | Globale Farben und Typografie |
 | Option | `cf65_blocks_styles` | Block-Stile; Blöcke verweisen mit dem Attribut `cf65Style` darauf |
 | Option | `cf65_blocks_icons` | Eigene Icons |
+| Option | `cf65_blocks_block_css` | CSS pro Blocktyp (Eingabe; geprüft bei der Ausgabe) |
 | Option | `cf65_blocks_roles` | Role Manager: gesperrte Blöcke und Panels pro Rolle |
 | Option | `cf65_blocks_options` | Schalter der Einstellungsseite; Filter im Code haben Vorrang |
 

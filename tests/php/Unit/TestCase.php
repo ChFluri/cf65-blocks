@@ -10,6 +10,7 @@ declare( strict_types = 1 );
 namespace Cf65\Blocks\Tests\Unit;
 
 use Brain\Monkey;
+use Cf65\Blocks\Settings\BlockCss;
 use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use PHPUnit\Framework\TestCase as PHPUnitTestCase;
 
@@ -22,6 +23,7 @@ abstract class TestCase extends PHPUnitTestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		Monkey\setUp();
+		BlockCss::flush();
 	}
 
 	protected function tearDown(): void {

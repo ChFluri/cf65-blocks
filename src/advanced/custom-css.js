@@ -267,7 +267,21 @@ function convert( scope, css ) {
  */
 export function convertCss( uniqueId, css ) {
 	const id = sanitizeUniqueId( uniqueId );
-	if ( ! id || typeof css !== 'string' || css === '' ) {
+	return id
+		? convertScopedCss( `.cf65-${ id }`, css )
+		: { css: '', ignored: [], invalid: false };
+}
+
+/**
+ * Wie `convertCss()`, begrenzt auf einen festen Selektor (z. B. die Klasse
+ * eines Blocktyps). Spiegel von `CustomCss::scope_to()`.
+ *
+ * @param {string}  scope Selektor (nie aus der Eingabe).
+ * @param {unknown} css   Eingabe.
+ * @return {{css: string, ignored: string[], invalid: boolean}} Ergebnis.
+ */
+export function convertScopedCss( scope, css ) {
+	if ( typeof css !== 'string' || css === '' ) {
 		return { css: '', ignored: [], invalid: false };
 	}
 	if (
@@ -276,7 +290,7 @@ export function convertCss( uniqueId, css ) {
 	) {
 		return { css: '', ignored: [], invalid: true };
 	}
-	return { ...convert( `.cf65-${ id }`, css ), invalid: false };
+	return { ...convert( scope, css ), invalid: false };
 }
 
 /**
