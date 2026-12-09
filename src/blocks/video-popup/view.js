@@ -12,6 +12,8 @@
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { getContext, getElement, store } from '@wordpress/interactivity';
 
+import { playerUrl } from './player-url';
+
 /**
  * @param {Element} element Element im Block.
  * @return {{dialog: HTMLDialogElement, frame: Element}|null} Teile oder null.
@@ -29,20 +31,24 @@ function partsOf( element ) {
  * Player-Element.
  *
  * @param {{src: string, kind: string, title: string}} context Kontext.
- * @return {HTMLElement} iframe oder video.
+ * @return {HTMLElement|null} iframe oder video; null bei ungültiger Adresse.
  */
 function createPlayer( context ) {
+	const src = playerUrl( context.kind, context.src, window.location.href );
+	if ( ! src ) {
+		return null;
+	}
 	if ( context.kind === 'video' ) {
 		const video = document.createElement( 'video' );
-		video.src = context.src;
+		video.src = src;
 		video.controls = true;
 		video.autoplay = true;
 		video.playsInline = true;
 		return video;
 	}
 	const iframe = document.createElement( 'iframe' );
-	iframe.src = context.src;
-	iframe.title = context.title;
+	iframe.src = src;
+	iframe.title = String( context.title ?? '' );
 	iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
 	iframe.allowFullscreen = true;
 	iframe.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -66,11 +72,12 @@ store( 'cf65/video-popup', {
 				return;
 			}
 			const parts = partsOf( getElement().ref );
-			if ( ! parts ) {
+			const player = parts && createPlayer( getContext() );
+			if ( ! player ) {
 				return;
 			}
 			event.preventDefault();
-			parts.frame.replaceChildren( createPlayer( getContext() ) );
+			parts.frame.replaceChildren( player );
 			parts.dialog.showModal();
 		},
 		close() {

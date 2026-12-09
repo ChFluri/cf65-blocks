@@ -129,6 +129,16 @@ final class MapRenderer {
 		if ( ! $tags->next_tag() ) {
 			return $content;
 		}
+		// Adressen von Leaflet nur über die Konfiguration des Stores: Den
+		// Kontext kann jeder, der Inhalte schreibt, mit eigenem Markup fälschen
+		// (kses lässt data-wp-* durch), die Konfiguration setzt nur der Server.
+		\wp_interactivity_config(
+			self::STORE,
+			array(
+				'script' => \plugins_url( 'assets/vendor/leaflet/leaflet.js', $this->plugin_file ),
+				'style'  => \plugins_url( 'assets/vendor/leaflet/leaflet.css', $this->plugin_file ),
+			)
+		);
 		$tags->set_attribute( 'data-wp-interactive', self::STORE );
 		$tags->set_attribute(
 			'data-wp-context',
@@ -139,8 +149,6 @@ final class MapRenderer {
 					'zoom'       => $position['zoom'],
 					'scrollZoom' => true === ( $attributes['scrollZoom'] ?? false ),
 					'text'       => $text,
-					'script'     => \plugins_url( 'assets/vendor/leaflet/leaflet.js', $this->plugin_file ),
-					'style'      => \plugins_url( 'assets/vendor/leaflet/leaflet.css', $this->plugin_file ),
 					'loaded'     => false,
 					'loading'    => false,
 					'failed'     => false,

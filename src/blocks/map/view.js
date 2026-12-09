@@ -3,13 +3,20 @@
  * ist).
  *
  * Kontext vom Server (MapRenderer): `{ lat, lng, zoom, scrollZoom, text,
- * script, style, loaded, loading, failed }`. Bis zum Klick auf „Karte
+ * loaded, loading, failed }`. Die Adressen von Leaflet kommen aus der
+ * Konfiguration des Stores (`wp_interactivity_config`), nie aus dem Kontext:
+ * Den kann eigenes Markup im Inhalt fälschen. Bis zum Klick auf „Karte
  * laden“ gibt es keine Verbindung zu OpenStreetMap; erst dann laden
  * Leaflet (aus dem Plugin) und die Kartenkacheln.
  */
 // Script-Modul von WordPress (extern, nicht gebündelt; siehe view.asset.php).
 // eslint-disable-next-line import/no-extraneous-dependencies
-import { getContext, getElement, store } from '@wordpress/interactivity';
+import {
+	getConfig,
+	getContext,
+	getElement,
+	store,
+} from '@wordpress/interactivity';
 
 const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const ATTRIBUTION =
@@ -27,6 +34,9 @@ let leaflet = null;
 function loadLeaflet( script, style ) {
 	if ( window.L ) {
 		return Promise.resolve( window.L );
+	}
+	if ( typeof script !== 'string' || typeof style !== 'string' ) {
+		return Promise.reject( new Error( 'config' ) );
 	}
 	if ( ! leaflet ) {
 		leaflet = new Promise( ( resolve, reject ) => {
@@ -62,7 +72,10 @@ store( 'cf65/map', {
 			context.failed = false;
 			let L;
 			try {
-				L = yield loadLeaflet( context.script, context.style );
+				L = yield loadLeaflet(
+					getConfig( 'cf65/map' ).script,
+					getConfig( 'cf65/map' ).style
+				);
 			} catch {
 				context.loading = false;
 				context.failed = true;

@@ -32,8 +32,7 @@
 		"includes",
 		"build",
 		"assets",
-		"languages",
-		"vendor"
+		"languages"
 	],
 	"devDependencies": {
 		"@fortawesome/free-brands-svg-icons": "^7.3.1",

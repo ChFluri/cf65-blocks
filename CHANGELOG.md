@@ -57,6 +57,11 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Font Awesome** (Phase 9C): Verbindung über den API-Token des Font-Awesome-Kontos (*Einstellungen → cf65 Blocks → Icons*), Token bleibt auf dem Server. Reiter „Font Awesome“ in der Icon-Auswahl mit Suche und Stilwahl; gewählte Icons werden serverseitig als SVG geholt, geprüft und als eigenes Icon gespeichert. Pro-Icons mit Scope `svg_icons_pro`. Im Frontend kein Skript und keine Verbindung zu Font Awesome. REST `cf65-blocks/v1/fontawesome/*`.
 - Style-Panels: Panels mit `"auto": true` erhält jeder cf65-Block mit `uniqueId` automatisch.
 
+### Sicherheit
+
+- **Landkarte** und **Video-Popup**: Ein Autor konnte mit eigenem HTML und gefälschtem Interactivity-Kontext (`data-wp-interactive="cf65/map"` bzw. `"cf65/video-popup"`) ein fremdes Skript laden bzw. eine beliebige Adresse im Player öffnen. Die Leaflet-Adressen kommen jetzt aus `wp_interactivity_config()`; der Video-Player öffnet nur noch YouTube (`youtube-nocookie.com/embed`), Vimeo (`player.vimeo.com/video`) und http(s)-Videodateien. Security-Review aller REST-Routen und Render-Pfade in `docs/SECURITY-REVIEW.md` (Phase 10A).
+- Release-ZIP enthält keine Entwicklungsabhängigkeiten (`vendor/`) mehr.
+
 ### Geändert
 
 - Block `cf65/map` heisst jetzt **Landkarte (cf65)**, damit er sich von **Karte (cf65)** (`cf65/card`) unterscheidet.

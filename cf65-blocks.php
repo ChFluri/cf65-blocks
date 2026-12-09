@@ -20,8 +20,9 @@ declare( strict_types = 1 );
 
 namespace Cf65\Blocks;
 
-// Kein direkter Aufruf.
-if ( ! \defined( 'ABSPATH' ) ) {
+// Kein direkter Aufruf. Ohne führenden Backslash: Plugin Check erkennt
+// die Prüfung sonst nicht.
+if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
