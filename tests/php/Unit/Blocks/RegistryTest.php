@@ -39,6 +39,7 @@ final class RegistryTest extends TestCase {
 				'debug'        => false,
 				'customCss'    => true,
 				'hiddenPanels' => array(),
+				'fontAwesome'  => false,
 			),
 			( new Registry( __DIR__ ) )->editor_config()
 		);
@@ -56,6 +57,7 @@ final class RegistryTest extends TestCase {
 				'debug'        => false,
 				'customCss'    => true,
 				'hiddenPanels' => array(),
+				'fontAwesome'  => false,
 			),
 			( new Registry( __DIR__ ) )->editor_config()
 		);

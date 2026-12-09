@@ -15,6 +15,7 @@ namespace Cf65\Blocks\Settings;
 
 use Cf65\Blocks\Debug\DebugMode;
 use Cf65\Blocks\Icons\CustomIcons;
+use Cf65\Blocks\Icons\FontAwesome;
 
 /**
  * Seite, Route und allgemeine Optionen.
@@ -267,6 +268,7 @@ final class SettingsPage {
 			'debugForced' => \defined( 'CF65_BLOCKS_DEBUG' ) && true === \constant( 'CF65_BLOCKS_DEBUG' ),
 			'fonts'       => GlobalStyles::fonts(),
 			'icons'       => (object) CustomIcons::all(),
+			'fontAwesome' => FontAwesome::status(),
 			'roles'       => (object) RoleManager::get(),
 			'roleList'    => RoleManager::roles(),
 			'blockList'   => RoleManager::blocks(),

@@ -31,6 +31,7 @@ use Cf65\Blocks\Debug\DebugMode;
 use Cf65\Blocks\Dynamic\DynamicRegistry;
 use Cf65\Blocks\Dynamic\DynamicRenderer;
 use Cf65\Blocks\Icons\CustomIcons;
+use Cf65\Blocks\Icons\FontAwesome;
 use Cf65\Blocks\Icons\IconRenderer;
 use Cf65\Blocks\Posts\PostsRenderer;
 use Cf65\Blocks\Posts\RestController as PostsRestController;
@@ -92,6 +93,7 @@ final class Plugin {
 		( new PostsRestController( $sort ) )->register_hooks();
 		( new IconRenderer() )->register_hooks();
 		( new CustomIcons() )->register_hooks();
+		( new FontAwesome() )->register_hooks();
 		( new AdvancedRenderer( PLUGIN_FILE ) )->register_hooks();
 		( new BlockStyles() )->register_hooks();
 		( new GlobalStyles() )->register_hooks();

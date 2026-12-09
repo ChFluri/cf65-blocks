@@ -1,5 +1,6 @@
 /**
- * Icon-Auswahl mit Suche (Gruppen „Allgemein“, „Marken“ und „Eigene“).
+ * Icon-Auswahl mit Suche (Gruppen „Allgemein“, „Marken“, „Eigene“ und –
+ * wenn verbunden – „Font Awesome“).
  */
 import {
 	BaseControl,
@@ -12,6 +13,8 @@ import { useInstanceId } from '@wordpress/compose';
 import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
+import { fontAwesomeEnabled } from './fontawesome';
+import FontAwesomeGrid from './fontawesome-grid';
 import { hasIcon, iconLabel, iconNames, IconSvg } from './library';
 
 /**
@@ -131,9 +134,32 @@ export default function IconPicker( {
 											},
 										]
 									: [] ),
+								...( fontAwesomeEnabled()
+									? [
+											{
+												name: 'fontawesome',
+												title: __(
+													'Font Awesome',
+													'cf65-blocks'
+												),
+											},
+										]
+									: [] ),
 							] }
 						>
-							{ ( tab ) => grid( tab.name, onClose ) }
+							{ ( tab ) =>
+								tab.name === 'fontawesome' ? (
+									<FontAwesomeGrid
+										term={ term }
+										onSelect={ ( name ) => {
+											onChange( name );
+											onClose();
+										} }
+									/>
+								) : (
+									grid( tab.name, onClose )
+								)
+							}
 						</TabPanel>
 					</div>
 				) }

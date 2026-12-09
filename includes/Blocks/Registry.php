@@ -10,6 +10,7 @@ declare( strict_types = 1 );
 namespace Cf65\Blocks\Blocks;
 
 use Cf65\Blocks\Debug\DebugMode;
+use Cf65\Blocks\Icons\FontAwesome;
 use Cf65\Blocks\Settings\RoleManager;
 
 /**
@@ -142,7 +143,7 @@ final class Registry {
 	/**
 	 * Konfiguration für das Editor-Skript.
 	 *
-	 * @return array{autoRecovery: bool, debug: bool, customCss: bool, hiddenPanels: list<string>}
+	 * @return array{autoRecovery: bool, debug: bool, customCss: bool, hiddenPanels: list<string>, fontAwesome: bool}
 	 */
 	public function editor_config(): array {
 		/**
@@ -159,6 +160,8 @@ final class Registry {
 			'customCss'    => \current_user_can( 'unfiltered_html' ),
 			// Role Manager: nur Oberfläche, gespeicherte Werte wirken weiter.
 			'hiddenPanels' => RoleManager::hidden_for_current_user()['panels'],
+			// Font Awesome: Suche nur, wenn verbunden (der Token bleibt auf dem Server).
+			'fontAwesome'  => FontAwesome::status()['connected'] && \current_user_can( FontAwesome::CAPABILITY ),
 		);
 	}
 }

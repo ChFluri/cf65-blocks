@@ -140,6 +140,30 @@ final class CustomIcons {
 	}
 
 	/**
+	 * Fügt ein geprüftes Icon unter festem Namen hinzu (z. B. Font Awesome).
+	 * Gibt es den Namen schon, bleibt das vorhandene Icon.
+	 *
+	 * @param string               $name Name (`custom-…`).
+	 * @param array<string, mixed> $icon Icon-Daten.
+	 * @return array<string, mixed>|\WP_Error Gespeichertes Icon.
+	 */
+	public static function add( string $name, array $icon ): array|\WP_Error {
+		$icons = self::all();
+		if ( isset( $icons[ $name ] ) ) {
+			return $icons[ $name ];
+		}
+		if ( ! self::is_name( $name ) ) {
+			return new \WP_Error( 'cf65_invalid_name', \__( 'Ungültiger Icon-Name.', 'cf65-blocks' ), array( 'status' => 400 ) );
+		}
+		if ( \count( $icons ) >= self::MAX_ICONS ) {
+			return new \WP_Error( 'cf65_too_many', \__( 'Es gibt bereits zu viele eigene Icons.', 'cf65-blocks' ), array( 'status' => 400 ) );
+		}
+		$icons[ $name ] = $icon;
+		self::save( $icons );
+		return $icon;
+	}
+
+	/**
 	 * Ersetzt alle Icons.
 	 *
 	 * @param array<string, array<string, mixed>> $icons Geprüfte Icons.

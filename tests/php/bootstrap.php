@@ -31,3 +31,31 @@ foreach (
 
 require_once dirname( __DIR__, 2 ) . '/includes/Autoloader.php';
 \Cf65\Blocks\Autoloader::register( 'Cf65\\Blocks', dirname( __DIR__, 2 ) . '/includes' );
+
+// Minimaler WP_Error (nur, was die Tests brauchen).
+if ( ! class_exists( 'WP_Error' ) ) {
+	// phpcs:ignore Generic.Files.OneObjectStructurePerFile.MultipleFound, Generic.Classes.DuplicateClassName.Found
+	class WP_Error {
+		/**
+		 * @param string       $code    Code.
+		 * @param string       $message Meldung.
+		 * @param array<mixed> $data    Daten.
+		 */
+		public function __construct( private string $code = '', private string $message = '', private array $data = array() ) {}
+
+		public function get_error_code(): string {
+			return $this->code;
+		}
+
+		public function get_error_message(): string {
+			return $this->message;
+		}
+
+		/**
+		 * @return array<mixed>
+		 */
+		public function get_error_data(): array {
+			return $this->data;
+		}
+	}
+}

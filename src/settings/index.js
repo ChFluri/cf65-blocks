@@ -14,6 +14,7 @@ import { __ } from '@wordpress/i18n';
 
 import BlockCssTab from './block-css-tab';
 import ColorsTab from './colors-tab';
+import FontAwesomeSettings from './fontawesome-settings';
 import IconsTab from './icons-tab';
 import RolesTab from './roles-tab';
 import TransferTab from './transfer-tab';
@@ -181,15 +182,26 @@ function App() {
 				/>
 			) }
 			{ name === 'icons' && (
-				<IconsTab
-					icons={ data.icons }
-					onChange={ ( update ) =>
-						setData( ( current ) => ( {
-							...current,
-							icons: update( current.icons ),
-						} ) )
-					}
-				/>
+				<>
+					<IconsTab
+						icons={ data.icons }
+						onChange={ ( update ) =>
+							setData( ( current ) => ( {
+								...current,
+								icons: update( current.icons ),
+							} ) )
+						}
+					/>
+					<FontAwesomeSettings
+						status={ data.fontAwesome }
+						onChange={ ( fontAwesome ) =>
+							setData( ( current ) => ( {
+								...current,
+								fontAwesome,
+							} ) )
+						}
+					/>
+				</>
 			) }
 			{ name === 'roles' && (
 				<RolesTab

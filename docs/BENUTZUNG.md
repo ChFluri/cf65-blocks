@@ -37,6 +37,7 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Rollen](#328-rollen)
    - [Block-CSS](#329-block-css)
    - [Import und Export der Einstellungen](#330-import-und-export-der-einstellungen)
+   - [Font Awesome](#331-font-awesome)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -1155,6 +1156,23 @@ wp cf65 settings import design.json --areas=global
 
 Bereiche: `global`, `styles`, `icons`, `roles`, `blockCss`, `options`. Ohne `--areas` alle (beim Import: alle, die in der Datei vorkommen). `-` als Datei liest von der Standardeingabe bzw. schreibt auf die Standardausgabe.
 
+### 3.31 Font Awesome
+
+Icons von Font Awesome lassen sich direkt in der Icon-Auswahl suchen, wenn die Website mit einem Font-Awesome-Konto verbunden ist.
+
+**Verbinden** (Administratoren): Unter **Einstellungen → cf65 Blocks → Icons** im Abschnitt *Font Awesome* den **API-Token** des Kontos eingeben (fontawesome.com → Konto → API-Tokens) und **Verbinden** wählen. Der Token wird bei Font Awesome geprüft und bleibt danach auf dem Server; er wird nie wieder angezeigt und nicht exportiert. **Verbindung trennen** löscht ihn.
+
+- Ein *Kit-Token* reicht nicht, es braucht einen API-Token.
+- Für SVG-Daten braucht der Token den Scope `svg_icons_free` (nur Free-Icons) oder `svg_icons_pro` (Free und Pro). Font Awesome schaltet diese Scopes auf Anfrage frei; ohne einen davon lehnt die Seite den Token ab. Der Status zeigt, ob Pro-Icons verfügbar sind.
+
+**Im Editor** erscheint in der Icon-Auswahl der Reiter **Font Awesome** (für alle, die Beiträge bearbeiten dürfen). Englischen Suchbegriff eingeben (mindestens 2 Zeichen), **Stil** wählen (Solid, Regular, Light, Thin, Duotone, Sharp …, Marken) und ein Icon anklicken.
+
+- Das gewählte Icon wird als **eigenes Icon** gespeichert (Name `custom-fa-<präfix>-<name>`, z. B. `custom-fa-fal-house`) und steht danach auch im Reiter *Eigene* und unter *Einstellungen → Icons*. Es zählt zur Höchstzahl von 200 eigenen Icons.
+- Auf der Website wird nichts von Font Awesome geladen: kein Skript, keine Schrift, keine Verbindung. Ausgegeben wird das gespeicherte SVG wie bei allen Icons.
+- Ein gespeichertes Icon bleibt erhalten, auch wenn die Verbindung getrennt oder das Abo beendet wird. Die Lizenzbedingungen von Font Awesome gelten weiter.
+- Duotone-Icons sind einfarbig mit halb transparenter zweiter Ebene.
+- Stile, die das Abo nicht umfasst, liefern keine Treffer.
+
 ## 4. Erlaubte Werte
 
 Das Plugin prüft alle Stilwerte im Editor und **beim Speichern nochmals auf dem Server**, auch bei Inhalten über REST-API oder Import. Ungültige Werte werden verworfen, es entsteht dann kein CSS dafür.
@@ -1247,6 +1265,7 @@ add_filter( 'cf65_blocks/auto_recovery', '__return_false' );
 - **Role Manager:** Option `cf65_blocks_roles` speichert Sperrlisten pro Rolle (`{ "author": { "blocks": [...], "panels": [...] } }`), damit Neues automatisch erlaubt ist. `Settings\RoleManager` setzt für gesperrte Blöcke `supports.inserter = false` (`register_block_type_args`) und gibt die ausgeblendeten Panels als `hiddenPanels` an den Editor; `src/editor/roles.js` (`isPanelHidden`) blendet sie aus. Panel-Schlüssel: `dynamic`, `conditions`, `motion`, `transform`, `shapes`, `customCss`, `blockStyles`. Server-Prüfungen bleiben unverändert.
 - **Block-CSS:** Option `cf65_blocks_block_css` (Blockname → Text). `Settings\BlockCss` wandelt mit `CustomCss::scope_to()` um (Scope `.wp-block-cf65-<name>`, JS-Spiegel `convertScopedCss()`); `StyleRenderer` gibt es beim ersten Block des Typs vor dessen Instanz-CSS aus, im Editor lädt `enqueue_block_assets` alle Typen. Speichern über `cf65-blocks/v1/settings` nur mit `unfiltered_html`.
 - **Import/Export:** `Settings\SettingsTransfer` (Format `cf65-blocks-settings`, Version 1, Bereiche `areas`). REST `cf65-blocks/v1/settings/export` (GET, `areas[]`) und `/settings/import` (POST, `file`, `areas`), beide nur `manage_options`; WP-CLI `Cli\SettingsCommand`. Icons werden als SVG exportiert und beim Import mit `SvgImporter` neu eingelesen, Block-Stile mit `AttributeGuard` geprüft.
+- **Font Awesome:** `Icons\FontAwesome` spricht die GraphQL-API (`https://api.fontawesome.com`, Version `7.x`) nur vom Server an: API-Token → `/token` → Zugriffstoken (Transient). Suche `searchPaginated` mit `svgs(filter: { familyStyles: [{ family, style }] })`, Familie und Stil nur aus festen Listen. Treffer werden als SVG zusammengesetzt und mit `SvgImporter` eingelesen; `CustomIcons::add()` speichert sie. REST `cf65-blocks/v1/fontawesome/search` (GET) und `/fontawesome/icons` (POST) mit `edit_posts`, `/fontawesome/connect` (POST) mit `manage_options`. Editor: `cf65BlocksConfig.fontAwesome`, Reiter in `src/icons/icon-picker.js`.
 - **Ersatz-Icon:** Platzhalter ohne `data-cf65-icon` füllt ein Elternblock mit `supports.cf65.iconFallback` (Attributname, z. B. `"icon"` bei der Icon-Liste); gelesen aus `WP_Block::$attributes`, damit auch Standardwerte greifen.
 - **Grösse:** CSS-Variable `--cf65-icon-size` (Standard `1.5em`), Basis-CSS in `src/styles/_icon-slot.scss`.
 
@@ -1361,6 +1380,7 @@ Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `inc
 | Option | `cf65_blocks_styles` | Block-Stile; Blöcke verweisen mit dem Attribut `cf65Style` darauf |
 | Option | `cf65_blocks_icons` | Eigene Icons |
 | Option | `cf65_blocks_block_css` | CSS pro Blocktyp (Eingabe; geprüft bei der Ausgabe) |
+| Option | `cf65_blocks_fontawesome` | Font Awesome: API-Token und Scopes (nicht automatisch geladen, nicht exportiert); Transient `cf65_blocks_fa_access` für den Zugriffstoken |
 | Option | `cf65_blocks_roles` | Role Manager: gesperrte Blöcke und Panels pro Rolle |
 | Option | `cf65_blocks_options` | Schalter der Einstellungsseite; Filter im Code haben Vorrang |
 
