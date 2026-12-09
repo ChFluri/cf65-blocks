@@ -51,10 +51,12 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Block-Stile** (Phase 8B): Aussehen eines Blocks unter einem Namen speichern und auf andere Blöcke gleichen Typs anwenden (Tab „Style“). Änderungen am Stil wirken überall ohne Neuspeichern, eigene Werte am Block haben Vorrang. REST-Route `cf65-blocks/v1/block-styles` nur mit `edit_theme_options`.
 - **Stile kopieren und einfügen** (Phase 8B) in der Block-Werkzeugleiste, auch zwischen Beiträgen und verschiedenen Blocktypen.
 - **Eigene Icons** (Phase 8C): SVG-Dateien unter *Einstellungen → cf65 Blocks → Icons* hochladen und in jeder Icon-Auswahl verwenden. Übernommen werden nur Formen und geprüfte Werte, nie die Datei selbst. REST-Route `cf65-blocks/v1/icons` nur mit `manage_options`.
+- **Role Manager** (Phase 9A): unter *Einstellungen → cf65 Blocks → Rollen* pro Rolle cf65-Blöcke für den Inserter sperren und Editor-Panels ausblenden (Dynamische Werte, Bedingte Anzeige, Block-Stile, Formen, Bewegung, Transformieren, Eigenes CSS). Bei mehreren Rollen gilt die grosszügigste; nur Editor-Oberfläche, Server-Prüfungen unverändert. Option `cf65_blocks_roles`.
 - Style-Panels: Panels mit `"auto": true` erhält jeder cf65-Block mit `uniqueId` automatisch.
 
 ### Geändert
 
+- Block `cf65/map` heisst jetzt **Landkarte (cf65)**, damit er sich von **Karte (cf65)** (`cf65/card`) unterscheidet.
 - **CapabilityGuard** entfernt geschützte Attribute ohne Berechtigung nicht mehr pauschal, sondern behält den gespeicherten Wert desselben Blocks.
 - Trenner (`cf65/separator`): 12 statt 4 Formen (neu Wellen, Berge, Zickzack, Pfeil, Wolken, Schwung, Buch, Pyramiden), dieselben wie bei den Formen am Rand.
 - Icon-Block: Der Eckenradius erscheint nur, wenn keine Hintergrundform gewählt ist.

@@ -14,6 +14,7 @@ import { __ } from '@wordpress/i18n';
 
 import ColorsTab from './colors-tab';
 import IconsTab from './icons-tab';
+import RolesTab from './roles-tab';
 import TypographyTab from './typography-tab';
 import './settings.scss';
 
@@ -23,6 +24,7 @@ const TABS = [
 	{ name: 'colors', title: __( 'Farben', 'cf65-blocks' ) },
 	{ name: 'typography', title: __( 'Typografie', 'cf65-blocks' ) },
 	{ name: 'icons', title: __( 'Icons', 'cf65-blocks' ) },
+	{ name: 'roles', title: __( 'Rollen', 'cf65-blocks' ) },
 	{ name: 'general', title: __( 'Allgemein', 'cf65-blocks' ) },
 ];
 
@@ -118,12 +120,12 @@ function App() {
 	const save = async () => {
 		setSaving( true );
 		try {
-			const { global, options, debug } = data;
+			const { global, options, debug, roles } = data;
 			setData(
 				await apiFetch( {
 					path: PATH,
 					method: 'POST',
-					data: { global, options, debug },
+					data: { global, options, debug, roles },
 				} )
 			);
 			setDirty( false );
@@ -164,6 +166,14 @@ function App() {
 							icons: update( current.icons ),
 						} ) )
 					}
+				/>
+			) }
+			{ name === 'roles' && (
+				<RolesTab
+					roles={ data.roles }
+					roleList={ data.roleList }
+					blockList={ data.blockList }
+					onChange={ ( roles ) => change( { roles } ) }
 				/>
 			) }
 			{ name === 'general' && (

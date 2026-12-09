@@ -15,6 +15,7 @@ import { createHigherOrderComponent } from '@wordpress/compose';
 import { addFilter } from '@wordpress/hooks';
 
 import { AdvancedPanels } from '../components/inspector-tabs';
+import { isPanelHidden } from '../editor/roles';
 import ConditionsPanel, { conditionsConfig } from './panel';
 import { ATTRIBUTE, hasConditions } from './rules';
 
@@ -58,6 +59,7 @@ const withConditionsPanel = createHigherOrderComponent(
 		const { name, isSelected } = props;
 		if (
 			! isSelected ||
+			isPanelHidden( 'conditions' ) ||
 			! supportsConditions( name ) ||
 			! getBlockType( name )?.attributes?.[ ATTRIBUTE ]
 		) {

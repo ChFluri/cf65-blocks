@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "cf65/map",
 	"version": "0.1.0",
-	"title": "Karte (cf65)",
+	"title": "Landkarte (cf65)",
 	"category": "cf65-blocks",
 	"icon": "location-alt",
 	"description": "OpenStreetMap-Karte mit Markierung. Lädt erst auf Klick; bis dahin keine Verbindung zu OpenStreetMap.",

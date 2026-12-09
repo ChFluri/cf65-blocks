@@ -375,6 +375,7 @@ function RuleFields( { rule, onChange, postType } ) {
 			return (
 				<>
 					<DynamicControl
+						always
 						kind="text"
 						label={ __( 'Feld', 'cf65-blocks' ) }
 						binding={ rule.field }

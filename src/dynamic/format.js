@@ -18,6 +18,7 @@ import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { registerFormatType, useAnchor } from '@wordpress/rich-text';
 
+import { isPanelHidden } from '../editor/roles';
 import { CURRENT_POST, CURRENT_TERM, normalizeBinding } from './binding';
 import DynamicControl from './dynamic-control';
 import { useDynamicFields, useDynamicPreview } from './hooks';
@@ -133,7 +134,8 @@ function FormatEdit( {
 		settings,
 	} );
 
-	if ( ! enabled ) {
+	// Role Manager: Platzhalter bleiben, nur Einfügen/Bearbeiten fehlt.
+	if ( ! enabled || isPanelHidden( 'dynamic' ) ) {
 		return null;
 	}
 

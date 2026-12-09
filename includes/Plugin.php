@@ -39,6 +39,7 @@ use Cf65\Blocks\Dynamic\RestController;
 use Cf65\Blocks\Security\AttributeGuard;
 use Cf65\Blocks\Settings\BlockStyles;
 use Cf65\Blocks\Settings\GlobalStyles;
+use Cf65\Blocks\Settings\RoleManager;
 use Cf65\Blocks\Settings\SettingsPage;
 use Cf65\Blocks\Styles\CssCache;
 use Cf65\Blocks\Styles\CssGenerator;
@@ -92,6 +93,7 @@ final class Plugin {
 		( new AdvancedRenderer( PLUGIN_FILE ) )->register_hooks();
 		( new BlockStyles() )->register_hooks();
 		( new GlobalStyles() )->register_hooks();
+		( new RoleManager() )->register_hooks();
 		( new SettingsPage( PLUGIN_FILE ) )->register_hooks();
 		( new StyleRenderer( new CssGenerator(), null, new CssCache() ) )->register_hooks();
 		( new DynamicRenderer( $resolver ) )->register_hooks();

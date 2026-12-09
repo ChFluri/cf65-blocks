@@ -24,6 +24,7 @@ import {
 import { addFilter } from '@wordpress/hooks';
 
 import { AdvancedPanels, StylePanels } from '../components/inspector-tabs';
+import { isPanelHidden } from '../editor/roles';
 import { blockPanels } from '../extensions/panels/definitions';
 import { BlobPanel, DividersPanel } from './controls';
 import { ATTRIBUTE as CUSTOM_CSS } from './custom-css';
@@ -40,6 +41,30 @@ import { blobUrl } from './shapes';
 import { transformClasses } from './transform';
 
 const PANELS = [ 'transform', 'motion', 'dividers', 'blob', 'customCss' ];
+
+/** Panel → Schlüssel im Role Manager (src/editor/roles.js). */
+const ROLE_KEYS = {
+	transform: 'transform',
+	motion: 'motion',
+	dividers: 'shapes',
+	blob: 'shapes',
+	customCss: 'customCss',
+};
+
+/**
+ * Unterstützte Panels, die die Person bearbeiten darf. Ausgeblendete wirken
+ * weiter (Klassen, Divider, CSS), nur die Einstellungen fehlen.
+ *
+ * @param {Object<string, boolean>} support Unterstützte Panels.
+ * @return {Object<string, boolean>} Bearbeitbare Panels.
+ */
+const editable = ( support ) =>
+	Object.fromEntries(
+		Object.entries( support ).map( ( [ panel, on ] ) => [
+			panel,
+			on && ! isPanelHidden( ROLE_KEYS[ panel ] ),
+		] )
+	);
 
 /**
  * @param {string} name Blockname.
@@ -97,6 +122,7 @@ const withAdvancedPanels = createHigherOrderComponent(
 			return <BlockEdit { ...props } />;
 		}
 		const panelProps = { attributes, setAttributes };
+		const edit = editable( support );
 		const dividers =
 			support.dividers && sanitizeDividers( attributes[ DIVIDERS ] );
 		return (
@@ -111,25 +137,25 @@ const withAdvancedPanels = createHigherOrderComponent(
 				{ support.customCss && attributes[ CUSTOM_CSS ] && (
 					<CustomCssStyle attributes={ attributes } />
 				) }
-				{ isSelected && (
+				{ isSelected && any( edit ) && (
 					<>
 						<StylePanels.Fill>
-							{ support.dividers && (
+							{ edit.dividers && (
 								<DividersPanel { ...panelProps } />
 							) }
-							{ support.blob && <BlobPanel { ...panelProps } /> }
+							{ edit.blob && <BlobPanel { ...panelProps } /> }
 						</StylePanels.Fill>
 						<AdvancedPanels.Fill>
-							{ support.motion && (
+							{ edit.motion && (
 								<MotionPanel
 									clientId={ clientId }
 									{ ...panelProps }
 								/>
 							) }
-							{ support.transform && (
+							{ edit.transform && (
 								<TransformPanel { ...panelProps } />
 							) }
-							{ support.customCss && (
+							{ edit.customCss && (
 								<CustomCssPanel
 									key={ clientId }
 									name={ name }

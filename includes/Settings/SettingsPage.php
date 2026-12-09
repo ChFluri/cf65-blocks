@@ -149,6 +149,7 @@ final class SettingsPage {
 						'global'  => array( 'type' => 'object' ),
 						'options' => array( 'type' => 'object' ),
 						'debug'   => array( 'type' => 'boolean' ),
+						'roles'   => array( 'type' => 'object' ),
 					),
 				),
 			)
@@ -167,6 +168,9 @@ final class SettingsPage {
 		}
 		if ( $request->has_param( 'options' ) ) {
 			\update_option( self::OPTION, self::sanitize_options( $request->get_param( 'options' ) ) );
+		}
+		if ( $request->has_param( 'roles' ) ) {
+			\update_option( RoleManager::OPTION, RoleManager::sanitize( $request->get_param( 'roles' ), \array_column( RoleManager::roles(), 'slug' ) ) );
 		}
 		if ( $request->has_param( 'debug' ) ) {
 			\update_option( DebugMode::OPTION, true === $request->get_param( 'debug' ) ? '1' : '0' );
@@ -192,6 +196,9 @@ final class SettingsPage {
 			'debugForced' => \defined( 'CF65_BLOCKS_DEBUG' ) && true === \constant( 'CF65_BLOCKS_DEBUG' ),
 			'fonts'       => GlobalStyles::fonts(),
 			'icons'       => (object) CustomIcons::all(),
+			'roles'       => (object) RoleManager::get(),
+			'roleList'    => RoleManager::roles(),
+			'blockList'   => RoleManager::blocks(),
 		);
 	}
 }

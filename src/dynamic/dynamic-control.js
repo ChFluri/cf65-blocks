@@ -14,6 +14,7 @@ import {
 	normalizeBinding,
 	optionValue,
 } from './binding';
+import { isPanelHidden } from '../editor/roles';
 import { useDynamicFields } from './hooks';
 
 /**
@@ -27,7 +28,7 @@ import { useDynamicFields } from './hooks';
  * @param {string}                                          [props.label]      Eigene Beschriftung.
  * @return {Element} Control.
  */
-export default function DynamicControl( {
+function FieldSelect( {
 	kind,
 	binding,
 	onChange,
@@ -130,4 +131,19 @@ export default function DynamicControl( {
 			) }
 		</SelectControl>
 	);
+}
+
+/**
+ * Feld-Picker; fehlt, wenn der Role Manager „Dynamische Werte“ ausblendet.
+ * Mit `always` (Feldvergleich der Bedingten Anzeige) immer sichtbar.
+ *
+ * @param {Object}  props          Wie FieldSelect.
+ * @param {boolean} [props.always] Unabhängig vom Role Manager zeigen.
+ * @return {Element|null} Control.
+ */
+export default function DynamicControl( { always = false, ...props } ) {
+	if ( ! always && isPanelHidden( 'dynamic' ) ) {
+		return null;
+	}
+	return <FieldSelect { ...props } />;
 }

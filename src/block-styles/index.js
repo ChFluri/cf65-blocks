@@ -12,6 +12,7 @@ import { __ } from '@wordpress/i18n';
 import { store as noticesStore } from '@wordpress/notices';
 
 import { StyleTopPanels } from '../components/inspector-tabs';
+import { isPanelHidden } from '../editor/roles';
 import { blockPanels } from '../extensions/panels/definitions';
 import { copyStyles, pasteStyles } from './attributes';
 import BlockStylePanel from './panel';
@@ -104,6 +105,7 @@ const withBlockStyles = createHigherOrderComponent(
 		const { name, isSelected, attributes, setAttributes, clientId } = props;
 		if (
 			! isSelected ||
+			isPanelHidden( 'blockStyles' ) ||
 			! blockPanels( getBlockType( name ) ).includes( 'blockStyle' )
 		) {
 			return <BlockEdit { ...props } />;

@@ -10,6 +10,7 @@ declare( strict_types = 1 );
 namespace Cf65\Blocks\Blocks;
 
 use Cf65\Blocks\Debug\DebugMode;
+use Cf65\Blocks\Settings\RoleManager;
 
 /**
  * Registriert alle Blöcke aus `build/` über das Block-Manifest.
@@ -141,7 +142,7 @@ final class Registry {
 	/**
 	 * Konfiguration für das Editor-Skript.
 	 *
-	 * @return array{autoRecovery: bool, debug: bool, customCss: bool}
+	 * @return array{autoRecovery: bool, debug: bool, customCss: bool, hiddenPanels: list<string>}
 	 */
 	public function editor_config(): array {
 		/**
@@ -156,6 +157,8 @@ final class Registry {
 			'debug'        => DebugMode::is_active_for_current_user(),
 			// Nur für die Anzeige; durchgesetzt wird es beim Speichern (CapabilityGuard).
 			'customCss'    => \current_user_can( 'unfiltered_html' ),
+			// Role Manager: nur Oberfläche, gespeicherte Werte wirken weiter.
+			'hiddenPanels' => RoleManager::hidden_for_current_user()['panels'],
 		);
 	}
 }

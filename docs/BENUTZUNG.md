@@ -24,7 +24,7 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Aufklappen und Tabs](#315-aufklappen-und-tabs)
    - [Zahlen und Fortschritt](#316-zahlen-und-fortschritt)
    - [Carousel, Scroller und Video](#317-carousel-scroller-und-video)
-   - [Inhaltsverzeichnis und Karte](#318-inhaltsverzeichnis-und-karte)
+   - [Inhaltsverzeichnis und Landkarte](#318-inhaltsverzeichnis-und-landkarte)
    - [Beiträge](#319-beiträge-cf65posts)
    - [Dynamische Werte](#320-dynamische-werte)
    - [Bedingte Anzeige](#321-bedingte-anzeige)
@@ -34,6 +34,7 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Einstellungen, globale Farben und Typografie](#325-einstellungen-globale-farben-und-typografie)
    - [Block-Stile und Stile kopieren](#326-block-stile-und-stile-kopieren)
    - [Eigene Icons](#327-eigene-icons)
+   - [Rollen](#328-rollen)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -728,7 +729,7 @@ Vorschaubild mit Play-Button. Ein Klick öffnet das Video in einem Popup über d
 
 Das Popup schliesst mit Escape, dem Kreuz oben rechts oder einem Klick neben das Video; danach steht der Fokus wieder auf dem Vorschaubild. Ein Klick mit gedrückter Strg-/Cmd- oder Shift-Taste öffnet das Video wie ein normaler Link beim Anbieter. Ohne JavaScript und bei nicht erkannten Adressen ist der Block ein gewöhnlicher Link auf die Adresse (kein Popup).
 
-### 3.18 Inhaltsverzeichnis und Karte
+### 3.18 Inhaltsverzeichnis und Landkarte
 
 #### Inhaltsverzeichnis (`cf65/table-of-contents`)
 
@@ -745,7 +746,7 @@ Listet die Überschriften des Beitrags als Links auf, untergeordnete Ebenen eing
 
 Im Editor zeigt der Block eine Vorschau aus den Überschrift-Blöcken (cf65 und WordPress). Gibt es keine passenden Überschriften, erscheint auf der Website nichts. Der Block wirkt nur im Inhalt eines Beitrags oder einer Seite, nicht in Templates ausserhalb des Inhalts. Er ist ein dynamischer Block (speichert kein HTML).
 
-#### Karte (`cf65/map`)
+#### Landkarte (`cf65/map`)
 
 Karte von OpenStreetMap mit einer Markierung, z. B. für die Anfahrt. Kein API-Schlüssel nötig.
 
@@ -1103,6 +1104,16 @@ Unter **Einstellungen → cf65 Blocks → Icons** laden Administratoren SVG-Date
 - **Löschen:** wirkt sofort. Blöcke mit dem Icon bleiben gültig, zeigen aber keines mehr (Icon-Listen das Icon der Liste).
 - **Austauschen:** Icon löschen und eine Datei mit demselben Namen hochladen. Alle Blöcke zeigen dann das neue.
 
+### 3.28 Rollen
+
+Unter **Einstellungen → cf65 Blocks → Rollen** legen Administratoren pro Benutzerrolle fest, was im Editor angeboten wird. Standardmässig ist alles erlaubt; neue Blöcke und Einstellungen sind es ebenfalls, bis sie jemand sperrt.
+
+- **Blöcke:** Gesperrte cf65-Blöcke fehlen beim Einfügen (Inserter, Schrägstrich-Befehl). Schon vorhandene Blöcke bleiben sichtbar und bearbeitbar. Unterblöcke (z. B. Accordion-Eintrag) folgen ihrem Elternblock und erscheinen nicht in der Liste.
+- **Einstellungen:** ausblendbar sind Dynamische Werte, Bedingte Anzeige, Block-Stile und Stile kopieren/einfügen, Formen (Trenner, Bildform), Bewegungseffekte, Transformieren und Eigenes CSS. Bereits gesetzte Werte wirken weiter, sie lassen sich nur nicht mehr ändern.
+- **Mehrere Rollen:** Es gilt die grosszügigste. Gesperrt ist nur, was alle Rollen der Person sperren.
+- **Keine Rechteverwaltung:** Die Einstellung betrifft nur die Editor-Oberfläche. Was beim Speichern erlaubt ist (z. B. Eigenes CSS nur mit `unfiltered_html`), prüft der Server wie bisher. Inhalte über REST-API oder Import werden nicht nach Rollen gefiltert.
+- Nach einer Änderung muss der Editor neu geladen werden.
+
 ## 4. Erlaubte Werte
 
 Das Plugin prüft alle Stilwerte im Editor und **beim Speichern nochmals auf dem Server**, auch bei Inhalten über REST-API oder Import. Ungültige Werte werden verworfen, es entsteht dann kein CSS dafür.
@@ -1192,6 +1203,7 @@ add_filter( 'cf65_blocks/auto_recovery', '__return_false' );
 - **Speichern:** nur der Platzhalter `<span class="cf65-icon-slot" data-cf65-icon="star" aria-hidden="true"></span>` (mit Beschriftung `role="img" aria-label="…"`). SVG wird nie gespeichert, weil kses `<svg>` bei Benutzern ohne `unfiltered_html` entfernt.
 - **Ausgabe:** `Icons\IconRenderer` (`render_block`) setzt das SVG in leere Platzhalter ein. `Icons\IconLibrary` baut es aus einer Whitelist von Elementen (`path`, `circle`, `rect` …) und Attributen und escaped jeden Wert. Unbekannte Namen bleiben leer.
 - **Eigene Icons:** Option `cf65_blocks_icons`, Namen mit Präfix `custom-`, REST `cf65-blocks/v1/icons` (POST, DELETE; nur `manage_options`). `Icons\SvgImporter` übernimmt aus der hochgeladenen Datei nur Formen und geprüfte Werte; die Datei selbst wird weder gespeichert noch ausgegeben. `slotProps` schreibt `custom-…` auch für gelöschte Icons, damit Blöcke gültig bleiben.
+- **Role Manager:** Option `cf65_blocks_roles` speichert Sperrlisten pro Rolle (`{ "author": { "blocks": [...], "panels": [...] } }`), damit Neues automatisch erlaubt ist. `Settings\RoleManager` setzt für gesperrte Blöcke `supports.inserter = false` (`register_block_type_args`) und gibt die ausgeblendeten Panels als `hiddenPanels` an den Editor; `src/editor/roles.js` (`isPanelHidden`) blendet sie aus. Panel-Schlüssel: `dynamic`, `conditions`, `motion`, `transform`, `shapes`, `customCss`, `blockStyles`. Server-Prüfungen bleiben unverändert.
 - **Ersatz-Icon:** Platzhalter ohne `data-cf65-icon` füllt ein Elternblock mit `supports.cf65.iconFallback` (Attributname, z. B. `"icon"` bei der Icon-Liste); gelesen aus `WP_Block::$attributes`, damit auch Standardwerte greifen.
 - **Grösse:** CSS-Variable `--cf65-icon-size` (Standard `1.5em`), Basis-CSS in `src/styles/_icon-slot.scss`.
 
@@ -1305,6 +1317,7 @@ Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `inc
 | Option | `cf65_blocks_global` | Globale Farben und Typografie |
 | Option | `cf65_blocks_styles` | Block-Stile; Blöcke verweisen mit dem Attribut `cf65Style` darauf |
 | Option | `cf65_blocks_icons` | Eigene Icons |
+| Option | `cf65_blocks_roles` | Role Manager: gesperrte Blöcke und Panels pro Rolle |
 | Option | `cf65_blocks_options` | Schalter der Einstellungsseite; Filter im Code haben Vorrang |
 
 Blöcke aus Templates, Patterns oder anderen Beiträgen (z. B. im Query Loop) rendern korrekt. Ihr CSS wird bei Bedarf direkt berechnet.

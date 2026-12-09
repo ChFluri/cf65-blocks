@@ -39,6 +39,13 @@
 	margin-bottom: 16px;
 }
 
+.cf65-settings__checks {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 12px 16px;
+	margin: 16px 0 24px;
+}
+
 .cf65-settings__toggles {
 	display: grid;
 	gap: 16px;
