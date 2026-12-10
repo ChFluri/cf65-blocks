@@ -70,6 +70,11 @@ Erste stabile Version.
 - **Landkarte** und **Video-Popup**: Ein Autor konnte mit eigenem HTML und gefälschtem Interactivity-Kontext (`data-wp-interactive="cf65/map"` bzw. `"cf65/video-popup"`) ein fremdes Skript laden bzw. eine beliebige Adresse im Player öffnen. Die Leaflet-Adressen kommen jetzt aus `wp_interactivity_config()`; der Video-Player öffnet nur noch YouTube (`youtube-nocookie.com/embed`), Vimeo (`player.vimeo.com/video`) und http(s)-Videodateien. Security-Review aller REST-Routen und Render-Pfade in `docs/SECURITY-REVIEW.md` (Phase 10A).
 - Release-ZIP enthält keine Entwicklungsabhängigkeiten (`vendor/`) mehr.
 
+### Behoben
+
+- Beiträge (`cf65/posts`): Unter WordPress 6.7 stürzte der Block im Editor ab (benannter Export von `ServerSideRender` erst ab 6.8), und die Vorschau scheiterte an einem leeren `style`-Attribut (Fehler 400).
+- Mehr anzeigen: Fokus auf einem Element im gekürzten Teil klappt den Inhalt auch dann auf, wenn der Browser den Bereich vorher schon zum Element gescrollt hat.
+
 ### Geändert
 
 - Die Textdomain wird aus dem Plugin-Ordner `languages/` geladen, auch für die Skripte der Blöcke (`includes/I18n/Translations.php`).

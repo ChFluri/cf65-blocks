@@ -26,7 +26,7 @@ import {
 import { useDispatch, useSelect } from '@wordpress/data';
 import { useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { ServerSideRender } from '@wordpress/server-side-render';
+import * as serverSideRender from '@wordpress/server-side-render';
 
 import InspectorTabs from '../../components/inspector-tabs';
 import LengthControl from '../../components/length-control';
@@ -40,6 +40,11 @@ import { queryAttributes } from './query';
 import QueryPanel from './query-panel';
 import TemplateItems, { EmptyTemplateItem } from './template-items';
 import { TEMPLATES } from './templates';
+
+// Benannter Export erst ab WordPress 6.8; WordPress 6.7 kennt nur den
+// Standard-Export (seither veraltet).
+const ServerSideRender =
+	serverSideRender.ServerSideRender ?? serverSideRender.default;
 
 const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
 
@@ -120,13 +125,16 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 	let body;
 	if ( ! isTemplate ) {
+		// Attribute von Block-Supports (`style`) entfernen wir selbst:
+		// skipBlockSupportAttributes lässt in WordPress 6.7 ein leeres
+		// `style` stehen, das der Block nicht registriert (Fehler 400).
+		const { style, ...previewAttributes } = attributes;
 		body = (
 			<Disabled>
 				<ServerSideRender
 					block={ metadata.name }
-					attributes={ attributes }
+					attributes={ previewAttributes }
 					httpMethod="POST"
-					skipBlockSupportAttributes
 					LoadingResponsePlaceholder={ Spinner }
 				/>
 			</Disabled>

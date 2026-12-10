@@ -91,7 +91,7 @@ test.describe( 'Block-Patterns', () => {
 
 		// Pattern-Auswahl im Inserter zeigt die Kategorie.
 		await page
-			.getByRole( 'button', { name: /Block-Inserter|Block Inserter/ } )
+			.getByRole( 'button', { name: /Block-Inserter|block inserter/i } )
 			.first()
 			.click();
 		await page.getByRole( 'tab', { name: /Vorlagen|Patterns/ } ).click();

@@ -27,13 +27,24 @@ store( 'cf65/expand', {
 		 */
 		expand( event ) {
 			const context = getContext();
+			const content = getElement().ref;
 			if (
-				! context.expanded &&
-				event.target instanceof window.Element &&
+				context.expanded ||
+				! ( event.target instanceof window.Element )
+			) {
+				return;
+			}
+			// Der Browser scrollt den gekürzten Bereich (overflow: hidden) je
+			// nach Timing schon vor dem Ereignis zum fokussierten Element –
+			// dann liegt es scheinbar im sichtbaren Teil, der Bereich ist aber
+			// verschoben.
+			if (
+				content.scrollTop > 0 ||
 				event.target.getBoundingClientRect().bottom >
-					getElement().ref.getBoundingClientRect().bottom
+					content.getBoundingClientRect().bottom
 			) {
 				context.expanded = true;
+				content.scrollTop = 0;
 			}
 		},
 	},
