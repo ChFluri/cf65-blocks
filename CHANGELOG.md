@@ -5,6 +5,10 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ## [Unreleased]
 
+### Behoben
+
+- Vorlagen (Patterns) in Themes ohne die Farben *Basis*/*Kontrast*, z. B. **Blocksy**: Hero und Call to Action hatten keinen dunklen Hintergrund, die Überschriften waren darauf nicht lesbar. Neu definiert das Plugin `--cf65-base` und `--cf65-contrast` (Theme-Farben, sonst Blocksy-Palette, sonst Weiss/Dunkelgrau); die Überschriften dieser Vorlagen haben ihre Farbe ausdrücklich gesetzt.
+
 ## [1.0.0] – 2026-12-10
 
 Erste stabile Version.

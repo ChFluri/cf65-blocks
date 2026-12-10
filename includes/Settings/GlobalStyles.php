@@ -36,6 +36,16 @@ final class GlobalStyles {
 
 	private const MAX_COLORS = 50;
 
+	/**
+	 * Helle und dunkle Grundfarbe für Vorlagen (Patterns), passend zum Theme:
+	 * zuerst die Theme-Farben `base`/`contrast` (z. B. Twenty Twenty-Five),
+	 * sonst die Palette von Blocksy, sonst Weiss bzw. Dunkelgrau.
+	 */
+	public const THEME_COLORS = ':root{'
+		. '--cf65-base:var(--wp--preset--color--base,var(--theme-palette-color-8,#fff));'
+		. '--cf65-contrast:var(--wp--preset--color--contrast,var(--theme-palette-color-4,#111))'
+		. '}';
+
 	private const SLUG = '/^[a-z0-9](?:[a-z0-9-]{0,28}[a-z0-9])?$/D';
 
 	/** Element → Selektor. */
@@ -213,10 +223,7 @@ final class GlobalStyles {
 	 */
 	public function register_style(): void {
 		\wp_register_style( self::HANDLE, false, array(), VERSION );
-		$css = self::css( \get_option( self::OPTION, array() ) );
-		if ( '' !== $css ) {
-			\wp_add_inline_style( self::HANDLE, $css );
-		}
+		\wp_add_inline_style( self::HANDLE, self::THEME_COLORS . self::css( \get_option( self::OPTION, array() ) ) );
 	}
 
 	/**

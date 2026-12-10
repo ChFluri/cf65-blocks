@@ -12,12 +12,14 @@
  * `wp:pattern`) greifen. Fügt jemand ein Pattern zweimal ein, vergibt der
  * Editor für die Kopie neue IDs.
  *
- * Farben: nur die Theme-Voreinstellungen `base` und `contrast`. Fehlen sie
- * im Theme, ist die Variable ungültig und es gelten die Theme-Farben.
+ * Farben: nur `--cf65-base` und `--cf65-contrast`; sie folgen den
+ * Theme-Farben (siehe unten), damit die Vorlagen in jedem Theme lesbar sind.
  */
 
-const BASE = 'var(--wp--preset--color--base)';
-const CONTRAST = 'var(--wp--preset--color--contrast)';
+// Vom Plugin definiert (GlobalStyles::THEME_COLORS): Theme-Farben
+// `base`/`contrast`, sonst Blocksy-Palette, sonst Weiss/Dunkelgrau.
+const BASE = 'var(--cf65-base)';
+const CONTRAST = 'var(--cf65-contrast)';
 const SOFT = 'rgba(0, 0, 0, 0.04)';
 const LINE = 'rgba(0, 0, 0, 0.12)';
 
@@ -202,6 +204,9 @@ export const PATTERNS = [
 						{
 							content: 'Eine klare Aussage zu Ihrem Angebot',
 							level: 1,
+							// Manche Themes (z. B. Blocksy) färben Überschriften
+							// fest ein, statt die Textfarbe zu erben.
+							textColor: BASE,
 						},
 					],
 					[
@@ -356,6 +361,7 @@ export const PATTERNS = [
 						{
 							content: 'Bereit für den nächsten Schritt?',
 							level: 2,
+							textColor: BASE,
 						},
 					],
 					[

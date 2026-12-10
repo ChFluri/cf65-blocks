@@ -1196,7 +1196,7 @@ Fertige Abschnitte aus cf65-Blöcken liegen im Block-Inserter unter **Vorlagen �
 
 - Die Vorlagen enthalten keine Bilder. Bei *Team* und *Kundenstimmen* zeigt der Editor einen Platzhalter für das Foto; ohne Foto erscheint auf der Website nichts.
 - Links zeigen auf `#` und müssen angepasst werden.
-- **Farben:** Hintergründe und Schrift nutzen die Theme-Farben *Basis* und *Kontrast* (`--wp--preset--color--base`/`contrast`), getönte Flächen ein leichtes Grau. Fehlen diese Farben im Theme, gelten die Standardfarben des Themes.
+- **Farben:** Dunkle Flächen und Schrift darauf nutzen `--cf65-contrast` und `--cf65-base`, getönte Flächen ein leichtes Grau. Die beiden Variablen folgen dem Theme: zuerst die Theme-Farben *Basis*/*Kontrast* (`--wp--preset--color--base`/`contrast`, z. B. Twenty Twenty-Five), sonst die Palette von **Blocksy** (Farbe 8 hell, Farbe 4 dunkel), sonst Weiss und Dunkelgrau. Überschriften auf dunklen Flächen haben ihre Farbe ausdrücklich gesetzt, weil manche Themes (z. B. Blocksy) Überschriften fest einfärben.
 - **Breite:** Viele Abschnitte sind auf *Weite Breite* gestellt. **Spalten**, **Feature-Raster**, **Feature** und **Call to Action** lassen sich dafür jetzt wie der Hero über die Werkzeugleiste auf weite oder volle Breite stellen.
 - Wer eine Vorlage zweimal einfügt, erhält automatisch neue Block-IDs; die Stile bleiben getrennt.
 - Die Beispieltexte folgen der Sprache der Website (*Einstellungen → Allgemein → Sprache der Website*): Englisch für *English (United States)*, sonst Deutsch.
