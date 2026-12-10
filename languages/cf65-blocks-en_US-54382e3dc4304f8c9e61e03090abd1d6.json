@@ -1,0 +1,72 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/card\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Karte": [
+                "Map"
+            ],
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Textausrichtung": [
+                "Text alignment"
+            ],
+            "Mitte": [
+                "Middle"
+            ],
+            "Oben": [
+                "Top"
+            ],
+            "Unten": [
+                "Bottom"
+            ],
+            "Abstand zwischen Elementen": [
+                "Space between elements"
+            ],
+            "Vertikale Ausrichtung": [
+                "Vertical alignment"
+            ]
+        }
+    }
+}

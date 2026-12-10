@@ -33,7 +33,12 @@ import {
 	parseCoordinates,
 	validZoom,
 } from './coordinates';
-import { ADDRESS_CLASS, LINK_CLASS, PLACEHOLDER_CLASS, linkText } from './save';
+import {
+	ADDRESS_CLASS,
+	DEFAULT_LINK_TEXT,
+	LINK_CLASS,
+	PLACEHOLDER_CLASS,
+} from './save';
 
 const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
 const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
@@ -59,6 +64,17 @@ async function geocode( query ) {
 		? ( parseCoordinates( `${ hit.lat }, ${ hit.lon }` ) ?? null )
 		: null;
 }
+
+/**
+ * Eigener Linktext; der Standardwert aus block.json zählt nicht als eigener.
+ *
+ * @param {unknown} value Attribut `linkText`.
+ * @return {string} Eigener Text oder ''.
+ */
+const customLinkText = ( value ) => {
+	const text = typeof value === 'string' ? value.trim() : '';
+	return text === DEFAULT_LINK_TEXT ? '' : text;
+};
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
 	const { uniqueId, address } = attributes;
@@ -244,7 +260,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									__nextHasNoMarginBottom
 									__next40pxDefaultSize
 									label={ __( 'Linktext', 'cf65-blocks' ) }
-									value={ attributes.linkText ?? '' }
+									value={ customLinkText(
+										attributes.linkText
+									) }
+									placeholder={ __(
+										'Auf OpenStreetMap öffnen',
+										'cf65-blocks'
+									) }
 									onChange={ ( next ) =>
 										setAttributes( { linkText: next } )
 									}
@@ -283,7 +305,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							{ __( 'Karte laden', 'cf65-blocks' ) }
 						</span>
 						<span className={ LINK_CLASS }>
-							{ linkText( attributes.linkText ) }
+							{ customLinkText( attributes.linkText ) ||
+								// Gespeichert wird der deutsche Standardtext;
+								// MapRenderer übersetzt ihn bei der Ausgabe.
+								__(
+									'Auf OpenStreetMap öffnen',
+									'cf65-blocks'
+								) }
 						</span>
 					</div>
 				) : (

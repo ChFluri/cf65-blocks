@@ -1,0 +1,276 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/posts\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Karte": [
+                "Map"
+            ],
+            "Titel": [
+                "Title"
+            ],
+            "Auszug": [
+                "Excerpt"
+            ],
+            "Datum": [
+                "Date"
+            ],
+            "Beitragsbild": [
+                "Featured image"
+            ],
+            "Button": [
+                "Button"
+            ],
+            "Weiterlesen": [
+                "Read more"
+            ],
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "\u00dcberschrift-Ebene der Titel": [
+                "Heading level of the titles"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
+            ],
+            "Eckenradius": [
+                "Border radius"
+            ],
+            "Innenabstand": [
+                "Padding"
+            ],
+            "Spalten": [
+                "Columns"
+            ],
+            "Abstand": [
+                "Gap"
+            ],
+            "Standard (Desktop 3, Tablet wie Desktop, Mobil 1)": [
+                "Default (desktop 3, tablet like desktop, mobile 1)"
+            ],
+            "%s Spalten": [
+                "%s columns"
+            ],
+            "Autor": [
+                "Author"
+            ],
+            "Kategorien": [
+                "Categories"
+            ],
+            "Liste (Bild links)": [
+                "List (image on the left)"
+            ],
+            "Eigenes Item-Template": [
+                "Custom item template"
+            ],
+            "Vorschaubild": [
+                "Thumbnail"
+            ],
+            "Mittel": [
+                "Medium"
+            ],
+            "Mittelgross": [
+                "Medium large"
+            ],
+            "Gross": [
+                "Large"
+            ],
+            "Original": [
+                "Original"
+            ],
+            "Elemente und Reihenfolge": [
+                "Elements and order"
+            ],
+            "%s nach oben": [
+                "Move %s up"
+            ],
+            "%s nach unten": [
+                "Move %s down"
+            ],
+            "Darstellung": [
+                "Appearance"
+            ],
+            "Die Bl\u00f6cke im ersten Eintrag gelten f\u00fcr alle Beitr\u00e4ge. Werte \u00fcber \u201eDynamischer Inhalt\u201c (Quelle: Aktueller Beitrag) zeigen den jeweiligen Beitrag.": [
+                "The blocks in the first item apply to all posts. Values via \u201cDynamic content\u201d (source: current post) show the respective post."
+            ],
+            "L\u00e4nge des Auszugs (W\u00f6rter)": [
+                "Excerpt length (words)"
+            ],
+            "Bildgr\u00f6sse": [
+                "Image size"
+            ],
+            "Button-Text": [
+                "Button text"
+            ],
+            "Screenreader h\u00f6ren zus\u00e4tzlich den Titel.": [
+                "Screen readers also hear the title."
+            ],
+            "Text ohne Beitr\u00e4ge": [
+                "Text when there are no posts"
+            ],
+            "Leer: Block wird ausgeblendet.": [
+                "Empty: the block is hidden."
+            ],
+            "Zuletzt ge\u00e4ndert": [
+                "Last modified"
+            ],
+            "Reihenfolge (Seiten)": [
+                "Order (pages)"
+            ],
+            "Anzahl Kommentare": [
+                "Number of comments"
+            ],
+            "Zuf\u00e4llig": [
+                "Random"
+            ],
+            "Feld (ACF, Pods, Meta)": [
+                "Field (ACF, Pods, meta)"
+            ],
+            "Abfrage": [
+                "Query"
+            ],
+            "Inhaltstyp": [
+                "Content type"
+            ],
+            "Anzahl pro Seite": [
+                "Number per page"
+            ],
+            "\u00dcberspringen": [
+                "Skip"
+            ],
+            "Die ersten Beitr\u00e4ge auslassen, z. B. wenn ein anderer Block sie schon zeigt.": [
+                "Leave out the first posts, e.g. when another block already shows them."
+            ],
+            "Sortieren nach": [
+                "Sort by"
+            ],
+            "Feld": [
+                "Field"
+            ],
+            "Keine sortierbaren Felder f\u00fcr diesen Inhaltstyp gefunden.": [
+                "No sortable fields found for this content type."
+            ],
+            "\u2014 w\u00e4hlen \u2014": [
+                "\u2014 choose \u2014"
+            ],
+            "Vergleich": [
+                "Comparison"
+            ],
+            "Als Text": [
+                "As text"
+            ],
+            "Als Zahl": [
+                "As number"
+            ],
+            "Reihenfolge": [
+                "Order"
+            ],
+            "Absteigend": [
+                "Descending"
+            ],
+            "Aufsteigend": [
+                "Ascending"
+            ],
+            "Seitenzahlen": [
+                "Page numbers"
+            ],
+            "Links zu weiteren Seiten unter dem Raster (eigener URL-Parameter pro Block).": [
+                "Links to further pages below the grid (own URL parameter per block)."
+            ],
+            "Ohne": [
+                "None"
+            ],
+            "Filter": [
+                "Filter"
+            ],
+            "Autoren": [
+                "Authors"
+            ],
+            "Nur diese Beitr\u00e4ge (IDs)": [
+                "Only these posts (IDs)"
+            ],
+            "Durch Komma getrennt.": [
+                "Comma-separated."
+            ],
+            "Beitr\u00e4ge ausschliessen (IDs)": [
+                "Exclude posts (IDs)"
+            ],
+            "Aktuellen Beitrag ausschliessen": [
+                "Exclude current post"
+            ],
+            "Diesen Eintrag bearbeiten": [
+                "Edit this item"
+            ],
+            "Titel, Datum, Auszug": [
+                "Title, date, excerpt"
+            ],
+            "Nur Titel und Link": [
+                "Title and link only"
+            ],
+            "Standard (16:9)": [
+                "Default (16:9)"
+            ],
+            "Keine Beitr\u00e4ge gefunden \u2013 das Template wird ohne Beitrag gezeigt.": [
+                "No posts found \u2013 the template is shown without a post."
+            ],
+            "Item-Template": [
+                "Item template"
+            ],
+            "Vorlage w\u00e4hlen, danach frei anpassen.": [
+                "Choose a template, then adjust it freely."
+            ],
+            "Eintr\u00e4ge": [
+                "Items"
+            ],
+            "Bildformat": [
+                "Image format"
+            ],
+            "Eintrag, Hintergrund": [
+                "Item, background"
+            ],
+            "Eintrag, Rahmen": [
+                "Item, border"
+            ],
+            "Datum, Autor": [
+                "Date, author"
+            ],
+            "Button, Seitenzahlen": [
+                "Button, page numbers"
+            ]
+        }
+    }
+}

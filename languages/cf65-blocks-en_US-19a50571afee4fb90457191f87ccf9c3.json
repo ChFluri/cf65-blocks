@@ -1,0 +1,87 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/icon-box\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Textausrichtung": [
+                "Text alignment"
+            ],
+            "Mitte": [
+                "Middle"
+            ],
+            "Oben": [
+                "Top"
+            ],
+            "Unten": [
+                "Bottom"
+            ],
+            "Anordnung": [
+                "Arrangement"
+            ],
+            "Abstand zwischen Elementen": [
+                "Space between elements"
+            ],
+            "Icon oben": [
+                "Icon on top"
+            ],
+            "Icon links": [
+                "Icon on the left"
+            ],
+            "Icon-Box": [
+                "Icon Box"
+            ],
+            "\u201eIcon links\u201c gilt f\u00fcr den ersten Icon-Block in der Box; auf Mobilger\u00e4ten steht es weiterhin links.": [
+                "\u201cIcon on the left\u201d applies to the first icon block in the box; on mobile devices it stays on the left."
+            ]
+        }
+    }
+}

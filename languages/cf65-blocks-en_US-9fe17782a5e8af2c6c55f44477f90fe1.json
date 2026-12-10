@@ -1,0 +1,204 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/icon-button\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Mehr anzeigen": [
+                "Show more"
+            ],
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Solid": [
+                "Solid"
+            ],
+            "Regular": [
+                "Regular"
+            ],
+            "Light": [
+                "Light"
+            ],
+            "Thin": [
+                "Thin"
+            ],
+            "Duotone": [
+                "Duotone"
+            ],
+            "Sharp Solid": [
+                "Sharp Solid"
+            ],
+            "Sharp Regular": [
+                "Sharp Regular"
+            ],
+            "Sharp Light": [
+                "Sharp Light"
+            ],
+            "Sharp Thin": [
+                "Sharp Thin"
+            ],
+            "Sharp Duotone": [
+                "Sharp Duotone"
+            ],
+            "Marken": [
+                "Brands"
+            ],
+            "Stil": [
+                "Style"
+            ],
+            "Suchbegriff eingeben (englisch, z. B. \u201ehouse\u201c).": [
+                "Enter a search term (in English, e.g. \u201chouse\u201d)."
+            ],
+            "Keine Icons in diesem Stil gefunden. Pro-Stile erfordern den passenden Zugang.": [
+                "No icons found in this style. Pro styles require the matching access."
+            ],
+            "Icon w\u00e4hlen": [
+                "Choose icon"
+            ],
+            "Zur\u00fccksetzen": [
+                "Reset"
+            ],
+            "Icons suchen \u2026": [
+                "Search icons \u2026"
+            ],
+            "Allgemein": [
+                "General"
+            ],
+            "Eigene": [
+                "Custom"
+            ],
+            "Font Awesome": [
+                "Font Awesome"
+            ],
+            "Keine Icons gefunden.": [
+                "No icons found."
+            ],
+            "Icon": [
+                "Icon"
+            ],
+            "Icon-Gr\u00f6sse": [
+                "Icon size"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Zentriert": [
+                "Center"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Blocksatz": [
+                "Justify"
+            ],
+            "Ausrichtung": [
+                "Alignment"
+            ],
+            "Textausrichtung": [
+                "Text alignment"
+            ],
+            "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop.": [
+                "Optional: value from the current post, also in a Query Loop."
+            ],
+            "Felder konnten nicht geladen werden.": [
+                "Fields could not be loaded."
+            ],
+            "Wert aus dem Begriff der Archivseite (Kategorie, Schlagwort \u2026). Ausserhalb von Archiven und wenn er leer ist, gilt der statische Wert.": [
+                "Value from the term of the archive page (category, tag \u2026). Outside archives and when it is empty, the static value applies."
+            ],
+            "Wert aus dem aktuellen Beitrag. Ist er leer, gilt der statische Wert.": [
+                "Value from the current post. If it is empty, the static value applies."
+            ],
+            "Dynamischer Wert": [
+                "Dynamic value"
+            ],
+            "Wird geladen \u2026": [
+                "Loading \u2026"
+            ],
+            "Kein (statischer Wert)": [
+                "None (static value)"
+            ],
+            "Nicht verf\u00fcgbares Feld": [
+                "Unavailable field"
+            ],
+            "Link": [
+                "Link"
+            ],
+            "Fallback-URL": [
+                "Fallback URL"
+            ],
+            "URL": [
+                "URL"
+            ],
+            "Ung\u00fcltige oder nicht erlaubte URL \u2013 der Link wird nicht ausgegeben.": [
+                "Invalid or disallowed URL \u2013 the link is not output."
+            ],
+            "In neuem Tab \u00f6ffnen": [
+                "Open in new tab"
+            ],
+            "Hintergrund": [
+                "Background"
+            ],
+            "Hintergrund (Hover)": [
+                "Background (hover)"
+            ],
+            "Eckenradius": [
+                "Border radius"
+            ],
+            "Innenabstand": [
+                "Padding"
+            ],
+            "Beschriftung f\u00fcr Screenreader": [
+                "Label for screen readers"
+            ],
+            "Beschreibt das Ziel, z. B. \u201eZum Kontaktformular\u201c. Pflicht f\u00fcr Barrierefreiheit.": [
+                "Describes the target, e.g. \u201cTo the contact form\u201d. Required for accessibility."
+            ],
+            "Ohne Beschriftung ist der Link f\u00fcr Screenreader nicht verst\u00e4ndlich.": [
+                "Without a label, the link is not understandable for screen readers."
+            ],
+            "Gr\u00f6sse & Form": [
+                "Size & shape"
+            ],
+            "Icon (Hover)": [
+                "Icon (hover)"
+            ]
+        }
+    }
+}

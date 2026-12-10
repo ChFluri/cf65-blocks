@@ -1,0 +1,111 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/map\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Karte": [
+                "Map"
+            ],
+            "Karte laden": [
+                "Load map"
+            ],
+            "Auf OpenStreetMap \u00f6ffnen": [
+                "Open on OpenStreetMap"
+            ],
+            "Adresse": [
+                "Address"
+            ],
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
+            ],
+            "Hintergrund": [
+                "Background"
+            ],
+            "Standort": [
+                "Location"
+            ],
+            "Erscheint \u00fcber dem Link und als Text der Markierung.": [
+                "Appears above the link and as the text of the marker."
+            ],
+            "Keine Koordinaten zu dieser Adresse gefunden.": [
+                "No coordinates found for this address."
+            ],
+            "Die Suche bei OpenStreetMap hat nicht geklappt. Koordinaten von Hand eingeben?": [
+                "The OpenStreetMap search did not work. Enter coordinates by hand?"
+            ],
+            "Koordinaten suchen": [
+                "Search coordinates"
+            ],
+            "Die Suche schickt die Adresse an OpenStreetMap (Nominatim).": [
+                "The search sends the address to OpenStreetMap (Nominatim)."
+            ],
+            "Koordinaten (Breite, L\u00e4nge)": [
+                "Coordinates (latitude, longitude)"
+            ],
+            "Aktuell: %s": [
+                "Current: %s"
+            ],
+            "z. B. 47.3769, 8.5417": [
+                "e.g. 47.3769, 8.5417"
+            ],
+            "Zoom": [
+                "Zoom"
+            ],
+            "1 = Welt, 15 = Quartier, 19 = Geb\u00e4ude": [
+                "1 = world, 15 = neighborhood, 19 = building"
+            ],
+            "H\u00f6he": [
+                "Height"
+            ],
+            "Zoomen mit dem Mausrad": [
+                "Zoom with the mouse wheel"
+            ],
+            "Aus: Die Seite scrollt normal weiter; gezoomt wird mit + \/ \u2212.": [
+                "Off: the page keeps scrolling normally; zoom with + \/ \u2212."
+            ],
+            "Linktext": [
+                "Link text"
+            ],
+            "Adresse in der Seitenleiste eingeben und \u201eKoordinaten suchen\u201c klicken, oder Koordinaten einf\u00fcgen.": [
+                "Enter an address in the sidebar and click \u201cSearch coordinates\u201d, or insert coordinates."
+            ]
+        }
+    }
+}

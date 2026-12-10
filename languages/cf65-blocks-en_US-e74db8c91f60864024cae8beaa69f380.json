@@ -1,0 +1,93 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/blockquote\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Zentriert": [
+                "Center"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Blocksatz": [
+                "Justify"
+            ],
+            "Ausrichtung": [
+                "Alignment"
+            ],
+            "Textausrichtung": [
+                "Text alignment"
+            ],
+            "Typografie": [
+                "Typography"
+            ],
+            "Schriftgr\u00f6sse": [
+                "Font size"
+            ],
+            "Gr\u00f6sse": [
+                "Size"
+            ],
+            "Akzentlinie": [
+                "Accent line"
+            ],
+            "Breite": [
+                "Width"
+            ],
+            "Zitat": [
+                "Quote"
+            ],
+            "Quelle": [
+                "Source"
+            ],
+            "Zitat eingeben \u2026": [
+                "Enter quote \u2026"
+            ],
+            "Quelle hinzuf\u00fcgen \u2026": [
+                "Add source \u2026"
+            ]
+        }
+    }
+}

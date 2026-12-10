@@ -1,6 +1,6 @@
 # cf65 Blocks – Benutzung
 
-Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.0-dev). Beschrieben sind nur Funktionen, die im Plugin bereits umgesetzt sind. Dynamic Content gibt es bisher aus dem aktuellen Beitrag (WordPress-Felder, Post-Meta, ACF) für Bild, Button-Link, Hintergrundbild und Platzhalter im Text. Pods, weitere Quellen, Formatierung, Conditional Display, Transform, Motion Effects und eigenes CSS sind inzwischen dazugekommen (Ausblick siehe [UMSETZPLAN.md](UMSETZPLAN.md)).
+Stand: Version 1.0.0. Beschrieben sind alle Funktionen des Plugins; was nach 1.0 geplant ist, steht im [UMSETZPLAN.md](UMSETZPLAN.md).
 
 ## Inhalt
 
@@ -39,6 +39,7 @@ Stand: Phase 2.3, Style-Panels und Blöcke Welle 1 Gruppen A bis D (Version 0.1.
    - [Import und Export der Einstellungen](#330-import-und-export-der-einstellungen)
    - [Font Awesome](#331-font-awesome)
    - [Vorlagen (Patterns)](#332-vorlagen-patterns)
+   - [Sprachen](#333-sprachen)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -764,7 +765,7 @@ Karte von OpenStreetMap mit einer Markierung, z. B. für die Anfahrt. Kein API-S
 | Layout → Standort | Zoom | 1–19, Standard 15 |
 | Layout → Karte | Höhe | responsiv, Standard `400px` |
 | Layout → Karte | Zoomen mit dem Mausrad | Standard aus: Die Seite scrollt normal weiter, gezoomt wird mit + / − |
-| Layout → Karte | Linktext | Standard „Auf OpenStreetMap öffnen“ |
+| Layout → Karte | Linktext | Standard „Auf OpenStreetMap öffnen“ (wird in der Sprache der Website ausgegeben) |
 | Style → Farben | Hintergrund (Platzhalter), Text | |
 
 Ohne Koordinaten zeigt die Website nichts an. Nach dem Laden liegt der Fokus auf der Karte; sie lässt sich mit den Pfeiltasten verschieben und mit + / − zoomen. Auf Touch-Geräten scrollt ein Finger die Seite, die Karte bewegt man mit zwei Fingern. Ohne JavaScript bleibt der Platzhalter mit dem Link.
@@ -1198,6 +1199,16 @@ Fertige Abschnitte aus cf65-Blöcken liegen im Block-Inserter unter **Vorlagen �
 - **Farben:** Hintergründe und Schrift nutzen die Theme-Farben *Basis* und *Kontrast* (`--wp--preset--color--base`/`contrast`), getönte Flächen ein leichtes Grau. Fehlen diese Farben im Theme, gelten die Standardfarben des Themes.
 - **Breite:** Viele Abschnitte sind auf *Weite Breite* gestellt. **Spalten**, **Feature-Raster**, **Feature** und **Call to Action** lassen sich dafür jetzt wie der Hero über die Werkzeugleiste auf weite oder volle Breite stellen.
 - Wer eine Vorlage zweimal einfügt, erhält automatisch neue Block-IDs; die Stile bleiben getrennt.
+- Die Beispieltexte folgen der Sprache der Website (*Einstellungen → Allgemein → Sprache der Website*): Englisch für *English (United States)*, sonst Deutsch.
+
+### 3.33 Sprachen
+
+Die Oberfläche des Plugins ist auf Deutsch geschrieben (Schweizer Schreibweise mit «ss»). Mitgeliefert wird eine **englische Übersetzung** (`en_US`) für alles, was das Plugin anzeigt: Blocknamen und -beschreibungen, Seitenleiste, Einstellungsseite, Texte auf der Website (z. B. „Karte laden“, „Weiterlesen“) und die Vorlagen.
+
+- Massgebend ist die Sprache des Benutzerprofils (Editor, Einstellungen) bzw. der Website (Ausgabe, Vorlagen).
+- Deutsche Websites (Deutschland, Schweiz, Österreich) zeigen die Originaltexte; eine eigene `de_DE`-Fassung mit „ß“ gibt es bewusst nicht.
+- Für andere Sprachen erscheinen die deutschen Texte.
+- Gespeicherte Texte ändern sich beim Sprachwechsel nicht. Einzige Ausnahme: Der Standard-Linktext der Landkarte („Auf OpenStreetMap öffnen“) wird bei der Ausgabe übersetzt, solange kein eigener Linktext gesetzt ist.
 
 ## 4. Erlaubte Werte
 
@@ -1399,7 +1410,17 @@ Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `inc
 
 ### Vorlagen (Patterns)
 
-Das Markup liegt in `patterns/<slug>.html` und wird aus `src/patterns/definitions.js` mit den `save()`-Funktionen der Blöcke erzeugt: nach einer Änderung an den Definitionen oder an einem `save()` `npm run patterns` ausführen. Der Test `src/patterns/test/patterns.test.js` schlägt fehl, wenn eine Datei veraltet oder ein Block ungültig ist. `includes/Patterns/Patterns.php` registriert die Vorlagen (Name `cf65-blocks/<slug>`, Kategorie `cf65-blocks`) mit übersetzbaren Titeln; liegt `patterns/<locale>/<slug>.html` vor, wird diese Datei für die Sprache der Website verwendet.
+Das Markup liegt in `patterns/<slug>.html` und wird aus `src/patterns/definitions.js` mit den `save()`-Funktionen der Blöcke erzeugt: nach einer Änderung an den Definitionen oder an einem `save()` `npm run patterns` ausführen. Der Test `src/patterns/test/patterns.test.js` schlägt fehl, wenn eine Datei veraltet oder ein Block ungültig ist. `includes/Patterns/Patterns.php` registriert die Vorlagen (Name `cf65-blocks/<slug>`, Kategorie `cf65-blocks`) mit übersetzbaren Titeln; liegt `patterns/<locale>/<slug>.html` vor, wird diese Datei für die Sprache der Website verwendet. Die übersetzten Fassungen entstehen ebenfalls mit `npm run patterns`, aus den Wörterbüchern in `src/patterns/translations/<locale>.js` (Schlüssel = deutscher Text); fehlt eine Übersetzung, schlägt der Test fehl.
+
+### Übersetzungen
+
+Quelltexte sind Deutsch, Textdomain `cf65-blocks`, Dateien in `languages/`. `includes/I18n/Translations.php` lädt die Textdomain aus diesem Ordner und setzt den Pfad für die Skript-Übersetzungen aller Block-Skripte.
+
+1. `npm run build`, dann `npm run i18n` (wp-env muss laufen): erzeugt `cf65-blocks.pot` aus PHP, block.json und den gebauten Skripten in `build/` und gleicht alle `.po`-Dateien daran an.
+2. Neue Einträge in `languages/cf65-blocks-<locale>.po` übersetzen (z. B. mit Poedit).
+3. `npm run i18n` erneut: erzeugt `.mo`, `.l10n.php` und die JSON-Dateien für die Editor-Skripte.
+
+In der E2E-Testinstanz von wp-env bleiben die Übersetzungen abgeschaltet, damit die Tests die deutschen Texte prüfen (`tests/e2e/mu-plugins/cf65-test-i18n.php`); `tests/e2e/specs/i18n.spec.js` schaltet sie per Cookie ein.
 
 ### Gespeicherte Daten
 
@@ -1431,7 +1452,9 @@ Blöcke aus Templates, Patterns oder anderen Beiträgen (z. B. im Query Loop) re
 
 Beim **Löschen** des Plugins (nicht beim Deaktivieren) werden entfernt:
 
-- alle Optionen und Transients mit dem Präfix `cf65_blocks_`
+- alle Optionen und Transients mit dem Präfix `cf65_blocks_` (siehe *Gespeicherte Daten* oben, inkl. Font-Awesome-Token und Transient `cf65_blocks_fa_access`)
 - der CSS-Cache `_cf65_blocks_css` aller Beiträge
+
+In einem Netzwerk (Multisite) gilt das für jede Website des Netzwerks.
 
 Die Blöcke in den Beiträgen bleiben erhalten. Ohne das Plugin zeigt der Editor sie als nicht verfügbare Blöcke an, im Frontend bleibt das gespeicherte HTML ohne die cf65-Stile stehen. Nach einer erneuten Installation funktionieren sie wieder vollständig.

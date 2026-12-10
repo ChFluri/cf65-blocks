@@ -1,0 +1,96 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/separator\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Welle": [
+                "Wave"
+            ],
+            "Kurve": [
+                "Curve"
+            ],
+            "Schr\u00e4ge": [
+                "Slant"
+            ],
+            "Dreieck": [
+                "Triangle"
+            ],
+            "Wellen": [
+                "Waves"
+            ],
+            "Berge": [
+                "Mountains"
+            ],
+            "Zickzack": [
+                "Zigzag"
+            ],
+            "Pfeil": [
+                "Arrow"
+            ],
+            "Wolken": [
+                "Clouds"
+            ],
+            "Schwung": [
+                "Swoosh"
+            ],
+            "Buch": [
+                "Book"
+            ],
+            "Pyramiden": [
+                "Pyramids"
+            ],
+            "Blob %d": [
+                "Blob %d"
+            ],
+            "Form": [
+                "Shape"
+            ],
+            "H\u00f6he": [
+                "Height"
+            ],
+            "Horizontal spiegeln": [
+                "Flip horizontally"
+            ],
+            "Vertikal spiegeln": [
+                "Flip vertically"
+            ]
+        }
+    }
+}

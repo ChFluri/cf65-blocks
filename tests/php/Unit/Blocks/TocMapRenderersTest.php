@@ -116,6 +116,15 @@ final class TocMapRenderersTest extends TestCase {
 		self::assertNull( MapRenderer::position( array( 'lng' => 8.0 ) ) );
 	}
 
+	public function test_map_default_link_text_is_translated(): void {
+		Functions\when( 'esc_html__' )->alias( static fn ( string $text ): string => 'Open on OpenStreetMap' );
+		$html = '<div><a class="cf65-map__link" href="#">' . MapRenderer::DEFAULT_LINK_TEXT . '</a></div>';
+
+		self::assertSame( '<div><a class="cf65-map__link" href="#">Open on OpenStreetMap</a></div>', MapRenderer::translate_link( $html, array() ) );
+		self::assertStringContainsString( 'Open on', MapRenderer::translate_link( $html, array( 'linkText' => MapRenderer::DEFAULT_LINK_TEXT ) ) );
+		self::assertSame( $html, MapRenderer::translate_link( $html, array( 'linkText' => 'Anfahrt' ) ) );
+	}
+
 	public function test_map_parts_escape_the_address(): void {
 		$parts = MapRenderer::parts( "Weg <1>\n8000 Ort" );
 		self::assertStringContainsString( 'aria-label="Karte: Weg &lt;1&gt; 8000 Ort"', $parts['canvas'] );

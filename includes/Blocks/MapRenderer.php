@@ -30,6 +30,11 @@ final class MapRenderer {
 	private const MAX_TEXT = 300;
 
 	/**
+	 * Standard-Linktext im gespeicherten Markup (src/blocks/map/save.js).
+	 */
+	public const DEFAULT_LINK_TEXT = 'Auf OpenStreetMap öffnen';
+
+	/**
 	 * Konstruktor.
 	 *
 	 * @param string $plugin_file Absoluter Pfad der Plugin-Hauptdatei (für plugins_url).
@@ -83,10 +88,11 @@ final class MapRenderer {
 	 * @return array{button: string, canvas: string}
 	 */
 	public static function parts( string $text ): array {
-		$label = '' !== $text
+		$label = \__( 'Karte', 'cf65-blocks' );
+		if ( '' !== $text ) {
 			/* translators: %s: Adresse. */
-			? \sprintf( \__( 'Karte: %s', 'cf65-blocks' ), (string) \preg_replace( '/\s+/u', ' ', $text ) )
-			: \__( 'Karte', 'cf65-blocks' );
+			$label = \sprintf( \__( 'Karte: %s', 'cf65-blocks' ), (string) \preg_replace( '/\s+/u', ' ', $text ) );
+		}
 		$button = '<button type="button" class="cf65-map__load"'
 			. ' data-wp-on--click="actions.load"'
 			. ' data-wp-bind--aria-busy="context.loading">'
@@ -167,7 +173,28 @@ final class MapRenderer {
 		if ( false !== $link ) {
 			$html = \substr_replace( $html, $parts['button'], $link, 0 );
 		}
-		$end = \strrpos( $html, '</div>' );
+		$html = self::translate_link( $html, $attributes );
+		$end  = \strrpos( $html, '</div>' );
 		return false === $end ? $html : \substr_replace( $html, $parts['canvas'], $end, 0 );
+	}
+
+	/**
+	 * Der Standard-Linktext (auch Standardwert in block.json) steht
+	 * sprachunabhängig im gespeicherten Markup; ohne eigenen Linktext wird er
+	 * bei der Ausgabe übersetzt.
+	 *
+	 * @param string       $html       Markup des Blocks.
+	 * @param array<mixed> $attributes Attribute.
+	 */
+	public static function translate_link( string $html, array $attributes ): string {
+		$custom = \is_string( $attributes['linkText'] ?? null ) ? \trim( $attributes['linkText'] ) : '';
+		if ( '' !== $custom && self::DEFAULT_LINK_TEXT !== $custom ) {
+			return $html;
+		}
+		return \str_replace(
+			'>' . self::DEFAULT_LINK_TEXT . '</a>',
+			'>' . \esc_html__( 'Auf OpenStreetMap öffnen', 'cf65-blocks' ) . '</a>',
+			$html
+		);
 	}
 }

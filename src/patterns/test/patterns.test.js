@@ -4,7 +4,8 @@
  * Block-Patterns (UMSETZPLAN E22): Das Markup in `patterns/<slug>.html`
  * entsteht aus src/patterns/definitions.js über die `save()`-Funktionen der
  * Blöcke. Weicht eine Datei ab, schlägt der Test fehl; neu erzeugen mit
- * `npm run patterns`.
+ * `npm run patterns`. Übersetzte Fassungen entstehen aus den Wörterbüchern in
+ * src/patterns/translations als `patterns/<locale>/<slug>.html`.
  */
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -16,10 +17,43 @@ import postsMetadata from '../../blocks/posts/block.json';
 import { registerDefinitions } from '../../blocks/definitions';
 import { withPanels } from '../../extensions/panels/definitions';
 import { PATTERNS } from '../definitions';
+import enUS from '../translations/en_US';
 
 const { createBlock, getBlockType, parse, registerBlockType, serialize } =
 	blocksApi;
 const DIR = join( __dirname, '../../../patterns' );
+
+/** Wörterbücher pro Locale (Schlüssel = deutscher Text). */
+const LOCALES = { en_US: enUS };
+
+/** Attribute mit sichtbarem Text. */
+const TEXT_KEYS = [ 'content', 'title', 'period', 'number', 'currency' ];
+
+/**
+ * Übersetzt die Texte eines Patterns.
+ *
+ * @param {Array}                  nodes   Knoten `[ name, attributes, inner ]`.
+ * @param {Object<string, string>} dict    Wörterbuch.
+ * @param {Set<string>}            missing Sammelt Texte ohne Übersetzung.
+ * @return {Array} Übersetzte Knoten.
+ */
+function translate( nodes, dict, missing ) {
+	return nodes.map( ( [ name, attributes = {}, inner = [] ] ) => {
+		const copy = { ...attributes };
+		for ( const key of TEXT_KEYS ) {
+			const value = copy[ key ];
+			if ( typeof value !== 'string' || ! /\p{L}/u.test( value ) ) {
+				continue;
+			}
+			if ( Object.hasOwn( dict, value ) ) {
+				copy[ key ] = dict[ value ];
+			} else {
+				missing.add( value );
+			}
+		}
+		return [ name, copy, translate( inner, dict, missing ) ];
+	} );
+}
 
 beforeAll( () => {
 	registerDefinitions( blocksApi );
@@ -114,4 +148,45 @@ describe( 'Block-Patterns', () => {
 			);
 		}
 	);
+
+	describe.each( Object.entries( LOCALES ) )( '%s', ( locale, dict ) => {
+		it( 'jeder Text hat eine Übersetzung', () => {
+			const missing = new Set();
+			for ( const pattern of PATTERNS ) {
+				translate( pattern.blocks, dict, missing );
+			}
+			expect( [ ...missing ] ).toEqual( [] );
+		} );
+
+		it( 'keine unbenutzten Einträge im Wörterbuch', () => {
+			const used = new Set();
+			const collect = ( nodes ) =>
+				nodes.forEach( ( [ , attributes = {}, inner = [] ] ) => {
+					TEXT_KEYS.forEach( ( key ) =>
+						used.add( attributes[ key ] )
+					);
+					collect( inner );
+				} );
+			PATTERNS.forEach( ( pattern ) => collect( pattern.blocks ) );
+			expect(
+				Object.keys( dict ).filter( ( key ) => ! used.has( key ) )
+			).toEqual( [] );
+		} );
+
+		it.each( PATTERNS.map( ( pattern ) => [ pattern.slug, pattern ] ) )(
+			'%s',
+			async ( slug, pattern ) => {
+				const markup = patternMarkup( {
+					...pattern,
+					blocks: translate( pattern.blocks, dict, new Set() ),
+				} );
+				for ( const block of flatten( parse( markup ) ) ) {
+					expect( block.isValid ).toBe( true );
+				}
+				await expect( markup ).toMatchFileSnapshot(
+					join( DIR, locale, `${ slug }.html` )
+				);
+			}
+		);
+	} );
 } );

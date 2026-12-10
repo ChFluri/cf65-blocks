@@ -1,0 +1,99 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/horizontal-scroller\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Bezeichnung": [
+                "Label"
+            ],
+            "Pfeile": [
+                "Arrows"
+            ],
+            "Pfeile, Hintergrund": [
+                "Arrows, background"
+            ],
+            "Abstand": [
+                "Gap"
+            ],
+            "Am Anfang": [
+                "At the start"
+            ],
+            "In der Mitte": [
+                "In the middle"
+            ],
+            "Frei (kein Einrasten)": [
+                "Free (no snapping)"
+            ],
+            "Schmal": [
+                "Narrow"
+            ],
+            "Ausgeblendet": [
+                "Hidden"
+            ],
+            "Scroller": [
+                "Scroller"
+            ],
+            "F\u00fcr Screenreader, z. B. \u201eNeue Produkte\u201c.": [
+                "For screen readers, e.g. \u201cNew products\u201d."
+            ],
+            "Erscheinen nur, wenn der Inhalt breiter ist als der Bereich.": [
+                "Only appear when the content is wider than the area."
+            ],
+            "Breite je Element": [
+                "Width per element"
+            ],
+            "Einrasten": [
+                "Snapping"
+            ],
+            "Scrollbalken": [
+                "Scrollbar"
+            ],
+            "Ohne Scrollbalken und ohne Pfeile ist kaum zu erkennen, dass der Bereich scrollt.": [
+                "Without a scrollbar and without arrows, it is hard to tell that the area scrolls."
+            ]
+        }
+    }
+}

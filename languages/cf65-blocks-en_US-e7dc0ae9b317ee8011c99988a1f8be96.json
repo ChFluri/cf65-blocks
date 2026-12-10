@@ -1,0 +1,102 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/video-popup\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Adresse": [
+                "Address"
+            ],
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Eckenradius": [
+                "Border radius"
+            ],
+            "Gr\u00f6sse & Form": [
+                "Size & shape"
+            ],
+            "Vorschaubild": [
+                "Thumbnail"
+            ],
+            "9:16 (hochkant)": [
+                "9:16 (portrait)"
+            ],
+            "YouTube erkannt. Der Player l\u00e4dt erst beim Klick, \u00fcber youtube-nocookie.com.": [
+                "YouTube detected. The player only loads on click, via youtube-nocookie.com."
+            ],
+            "Vimeo erkannt. Der Player l\u00e4dt erst beim Klick, ohne Tracking (dnt).": [
+                "Vimeo detected. The player only loads on click, without tracking (dnt)."
+            ],
+            "Video aus der Mediathek.": [
+                "Video from the media library."
+            ],
+            "Adresse nicht erkannt: Der Link \u00f6ffnet sie direkt, ohne Popup. Unterst\u00fctzt sind YouTube, Vimeo und Videos aus der Mediathek.": [
+                "Address not recognized: the link opens it directly, without a popup. Supported are YouTube, Vimeo and videos from the media library."
+            ],
+            "Video": [
+                "Video"
+            ],
+            "Video aus der Mediathek": [
+                "Video from the media library"
+            ],
+            "Beschriftung": [
+                "Label"
+            ],
+            "F\u00fcr Screenreader, z. B. \u201eVideo: Rundgang durch die Werkstatt\u201c.": [
+                "For screen readers, e.g. \u201cVideo: tour of the workshop\u201d."
+            ],
+            "Seitenverh\u00e4ltnis": [
+                "Aspect ratio"
+            ],
+            "Bild ersetzen": [
+                "Replace image"
+            ],
+            "Bild w\u00e4hlen": [
+                "Choose image"
+            ],
+            "Bild entfernen": [
+                "Remove image"
+            ],
+            "Gr\u00f6sse Play-Button": [
+                "Play button size"
+            ],
+            "Play-Symbol": [
+                "Play icon"
+            ],
+            "Play-Button": [
+                "Play button"
+            ],
+            "Video ersetzen": [
+                "Replace video"
+            ],
+            "Video Popup": [
+                "Video Popup"
+            ],
+            "YouTube- oder Vimeo-Adresse einf\u00fcgen oder ein Video aus der Mediathek w\u00e4hlen.": [
+                "Insert a YouTube or Vimeo address or choose a video from the media library."
+            ]
+        }
+    }
+}

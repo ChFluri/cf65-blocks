@@ -1,0 +1,81 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/timeline\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Abstand zwischen Eintr\u00e4gen": [
+                "Space between items"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
+            ],
+            "Anordnung": [
+                "Arrangement"
+            ],
+            "Punkte": [
+                "Dots"
+            ],
+            "Linie": [
+                "Line"
+            ],
+            "Eintr\u00e4ge rechts der Linie": [
+                "Items to the right of the line"
+            ],
+            "Abwechselnd": [
+                "Alternating"
+            ],
+            "Zeitleiste": [
+                "Timeline"
+            ],
+            "\u201eAbwechselnd\u201c gilt ab Tablet-Breite; auf Mobilger\u00e4ten stehen alle Eintr\u00e4ge rechts der Linie.": [
+                "\u201cAlternating\u201d applies from tablet width up; on mobile devices all items are to the right of the line."
+            ],
+            "Linie und Punkte": [
+                "Line and dots"
+            ],
+            "Linienbreite": [
+                "Line width"
+            ],
+            "Punktgr\u00f6sse": [
+                "Dot size"
+            ]
+        }
+    }
+}

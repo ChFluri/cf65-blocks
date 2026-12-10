@@ -1,0 +1,126 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/social-buttons\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Icon": [
+                "Icon"
+            ],
+            "Icon-Gr\u00f6sse": [
+                "Icon size"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Ausrichtung": [
+                "Alignment"
+            ],
+            "In neuem Tab \u00f6ffnen": [
+                "Open in new tab"
+            ],
+            "Hintergrund": [
+                "Background"
+            ],
+            "Hintergrund (Hover)": [
+                "Background (hover)"
+            ],
+            "Eckenradius": [
+                "Border radius"
+            ],
+            "Mitte": [
+                "Middle"
+            ],
+            "Anordnung": [
+                "Arrangement"
+            ],
+            "Innenabstand": [
+                "Padding"
+            ],
+            "Abstand": [
+                "Gap"
+            ],
+            "Gr\u00f6sse & Form": [
+                "Size & shape"
+            ],
+            "Icon (Hover)": [
+                "Icon (hover)"
+            ],
+            "Profile": [
+                "Profiles"
+            ],
+            "Netzwerk %d": [
+                "Network %d"
+            ],
+            "Profil-URL": [
+                "Profile URL"
+            ],
+            "Ung\u00fcltige URL \u2013 der Eintrag wird nicht ausgegeben.": [
+                "Invalid URL \u2013 the item is not output."
+            ],
+            "Nach oben": [
+                "Move up"
+            ],
+            "Nach unten": [
+                "Move down"
+            ],
+            "Entfernen": [
+                "Remove"
+            ],
+            "Profil hinzuf\u00fcgen": [
+                "Add profile"
+            ],
+            "Markenfarben": [
+                "Brand colors"
+            ],
+            "Hintergrund in der Farbe des jeweiligen Netzwerks, Icon weiss.": [
+                "Background in the color of the respective network, icon white."
+            ],
+            "Eigene Farben": [
+                "Custom colors"
+            ]
+        }
+    }
+}

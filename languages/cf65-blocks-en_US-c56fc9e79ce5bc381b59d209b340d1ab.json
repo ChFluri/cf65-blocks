@@ -1,0 +1,87 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/count-up\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Textausrichtung": [
+                "Text alignment"
+            ],
+            "Schriftgr\u00f6sse": [
+                "Font size"
+            ],
+            "Mitte": [
+                "Middle"
+            ],
+            "Oben": [
+                "Top"
+            ],
+            "Unten": [
+                "Bottom"
+            ],
+            "Count Up": [
+                "Count Up"
+            ],
+            "Startwert": [
+                "Start value"
+            ],
+            "Gez\u00e4hlt wird die erste Zahl im Text, vom Startwert bis zu ihr. Ohne JavaScript und bei \u201eBewegung reduzieren\u201c steht sofort der Endwert da.": [
+                "The first number in the text is counted, from the start value up to it. Without JavaScript and with \u201cReduce motion\u201d the final value appears immediately."
+            ],
+            "Dauer (Sekunden)": [
+                "Duration (seconds)"
+            ],
+            "Zahl": [
+                "Number"
+            ],
+            "z. B. 1200+": [
+                "e.g. 1200+"
+            ]
+        }
+    }
+}

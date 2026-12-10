@@ -1,0 +1,81 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/expand\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Mehr anzeigen": [
+                "Show more"
+            ],
+            "Button": [
+                "Button"
+            ],
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Mitte": [
+                "Middle"
+            ],
+            "Sichtbare H\u00f6he (gek\u00fcrzt)": [
+                "Visible height (collapsed)"
+            ],
+            "Text zum Aufklappen": [
+                "Expand text"
+            ],
+            "Wieder zuklappen erlauben": [
+                "Allow collapsing again"
+            ],
+            "Text zum Zuklappen": [
+                "Collapse text"
+            ],
+            "Ausrichtung des Buttons": [
+                "Button alignment"
+            ]
+        }
+    }
+}

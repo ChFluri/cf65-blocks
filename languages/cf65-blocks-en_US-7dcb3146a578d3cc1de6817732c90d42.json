@@ -1,0 +1,120 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/tabs\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Tab %d": [
+                "Tab %d"
+            ],
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Beim Laden ge\u00f6ffnet": [
+                "Open on load"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "\u00dcberschrift-Ebene der Titel": [
+                "Heading level of the titles"
+            ],
+            "Innenabstand Inhalt": [
+                "Content padding"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Mitte": [
+                "Middle"
+            ],
+            "Anordnung": [
+                "Arrangement"
+            ],
+            "Linie": [
+                "Line"
+            ],
+            "Reiter oben": [
+                "Tabs on top"
+            ],
+            "Reiter links": [
+                "Tabs on the left"
+            ],
+            "Anfang": [
+                "Start"
+            ],
+            "Ende": [
+                "End"
+            ],
+            "Tabs": [
+                "Tabs"
+            ],
+            "\u201eReiter links\u201c gilt ab Tablet-Breite.": [
+                "\u201cTabs on the left\u201d applies from tablet width up."
+            ],
+            "Ausrichtung der Reiter": [
+                "Tab alignment"
+            ],
+            "Abstand zwischen Reitern": [
+                "Space between tabs"
+            ],
+            "Innenabstand Reiter": [
+                "Tab padding"
+            ],
+            "Reiter": [
+                "Tab"
+            ],
+            "Reiter-Hintergrund": [
+                "Tab background"
+            ],
+            "Aktiver Reiter": [
+                "Active tab"
+            ],
+            "Aktiver Reiter, Hintergrund": [
+                "Active tab, background"
+            ],
+            "Markierung aktiv": [
+                "Active indicator"
+            ],
+            "Tab hinzuf\u00fcgen": [
+                "Add tab"
+            ],
+            "Tab ausw\u00e4hlen": [
+                "Select tab"
+            ]
+        }
+    }
+}

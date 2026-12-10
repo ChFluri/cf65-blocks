@@ -13,7 +13,7 @@ Bedrohungsmodell in [UMSETZPLAN Kap. 7](UMSETZPLAN.md#7-sicherheit-security-by-d
 | Geprüft | 14 REST-Routen, alle Renderer und Filter, alle Frontend-Skripte (View-Stores), Speicher-Filter, Einstellungen, Import, CLI, CSS-Ausgabe |
 | Funde | **1 mittel (S1, behoben)**, 1 Härtung Release-ZIP (behoben), 1 Plugin-Check-Fund (behoben) |
 | Offen | keine Lücken im Plugin; Hinweise siehe Abschnitt 6 |
-| Plugin Check | 0 Fehler im Code; offen nur `readme.txt`, `languages/.gitkeep` (beides Phase 10C) und `Update URI` (gewollt) |
+| Plugin Check | 0 Fehler im Code; nur `Update URI` (gewollt) und zwei Warnungen zu `post__not_in` (gewollt); nach 10C erneut geprüft (Version 1.0.0) |
 | Abhängigkeiten | `npm audit --omit=dev`: 0 Lücken; keine PHP-Laufzeitabhängigkeiten |
 
 ## 2. Checkliste
@@ -110,8 +110,8 @@ Frontend-Skripte: Kein View-Store verwendet `innerHTML`, `eval` oder `new Functi
 | Code | Datei | Status |
 |---|---|---|
 | `missing_direct_file_access_protection` | `cf65-blocks.php` | behoben (P1) |
-| `no_plugin_readme` | `readme.txt` | Phase 10C |
-| `hidden_files` | `languages/.gitkeep` | Phase 10C (Übersetzungsdateien ersetzen die Datei) |
+| `no_plugin_readme` | `readme.txt` | behoben in 10C |
+| `hidden_files` | `languages/.gitkeep` | behoben in 10C (Übersetzungsdateien ersetzen die Datei) |
 | `plugin_updater_detected` | `cf65-blocks.php` | gewollt (Abschnitt 6) |
 | `PostNotIn_post__not_in`, `PostNotIn_exclude` (Warnung) | `QueryBuilder.php`, `blocks-manifest.php` | gewollt (Abschnitt 6) |
 

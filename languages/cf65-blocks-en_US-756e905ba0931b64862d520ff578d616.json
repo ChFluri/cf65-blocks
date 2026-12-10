@@ -1,0 +1,154 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/countdown\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Tag": [
+                "Day",
+                "Days"
+            ],
+            "Tage": [
+                "Days"
+            ],
+            "Stunde": [
+                "Hour",
+                "Hours"
+            ],
+            "Stunden": [
+                "Hours"
+            ],
+            "Minute": [
+                "Minute",
+                "Minutes"
+            ],
+            "Minuten": [
+                "Minutes"
+            ],
+            "Sekunde": [
+                "Second",
+                "Seconds"
+            ],
+            "Sekunden": [
+                "Seconds"
+            ],
+            "Abgelaufen.": [
+                "Expired."
+            ],
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Ausrichtung": [
+                "Alignment"
+            ],
+            "Eckenradius": [
+                "Border radius"
+            ],
+            "Mitte": [
+                "Middle"
+            ],
+            "Bezeichnung": [
+                "Label"
+            ],
+            "Innenabstand": [
+                "Padding"
+            ],
+            "Zahl": [
+                "Number"
+            ],
+            "Bei 0 stehen bleiben": [
+                "Stop at 0"
+            ],
+            "Text anzeigen": [
+                "Show text"
+            ],
+            "Block ausblenden": [
+                "Hide block"
+            ],
+            "Zieldatum": [
+                "Target date"
+            ],
+            "Zeitzone der Website (Einstellungen \u203a Allgemein).": [
+                "Time zone of the website (Settings \u203a General)."
+            ],
+            "Anzeige": [
+                "Display"
+            ],
+            "Bezeichnungen anzeigen": [
+                "Show labels"
+            ],
+            "Nach Ablauf": [
+                "After expiry"
+            ],
+            "Text nach Ablauf": [
+                "Text after expiry"
+            ],
+            "Abstand zwischen Feldern": [
+                "Space between fields"
+            ],
+            "Felder": [
+                "Fields"
+            ],
+            "Schriftgr\u00f6sse Zahl": [
+                "Number font size"
+            ],
+            "Schriftgr\u00f6sse Bezeichnung": [
+                "Label font size"
+            ],
+            "Hintergrund der Felder": [
+                "Field background"
+            ],
+            "Zieldatum in den Einstellungen w\u00e4hlen. Ohne Datum zeigt die Website nichts an.": [
+                "Choose the target date in the settings. Without a date, the website shows nothing."
+            ],
+            "Abgelaufen: Der Block ist auf der Website ausgeblendet.": [
+                "Expired: the block is hidden on the website."
+            ]
+        }
+    }
+}

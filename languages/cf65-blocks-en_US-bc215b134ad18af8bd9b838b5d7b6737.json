@@ -1,0 +1,96 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/team-member\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Textausrichtung": [
+                "Text alignment"
+            ],
+            "Mitte": [
+                "Middle"
+            ],
+            "Oben": [
+                "Top"
+            ],
+            "Unten": [
+                "Bottom"
+            ],
+            "Anordnung": [
+                "Arrangement"
+            ],
+            "Abstand zwischen Elementen": [
+                "Space between elements"
+            ],
+            "Foto oben": [
+                "Photo on top"
+            ],
+            "Foto links": [
+                "Photo on the left"
+            ],
+            "Team-Mitglied": [
+                "Team Member"
+            ],
+            "\u201eFoto links\u201c gilt f\u00fcr den ersten Bild-Block; auf Mobilger\u00e4ten steht das Foto wieder oben.": [
+                "\u201cPhoto on the left\u201d applies to the first image block; on mobile devices the photo is on top again."
+            ],
+            "Foto": [
+                "Photo"
+            ],
+            "Gr\u00f6sse (Standard 160px)": [
+                "Size (default 160px)"
+            ],
+            "Eckenradius (Standard 50 % = rund)": [
+                "Border radius (default 50 % = round)"
+            ]
+        }
+    }
+}

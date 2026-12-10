@@ -3,7 +3,7 @@
  * Plugin Name:       cf65 Blocks
  * Plugin URI:        https://github.com/ChFluri/cf65-blocks
  * Description:       Erweiterte Gutenberg-Blöcke mit Dynamic Content (ACF, Pods), Conditional Display und erweiterten Einstellungen pro Block.
- * Version:           0.1.0-dev
+ * Version:           1.0.0
  * Requires at least: 6.7
  * Requires PHP:      8.5
  * Author:            cf65
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const VERSION     = '0.1.0-dev';
+const VERSION     = '1.0.0';
 const MIN_WP      = '6.7';
 const MIN_PHP     = '8.5';
 const PLUGIN_FILE = __FILE__;

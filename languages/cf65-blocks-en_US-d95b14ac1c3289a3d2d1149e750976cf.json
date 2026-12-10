@@ -1,0 +1,81 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/carousel\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Carousel": [
+                "Carousel"
+            ],
+            "Folie %d": [
+                "Slide %d"
+            ],
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
+            ],
+            "Bezeichnung": [
+                "Label"
+            ],
+            "F\u00fcr Screenreader, z. B. \u201eKundenstimmen\u201c. Leer: \u201eCarousel\u201c.": [
+                "For screen readers, e.g. \u201cTestimonials\u201d. Empty: \u201cCarousel\u201d."
+            ],
+            "Pfeile": [
+                "Arrows"
+            ],
+            "Punkte": [
+                "Dots"
+            ],
+            "Abstand zwischen Folien": [
+                "Space between slides"
+            ],
+            "Pfeile, Hintergrund": [
+                "Arrows, background"
+            ],
+            "Aktiver Punkt": [
+                "Active dot"
+            ],
+            "Folie hinzuf\u00fcgen": [
+                "Add slide"
+            ],
+            "Folie ausw\u00e4hlen": [
+                "Select slide"
+            ]
+        }
+    }
+}

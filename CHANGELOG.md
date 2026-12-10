@@ -5,6 +5,10 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ## [Unreleased]
 
+## [1.0.0] – 2026-12-10
+
+Erste stabile Version.
+
 ### Hinzugefügt
 
 - Projektgerüst (Phase 0): Plugin-Bootstrap mit Versionsprüfung, PSR-4-Autoloader, Block-Registrierung über Manifest, eigene Block-Kategorie.
@@ -58,6 +62,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - Style-Panels: Panels mit `"auto": true` erhält jeder cf65-Block mit `uniqueId` automatisch.
 - **Vorlagen (Patterns)** (Phase 10B): 12 Abschnitte aus cf65-Blöcken in der Kategorie *cf65 Blocks* – Hero, Leistungen, Merkmal, Handlungsaufforderung, Team, Preise, Häufige Fragen, Kundenstimmen, Zahlen, Ablauf, Kontakt, Neueste Beiträge. Ohne Bilder, Farben aus den Theme-Farben *Basis*/*Kontrast*. Markup aus den `save()`-Funktionen erzeugt und getestet (`npm run patterns`); Filter `cf65_blocks/patterns`.
 - Spalten, Feature-Raster, Feature und Call to Action unterstützen weite und volle Breite (wie der Hero).
+- **Englische Übersetzung** (`en_US`, Phase 10C) für Editor, Einstellungen, Blocknamen und Ausgabe auf der Website (`.po`/`.mo`/`.l10n.php` und JSON für die Editor-Skripte in `languages/`), dazu englische Vorlagen unter `patterns/en_US/`. Quelle bleibt Deutsch (Schweizer Schreibweise; keine eigene `de_DE`-Fassung). `npm run i18n` aktualisiert alle Dateien.
+- `readme.txt` im WordPress-Format.
 
 ### Sicherheit
 
@@ -66,6 +72,9 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ### Geändert
 
+- Die Textdomain wird aus dem Plugin-Ordner `languages/` geladen, auch für die Skripte der Blöcke (`includes/I18n/Translations.php`).
+- Landkarte: Der Standard-Linktext „Auf OpenStreetMap öffnen“ wird bei der Ausgabe in die Sprache der Website übersetzt, solange kein eigener Linktext gesetzt ist; gespeichertes Markup bleibt unverändert.
+- Deinstallation räumt in einem Netzwerk (Multisite) jede Website auf.
 - Block `cf65/map` heisst jetzt **Landkarte (cf65)**, damit er sich von **Karte (cf65)** (`cf65/card`) unterscheidet.
 - **CapabilityGuard** entfernt geschützte Attribute ohne Berechtigung nicht mehr pauschal, sondern behält den gespeicherten Wert desselben Blocks.
 - Trenner (`cf65/separator`): 12 statt 4 Formen (neu Wellen, Berge, Zickzack, Pfeil, Wolken, Schwung, Buch, Pyramiden), dieselben wie bei den Formen am Rand.
@@ -74,3 +83,6 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - Dynamic Content: Die Provider-Gruppe „Post-Meta“ heisst nun „Meta“ (Beiträge und Begriffe). REST `dynamic/fields` liefert Gruppen mit `source` und `sourceLabel`; der Auswahlwert im Feld-Picker lautet `source|provider:field`.
 
 - Debug-Modus: Die Blockmessung startet auf `pre_render_block` mit spätester statt frühester Priorität, damit kurzgeschlossene Blöcke (z. B. ausgeblendete) keinen offenen Timer hinterlassen.
+
+[Unreleased]: https://github.com/ChFluri/cf65-blocks/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/ChFluri/cf65-blocks/releases/tag/v1.0.0

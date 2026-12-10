@@ -1,0 +1,5991 @@
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_US\n"
+"Language-Team: English (United States)\n"
+"Last-Translator: cf65\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-10T10:40:00+00:00\n"
+"POT-Creation-Date: 2026-12-10T10:18:10+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: cf65 Blocks 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/ChFluri/cf65-blocks/issues\n"
+"X-Domain: cf65-blocks\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: cf65-blocks.php:3
+#: includes/Blocks/Registry.php:108
+#: includes/Patterns/Patterns.php:138
+#: includes/Settings/SettingsPage.php:86
+#: includes/Settings/SettingsPage.php:87
+#: includes/Settings/SettingsPage.php:91
+msgid "cf65 Blocks"
+msgstr "cf65 Blocks"
+
+#. Plugin URI of the plugin
+#: cf65-blocks.php:4
+msgid "https://github.com/ChFluri/cf65-blocks"
+msgstr "https://github.com/ChFluri/cf65-blocks"
+
+#. Description of the plugin
+#: cf65-blocks.php:5
+msgid "Erweiterte Gutenberg-Blöcke mit Dynamic Content (ACF, Pods), Conditional Display und erweiterten Einstellungen pro Block."
+msgstr "Advanced Gutenberg blocks with dynamic content (ACF, Pods), conditional display and extended settings per block."
+
+#. Author of the plugin
+#: cf65-blocks.php:9
+msgid "cf65"
+msgstr "cf65"
+
+#. translators: 1: required WordPress version, 2: required PHP version
+#: cf65-blocks.php:52
+#, php-format
+msgid "cf65 Blocks benötigt WordPress %1$s und PHP %2$s oder neuer. Das Plugin ist inaktiv."
+msgstr "cf65 Blocks requires WordPress %1$s and PHP %2$s or newer. The plugin is inactive."
+
+#: includes/Blocks/CarouselRenderer.php:51
+#: includes/Blocks/CarouselRenderer.php:131
+#: build/blocks/carousel/index.js:1
+msgid "Carousel"
+msgstr "Carousel"
+
+#: includes/Blocks/CarouselRenderer.php:78
+msgid "Vorherige Folie"
+msgstr "Previous slide"
+
+#. translators: %d: Nummer der Folie.
+#: includes/Blocks/CarouselRenderer.php:87
+#: build/blocks/carousel/index.js:2
+#, js-format,php-format
+msgid "Folie %d"
+msgstr "Slide %d"
+
+#: includes/Blocks/CarouselRenderer.php:97
+msgid "Nächste Folie"
+msgstr "Next slide"
+
+#: includes/Blocks/CarouselRenderer.php:161
+#: build/blocks/carousel-slide/index.js:1
+msgid "Folie"
+msgstr "Slide"
+
+#. translators: 1: Nummer der Folie, 2: Anzahl Folien.
+#: includes/Blocks/CarouselRenderer.php:165
+#, php-format
+msgid "%1$d von %2$d"
+msgstr "%1$d of %2$d"
+
+#: includes/Blocks/CountdownRenderer.php:159
+#: build/blocks/countdown/index.js:1
+msgid "Tag"
+msgid_plural "Tage"
+msgstr[0] "Day"
+msgstr[1] "Days"
+
+#: includes/Blocks/CountdownRenderer.php:159
+#: build/blocks/countdown/index.js:1
+msgid "Tage"
+msgstr "Days"
+
+#: includes/Blocks/CountdownRenderer.php:160
+#: build/blocks/countdown/index.js:1
+msgid "Stunde"
+msgid_plural "Stunden"
+msgstr[0] "Hour"
+msgstr[1] "Hours"
+
+#: includes/Blocks/CountdownRenderer.php:160
+#: build/blocks/countdown/index.js:1
+msgid "Stunden"
+msgstr "Hours"
+
+#: includes/Blocks/CountdownRenderer.php:161
+#: build/blocks/countdown/index.js:1
+msgid "Minute"
+msgid_plural "Minuten"
+msgstr[0] "Minute"
+msgstr[1] "Minutes"
+
+#: includes/Blocks/CountdownRenderer.php:161
+#: build/blocks/countdown/index.js:1
+msgid "Minuten"
+msgstr "Minutes"
+
+#: includes/Blocks/CountdownRenderer.php:162
+#: build/blocks/countdown/index.js:1
+msgid "Sekunde"
+msgid_plural "Sekunden"
+msgstr[0] "Second"
+msgstr[1] "Seconds"
+
+#: includes/Blocks/CountdownRenderer.php:162
+#: build/blocks/countdown/index.js:1
+msgid "Sekunden"
+msgstr "Seconds"
+
+#: includes/Blocks/CountdownRenderer.php:173
+#: build/blocks/countdown/index.js:1
+msgid "Abgelaufen."
+msgstr "Expired."
+
+#. translators: %s: Datum und Uhrzeit des Ablaufs.
+#: includes/Blocks/CountdownRenderer.php:250
+#, php-format
+msgid "Countdown bis %s"
+msgstr "Countdown to %s"
+
+#: includes/Blocks/ExpandRenderer.php:109
+msgid "Weniger anzeigen"
+msgstr "Show less"
+
+#: includes/Blocks/ExpandRenderer.php:111
+#: build/blocks/accordion/index.js:1
+#: build/blocks/expand/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Mehr anzeigen"
+msgstr "Show more"
+
+#: includes/Blocks/MapRenderer.php:91
+#: build/blocks/card/index.js:1
+#: build/blocks/map/index.js:2
+#: build/blocks/posts/index.js:1
+#: build/blocks/posts/index.js:5
+msgid "Karte"
+msgstr "Map"
+
+#. translators: %s: Adresse.
+#: includes/Blocks/MapRenderer.php:94
+#, php-format
+msgid "Karte: %s"
+msgstr "Map: %s"
+
+#: includes/Blocks/MapRenderer.php:99
+#: build/blocks/map/index.js:2
+msgid "Karte laden"
+msgstr "Load map"
+
+#: includes/Blocks/MapRenderer.php:102
+msgid "Beim Laden werden Daten an OpenStreetMap übertragen."
+msgstr "Loading the map sends data to OpenStreetMap."
+
+#: includes/Blocks/MapRenderer.php:105
+msgid "Die Karte konnte nicht geladen werden."
+msgstr "The map could not be loaded."
+
+#: includes/Blocks/MapRenderer.php:196
+#: build/blocks/map/index.js:2
+msgid "Auf OpenStreetMap öffnen"
+msgstr "Open on OpenStreetMap"
+
+#: includes/Blocks/ScrollerRenderer.php:66
+msgid "Zurück scrollen"
+msgstr "Scroll back"
+
+#: includes/Blocks/ScrollerRenderer.php:67
+msgid "Weiter scrollen"
+msgstr "Scroll forward"
+
+#: includes/Blocks/ScrollerRenderer.php:105
+msgid "Scrollbarer Bereich"
+msgstr "Scrollable area"
+
+#. translators: %d: Nummer des Tabs.
+#: includes/Blocks/TabsRenderer.php:250
+#: build/blocks/tabs/index.js:2
+#: build/blocks/tabs/index.js:3
+#: build/blocks/tabs/index.js:4
+#: build/blocks/tabs/index.js:6
+#, js-format,php-format
+msgid "Tab %d"
+msgstr "Tab %d"
+
+#: includes/Blocks/TocRenderer.php:92
+#: build/blocks/table-of-contents/index.js:1
+msgid "Inhaltsverzeichnis"
+msgstr "Table of contents"
+
+#: includes/Blocks/VideoPopupRenderer.php:178
+msgid "Video abspielen"
+msgstr "Play video"
+
+#: includes/Blocks/VideoPopupRenderer.php:189
+msgid "Schliessen"
+msgstr "Close"
+
+#: includes/Conditions/ConditionalDisplay.php:210
+msgid "Standard-Template"
+msgstr "Default template"
+
+#: includes/Conditions/Evaluator.php:175
+#: includes/Dynamic/Providers/AcfProvider.php:232
+#: includes/Dynamic/Providers/PodsProvider.php:244
+msgid "Nein"
+msgstr "No"
+
+#. translators: %s: milliseconds
+#: includes/Debug/DebugMode.php:183
+#, php-format
+msgid "cf65 Performance: %s ms"
+msgstr "cf65 performance: %s ms"
+
+#. translators: 1: number of blocks, 2: milliseconds
+#: includes/Debug/DebugMode.php:193
+#, php-format
+msgid "Blöcke: %1$d (%2$s ms)"
+msgstr "Blocks: %1$d (%2$s ms)"
+
+#. translators: 1: milliseconds, 2: size
+#: includes/Debug/DebugMode.php:199
+#, php-format
+msgid "CSS: %1$s ms, %2$s"
+msgstr "CSS: %1$s ms, %2$s"
+
+#. translators: 1: cache hits, 2: recalculations
+#: includes/Debug/DebugMode.php:205
+#, php-format
+msgid "CSS-Cache: %1$d Treffer, %2$d neu berechnet"
+msgstr "CSS cache: %1$d hits, %2$d recalculated"
+
+#. translators: 1: number of checked blocks, 2: number of hidden blocks, 3: milliseconds
+#: includes/Debug/DebugMode.php:211
+#, php-format
+msgid "Bedingungen: %1$d geprüft, %2$d ausgeblendet (%3$s ms)"
+msgstr "Conditions: %1$d checked, %2$d hidden (%3$s ms)"
+
+#. translators: %d: number of database queries
+#: includes/Debug/DebugMode.php:218
+#, php-format
+msgid "DB-Queries in cf65-Blöcken: %d"
+msgstr "DB queries in cf65 blocks: %d"
+
+#. translators: %s: memory size
+#: includes/Debug/DebugMode.php:223
+#, php-format
+msgid "Speicher (Spitze): %s"
+msgstr "Memory (peak): %s"
+
+#. translators: 1: block name, 2: milliseconds
+#: includes/Debug/DebugMode.php:246
+#, php-format
+msgid "Langsam: %1$s – %2$s ms"
+msgstr "Slow: %1$s – %2$s ms"
+
+#: includes/Debug/DebugMode.php:266
+msgid "cf65 Blocks: Der Debug-Modus ist auf einer Produktivumgebung aktiv. Messwerte sind nur für Administratoren sichtbar, verursachen aber zusätzliche Last."
+msgstr "cf65 Blocks: Debug mode is active on a production environment. Measurements are only visible to administrators but cause additional load."
+
+#: includes/Dynamic/Providers/AcfProvider.php:94
+msgid "ACF"
+msgstr "ACF"
+
+#: includes/Dynamic/Providers/AcfProvider.php:232
+#: includes/Dynamic/Providers/PodsProvider.php:244
+msgid "Ja"
+msgstr "Yes"
+
+#: includes/Dynamic/Providers/CoreProvider.php:34
+msgid "WordPress"
+msgstr "WordPress"
+
+#: includes/Dynamic/Providers/CoreProvider.php:53
+#: build/editor/index.js:4
+#: build/settings/index.js:3
+msgid "Name"
+msgstr "Name"
+
+#: includes/Dynamic/Providers/CoreProvider.php:54
+msgid "Beschreibung"
+msgstr "Description"
+
+#: includes/Dynamic/Providers/CoreProvider.php:55
+msgid "Link zum Archiv"
+msgstr "Archive link"
+
+#: includes/Dynamic/Providers/CoreProvider.php:56
+msgid "Anzahl Beiträge"
+msgstr "Number of posts"
+
+#: includes/Dynamic/Providers/CoreProvider.php:63
+#: includes/Patterns/Patterns.php:53
+#: build/blocks/accordion/index.js:1
+#: build/blocks/posts/index.js:1
+#: build/blocks/posts/index.js:5
+#: build/blocks/table-of-contents/index.js:1
+msgid "Titel"
+msgstr "Title"
+
+#: includes/Dynamic/Providers/CoreProvider.php:64
+#: build/blocks/posts/index.js:1
+#: build/blocks/posts/index.js:5
+msgid "Auszug"
+msgstr "Excerpt"
+
+#: includes/Dynamic/Providers/CoreProvider.php:65
+#: build/blocks/posts/index.js:1
+#: build/blocks/posts/index.js:5
+msgid "Datum"
+msgstr "Date"
+
+#: includes/Dynamic/Providers/CoreProvider.php:66
+msgid "Link zum Beitrag"
+msgstr "Post link"
+
+#: includes/Dynamic/Providers/CoreProvider.php:67
+#: build/blocks/posts/index.js:1
+msgid "Beitragsbild"
+msgstr "Featured image"
+
+#: includes/Dynamic/Providers/PodsProvider.php:98
+msgid "Pods"
+msgstr "Pods"
+
+#: includes/Dynamic/Providers/PostMetaProvider.php:47
+msgid "Meta"
+msgstr "Meta"
+
+#: includes/Dynamic/RestController.php:145
+msgid "Ungültige Bindungen."
+msgstr "Invalid bindings."
+
+#: includes/Dynamic/Sources/CurrentPostSource.php:38
+msgid "Aktueller Beitrag"
+msgstr "Current post"
+
+#: includes/Dynamic/Sources/CurrentTermSource.php:38
+msgid "Archiv-Begriff"
+msgstr "Archive term"
+
+#: includes/Icons/CustomIcons.php:118
+msgid "Es gibt zu viele eigene Icons; der Rest wurde übersprungen."
+msgstr "There are too many custom icons; the rest were skipped."
+
+#. translators: 1: Name des Icons, 2: Fehlermeldung.
+#: includes/Icons/CustomIcons.php:124
+#, php-format
+msgid "Icon „%1$s“: %2$s"
+msgstr "Icon “%1$s”: %2$s"
+
+#: includes/Icons/CustomIcons.php:156
+msgid "Ungültiger Icon-Name."
+msgstr "Invalid icon name."
+
+#: includes/Icons/CustomIcons.php:159
+#: includes/Icons/CustomIcons.php:233
+msgid "Es gibt bereits zu viele eigene Icons."
+msgstr "There are already too many custom icons."
+
+#: includes/Icons/CustomIcons.php:271
+msgid "Dieses Icon gibt es nicht mehr."
+msgstr "This icon no longer exists."
+
+#: includes/Icons/FontAwesome.php:126
+msgid "Der API-Token hat ein ungültiges Format."
+msgstr "The API token has an invalid format."
+
+#: includes/Icons/FontAwesome.php:133
+msgid "Der Token hat keinen Zugriff auf SVG-Daten (Scope „svg_icons_free“ oder „svg_icons_pro“). Font Awesome schaltet ihn auf Anfrage frei."
+msgstr "The token has no access to SVG data (scope “svg_icons_free” or “svg_icons_pro”). Font Awesome enables it on request."
+
+#: includes/Icons/FontAwesome.php:162
+#: includes/Icons/FontAwesome.php:365
+msgid "Font Awesome ist nicht erreichbar."
+msgstr "Font Awesome cannot be reached."
+
+#: includes/Icons/FontAwesome.php:166
+msgid "Font Awesome hat den API-Token abgelehnt."
+msgstr "Font Awesome rejected the API token."
+
+#: includes/Icons/FontAwesome.php:189
+msgid "Font Awesome ist nicht verbunden."
+msgstr "Font Awesome is not connected."
+
+#: includes/Icons/FontAwesome.php:212
+msgid "Unbekannter Stil."
+msgstr "Unknown style."
+
+#: includes/Icons/FontAwesome.php:250
+msgid "Unbekanntes Icon."
+msgstr "Unknown icon."
+
+#: includes/Icons/FontAwesome.php:279
+msgid "Dieses Icon gibt es in diesem Stil nicht oder nicht für diesen Token."
+msgstr "This icon does not exist in this style or not for this token."
+
+#: includes/Icons/FontAwesome.php:373
+msgid "Die Suche bei Font Awesome ist fehlgeschlagen."
+msgstr "The Font Awesome search failed."
+
+#: includes/Icons/SvgImporter.php:81
+#: build/settings/index.js:3
+msgid "Die Datei ist zu gross (höchstens 100 KB)."
+msgstr "The file is too large (100 KB at most)."
+
+#: includes/Icons/SvgImporter.php:93
+msgid "Die Datei ist kein gültiges SVG."
+msgstr "The file is not a valid SVG."
+
+#: includes/Icons/SvgImporter.php:113
+msgid "Dem SVG fehlt eine gültige Grösse (viewBox)."
+msgstr "The SVG lacks a valid size (viewBox)."
+
+#: includes/Icons/SvgImporter.php:121
+msgid "Das SVG enthält keine sichtbaren Formen."
+msgstr "The SVG contains no visible shapes."
+
+#: includes/Icons/SvgImporter.php:154
+msgid "Das SVG enthält eine nicht unterstützte Transformation. Bitte im Grafikprogramm in Pfade umwandeln."
+msgstr "The SVG contains an unsupported transformation. Please convert it to paths in your graphics program."
+
+#. translators: %s: Name eines SVG-Elements.
+#: includes/Icons/SvgImporter.php:177
+#, php-format
+msgid "Das SVG enthält ein nicht unterstütztes Element (%s). Bitte im Grafikprogramm in Pfade umwandeln."
+msgstr "The SVG contains an unsupported element (%s). Please convert it to paths in your graphics program."
+
+#: includes/Icons/SvgImporter.php:204
+msgid "Eine Form im SVG ist zu komplex oder ungültig."
+msgstr "A shape in the SVG is too complex or invalid."
+
+#: includes/Icons/SvgImporter.php:239
+msgid "Das SVG enthält zu viele Formen."
+msgstr "The SVG contains too many shapes."
+
+#: includes/Patterns/Patterns.php:51
+msgid "Hero mit Überschrift und Button"
+msgstr "Hero with heading and button"
+
+#: includes/Patterns/Patterns.php:52
+msgid "Grosser Einstieg über die ganze Breite mit Untertitel, Überschrift, Text und Button."
+msgstr "Large full-width intro with subtitle, heading, text and button."
+
+#: includes/Patterns/Patterns.php:53
+msgid "Einstieg"
+msgstr "Intro"
+
+#: includes/Patterns/Patterns.php:56
+msgid "Leistungen mit Icons"
+msgstr "Services with icons"
+
+#: includes/Patterns/Patterns.php:57
+msgid "Drei Icon-Boxen mit Überschrift über dem Abschnitt."
+msgstr "Three icon boxes with a heading above the section."
+
+#: includes/Patterns/Patterns.php:58
+msgid "Leistungen"
+msgstr "Services"
+
+#: includes/Patterns/Patterns.php:58
+msgid "Vorteile"
+msgstr "Benefits"
+
+#: includes/Patterns/Patterns.php:61
+msgid "Merkmal mit Liste"
+msgstr "Feature with list"
+
+#: includes/Patterns/Patterns.php:62
+msgid "Zweispaltig: Text mit Aufzählung und Button, daneben ein grosses Icon."
+msgstr "Two columns: text with a list and button, next to a large icon."
+
+#: includes/Patterns/Patterns.php:63
+msgid "Merkmal"
+msgstr "Feature"
+
+#: includes/Patterns/Patterns.php:63
+msgid "Zweispaltig"
+msgstr "Two columns"
+
+#: includes/Patterns/Patterns.php:66
+msgid "Handlungsaufforderung"
+msgstr "Call to action"
+
+#: includes/Patterns/Patterns.php:67
+msgid "Farbige Box mit Überschrift, Text und Button in einer Zeile."
+msgstr "Colored box with heading, text and button in one row."
+
+#: includes/Patterns/Patterns.php:68
+#: includes/Patterns/Patterns.php:101
+#: includes/Patterns/Patterns.php:103
+msgid "Kontakt"
+msgstr "Contact"
+
+#: includes/Patterns/Patterns.php:68
+#: build/blocks/expand/index.js:1
+#: build/blocks/posts/index.js:1
+#: build/settings/index.js:5
+msgid "Button"
+msgstr "Button"
+
+#: includes/Patterns/Patterns.php:71
+#: includes/Patterns/Patterns.php:73
+msgid "Team"
+msgstr "Team"
+
+#: includes/Patterns/Patterns.php:72
+msgid "Drei Teammitglieder mit Foto, Funktion, Text und Profil-Links."
+msgstr "Three team members with photo, role, text and profile links."
+
+#: includes/Patterns/Patterns.php:73
+msgid "Mitarbeitende"
+msgstr "Staff"
+
+#: includes/Patterns/Patterns.php:73
+msgid "Personen"
+msgstr "People"
+
+#: includes/Patterns/Patterns.php:76
+#: includes/Patterns/Patterns.php:78
+msgid "Preise"
+msgstr "Pricing"
+
+#: includes/Patterns/Patterns.php:77
+msgid "Drei Preisboxen, die mittlere hervorgehoben."
+msgstr "Three pricing boxes, the middle one highlighted."
+
+#: includes/Patterns/Patterns.php:78
+msgid "Pakete"
+msgstr "Plans"
+
+#: includes/Patterns/Patterns.php:78
+msgid "Abo"
+msgstr "Subscription"
+
+#: includes/Patterns/Patterns.php:81
+msgid "Häufige Fragen"
+msgstr "Frequently asked questions"
+
+#: includes/Patterns/Patterns.php:82
+msgid "Akkordeon mit vier Fragen und Antworten."
+msgstr "Accordion with four questions and answers."
+
+#: includes/Patterns/Patterns.php:83
+msgid "Fragen"
+msgstr "Questions"
+
+#: includes/Patterns/Patterns.php:83
+msgid "Akkordeon"
+msgstr "Accordion"
+
+#: includes/Patterns/Patterns.php:86
+msgid "Kundenstimmen"
+msgstr "Testimonials"
+
+#: includes/Patterns/Patterns.php:87
+msgid "Drei Zitate mit Name und Funktion."
+msgstr "Three quotes with name and role."
+
+#: includes/Patterns/Patterns.php:88
+msgid "Zitate"
+msgstr "Quotes"
+
+#: includes/Patterns/Patterns.php:88
+msgid "Referenzen"
+msgstr "References"
+
+#: includes/Patterns/Patterns.php:88
+msgid "Bewertungen"
+msgstr "Reviews"
+
+#: includes/Patterns/Patterns.php:91
+msgid "Zahlen und Fakten"
+msgstr "Facts and figures"
+
+#: includes/Patterns/Patterns.php:92
+msgid "Vier hochzählende Kennzahlen auf leicht getöntem Hintergrund."
+msgstr "Four counting key figures on a lightly tinted background."
+
+#: includes/Patterns/Patterns.php:93
+msgid "Zahlen"
+msgstr "Numbers"
+
+#: includes/Patterns/Patterns.php:93
+msgid "Statistik"
+msgstr "Statistics"
+
+#: includes/Patterns/Patterns.php:93
+msgid "Kennzahlen"
+msgstr "Key figures"
+
+#: includes/Patterns/Patterns.php:96
+msgid "Ablauf in Schritten"
+msgstr "Process in steps"
+
+#: includes/Patterns/Patterns.php:97
+msgid "Zeitstrahl mit vier Schritten."
+msgstr "Timeline with four steps."
+
+#: includes/Patterns/Patterns.php:98
+msgid "Ablauf"
+msgstr "Process"
+
+#: includes/Patterns/Patterns.php:98
+msgid "Prozess"
+msgstr "Workflow"
+
+#: includes/Patterns/Patterns.php:98
+msgid "Zeitstrahl"
+msgstr "Timeline"
+
+#: includes/Patterns/Patterns.php:102
+msgid "Zweispaltig: Einleitung mit Social-Links, daneben Telefon, E-Mail, Adresse und Öffnungszeiten."
+msgstr "Two columns: introduction with social links, next to phone, email, address and opening hours."
+
+#: includes/Patterns/Patterns.php:103
+#: build/blocks/map/index.js:1
+#: build/blocks/video-popup/index.js:1
+msgid "Adresse"
+msgstr "Address"
+
+#: includes/Patterns/Patterns.php:103
+msgid "Öffnungszeiten"
+msgstr "Opening hours"
+
+#: includes/Patterns/Patterns.php:106
+msgid "Neueste Beiträge"
+msgstr "Latest posts"
+
+#: includes/Patterns/Patterns.php:107
+msgid "Überschrift und die drei neuesten Beiträge als Karten."
+msgstr "Heading and the three latest posts as cards."
+
+#: includes/Patterns/Patterns.php:108
+msgid "Blog"
+msgstr "Blog"
+
+#: includes/Patterns/Patterns.php:108
+msgid "Beiträge"
+msgstr "Posts"
+
+#: includes/Patterns/Patterns.php:108
+msgid "News"
+msgstr "News"
+
+#: includes/Patterns/Patterns.php:139
+msgid "Abschnitte aus cf65-Blöcken."
+msgstr "Sections made of cf65 blocks."
+
+#: includes/Posts/ItemRenderer.php:188
+#: build/blocks/posts/index.js:5
+msgid "Weiterlesen"
+msgstr "Read more"
+
+#: includes/Posts/Pagination.php:105
+msgid "Vorherige Seite"
+msgstr "Previous page"
+
+#. translators: %d: Seitenzahl.
+#: includes/Posts/Pagination.php:113
+#: includes/Posts/Pagination.php:116
+#, php-format
+msgid "Seite %d"
+msgstr "Page %d"
+
+#: includes/Posts/Pagination.php:120
+msgid "Nächste Seite"
+msgstr "Next page"
+
+#: includes/Posts/PostsRenderer.php:159
+msgid "Seiten"
+msgstr "Pages"
+
+#: includes/Settings/BlockStyles.php:200
+msgid "Es gibt bereits zu viele Stile."
+msgstr "There are already too many styles."
+
+#: includes/Settings/BlockStyles.php:204
+msgid "Der Block hat keine Stil-Einstellungen, die sich speichern lassen."
+msgstr "The block has no style settings that can be saved."
+
+#: includes/Settings/BlockStyles.php:351
+msgid "Diesen Stil gibt es nicht mehr."
+msgstr "This style no longer exists."
+
+#: includes/Settings/GlobalStyles.php:284
+msgid "System (serifenlos)"
+msgstr "System (sans-serif)"
+
+#: includes/Settings/GlobalStyles.php:288
+msgid "System (Serifen)"
+msgstr "System (serif)"
+
+#: includes/Settings/GlobalStyles.php:292
+msgid "System (Schreibmaschine)"
+msgstr "System (monospace)"
+
+#: includes/Settings/SettingsPage.php:112
+msgid "Einstellungen"
+msgstr "Settings"
+
+#: includes/Settings/SettingsPage.php:213
+msgid "Bitte mindestens einen Bereich wählen."
+msgstr "Please choose at least one area."
+
+#: includes/Settings/SettingsTransfer.php:86
+#: build/settings/index.js:3
+msgid "Die Datei ist kein Export von cf65 Blocks."
+msgstr "The file is not a cf65 Blocks export."
+
+#: includes/Settings/SettingsTransfer.php:89
+#: build/settings/index.js:3
+msgid "Die Datei stammt aus einer neueren Version von cf65 Blocks. Bitte zuerst das Plugin aktualisieren."
+msgstr "The file comes from a newer version of cf65 Blocks. Please update the plugin first."
+
+#: includes/Settings/SettingsTransfer.php:119
+msgid "CSS pro Blocktyp wurde nicht übernommen: Dafür ist die Berechtigung „unfiltered_html“ nötig."
+msgstr "CSS per block type was not imported: this requires the “unfiltered_html” capability."
+
+#: build/blocks/accordion-item/index.js:1
+#: build/blocks/accordion/index.js:1
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/card/index.js:1
+#: build/blocks/carousel-slide/index.js:1
+#: build/blocks/carousel/index.js:1
+#: build/blocks/column/index.js:1
+#: build/blocks/columns/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/expand/index.js:1
+#: build/blocks/feature-grid/index.js:1
+#: build/blocks/feature/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/horizontal-scroller/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/image-box/index.js:1
+#: build/blocks/image/index.js:1
+#: build/blocks/map/index.js:1
+#: build/blocks/notification/index.js:1
+#: build/blocks/number-box/index.js:1
+#: build/blocks/posts/index.js:1
+#: build/blocks/posts/index.js:5
+#: build/blocks/price/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+#: build/blocks/separator/index.js:3
+#: build/blocks/social-buttons/index.js:1
+#: build/blocks/spacer/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/tab/index.js:1
+#: build/blocks/table-of-contents/index.js:1
+#: build/blocks/tabs/index.js:1
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/blocks/text/index.js:1
+#: build/blocks/timeline-item/index.js:1
+#: build/blocks/timeline/index.js:1
+#: build/blocks/video-popup/index.js:1
+#: build/editor/index.js:1
+msgid "Layout"
+msgstr "Layout"
+
+#: build/blocks/accordion-item/index.js:1
+#: build/blocks/accordion/index.js:1
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/card/index.js:1
+#: build/blocks/carousel-slide/index.js:1
+#: build/blocks/carousel/index.js:1
+#: build/blocks/column/index.js:1
+#: build/blocks/columns/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/expand/index.js:1
+#: build/blocks/feature-grid/index.js:1
+#: build/blocks/feature/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/horizontal-scroller/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/image-box/index.js:1
+#: build/blocks/image/index.js:1
+#: build/blocks/map/index.js:1
+#: build/blocks/notification/index.js:1
+#: build/blocks/number-box/index.js:1
+#: build/blocks/posts/index.js:1
+#: build/blocks/price/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+#: build/blocks/separator/index.js:3
+#: build/blocks/social-buttons/index.js:1
+#: build/blocks/spacer/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/tab/index.js:1
+#: build/blocks/table-of-contents/index.js:1
+#: build/blocks/tabs/index.js:1
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/blocks/text/index.js:1
+#: build/blocks/timeline-item/index.js:1
+#: build/blocks/timeline/index.js:1
+#: build/blocks/video-popup/index.js:1
+#: build/editor/index.js:1
+msgid "Style"
+msgstr "Style"
+
+#: build/blocks/accordion-item/index.js:1
+#: build/blocks/accordion/index.js:1
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/card/index.js:1
+#: build/blocks/carousel-slide/index.js:1
+#: build/blocks/carousel/index.js:1
+#: build/blocks/column/index.js:1
+#: build/blocks/columns/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/expand/index.js:1
+#: build/blocks/feature-grid/index.js:1
+#: build/blocks/feature/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/horizontal-scroller/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/image-box/index.js:1
+#: build/blocks/image/index.js:1
+#: build/blocks/map/index.js:1
+#: build/blocks/notification/index.js:1
+#: build/blocks/number-box/index.js:1
+#: build/blocks/posts/index.js:1
+#: build/blocks/price/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+#: build/blocks/separator/index.js:3
+#: build/blocks/social-buttons/index.js:1
+#: build/blocks/spacer/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/tab/index.js:1
+#: build/blocks/table-of-contents/index.js:1
+#: build/blocks/tabs/index.js:1
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/blocks/text/index.js:1
+#: build/blocks/timeline-item/index.js:1
+#: build/blocks/timeline/index.js:1
+#: build/blocks/video-popup/index.js:1
+#: build/editor/index.js:1
+msgid "Erweitert"
+msgstr "Advanced"
+
+#: build/blocks/accordion-item/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+msgid "Eintrag"
+msgstr "Item"
+
+#: build/blocks/accordion-item/index.js:1
+#: build/blocks/tabs/index.js:2
+msgid "Beim Laden geöffnet"
+msgstr "Open on load"
+
+#: build/blocks/accordion-item/index.js:1
+msgid "Bei „Immer nur einen Eintrag öffnen“ bleibt nur der erste geöffnete Eintrag offen."
+msgstr "With “Only one item open at a time”, only the first open item stays open."
+
+#: build/blocks/accordion-item/index.js:1
+msgid "Titel …"
+msgstr "Title …"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/card/index.js:1
+#: build/blocks/carousel/index.js:1
+#: build/blocks/column/index.js:1
+#: build/blocks/columns/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/expand/index.js:1
+#: build/blocks/feature-grid/index.js:1
+#: build/blocks/feature/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/horizontal-scroller/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:1
+#: build/blocks/image-box/index.js:2
+#: build/blocks/image/index.js:1
+#: build/blocks/map/index.js:1
+#: build/blocks/notification/index.js:1
+#: build/blocks/number-box/index.js:1
+#: build/blocks/posts/index.js:1
+#: build/blocks/price/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+#: build/blocks/separator/index.js:3
+#: build/blocks/social-buttons/index.js:1
+#: build/blocks/spacer/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/table-of-contents/index.js:1
+#: build/blocks/tabs/index.js:1
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/blocks/text/index.js:1
+#: build/blocks/timeline/index.js:1
+#: build/blocks/video-popup/index.js:1
+#: build/editor/index.js:1
+#: build/editor/index.js:4
+#: build/settings/index.js:4
+msgid "Wert"
+msgstr "Value"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/card/index.js:1
+#: build/blocks/carousel/index.js:1
+#: build/blocks/column/index.js:1
+#: build/blocks/columns/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/expand/index.js:1
+#: build/blocks/feature-grid/index.js:1
+#: build/blocks/feature/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/horizontal-scroller/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:1
+#: build/blocks/image-box/index.js:2
+#: build/blocks/image/index.js:1
+#: build/blocks/map/index.js:1
+#: build/blocks/notification/index.js:1
+#: build/blocks/number-box/index.js:1
+#: build/blocks/posts/index.js:1
+#: build/blocks/price/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+#: build/blocks/separator/index.js:3
+#: build/blocks/social-buttons/index.js:1
+#: build/blocks/spacer/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/table-of-contents/index.js:1
+#: build/blocks/tabs/index.js:1
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/blocks/text/index.js:1
+#: build/blocks/timeline/index.js:1
+#: build/blocks/video-popup/index.js:1
+#: build/editor/index.js:1
+#: build/settings/index.js:4
+msgid "Einheit"
+msgstr "Unit"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/card/index.js:1
+#: build/blocks/carousel/index.js:1
+#: build/blocks/column/index.js:1
+#: build/blocks/columns/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/expand/index.js:1
+#: build/blocks/feature-grid/index.js:1
+#: build/blocks/feature/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/horizontal-scroller/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:1
+#: build/blocks/image-box/index.js:2
+#: build/blocks/image/index.js:1
+#: build/blocks/map/index.js:1
+#: build/blocks/notification/index.js:1
+#: build/blocks/number-box/index.js:1
+#: build/blocks/posts/index.js:1
+#: build/blocks/price/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+#: build/blocks/separator/index.js:3
+#: build/blocks/social-buttons/index.js:1
+#: build/blocks/spacer/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/table-of-contents/index.js:1
+#: build/blocks/tabs/index.js:1
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/blocks/text/index.js:1
+#: build/blocks/timeline/index.js:1
+#: build/editor/index.js:1
+#: build/editor/index.js:4
+msgid "Desktop"
+msgstr "Desktop"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/card/index.js:1
+#: build/blocks/carousel/index.js:1
+#: build/blocks/column/index.js:1
+#: build/blocks/columns/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/expand/index.js:1
+#: build/blocks/feature-grid/index.js:1
+#: build/blocks/feature/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/horizontal-scroller/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:1
+#: build/blocks/image-box/index.js:2
+#: build/blocks/image/index.js:1
+#: build/blocks/map/index.js:1
+#: build/blocks/notification/index.js:1
+#: build/blocks/number-box/index.js:1
+#: build/blocks/posts/index.js:1
+#: build/blocks/price/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+#: build/blocks/separator/index.js:3
+#: build/blocks/social-buttons/index.js:1
+#: build/blocks/spacer/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/table-of-contents/index.js:1
+#: build/blocks/tabs/index.js:1
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/blocks/text/index.js:1
+#: build/blocks/timeline/index.js:1
+#: build/editor/index.js:1
+#: build/editor/index.js:4
+msgid "Tablet"
+msgstr "Tablet"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/card/index.js:1
+#: build/blocks/carousel/index.js:1
+#: build/blocks/column/index.js:1
+#: build/blocks/columns/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/expand/index.js:1
+#: build/blocks/feature-grid/index.js:1
+#: build/blocks/feature/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/horizontal-scroller/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:1
+#: build/blocks/image-box/index.js:2
+#: build/blocks/image/index.js:1
+#: build/blocks/map/index.js:1
+#: build/blocks/notification/index.js:1
+#: build/blocks/number-box/index.js:1
+#: build/blocks/posts/index.js:1
+#: build/blocks/price/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+#: build/blocks/separator/index.js:3
+#: build/blocks/social-buttons/index.js:1
+#: build/blocks/spacer/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/table-of-contents/index.js:1
+#: build/blocks/tabs/index.js:1
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/blocks/text/index.js:1
+#: build/blocks/timeline/index.js:1
+#: build/editor/index.js:1
+#: build/editor/index.js:4
+msgid "Mobil"
+msgstr "Mobile"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/card/index.js:1
+#: build/blocks/carousel/index.js:1
+#: build/blocks/column/index.js:1
+#: build/blocks/columns/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/expand/index.js:1
+#: build/blocks/feature-grid/index.js:1
+#: build/blocks/feature/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/horizontal-scroller/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:1
+#: build/blocks/image-box/index.js:2
+#: build/blocks/image/index.js:1
+#: build/blocks/map/index.js:1
+#: build/blocks/notification/index.js:1
+#: build/blocks/number-box/index.js:1
+#: build/blocks/posts/index.js:1
+#: build/blocks/price/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+#: build/blocks/separator/index.js:3
+#: build/blocks/social-buttons/index.js:1
+#: build/blocks/spacer/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/table-of-contents/index.js:1
+#: build/blocks/tabs/index.js:1
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/blocks/text/index.js:1
+#: build/blocks/timeline/index.js:1
+#: build/editor/index.js:1
+msgid "Gerät"
+msgstr "Device"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/posts/index.js:1
+#: build/blocks/tabs/index.js:1
+msgid "Überschrift-Ebene der Titel"
+msgstr "Heading level of the titles"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Solid"
+msgstr "Solid"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Regular"
+msgstr "Regular"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Light"
+msgstr "Light"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Thin"
+msgstr "Thin"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Duotone"
+msgstr "Duotone"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Sharp Solid"
+msgstr "Sharp Solid"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Sharp Regular"
+msgstr "Sharp Regular"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Sharp Light"
+msgstr "Sharp Light"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Sharp Thin"
+msgstr "Sharp Thin"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Sharp Duotone"
+msgstr "Sharp Duotone"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Marken"
+msgstr "Brands"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+#: build/editor/index.js:4
+#: build/editor/index.js:7
+msgid "Stil"
+msgstr "Style"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Suchbegriff eingeben (englisch, z. B. „house“)."
+msgstr "Enter a search term (in English, e.g. “house”)."
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Keine Icons in diesem Stil gefunden. Pro-Stile erfordern den passenden Zugang."
+msgstr "No icons found in this style. Pro styles require the matching access."
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Icon wählen"
+msgstr "Choose icon"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Zurücksetzen"
+msgstr "Reset"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Icons suchen …"
+msgstr "Search icons …"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+#: build/settings/index.js:3
+#: build/settings/index.js:5
+msgid "Allgemein"
+msgstr "General"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Eigene"
+msgstr "Custom"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+#: build/settings/index.js:3
+msgid "Font Awesome"
+msgstr "Font Awesome"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list-item/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Keine Icons gefunden."
+msgstr "No icons found."
+
+#: build/blocks/accordion/index.js:1
+msgid "Accordion"
+msgstr "Accordion"
+
+#: build/blocks/accordion/index.js:1
+msgid "Immer nur einen Eintrag öffnen"
+msgstr "Only one item open at a time"
+
+#: build/blocks/accordion/index.js:1
+msgid "Öffnen eines Eintrags schliesst die anderen (auf der Website)."
+msgstr "Opening an item closes the others (on the website)."
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+#: build/blocks/social-buttons/index.js:2
+msgid "Icon"
+msgstr "Icon"
+
+#: build/blocks/accordion/index.js:1
+msgid "Dreht sich beim Öffnen um 180°."
+msgstr "Rotates by 180° when opened."
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/table-of-contents/index.js:1
+#: build/blocks/timeline/index.js:1
+msgid "Abstand zwischen Einträgen"
+msgstr "Space between items"
+
+#: build/blocks/accordion/index.js:1
+msgid "Innenabstand Titel"
+msgstr "Title padding"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/tabs/index.js:3
+msgid "Innenabstand Inhalt"
+msgstr "Content padding"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/notification/index.js:1
+#: build/blocks/social-buttons/index.js:2
+msgid "Icon-Grösse"
+msgstr "Icon size"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/carousel/index.js:1
+#: build/blocks/column/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/expand/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/horizontal-scroller/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/image-box/index.js:2
+#: build/blocks/image/index.js:1
+#: build/blocks/map/index.js:2
+#: build/blocks/notification/index.js:1
+#: build/blocks/number-box/index.js:1
+#: build/blocks/posts/index.js:5
+#: build/blocks/price/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+#: build/blocks/separator/index.js:3
+#: build/blocks/social-buttons/index.js:2
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/table-of-contents/index.js:1
+#: build/blocks/tabs/index.js:3
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/blocks/text/index.js:1
+#: build/blocks/timeline-item/index.js:1
+#: build/blocks/timeline/index.js:1
+#: build/blocks/video-popup/index.js:1
+#: build/settings/index.js:5
+msgid "Farben"
+msgstr "Colors"
+
+#: build/blocks/accordion/index.js:1
+msgid "Titel-Hintergrund"
+msgstr "Title background"
+
+#: build/blocks/accordion/index.js:1
+msgid "Titel (geöffnet)"
+msgstr "Title (open)"
+
+#: build/blocks/accordion/index.js:1
+msgid "Titel-Hintergrund (geöffnet)"
+msgstr "Title background (open)"
+
+#: build/blocks/accordion/index.js:1
+msgid "Trennlinie"
+msgstr "Divider line"
+
+#: build/blocks/accordion/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/carousel/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/expand/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/horizontal-scroller/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/image-box/index.js:2
+#: build/blocks/map/index.js:2
+#: build/blocks/notification/index.js:1
+#: build/blocks/number-box/index.js:1
+#: build/blocks/posts/index.js:5
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/tabs/index.js:3
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/blocks/text/index.js:1
+#: build/blocks/timeline/index.js:1
+#: build/settings/index.js:5
+msgid "Text"
+msgstr "Text"
+
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/card/index.js:1
+#: build/blocks/columns/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/expand/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/horizontal-scroller/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/image-box/index.js:2
+#: build/blocks/image/index.js:1
+#: build/blocks/number-box/index.js:1
+#: build/blocks/price/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/social-buttons/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/tabs/index.js:2
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/blocks/text/index.js:1
+#: build/editor/index.js:7
+#: build/settings/index.js:5
+msgid "Standard"
+msgstr "Default"
+
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/card/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/expand/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/image-box/index.js:2
+#: build/blocks/image/index.js:1
+#: build/blocks/number-box/index.js:1
+#: build/blocks/price/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/progress-circle/index.js:1
+#: build/blocks/social-buttons/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/table-of-contents/index.js:1
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/blocks/text/index.js:1
+#: build/editor/index.js:7
+msgid "Links"
+msgstr "Left"
+
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/text/index.js:1
+msgid "Zentriert"
+msgstr "Center"
+
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/card/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/expand/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/image-box/index.js:2
+#: build/blocks/image/index.js:1
+#: build/blocks/number-box/index.js:1
+#: build/blocks/price/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/progress-circle/index.js:1
+#: build/blocks/social-buttons/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/blocks/text/index.js:1
+#: build/editor/index.js:7
+msgid "Rechts"
+msgstr "Right"
+
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/text/index.js:1
+msgid "Blocksatz"
+msgstr "Justify"
+
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/columns/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:1
+#: build/blocks/price/index.js:1
+#: build/blocks/progress-circle/index.js:1
+#: build/blocks/social-buttons/index.js:2
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/text/index.js:1
+msgid "Ausrichtung"
+msgstr "Alignment"
+
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/card/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/image-box/index.js:2
+#: build/blocks/image/index.js:1
+#: build/blocks/number-box/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/blocks/text/index.js:1
+msgid "Textausrichtung"
+msgstr "Text alignment"
+
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/text/index.js:1
+#: build/settings/index.js:5
+msgid "Typografie"
+msgstr "Typography"
+
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/number-box/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/text/index.js:1
+msgid "Schriftgrösse"
+msgstr "Font size"
+
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/column/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/price/index.js:1
+#: build/blocks/progress-circle/index.js:1
+#: build/blocks/spacer/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/text/index.js:1
+#: build/editor/index.js:7
+msgid "Grösse"
+msgstr "Size"
+
+#: build/blocks/blockquote/index.js:1
+msgid "Akzentlinie"
+msgstr "Accent line"
+
+#: build/blocks/blockquote/index.js:1
+#: build/blocks/column/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/image/index.js:1
+#: build/editor/index.js:7
+msgid "Breite"
+msgstr "Width"
+
+#: build/blocks/blockquote/index.js:1
+msgid "Zitat"
+msgstr "Quote"
+
+#: build/blocks/blockquote/index.js:1
+msgid "Quelle"
+msgstr "Source"
+
+#: build/blocks/blockquote/index.js:1
+msgid "Zitat eingeben …"
+msgstr "Enter quote …"
+
+#: build/blocks/blockquote/index.js:1
+msgid "Quelle hinzufügen …"
+msgstr "Add source …"
+
+#: build/blocks/button/index.js:1
+#: build/blocks/heading/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/text/index.js:1
+msgid "Text (Hover)"
+msgstr "Text (hover)"
+
+#: build/blocks/button/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/image/index.js:1
+#: build/editor/index.js:4
+msgid "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop."
+msgstr "Optional: value from the current post, also in a Query Loop."
+
+#: build/blocks/button/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/image/index.js:1
+#: build/editor/index.js:4
+msgid "Felder konnten nicht geladen werden."
+msgstr "Fields could not be loaded."
+
+#: build/blocks/button/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/image/index.js:1
+#: build/editor/index.js:4
+msgid "Wert aus dem Begriff der Archivseite (Kategorie, Schlagwort …). Ausserhalb von Archiven und wenn er leer ist, gilt der statische Wert."
+msgstr "Value from the term of the archive page (category, tag …). Outside archives and when it is empty, the static value applies."
+
+#: build/blocks/button/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/image/index.js:1
+#: build/editor/index.js:4
+msgid "Wert aus dem aktuellen Beitrag. Ist er leer, gilt der statische Wert."
+msgstr "Value from the current post. If it is empty, the static value applies."
+
+#: build/blocks/button/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/image/index.js:1
+#: build/editor/index.js:4
+#: build/editor/index.js:7
+msgid "Dynamischer Wert"
+msgstr "Dynamic value"
+
+#: build/blocks/button/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/image/index.js:1
+#: build/editor/index.js:4
+#: build/editor/index.js:7
+msgid "Wird geladen …"
+msgstr "Loading …"
+
+#: build/blocks/button/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/image/index.js:1
+#: build/editor/index.js:4
+msgid "Kein (statischer Wert)"
+msgstr "None (static value)"
+
+#: build/blocks/button/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/image/index.js:1
+#: build/editor/index.js:4
+msgid "Nicht verfügbares Feld"
+msgstr "Unavailable field"
+
+#: build/blocks/button/index.js:1
+#: build/blocks/icon-button/index.js:1
+msgid "Link"
+msgstr "Link"
+
+#: build/blocks/button/index.js:1
+#: build/blocks/icon-button/index.js:1
+msgid "Fallback-URL"
+msgstr "Fallback URL"
+
+#: build/blocks/button/index.js:1
+#: build/blocks/icon-button/index.js:1
+msgid "URL"
+msgstr "URL"
+
+#: build/blocks/button/index.js:1
+#: build/blocks/icon-button/index.js:1
+msgid "Ungültige oder nicht erlaubte URL – der Link wird nicht ausgegeben."
+msgstr "Invalid or disallowed URL – the link is not output."
+
+#: build/blocks/button/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/social-buttons/index.js:2
+msgid "In neuem Tab öffnen"
+msgstr "Open in new tab"
+
+#: build/blocks/button/index.js:1
+#: build/blocks/column/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/map/index.js:2
+#: build/blocks/social-buttons/index.js:2
+#: build/editor/index.js:7
+msgid "Hintergrund"
+msgstr "Background"
+
+#: build/blocks/button/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/social-buttons/index.js:2
+#: build/editor/index.js:7
+msgid "Hintergrund (Hover)"
+msgstr "Background (hover)"
+
+#: build/blocks/button/index.js:1
+msgid "Abstände & Form"
+msgstr "Spacing & shape"
+
+#: build/blocks/button/index.js:1
+#: build/editor/index.js:7
+msgid "Innenabstand vertikal"
+msgstr "Vertical padding"
+
+#: build/blocks/button/index.js:1
+#: build/editor/index.js:7
+msgid "Innenabstand horizontal"
+msgstr "Horizontal padding"
+
+#: build/blocks/button/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:1
+#: build/blocks/posts/index.js:5
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/social-buttons/index.js:2
+#: build/blocks/video-popup/index.js:1
+#: build/editor/index.js:7
+msgid "Eckenradius"
+msgstr "Border radius"
+
+#: build/blocks/button/index.js:1
+msgid "Button-Text …"
+msgstr "Button text …"
+
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/card/index.js:1
+#: build/blocks/carousel-slide/index.js:1
+#: build/blocks/columns/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/divider/index.js:1
+#: build/blocks/expand/index.js:1
+#: build/blocks/feature-grid/index.js:3
+#: build/blocks/feature/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/image-box/index.js:2
+#: build/blocks/number-box/index.js:1
+#: build/blocks/price/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/progress-circle/index.js:1
+#: build/blocks/social-buttons/index.js:1
+#: build/blocks/tabs/index.js:2
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/editor/index.js:4
+#: build/editor/index.js:7
+msgid "Mitte"
+msgstr "Middle"
+
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/card/index.js:1
+#: build/blocks/carousel-slide/index.js:1
+#: build/blocks/columns/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/feature-grid/index.js:3
+#: build/blocks/feature/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/image-box/index.js:2
+#: build/blocks/number-box/index.js:1
+#: build/blocks/price/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/editor/index.js:3
+#: build/editor/index.js:7
+msgid "Oben"
+msgstr "Top"
+
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/card/index.js:1
+#: build/blocks/carousel-slide/index.js:1
+#: build/blocks/columns/index.js:1
+#: build/blocks/count-up/index.js:1
+#: build/blocks/feature-grid/index.js:3
+#: build/blocks/feature/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/image-box/index.js:2
+#: build/blocks/number-box/index.js:1
+#: build/blocks/price/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+#: build/editor/index.js:3
+#: build/editor/index.js:7
+msgid "Unten"
+msgstr "Bottom"
+
+#: build/blocks/call-to-action/index.js:1
+msgid "Untereinander"
+msgstr "Stacked"
+
+#: build/blocks/call-to-action/index.js:1
+msgid "Button rechts daneben"
+msgstr "Button to the right"
+
+#: build/blocks/call-to-action/index.js:1
+msgid "Call to Action"
+msgstr "Call to Action"
+
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/social-buttons/index.js:2
+#: build/blocks/tabs/index.js:2
+#: build/blocks/team-member/index.js:1
+#: build/blocks/timeline/index.js:1
+msgid "Anordnung"
+msgstr "Arrangement"
+
+#: build/blocks/call-to-action/index.js:1
+msgid "„Button rechts daneben“ gilt ab Tablet; auf Mobilgeräten steht alles untereinander."
+msgstr "“Button to the right” applies from tablet up; on mobile devices everything is stacked."
+
+#: build/blocks/call-to-action/index.js:1
+#: build/blocks/card/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/image-box/index.js:2
+#: build/blocks/number-box/index.js:1
+#: build/blocks/pricing-box/index.js:1
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+msgid "Abstand zwischen Elementen"
+msgstr "Space between elements"
+
+#: build/blocks/card/index.js:1
+#: build/blocks/columns/index.js:1
+#: build/blocks/feature-grid/index.js:3
+#: build/blocks/feature/index.js:1
+msgid "Vertikale Ausrichtung"
+msgstr "Vertical alignment"
+
+#: build/blocks/carousel-slide/index.js:1
+msgid "Inhalt senkrecht"
+msgstr "Content vertical"
+
+#: build/blocks/carousel/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/horizontal-scroller/index.js:1
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+msgid "Bezeichnung"
+msgstr "Label"
+
+#: build/blocks/carousel/index.js:1
+msgid "Für Screenreader, z. B. „Kundenstimmen“. Leer: „Carousel“."
+msgstr "For screen readers, e.g. “Testimonials”. Empty: “Carousel”."
+
+#: build/blocks/carousel/index.js:1
+#: build/blocks/horizontal-scroller/index.js:1
+msgid "Pfeile"
+msgstr "Arrows"
+
+#: build/blocks/carousel/index.js:1
+#: build/blocks/timeline/index.js:1
+msgid "Punkte"
+msgstr "Dots"
+
+#: build/blocks/carousel/index.js:1
+msgid "Abstand zwischen Folien"
+msgstr "Space between slides"
+
+#: build/blocks/carousel/index.js:1
+#: build/blocks/horizontal-scroller/index.js:1
+msgid "Pfeile, Hintergrund"
+msgstr "Arrows, background"
+
+#: build/blocks/carousel/index.js:1
+msgid "Aktiver Punkt"
+msgstr "Active dot"
+
+#: build/blocks/carousel/index.js:2
+msgid "Folie hinzufügen"
+msgstr "Add slide"
+
+#: build/blocks/carousel/index.js:2
+msgid "Folie auswählen"
+msgstr "Select slide"
+
+#: build/blocks/column/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/posts/index.js:5
+#: build/blocks/social-buttons/index.js:2
+msgid "Innenabstand"
+msgstr "Padding"
+
+#: build/blocks/columns/index.js:1
+#: build/blocks/feature-grid/index.js:3
+#: build/blocks/feature/index.js:1
+msgid "Gleich hoch"
+msgstr "Equal height"
+
+#: build/blocks/columns/index.js:1
+#: build/blocks/feature-grid/index.js:3
+#: build/blocks/posts/index.js:5
+msgid "Spalten"
+msgstr "Columns"
+
+#: build/blocks/columns/index.js:1
+msgid "Anzahl"
+msgstr "Number"
+
+#: build/blocks/columns/index.js:1
+msgid "Beim Verringern werden die letzten Spalten samt Inhalt entfernt."
+msgstr "Reducing removes the last columns including their content."
+
+#: build/blocks/columns/index.js:1
+#: build/blocks/feature/index.js:1
+#: build/blocks/horizontal-scroller/index.js:1
+#: build/blocks/posts/index.js:5
+#: build/blocks/social-buttons/index.js:2
+msgid "Abstand"
+msgstr "Gap"
+
+#: build/blocks/count-up/index.js:1
+msgid "Count Up"
+msgstr "Count Up"
+
+#: build/blocks/count-up/index.js:1
+msgid "Startwert"
+msgstr "Start value"
+
+#: build/blocks/count-up/index.js:1
+msgid "Gezählt wird die erste Zahl im Text, vom Startwert bis zu ihr. Ohne JavaScript und bei „Bewegung reduzieren“ steht sofort der Endwert da."
+msgstr "The first number in the text is counted, from the start value up to it. Without JavaScript and with “Reduce motion” the final value appears immediately."
+
+#: build/blocks/count-up/index.js:1
+msgid "Dauer (Sekunden)"
+msgstr "Duration (seconds)"
+
+#: build/blocks/count-up/index.js:1
+#: build/blocks/countdown/index.js:1
+#: build/blocks/number-box/index.js:1
+msgid "Zahl"
+msgstr "Number"
+
+#: build/blocks/count-up/index.js:1
+msgid "z. B. 1200+"
+msgstr "e.g. 1200+"
+
+#: build/blocks/countdown/index.js:1
+msgid "Bei 0 stehen bleiben"
+msgstr "Stop at 0"
+
+#: build/blocks/countdown/index.js:1
+msgid "Text anzeigen"
+msgstr "Show text"
+
+#: build/blocks/countdown/index.js:1
+msgid "Block ausblenden"
+msgstr "Hide block"
+
+#: build/blocks/countdown/index.js:1
+msgid "Zieldatum"
+msgstr "Target date"
+
+#: build/blocks/countdown/index.js:1
+msgid "Zeitzone der Website (Einstellungen › Allgemein)."
+msgstr "Time zone of the website (Settings › General)."
+
+#: build/blocks/countdown/index.js:1
+msgid "Anzeige"
+msgstr "Display"
+
+#: build/blocks/countdown/index.js:1
+msgid "Bezeichnungen anzeigen"
+msgstr "Show labels"
+
+#: build/blocks/countdown/index.js:1
+msgid "Nach Ablauf"
+msgstr "After expiry"
+
+#: build/blocks/countdown/index.js:1
+msgid "Text nach Ablauf"
+msgstr "Text after expiry"
+
+#: build/blocks/countdown/index.js:1
+msgid "Abstand zwischen Feldern"
+msgstr "Space between fields"
+
+#: build/blocks/countdown/index.js:1
+msgid "Felder"
+msgstr "Fields"
+
+#: build/blocks/countdown/index.js:1
+msgid "Schriftgrösse Zahl"
+msgstr "Number font size"
+
+#: build/blocks/countdown/index.js:1
+msgid "Schriftgrösse Bezeichnung"
+msgstr "Label font size"
+
+#: build/blocks/countdown/index.js:1
+msgid "Hintergrund der Felder"
+msgstr "Field background"
+
+#: build/blocks/countdown/index.js:1
+msgid "Zieldatum in den Einstellungen wählen. Ohne Datum zeigt die Website nichts an."
+msgstr "Choose the target date in the settings. Without a date, the website shows nothing."
+
+#: build/blocks/countdown/index.js:1
+msgid "Abgelaufen: Der Block ist auf der Website ausgeblendet."
+msgstr "Expired: the block is hidden on the website."
+
+#: build/blocks/divider/index.js:1
+#: build/editor/index.js:7
+msgid "Durchgezogen"
+msgstr "Solid"
+
+#: build/blocks/divider/index.js:1
+#: build/editor/index.js:7
+msgid "Gestrichelt"
+msgstr "Dashed"
+
+#: build/blocks/divider/index.js:1
+#: build/editor/index.js:7
+msgid "Gepunktet"
+msgstr "Dotted"
+
+#: build/blocks/divider/index.js:1
+#: build/editor/index.js:7
+msgid "Doppelt"
+msgstr "Double"
+
+#: build/blocks/divider/index.js:1
+#: build/blocks/tabs/index.js:3
+#: build/blocks/timeline/index.js:1
+msgid "Linie"
+msgstr "Line"
+
+#: build/blocks/divider/index.js:1
+msgid "Stärke"
+msgstr "Thickness"
+
+#: build/blocks/expand/index.js:1
+msgid "Sichtbare Höhe (gekürzt)"
+msgstr "Visible height (collapsed)"
+
+#: build/blocks/expand/index.js:1
+msgid "Text zum Aufklappen"
+msgstr "Expand text"
+
+#: build/blocks/expand/index.js:1
+msgid "Wieder zuklappen erlauben"
+msgstr "Allow collapsing again"
+
+#: build/blocks/expand/index.js:1
+msgid "Text zum Zuklappen"
+msgstr "Collapse text"
+
+#: build/blocks/expand/index.js:1
+msgid "Ausrichtung des Buttons"
+msgstr "Button alignment"
+
+#: build/blocks/feature-grid/index.js:1
+#: build/blocks/posts/index.js:1
+msgid "Standard (Desktop 3, Tablet wie Desktop, Mobil 1)"
+msgstr "Default (desktop 3, tablet like desktop, mobile 1)"
+
+#. translators: %s: Anzahl Spalten.
+#: build/blocks/feature-grid/index.js:3
+#: build/blocks/posts/index.js:3
+#, js-format
+msgid "%s Spalten"
+msgstr "%s columns"
+
+#: build/blocks/feature-grid/index.js:3
+msgid "Standard (gleich hoch)"
+msgstr "Default (equal height)"
+
+#: build/blocks/feature-grid/index.js:3
+msgid "Raster"
+msgstr "Grid"
+
+#: build/blocks/feature-grid/index.js:3
+msgid "Abstand horizontal"
+msgstr "Horizontal gap"
+
+#: build/blocks/feature-grid/index.js:3
+msgid "Abstand vertikal"
+msgstr "Vertical gap"
+
+#: build/blocks/feature/index.js:1
+#: build/editor/index.js:4
+msgid "Standard (Mitte)"
+msgstr "Default (middle)"
+
+#: build/blocks/feature/index.js:1
+msgid "Feature"
+msgstr "Feature"
+
+#: build/blocks/feature/index.js:1
+msgid "Bild rechts"
+msgstr "Image on the right"
+
+#: build/blocks/feature/index.js:1
+msgid "Tauscht die Spalten auf Desktop und Tablet. Auf Mobilgeräten steht das Bild immer oben."
+msgstr "Swaps the columns on desktop and tablet. On mobile devices the image is always on top."
+
+#. translators: %d: heading level
+#: build/blocks/heading/index.js:2
+#: build/settings/index.js:5
+#, js-format
+msgid "Überschrift %d"
+msgstr "Heading %d"
+
+#: build/blocks/heading/index.js:2
+msgid "Überschriftenebene"
+msgstr "Heading level"
+
+#: build/blocks/heading/index.js:2
+msgid "HTML"
+msgstr "HTML"
+
+#: build/blocks/heading/index.js:2
+msgid "HTML-Tag"
+msgstr "HTML tag"
+
+#: build/blocks/heading/index.js:2
+msgid "Überschrift eingeben …"
+msgstr "Enter heading …"
+
+#: build/blocks/hero/index.js:1
+msgid "Standard (50 %)"
+msgstr "Default (50 %)"
+
+#: build/blocks/hero/index.js:1
+msgid "Hero"
+msgstr "Hero"
+
+#: build/blocks/hero/index.js:1
+#: build/blocks/image-box/index.js:2
+msgid "Mindesthöhe"
+msgstr "Minimum height"
+
+#: build/blocks/hero/index.js:1
+msgid "Maximale Inhaltsbreite"
+msgstr "Maximum content width"
+
+#: build/blocks/hero/index.js:1
+#: build/blocks/image-box/index.js:2
+msgid "Inhalt vertikal"
+msgstr "Content vertical"
+
+#: build/blocks/hero/index.js:1
+msgid "Inhalt horizontal"
+msgstr "Content horizontal"
+
+#: build/blocks/hero/index.js:1
+#: build/blocks/image-box/index.js:2
+msgid "Overlay"
+msgstr "Overlay"
+
+#: build/blocks/hero/index.js:1
+#: build/blocks/image-box/index.js:2
+#: build/editor/index.js:4
+msgid "Deckkraft"
+msgstr "Opacity"
+
+#: build/blocks/hero/index.js:1
+msgid "Wirkt nur mit einer Overlay-Farbe; dunkelt das Hintergrundbild für besser lesbaren Text ab."
+msgstr "Only works with an overlay color; darkens the background image for more readable text."
+
+#: build/blocks/horizontal-scroller/index.js:1
+msgid "Am Anfang"
+msgstr "At the start"
+
+#: build/blocks/horizontal-scroller/index.js:1
+msgid "In der Mitte"
+msgstr "In the middle"
+
+#: build/blocks/horizontal-scroller/index.js:1
+msgid "Frei (kein Einrasten)"
+msgstr "Free (no snapping)"
+
+#: build/blocks/horizontal-scroller/index.js:1
+msgid "Schmal"
+msgstr "Narrow"
+
+#: build/blocks/horizontal-scroller/index.js:1
+msgid "Ausgeblendet"
+msgstr "Hidden"
+
+#: build/blocks/horizontal-scroller/index.js:1
+msgid "Scroller"
+msgstr "Scroller"
+
+#: build/blocks/horizontal-scroller/index.js:1
+msgid "Für Screenreader, z. B. „Neue Produkte“."
+msgstr "For screen readers, e.g. “New products”."
+
+#: build/blocks/horizontal-scroller/index.js:1
+msgid "Erscheinen nur, wenn der Inhalt breiter ist als der Bereich."
+msgstr "Only appear when the content is wider than the area."
+
+#: build/blocks/horizontal-scroller/index.js:1
+msgid "Breite je Element"
+msgstr "Width per element"
+
+#: build/blocks/horizontal-scroller/index.js:1
+msgid "Einrasten"
+msgstr "Snapping"
+
+#: build/blocks/horizontal-scroller/index.js:1
+msgid "Scrollbalken"
+msgstr "Scrollbar"
+
+#: build/blocks/horizontal-scroller/index.js:1
+msgid "Ohne Scrollbalken und ohne Pfeile ist kaum zu erkennen, dass der Bereich scrollt."
+msgstr "Without a scrollbar and without arrows, it is hard to tell that the area scrolls."
+
+#: build/blocks/icon-box/index.js:1
+msgid "Icon oben"
+msgstr "Icon on top"
+
+#: build/blocks/icon-box/index.js:1
+msgid "Icon links"
+msgstr "Icon on the left"
+
+#: build/blocks/icon-box/index.js:1
+msgid "Icon-Box"
+msgstr "Icon Box"
+
+#: build/blocks/icon-box/index.js:1
+msgid "„Icon links“ gilt für den ersten Icon-Block in der Box; auf Mobilgeräten steht es weiterhin links."
+msgstr "“Icon on the left” applies to the first icon block in the box; on mobile devices it stays on the left."
+
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/notification/index.js:1
+msgid "Beschriftung für Screenreader"
+msgstr "Label for screen readers"
+
+#: build/blocks/icon-button/index.js:1
+msgid "Beschreibt das Ziel, z. B. „Zum Kontaktformular“. Pflicht für Barrierefreiheit."
+msgstr "Describes the target, e.g. “To the contact form”. Required for accessibility."
+
+#: build/blocks/icon-button/index.js:1
+msgid "Ohne Beschriftung ist der Link für Screenreader nicht verständlich."
+msgstr "Without a label, the link is not understandable for screen readers."
+
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/image/index.js:1
+#: build/blocks/social-buttons/index.js:2
+#: build/blocks/video-popup/index.js:1
+msgid "Grösse & Form"
+msgstr "Size & shape"
+
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/social-buttons/index.js:2
+msgid "Icon (Hover)"
+msgstr "Icon (hover)"
+
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-list/index.js:1
+msgid "Abstand Icon – Text"
+msgstr "Space icon – text"
+
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/text/index.js:1
+msgid "Text eingeben …"
+msgstr "Enter text …"
+
+#: build/blocks/icon-list-item/index.js:1
+msgid "Eigenes Icon"
+msgstr "Custom icon"
+
+#: build/blocks/icon-list-item/index.js:1
+msgid "Leer: Icon der Liste."
+msgstr "Empty: icon of the list."
+
+#: build/blocks/icon-list-item/index.js:1
+msgid "Eintrag …"
+msgstr "Item …"
+
+#: build/blocks/icon-list/index.js:1
+msgid "Liste"
+msgstr "List"
+
+#: build/blocks/icon-list/index.js:1
+msgid "Gilt für alle Einträge ohne eigenes Icon."
+msgstr "Applies to all items without their own icon."
+
+#: build/blocks/icon/index.js:1
+#: build/blocks/separator/index.js:1
+#: build/editor/index.js:1
+msgid "Welle"
+msgstr "Wave"
+
+#: build/blocks/icon/index.js:1
+#: build/blocks/separator/index.js:1
+#: build/editor/index.js:1
+msgid "Kurve"
+msgstr "Curve"
+
+#: build/blocks/icon/index.js:1
+#: build/blocks/separator/index.js:1
+#: build/editor/index.js:1
+msgid "Schräge"
+msgstr "Slant"
+
+#: build/blocks/icon/index.js:1
+#: build/blocks/separator/index.js:1
+#: build/editor/index.js:1
+msgid "Dreieck"
+msgstr "Triangle"
+
+#: build/blocks/icon/index.js:1
+#: build/blocks/separator/index.js:1
+#: build/editor/index.js:1
+msgid "Wellen"
+msgstr "Waves"
+
+#: build/blocks/icon/index.js:1
+#: build/blocks/separator/index.js:1
+#: build/editor/index.js:1
+msgid "Berge"
+msgstr "Mountains"
+
+#: build/blocks/icon/index.js:1
+#: build/blocks/separator/index.js:1
+#: build/editor/index.js:1
+msgid "Zickzack"
+msgstr "Zigzag"
+
+#: build/blocks/icon/index.js:1
+#: build/blocks/separator/index.js:1
+#: build/editor/index.js:1
+msgid "Pfeil"
+msgstr "Arrow"
+
+#: build/blocks/icon/index.js:1
+#: build/blocks/separator/index.js:1
+#: build/editor/index.js:1
+msgid "Wolken"
+msgstr "Clouds"
+
+#: build/blocks/icon/index.js:1
+#: build/blocks/separator/index.js:1
+#: build/editor/index.js:1
+msgid "Schwung"
+msgstr "Swoosh"
+
+#: build/blocks/icon/index.js:1
+#: build/blocks/separator/index.js:1
+#: build/editor/index.js:1
+msgid "Buch"
+msgstr "Book"
+
+#: build/blocks/icon/index.js:1
+#: build/blocks/separator/index.js:1
+#: build/editor/index.js:1
+msgid "Pyramiden"
+msgstr "Pyramids"
+
+#. translators: %d: Nummer der Form.
+#: build/blocks/icon/index.js:3
+#: build/blocks/separator/index.js:3
+#: build/editor/index.js:3
+#, js-format
+msgid "Blob %d"
+msgstr "Blob %d"
+
+#: build/blocks/icon/index.js:3
+msgid "Farbverlauf"
+msgstr "Gradient"
+
+#: build/blocks/icon/index.js:3
+msgid "Startfarbe"
+msgstr "Start color"
+
+#: build/blocks/icon/index.js:3
+msgid "Endfarbe"
+msgstr "End color"
+
+#: build/blocks/icon/index.js:3
+msgid "Winkel (Grad)"
+msgstr "Angle (degrees)"
+
+#: build/blocks/icon/index.js:3
+msgid "Eigene (Eckenradius)"
+msgstr "Custom (border radius)"
+
+#: build/blocks/icon/index.js:3
+#: build/blocks/progress-circle/index.js:1
+msgid "Kreis"
+msgstr "Circle"
+
+#: build/blocks/icon/index.js:3
+msgid "Quadrat"
+msgstr "Square"
+
+#: build/blocks/icon/index.js:3
+#: build/blocks/progress-circle/index.js:1
+msgid "Abgerundet"
+msgstr "Rounded"
+
+#: build/blocks/icon/index.js:3
+msgid "Blob"
+msgstr "Blob"
+
+#: build/blocks/icon/index.js:3
+msgid "Leer lassen, wenn das Icon nur Dekoration ist."
+msgstr "Leave empty if the icon is purely decorative."
+
+#: build/blocks/icon/index.js:3
+#: build/blocks/separator/index.js:3
+#: build/editor/index.js:4
+msgid "Form"
+msgstr "Shape"
+
+#: build/blocks/icon/index.js:3
+msgid "Hintergrundform"
+msgstr "Background shape"
+
+#: build/blocks/icon/index.js:3
+msgid "Sichtbar mit einer Formfarbe oder einem Verlauf."
+msgstr "Visible with a shape color or a gradient."
+
+#: build/blocks/icon/index.js:3
+msgid "Verläufe"
+msgstr "Gradients"
+
+#. translators: %d: Deckkraft in Prozent.
+#: build/blocks/image-box/index.js:2
+#, js-format
+msgid "%d %%"
+msgstr "%d %%"
+
+#: build/blocks/image-box/index.js:2
+msgid "Standard (40 %)"
+msgstr "Default (40 %)"
+
+#: build/blocks/image-box/index.js:2
+msgid "Wie normal"
+msgstr "Same as normal"
+
+#: build/blocks/image-box/index.js:2
+msgid "Bild-Box"
+msgstr "Image Box"
+
+#: build/blocks/image-box/index.js:2
+msgid "Deckkraft (Hover)"
+msgstr "Opacity (hover)"
+
+#: build/blocks/image/index.js:1
+msgid "Bild"
+msgstr "Image"
+
+#: build/blocks/image/index.js:1
+msgid "Alternativtext"
+msgstr "Alternative text"
+
+#: build/blocks/image/index.js:1
+msgid "Bei dynamischen Bildern gilt der Alternativtext aus der Mediathek; dieser Text nur, wenn dort keiner hinterlegt ist."
+msgstr "For dynamic images, the alternative text from the media library applies; this text only if none is set there."
+
+#: build/blocks/image/index.js:1
+msgid "Beschreibt das Bild für Screenreader. Leer lassen, wenn das Bild rein dekorativ ist."
+msgstr "Describes the image for screen readers. Leave empty if the image is purely decorative."
+
+#: build/blocks/image/index.js:1
+msgid "Bildunterschrift"
+msgstr "Caption"
+
+#: build/blocks/image/index.js:1
+msgid "Fallback-Bild"
+msgstr "Fallback image"
+
+#: build/blocks/image/index.js:1
+msgid "Ersetzen"
+msgstr "Replace"
+
+#: build/blocks/image/index.js:1
+msgid "Dynamisches Bild"
+msgstr "Dynamic image"
+
+#: build/blocks/image/index.js:1
+msgid "Vorschau wird geladen …"
+msgstr "Loading preview …"
+
+#: build/blocks/image/index.js:1
+msgid "Keine Vorschau verfügbar, z. B. ohne Beitragsbild oder in einem Template. Im Frontend erscheint das Bild des jeweiligen Beitrags."
+msgstr "No preview available, e.g. without a featured image or in a template. On the front end, the image of the respective post appears."
+
+#: build/blocks/image/index.js:1
+msgid "Bildunterschrift hinzufügen …"
+msgstr "Add caption …"
+
+#: build/blocks/image/index.js:1
+msgid "Bild hochladen, aus der Mediathek wählen oder URL einfügen. Für ein Bild aus dem Beitrag: Seitenleiste → Dynamischer Wert."
+msgstr "Upload an image, choose one from the media library or insert a URL. For an image from the post: sidebar → Dynamic value."
+
+#: build/blocks/map/index.js:1
+msgid "Standort"
+msgstr "Location"
+
+#: build/blocks/map/index.js:1
+msgid "Erscheint über dem Link und als Text der Markierung."
+msgstr "Appears above the link and as the text of the marker."
+
+#: build/blocks/map/index.js:1
+msgid "Keine Koordinaten zu dieser Adresse gefunden."
+msgstr "No coordinates found for this address."
+
+#: build/blocks/map/index.js:1
+msgid "Die Suche bei OpenStreetMap hat nicht geklappt. Koordinaten von Hand eingeben?"
+msgstr "The OpenStreetMap search did not work. Enter coordinates by hand?"
+
+#: build/blocks/map/index.js:1
+msgid "Koordinaten suchen"
+msgstr "Search coordinates"
+
+#: build/blocks/map/index.js:1
+msgid "Die Suche schickt die Adresse an OpenStreetMap (Nominatim)."
+msgstr "The search sends the address to OpenStreetMap (Nominatim)."
+
+#: build/blocks/map/index.js:1
+msgid "Koordinaten (Breite, Länge)"
+msgstr "Coordinates (latitude, longitude)"
+
+#. translators: %s: Koordinaten.
+#: build/blocks/map/index.js:2
+#, js-format
+msgid "Aktuell: %s"
+msgstr "Current: %s"
+
+#: build/blocks/map/index.js:2
+msgid "z. B. 47.3769, 8.5417"
+msgstr "e.g. 47.3769, 8.5417"
+
+#: build/blocks/map/index.js:2
+msgid "Zoom"
+msgstr "Zoom"
+
+#: build/blocks/map/index.js:2
+msgid "1 = Welt, 15 = Quartier, 19 = Gebäude"
+msgstr "1 = world, 15 = neighborhood, 19 = building"
+
+#: build/blocks/map/index.js:2
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/separator/index.js:3
+#: build/blocks/spacer/index.js:1
+#: build/editor/index.js:4
+msgid "Höhe"
+msgstr "Height"
+
+#: build/blocks/map/index.js:2
+msgid "Zoomen mit dem Mausrad"
+msgstr "Zoom with the mouse wheel"
+
+#: build/blocks/map/index.js:2
+msgid "Aus: Die Seite scrollt normal weiter; gezoomt wird mit + / −."
+msgstr "Off: the page keeps scrolling normally; zoom with + / −."
+
+#: build/blocks/map/index.js:2
+msgid "Linktext"
+msgstr "Link text"
+
+#: build/blocks/map/index.js:2
+msgid "Adresse in der Seitenleiste eingeben und „Koordinaten suchen“ klicken, oder Koordinaten einfügen."
+msgstr "Enter an address in the sidebar and click “Search coordinates”, or insert coordinates."
+
+#: build/blocks/notification/index.js:1
+msgid "Info"
+msgstr "Info"
+
+#: build/blocks/notification/index.js:1
+msgid "Erfolg"
+msgstr "Success"
+
+#: build/blocks/notification/index.js:1
+msgid "Warnung"
+msgstr "Warning"
+
+#: build/blocks/notification/index.js:1
+msgid "Fehler"
+msgstr "Error"
+
+#: build/blocks/notification/index.js:1
+msgid "Hinweis"
+msgstr "Notice"
+
+#: build/blocks/notification/index.js:1
+msgid "Typ"
+msgstr "Type"
+
+#: build/blocks/notification/index.js:1
+msgid "Bestimmt Standardfarben und -icon."
+msgstr "Determines the default colors and icon."
+
+#: build/blocks/notification/index.js:1
+msgid "Icon anzeigen"
+msgstr "Show icon"
+
+#: build/blocks/notification/index.js:1
+msgid "Schliessen-Button"
+msgstr "Close button"
+
+#: build/blocks/notification/index.js:1
+msgid "Besucher können den Hinweis ausblenden; beim nächsten Seitenaufruf erscheint er wieder."
+msgstr "Visitors can hide the notice; it appears again on the next page view."
+
+#: build/blocks/notification/index.js:1
+#: build/blocks/pricing-box/index.js:1
+msgid "Akzent"
+msgstr "Accent"
+
+#: build/blocks/number-box/index.js:1
+msgid "Zahlen-Box"
+msgstr "Number Box"
+
+#: build/blocks/number-box/index.js:1
+msgid "Hochzählen"
+msgstr "Count up"
+
+#: build/blocks/number-box/index.js:1
+msgid "Zählt beim Sichtbarwerden von 0 auf die Zahl hoch (nur auf der Website, nicht bei „Bewegung reduzieren“)."
+msgstr "Counts up from 0 to the number when it becomes visible (only on the website, not with “Reduce motion”)."
+
+#: build/blocks/number-box/index.js:1
+msgid "z. B. 250+"
+msgstr "e.g. 250+"
+
+#: build/blocks/posts/index.js:1
+#: build/editor/index.js:4
+msgid "Autor"
+msgstr "Author"
+
+#: build/blocks/posts/index.js:1
+msgid "Kategorien"
+msgstr "Categories"
+
+#: build/blocks/posts/index.js:1
+msgid "Liste (Bild links)"
+msgstr "List (image on the left)"
+
+#: build/blocks/posts/index.js:1
+msgid "Eigenes Item-Template"
+msgstr "Custom item template"
+
+#: build/blocks/posts/index.js:3
+#: build/blocks/video-popup/index.js:1
+msgid "Vorschaubild"
+msgstr "Thumbnail"
+
+#: build/blocks/posts/index.js:3
+#: build/editor/index.js:7
+msgid "Mittel"
+msgstr "Medium"
+
+#: build/blocks/posts/index.js:3
+msgid "Mittelgross"
+msgstr "Medium large"
+
+#: build/blocks/posts/index.js:3
+#: build/editor/index.js:7
+msgid "Gross"
+msgstr "Large"
+
+#: build/blocks/posts/index.js:3
+#: build/blocks/posts/index.js:5
+msgid "Original"
+msgstr "Original"
+
+#: build/blocks/posts/index.js:3
+msgid "Elemente und Reihenfolge"
+msgstr "Elements and order"
+
+#. translators: %s: Element.
+#: build/blocks/posts/index.js:4
+#, js-format
+msgid "%s nach oben"
+msgstr "Move %s up"
+
+#. translators: %s: Element.
+#: build/blocks/posts/index.js:5
+#, js-format
+msgid "%s nach unten"
+msgstr "Move %s down"
+
+#: build/blocks/posts/index.js:5
+msgid "Darstellung"
+msgstr "Appearance"
+
+#: build/blocks/posts/index.js:5
+msgid "Die Blöcke im ersten Eintrag gelten für alle Beiträge. Werte über „Dynamischer Inhalt“ (Quelle: Aktueller Beitrag) zeigen den jeweiligen Beitrag."
+msgstr "The blocks in the first item apply to all posts. Values via “Dynamic content” (source: current post) show the respective post."
+
+#: build/blocks/posts/index.js:5
+msgid "Länge des Auszugs (Wörter)"
+msgstr "Excerpt length (words)"
+
+#: build/blocks/posts/index.js:5
+msgid "Bildgrösse"
+msgstr "Image size"
+
+#: build/blocks/posts/index.js:5
+msgid "Button-Text"
+msgstr "Button text"
+
+#: build/blocks/posts/index.js:5
+msgid "Screenreader hören zusätzlich den Titel."
+msgstr "Screen readers also hear the title."
+
+#: build/blocks/posts/index.js:5
+msgid "Text ohne Beiträge"
+msgstr "Text when there are no posts"
+
+#: build/blocks/posts/index.js:5
+msgid "Leer: Block wird ausgeblendet."
+msgstr "Empty: the block is hidden."
+
+#: build/blocks/posts/index.js:5
+msgid "Zuletzt geändert"
+msgstr "Last modified"
+
+#: build/blocks/posts/index.js:5
+msgid "Reihenfolge (Seiten)"
+msgstr "Order (pages)"
+
+#: build/blocks/posts/index.js:5
+msgid "Anzahl Kommentare"
+msgstr "Number of comments"
+
+#: build/blocks/posts/index.js:5
+msgid "Zufällig"
+msgstr "Random"
+
+#: build/blocks/posts/index.js:5
+msgid "Feld (ACF, Pods, Meta)"
+msgstr "Field (ACF, Pods, meta)"
+
+#: build/blocks/posts/index.js:5
+msgid "Abfrage"
+msgstr "Query"
+
+#: build/blocks/posts/index.js:5
+msgid "Inhaltstyp"
+msgstr "Content type"
+
+#: build/blocks/posts/index.js:5
+msgid "Anzahl pro Seite"
+msgstr "Number per page"
+
+#: build/blocks/posts/index.js:5
+msgid "Überspringen"
+msgstr "Skip"
+
+#: build/blocks/posts/index.js:5
+msgid "Die ersten Beiträge auslassen, z. B. wenn ein anderer Block sie schon zeigt."
+msgstr "Leave out the first posts, e.g. when another block already shows them."
+
+#: build/blocks/posts/index.js:5
+msgid "Sortieren nach"
+msgstr "Sort by"
+
+#: build/blocks/posts/index.js:5
+#: build/editor/index.js:4
+msgid "Feld"
+msgstr "Field"
+
+#: build/blocks/posts/index.js:5
+msgid "Keine sortierbaren Felder für diesen Inhaltstyp gefunden."
+msgstr "No sortable fields found for this content type."
+
+#: build/blocks/posts/index.js:5
+msgid "— wählen —"
+msgstr "— choose —"
+
+#: build/blocks/posts/index.js:5
+#: build/editor/index.js:4
+msgid "Vergleich"
+msgstr "Comparison"
+
+#: build/blocks/posts/index.js:5
+msgid "Als Text"
+msgstr "As text"
+
+#: build/blocks/posts/index.js:5
+msgid "Als Zahl"
+msgstr "As number"
+
+#: build/blocks/posts/index.js:5
+msgid "Reihenfolge"
+msgstr "Order"
+
+#: build/blocks/posts/index.js:5
+msgid "Absteigend"
+msgstr "Descending"
+
+#: build/blocks/posts/index.js:5
+msgid "Aufsteigend"
+msgstr "Ascending"
+
+#: build/blocks/posts/index.js:5
+msgid "Seitenzahlen"
+msgstr "Page numbers"
+
+#: build/blocks/posts/index.js:5
+msgid "Links zu weiteren Seiten unter dem Raster (eigener URL-Parameter pro Block)."
+msgstr "Links to further pages below the grid (own URL parameter per block)."
+
+#: build/blocks/posts/index.js:5
+msgid "Ohne"
+msgstr "None"
+
+#: build/blocks/posts/index.js:5
+msgid "Filter"
+msgstr "Filter"
+
+#: build/blocks/posts/index.js:5
+#: build/editor/index.js:4
+msgid "Autoren"
+msgstr "Authors"
+
+#: build/blocks/posts/index.js:5
+msgid "Nur diese Beiträge (IDs)"
+msgstr "Only these posts (IDs)"
+
+#: build/blocks/posts/index.js:5
+msgid "Durch Komma getrennt."
+msgstr "Comma-separated."
+
+#: build/blocks/posts/index.js:5
+msgid "Beiträge ausschliessen (IDs)"
+msgstr "Exclude posts (IDs)"
+
+#: build/blocks/posts/index.js:5
+msgid "Aktuellen Beitrag ausschliessen"
+msgstr "Exclude current post"
+
+#: build/blocks/posts/index.js:5
+msgid "Diesen Eintrag bearbeiten"
+msgstr "Edit this item"
+
+#: build/blocks/posts/index.js:5
+msgid "Titel, Datum, Auszug"
+msgstr "Title, date, excerpt"
+
+#: build/blocks/posts/index.js:5
+msgid "Nur Titel und Link"
+msgstr "Title and link only"
+
+#: build/blocks/posts/index.js:5
+msgid "Standard (16:9)"
+msgstr "Default (16:9)"
+
+#: build/blocks/posts/index.js:5
+msgid "Keine Beiträge gefunden – das Template wird ohne Beitrag gezeigt."
+msgstr "No posts found – the template is shown without a post."
+
+#: build/blocks/posts/index.js:5
+msgid "Item-Template"
+msgstr "Item template"
+
+#: build/blocks/posts/index.js:5
+msgid "Vorlage wählen, danach frei anpassen."
+msgstr "Choose a template, then adjust it freely."
+
+#: build/blocks/posts/index.js:5
+msgid "Einträge"
+msgstr "Items"
+
+#: build/blocks/posts/index.js:5
+msgid "Bildformat"
+msgstr "Image format"
+
+#: build/blocks/posts/index.js:5
+msgid "Eintrag, Hintergrund"
+msgstr "Item, background"
+
+#: build/blocks/posts/index.js:5
+msgid "Eintrag, Rahmen"
+msgstr "Item, border"
+
+#: build/blocks/posts/index.js:5
+msgid "Datum, Autor"
+msgstr "Date, author"
+
+#: build/blocks/posts/index.js:5
+msgid "Button, Seitenzahlen"
+msgstr "Button, page numbers"
+
+#: build/blocks/price/index.js:1
+msgid "alt"
+msgstr "alt"
+
+#: build/blocks/price/index.js:1
+msgid "CHF"
+msgstr "CHF"
+
+#: build/blocks/price/index.js:1
+msgid "49"
+msgstr "49"
+
+#: build/blocks/price/index.js:1
+msgid "/ Monat"
+msgstr "/ month"
+
+#: build/blocks/price/index.js:1
+msgid "Preis"
+msgstr "Price"
+
+#: build/blocks/price/index.js:1
+msgid "Währung nach dem Betrag"
+msgstr "Currency after the amount"
+
+#: build/blocks/price/index.js:1
+msgid "Grösse des Betrags (übrige Teile wachsen mit)"
+msgstr "Size of the amount (other parts scale along)"
+
+#: build/blocks/price/index.js:1
+msgid "Betrag"
+msgstr "Amount"
+
+#: build/blocks/price/index.js:1
+msgid "Währung"
+msgstr "Currency"
+
+#: build/blocks/price/index.js:1
+#: build/editor/index.js:4
+msgid "Zeitraum"
+msgstr "Period"
+
+#: build/blocks/price/index.js:1
+msgid "Alter Preis"
+msgstr "Old price"
+
+#: build/blocks/pricing-box/index.js:1
+msgid "Preis-Box"
+msgstr "Pricing Box"
+
+#: build/blocks/pricing-box/index.js:1
+msgid "Hervorheben"
+msgstr "Highlight"
+
+#: build/blocks/pricing-box/index.js:1
+msgid "Rahmen in der Akzentfarbe und Badge oben, z. B. für den empfohlenen Tarif."
+msgstr "Border in the accent color and a badge on top, e.g. for the recommended plan."
+
+#: build/blocks/pricing-box/index.js:1
+msgid "Badge-Text"
+msgstr "Badge text"
+
+#: build/blocks/pricing-box/index.js:1
+msgid "Leer = kein Badge."
+msgstr "Empty = no badge."
+
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+msgid "Wert (%)"
+msgstr "Value (%)"
+
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+msgid "Prozentzahl anzeigen"
+msgstr "Show percentage"
+
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+msgid "Ausgeblendet bleibt sie für Screenreader lesbar."
+msgstr "When hidden, it stays readable for screen readers."
+
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+msgid "Beim Sichtbarwerden füllen"
+msgstr "Fill when it becomes visible"
+
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+msgid "Nur auf der Website, nicht bei „Bewegung reduzieren“."
+msgstr "Only on the website, not with “Reduce motion”."
+
+#: build/blocks/progress-bar/index.js:1
+msgid "Fortschrittsbalken"
+msgstr "Progress Bar"
+
+#: build/blocks/progress-bar/index.js:1
+msgid "Abstand Text – Balken"
+msgstr "Space text – bar"
+
+#: build/blocks/progress-bar/index.js:1
+msgid "Balken"
+msgstr "Bar"
+
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/progress-circle/index.js:1
+msgid "Füllung"
+msgstr "Fill"
+
+#: build/blocks/progress-bar/index.js:1
+msgid "Hintergrund des Balkens"
+msgstr "Bar background"
+
+#: build/blocks/progress-circle/index.js:1
+msgid "Gerade"
+msgstr "Straight"
+
+#: build/blocks/progress-circle/index.js:1
+msgid "Fortschrittskreis"
+msgstr "Progress Circle"
+
+#: build/blocks/progress-circle/index.js:1
+msgid "Abstand Kreis – Bezeichnung"
+msgstr "Space circle – label"
+
+#: build/blocks/progress-circle/index.js:1
+msgid "Linienstärke"
+msgstr "Line width"
+
+#: build/blocks/progress-circle/index.js:1
+msgid "Linienende"
+msgstr "Line end"
+
+#: build/blocks/progress-circle/index.js:1
+msgid "Schriftgrösse der Prozentzahl"
+msgstr "Percentage font size"
+
+#: build/blocks/progress-circle/index.js:1
+msgid "Hintergrund des Kreises"
+msgstr "Circle background"
+
+#: build/blocks/progress-circle/index.js:1
+msgid "Prozentzahl"
+msgstr "Percentage"
+
+#: build/blocks/separator/index.js:3
+msgid "Horizontal spiegeln"
+msgstr "Flip horizontally"
+
+#: build/blocks/separator/index.js:3
+msgid "Vertikal spiegeln"
+msgstr "Flip vertically"
+
+#: build/blocks/social-buttons/index.js:1
+msgid "Profile"
+msgstr "Profiles"
+
+#. translators: %d: position
+#: build/blocks/social-buttons/index.js:2
+#, js-format
+msgid "Netzwerk %d"
+msgstr "Network %d"
+
+#: build/blocks/social-buttons/index.js:2
+msgid "Profil-URL"
+msgstr "Profile URL"
+
+#: build/blocks/social-buttons/index.js:2
+msgid "Ungültige URL – der Eintrag wird nicht ausgegeben."
+msgstr "Invalid URL – the item is not output."
+
+#: build/blocks/social-buttons/index.js:2
+msgid "Nach oben"
+msgstr "Move up"
+
+#: build/blocks/social-buttons/index.js:2
+msgid "Nach unten"
+msgstr "Move down"
+
+#: build/blocks/social-buttons/index.js:2
+#: build/editor/index.js:7
+#: build/settings/index.js:3
+msgid "Entfernen"
+msgstr "Remove"
+
+#: build/blocks/social-buttons/index.js:2
+msgid "Profil hinzufügen"
+msgstr "Add profile"
+
+#: build/blocks/social-buttons/index.js:2
+msgid "Markenfarben"
+msgstr "Brand colors"
+
+#: build/blocks/social-buttons/index.js:2
+msgid "Hintergrund in der Farbe des jeweiligen Netzwerks, Icon weiss."
+msgstr "Background in the color of the respective network, icon white."
+
+#: build/blocks/social-buttons/index.js:2
+msgid "Eigene Farben"
+msgstr "Custom colors"
+
+#: build/blocks/subtitle/index.js:1
+#: build/editor/index.js:4
+msgid "Normal"
+msgstr "Normal"
+
+#: build/blocks/subtitle/index.js:1
+#: build/settings/index.js:5
+msgid "GROSSBUCHSTABEN"
+msgstr "UPPERCASE"
+
+#: build/blocks/subtitle/index.js:1
+#: build/settings/index.js:5
+msgid "kleinbuchstaben"
+msgstr "lowercase"
+
+#: build/blocks/subtitle/index.js:1
+#: build/settings/index.js:5
+msgid "Wortanfänge Gross"
+msgstr "Capitalize Words"
+
+#: build/blocks/subtitle/index.js:1
+#: build/settings/index.js:5
+msgid "Schreibweise"
+msgstr "Letter case"
+
+#: build/blocks/subtitle/index.js:1
+msgid "Gross-/Kleinschreibung"
+msgstr "Upper/lower case"
+
+#: build/blocks/subtitle/index.js:1
+msgid "Buchstabenabstand"
+msgstr "Letter spacing"
+
+#: build/blocks/subtitle/index.js:1
+msgid "Untertitel eingeben …"
+msgstr "Enter subtitle …"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Titel anzeigen"
+msgstr "Show title"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Auch Bezeichnung für Screenreader, wenn der Titel ausgeblendet ist."
+msgstr "Also the label for screen readers when the title is hidden."
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Von Ebene"
+msgstr "From level"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Bis Ebene"
+msgstr "To level"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Einzug je Ebene"
+msgstr "Indent per level"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Links, Hover"
+msgstr "Links, hover"
+
+#: build/blocks/table-of-contents/index.js:1
+msgid "Noch keine passenden Überschriften. Das Verzeichnis füllt sich automatisch."
+msgstr "No matching headings yet. The table fills in automatically."
+
+#: build/blocks/tabs/index.js:2
+msgid "Reiter oben"
+msgstr "Tabs on top"
+
+#: build/blocks/tabs/index.js:2
+msgid "Reiter links"
+msgstr "Tabs on the left"
+
+#: build/blocks/tabs/index.js:2
+msgid "Anfang"
+msgstr "Start"
+
+#: build/blocks/tabs/index.js:2
+msgid "Ende"
+msgstr "End"
+
+#: build/blocks/tabs/index.js:2
+msgid "Tabs"
+msgstr "Tabs"
+
+#: build/blocks/tabs/index.js:2
+msgid "„Reiter links“ gilt ab Tablet-Breite."
+msgstr "“Tabs on the left” applies from tablet width up."
+
+#: build/blocks/tabs/index.js:3
+msgid "Ausrichtung der Reiter"
+msgstr "Tab alignment"
+
+#: build/blocks/tabs/index.js:3
+msgid "Abstand zwischen Reitern"
+msgstr "Space between tabs"
+
+#: build/blocks/tabs/index.js:3
+msgid "Innenabstand Reiter"
+msgstr "Tab padding"
+
+#: build/blocks/tabs/index.js:3
+msgid "Reiter"
+msgstr "Tab"
+
+#: build/blocks/tabs/index.js:3
+msgid "Reiter-Hintergrund"
+msgstr "Tab background"
+
+#: build/blocks/tabs/index.js:3
+msgid "Aktiver Reiter"
+msgstr "Active tab"
+
+#: build/blocks/tabs/index.js:3
+msgid "Aktiver Reiter, Hintergrund"
+msgstr "Active tab, background"
+
+#: build/blocks/tabs/index.js:3
+msgid "Markierung aktiv"
+msgstr "Active indicator"
+
+#: build/blocks/tabs/index.js:4
+msgid "Tab hinzufügen"
+msgstr "Add tab"
+
+#: build/blocks/tabs/index.js:6
+msgid "Tab auswählen"
+msgstr "Select tab"
+
+#: build/blocks/team-member/index.js:1
+msgid "Foto oben"
+msgstr "Photo on top"
+
+#: build/blocks/team-member/index.js:1
+msgid "Foto links"
+msgstr "Photo on the left"
+
+#: build/blocks/team-member/index.js:1
+msgid "Team-Mitglied"
+msgstr "Team Member"
+
+#: build/blocks/team-member/index.js:1
+msgid "„Foto links“ gilt für den ersten Bild-Block; auf Mobilgeräten steht das Foto wieder oben."
+msgstr "“Photo on the left” applies to the first image block; on mobile devices the photo is on top again."
+
+#: build/blocks/team-member/index.js:1
+#: build/blocks/testimonial/index.js:1
+msgid "Foto"
+msgstr "Photo"
+
+#: build/blocks/team-member/index.js:1
+msgid "Grösse (Standard 160px)"
+msgstr "Size (default 160px)"
+
+#: build/blocks/team-member/index.js:1
+msgid "Eckenradius (Standard 50 % = rund)"
+msgstr "Border radius (default 50 % = round)"
+
+#: build/blocks/testimonial/index.js:1
+msgid "Testimonial"
+msgstr "Testimonial"
+
+#: build/blocks/testimonial/index.js:1
+msgid "Grösse (Standard 56px)"
+msgstr "Size (default 56px)"
+
+#: build/blocks/timeline-item/index.js:1
+msgid "Punkt (leer: wie Zeitleiste)"
+msgstr "Dot (empty: like timeline)"
+
+#: build/blocks/timeline/index.js:1
+msgid "Einträge rechts der Linie"
+msgstr "Items to the right of the line"
+
+#: build/blocks/timeline/index.js:1
+msgid "Abwechselnd"
+msgstr "Alternating"
+
+#: build/blocks/timeline/index.js:1
+msgid "Zeitleiste"
+msgstr "Timeline"
+
+#: build/blocks/timeline/index.js:1
+msgid "„Abwechselnd“ gilt ab Tablet-Breite; auf Mobilgeräten stehen alle Einträge rechts der Linie."
+msgstr "“Alternating” applies from tablet width up; on mobile devices all items are to the right of the line."
+
+#: build/blocks/timeline/index.js:1
+msgid "Linie und Punkte"
+msgstr "Line and dots"
+
+#: build/blocks/timeline/index.js:1
+msgid "Linienbreite"
+msgstr "Line width"
+
+#: build/blocks/timeline/index.js:1
+msgid "Punktgrösse"
+msgstr "Dot size"
+
+#: build/blocks/video-popup/index.js:1
+msgid "9:16 (hochkant)"
+msgstr "9:16 (portrait)"
+
+#: build/blocks/video-popup/index.js:1
+msgid "YouTube erkannt. Der Player lädt erst beim Klick, über youtube-nocookie.com."
+msgstr "YouTube detected. The player only loads on click, via youtube-nocookie.com."
+
+#: build/blocks/video-popup/index.js:1
+msgid "Vimeo erkannt. Der Player lädt erst beim Klick, ohne Tracking (dnt)."
+msgstr "Vimeo detected. The player only loads on click, without tracking (dnt)."
+
+#: build/blocks/video-popup/index.js:1
+msgid "Video aus der Mediathek."
+msgstr "Video from the media library."
+
+#: build/blocks/video-popup/index.js:1
+msgid "Adresse nicht erkannt: Der Link öffnet sie direkt, ohne Popup. Unterstützt sind YouTube, Vimeo und Videos aus der Mediathek."
+msgstr "Address not recognized: the link opens it directly, without a popup. Supported are YouTube, Vimeo and videos from the media library."
+
+#: build/blocks/video-popup/index.js:1
+msgid "Video"
+msgstr "Video"
+
+#: build/blocks/video-popup/index.js:1
+msgid "Video aus der Mediathek"
+msgstr "Video from the media library"
+
+#: build/blocks/video-popup/index.js:1
+msgid "Beschriftung"
+msgstr "Label"
+
+#: build/blocks/video-popup/index.js:1
+msgid "Für Screenreader, z. B. „Video: Rundgang durch die Werkstatt“."
+msgstr "For screen readers, e.g. “Video: tour of the workshop”."
+
+#: build/blocks/video-popup/index.js:1
+msgid "Seitenverhältnis"
+msgstr "Aspect ratio"
+
+#: build/blocks/video-popup/index.js:1
+#: build/editor/index.js:7
+msgid "Bild ersetzen"
+msgstr "Replace image"
+
+#: build/blocks/video-popup/index.js:1
+#: build/editor/index.js:7
+msgid "Bild wählen"
+msgstr "Choose image"
+
+#: build/blocks/video-popup/index.js:1
+msgid "Bild entfernen"
+msgstr "Remove image"
+
+#: build/blocks/video-popup/index.js:1
+msgid "Grösse Play-Button"
+msgstr "Play button size"
+
+#: build/blocks/video-popup/index.js:1
+msgid "Play-Symbol"
+msgstr "Play icon"
+
+#: build/blocks/video-popup/index.js:1
+msgid "Play-Button"
+msgstr "Play button"
+
+#: build/blocks/video-popup/index.js:1
+msgid "Video ersetzen"
+msgstr "Replace video"
+
+#: build/blocks/video-popup/index.js:1
+msgid "Video Popup"
+msgstr "Video Popup"
+
+#: build/blocks/video-popup/index.js:1
+msgid "YouTube- oder Vimeo-Adresse einfügen oder ein Video aus der Mediathek wählen."
+msgstr "Insert a YouTube or Vimeo address or choose a video from the media library."
+
+#. translators: %d: Nummer der Lage.
+#: build/editor/index.js:4
+#, js-format
+msgid "Lage %d"
+msgstr "Layer %d"
+
+#: build/editor/index.js:4
+#: build/settings/index.js:5
+msgid "Farbe"
+msgstr "Color"
+
+#: build/editor/index.js:4
+msgid "Waagrecht spiegeln"
+msgstr "Flip horizontally"
+
+#: build/editor/index.js:4
+msgid "Umkehren"
+msgstr "Invert"
+
+#: build/editor/index.js:4
+msgid "Lage entfernen"
+msgstr "Remove layer"
+
+#: build/editor/index.js:4
+msgid "Formen am Rand"
+msgstr "Shapes at the edge"
+
+#: build/editor/index.js:4
+msgid "Rand"
+msgstr "Edge"
+
+#: build/editor/index.js:4
+msgid "Lage hinzufügen"
+msgstr "Add layer"
+
+#: build/editor/index.js:4
+msgid "Bis zu drei Lagen pro Rand; spätere Lagen liegen vorne. Ohne Farbe weiss."
+msgstr "Up to three layers per edge; later layers are in front. Without a color: white."
+
+#: build/editor/index.js:4
+msgid "Bildform"
+msgstr "Image shape"
+
+#: build/editor/index.js:4
+msgid "Keine (rechteckig)"
+msgstr "None (rectangular)"
+
+#: build/editor/index.js:4
+msgid "Schneidet das Bild in eine organische Form. Wirkt am besten bei quadratischen Bildern."
+msgstr "Cuts the image into an organic shape. Works best with square images."
+
+#: build/editor/index.js:4
+#: build/settings/index.js:1
+msgid "Das CSS ist zu lang oder enthält unzulässige Zeichen und wird nicht ausgegeben."
+msgstr "The CSS is too long or contains disallowed characters and is not output."
+
+#: build/editor/index.js:4
+#: build/settings/index.js:1
+msgid "Unvollständig oder nicht erlaubt, wird nicht ausgegeben:"
+msgstr "Incomplete or not allowed, not output:"
+
+#: build/editor/index.js:4
+#: build/settings/index.js:1
+msgid "Ganzer Block"
+msgstr "Whole block"
+
+#: build/editor/index.js:4
+#: build/settings/index.js:3
+msgid "Eigenes CSS"
+msgstr "Custom CSS"
+
+#: build/editor/index.js:4
+#: build/settings/index.js:2
+msgid "Klick fügt eine Regel für diesen Teil ein:"
+msgstr "Click to insert a rule for this part:"
+
+#: build/editor/index.js:4
+#: build/settings/index.js:2
+msgid "CSS"
+msgstr "CSS"
+
+#: build/editor/index.js:4
+msgid "Gilt nur für diesen Block. & steht für den Block selbst."
+msgstr "Applies to this block only. & stands for the block itself."
+
+#: build/editor/index.js:4
+msgid "Dieser Block hat eigenes CSS. Es bleibt beim Speichern erhalten; zum Ändern fehlt die Berechtigung."
+msgstr "This block has custom CSS. It is kept when saving; you lack the permission to change it."
+
+#: build/editor/index.js:4
+msgid "Oben links"
+msgstr "Top left"
+
+#: build/editor/index.js:4
+msgid "Oben Mitte"
+msgstr "Top center"
+
+#: build/editor/index.js:4
+msgid "Oben rechts"
+msgstr "Top right"
+
+#: build/editor/index.js:4
+msgid "Mitte links"
+msgstr "Center left"
+
+#: build/editor/index.js:4
+msgid "Mitte rechts"
+msgstr "Center right"
+
+#: build/editor/index.js:4
+msgid "Unten links"
+msgstr "Bottom left"
+
+#: build/editor/index.js:4
+msgid "Unten Mitte"
+msgstr "Bottom center"
+
+#: build/editor/index.js:4
+msgid "Unten rechts"
+msgstr "Bottom right"
+
+#: build/editor/index.js:4
+#: build/settings/index.js:3
+msgid "Transformieren"
+msgstr "Transform"
+
+#: build/editor/index.js:4
+msgid "Zustand"
+msgstr "State"
+
+#: build/editor/index.js:4
+msgid "Hover"
+msgstr "Hover"
+
+#: build/editor/index.js:4
+msgid "Verschieben waagrecht"
+msgstr "Move horizontally"
+
+#: build/editor/index.js:4
+msgid "Verschieben senkrecht"
+msgstr "Move vertically"
+
+#: build/editor/index.js:4
+msgid "Drehen (Grad)"
+msgstr "Rotate (degrees)"
+
+#: build/editor/index.js:4
+msgid "Skalieren"
+msgstr "Scale"
+
+#: build/editor/index.js:4
+msgid "Neigen waagrecht (Grad)"
+msgstr "Skew horizontally (degrees)"
+
+#: build/editor/index.js:4
+msgid "Neigen senkrecht (Grad)"
+msgstr "Skew vertically (degrees)"
+
+#: build/editor/index.js:4
+msgid "Ursprung"
+msgstr "Origin"
+
+#: build/editor/index.js:4
+msgid "Werte beim Darüberfahren mit der Maus; der Übergang dauert 0,3 s."
+msgstr "Values when hovering with the mouse; the transition takes 0.3 s."
+
+#: build/editor/index.js:4
+msgid "Transformieren zurücksetzen"
+msgstr "Reset transform"
+
+#: build/editor/index.js:4
+msgid "Einblenden"
+msgstr "Fade in"
+
+#: build/editor/index.js:4
+msgid "Von unten"
+msgstr "From below"
+
+#: build/editor/index.js:4
+msgid "Von oben"
+msgstr "From above"
+
+#: build/editor/index.js:4
+msgid "Von links"
+msgstr "From the left"
+
+#: build/editor/index.js:4
+msgid "Von rechts"
+msgstr "From the right"
+
+#: build/editor/index.js:4
+msgid "Heranzoomen"
+msgstr "Zoom in"
+
+#: build/editor/index.js:4
+msgid "Herauszoomen"
+msgstr "Zoom out"
+
+#: build/editor/index.js:4
+msgid "Eindrehen"
+msgstr "Spin in"
+
+#: build/editor/index.js:4
+msgid "Eigene Werte"
+msgstr "Custom values"
+
+#: build/editor/index.js:4
+msgid "Abbremsen (Standard)"
+msgstr "Decelerate (default)"
+
+#: build/editor/index.js:4
+msgid "Weich"
+msgstr "Smooth"
+
+#: build/editor/index.js:4
+msgid "Beschleunigen"
+msgstr "Accelerate"
+
+#: build/editor/index.js:4
+msgid "Beschleunigen und abbremsen"
+msgstr "Accelerate and decelerate"
+
+#: build/editor/index.js:4
+msgid "Gleichmässig"
+msgstr "Linear"
+
+#: build/editor/index.js:4
+msgid "Mit Überschwingen"
+msgstr "With overshoot"
+
+#: build/editor/index.js:4
+msgid "Aus"
+msgstr "Off"
+
+#: build/editor/index.js:4
+msgid "Beim Hereinkommen"
+msgstr "On entering"
+
+#: build/editor/index.js:4
+msgid "Beim Hinausgehen"
+msgstr "On leaving"
+
+#: build/editor/index.js:4
+msgid "Beides"
+msgstr "Both"
+
+#: build/editor/index.js:4
+#: build/settings/index.js:3
+msgid "Bewegungseffekte"
+msgstr "Motion effects"
+
+#: build/editor/index.js:4
+msgid "Effekt"
+msgstr "Effect"
+
+#: build/editor/index.js:4
+#: build/editor/index.js:7
+msgid "Keiner"
+msgstr "None"
+
+#: build/editor/index.js:4
+msgid "Beim Einblenden"
+msgstr "On appearance"
+
+#: build/editor/index.js:4
+msgid "Beim Scrollen"
+msgstr "On scroll"
+
+#: build/editor/index.js:4
+msgid "Einmal, sobald der Block ins Bild kommt."
+msgstr "Once, as soon as the block comes into view."
+
+#: build/editor/index.js:4
+msgid "Abhängig vom Weg des Blocks durch das Fenster."
+msgstr "Depends on the block’s path through the window."
+
+#: build/editor/index.js:4
+msgid "Art"
+msgstr "Kind"
+
+#: build/editor/index.js:4
+msgid "Start waagrecht"
+msgstr "Start horizontal"
+
+#: build/editor/index.js:4
+msgid "Start senkrecht"
+msgstr "Start vertical"
+
+#: build/editor/index.js:4
+msgid "Start Skalierung"
+msgstr "Start scale"
+
+#: build/editor/index.js:4
+msgid "Start Drehung (Grad)"
+msgstr "Start rotation (degrees)"
+
+#: build/editor/index.js:4
+msgid "Start Deckkraft"
+msgstr "Start opacity"
+
+#: build/editor/index.js:4
+msgid "Dauer (ms)"
+msgstr "Duration (ms)"
+
+#: build/editor/index.js:4
+msgid "Verzögerung (ms)"
+msgstr "Delay (ms)"
+
+#: build/editor/index.js:4
+msgid "Verlauf"
+msgstr "Easing"
+
+#: build/editor/index.js:4
+msgid "Senkrecht verschieben (px)"
+msgstr "Move vertically (px)"
+
+#: build/editor/index.js:4
+msgid "Positiv: Der Block kommt von weiter unten und läuft schneller als die Seite."
+msgstr "Positive: the block comes from further down and moves faster than the page."
+
+#: build/editor/index.js:4
+msgid "Waagrecht verschieben (px)"
+msgstr "Move horizontally (px)"
+
+#: build/editor/index.js:4
+msgid "Skalierung am Rand"
+msgstr "Scale at the edge"
+
+#: build/editor/index.js:4
+msgid "Unschärfe"
+msgstr "Blur"
+
+#: build/editor/index.js:4
+msgid "Unschärfe am Rand (px)"
+msgstr "Blur at the edge (px)"
+
+#: build/editor/index.js:4
+msgid "Ausschalten auf"
+msgstr "Turn off on"
+
+#: build/editor/index.js:4
+msgid "Vorschau abspielen"
+msgstr "Play preview"
+
+#: build/editor/index.js:4
+msgid "Im Editor nur über die Vorschau sichtbar. Wer im System „Bewegung reduzieren“ eingestellt hat, sieht keine Bewegung."
+msgstr "In the editor only visible via the preview. Anyone who has set “Reduce motion” in their system sees no motion."
+
+#: build/editor/index.js:4
+msgid "Block-Stil"
+msgstr "Block style"
+
+#: build/editor/index.js:4
+msgid "Eigene Werte an diesem Block haben Vorrang vor dem Stil."
+msgstr "Custom values on this block take precedence over the style."
+
+#: build/editor/index.js:4
+msgid "Eigene Werte entfernen"
+msgstr "Remove custom values"
+
+#: build/editor/index.js:4
+msgid "Vom Stil lösen"
+msgstr "Detach from style"
+
+#: build/editor/index.js:4
+msgid "Stil überall aktualisieren"
+msgstr "Update style everywhere"
+
+#: build/editor/index.js:4
+msgid "Umbenennen"
+msgstr "Rename"
+
+#: build/editor/index.js:4
+msgid "Neuer Name"
+msgstr "New name"
+
+#: build/editor/index.js:4
+msgid "Stil löschen"
+msgstr "Delete style"
+
+#: build/editor/index.js:4
+msgid "Stil löschen? Alle Blöcke auf der Website, die ihn verwenden, verlieren dieses Aussehen."
+msgstr "Delete style? All blocks on the website that use it lose this appearance."
+
+#: build/editor/index.js:4
+msgid "Als neuen Stil speichern"
+msgstr "Save as new style"
+
+#: build/editor/index.js:4
+msgid "Stil speichern"
+msgstr "Save style"
+
+#: build/editor/index.js:4
+msgid "Stile kopieren und einfügen"
+msgstr "Copy and paste styles"
+
+#: build/editor/index.js:4
+msgid "Stile kopieren"
+msgstr "Copy styles"
+
+#: build/editor/index.js:4
+msgid "Stile kopiert."
+msgstr "Styles copied."
+
+#: build/editor/index.js:4
+msgid "Der Browser erlaubt das Kopieren nicht (Speicher gesperrt)."
+msgstr "The browser does not allow copying (storage blocked)."
+
+#: build/editor/index.js:4
+msgid "Stile einfügen"
+msgstr "Paste styles"
+
+#: build/editor/index.js:4
+msgid "Stile eingefügt."
+msgstr "Styles pasted."
+
+#: build/editor/index.js:4
+msgid "Keine passenden Stile zum Einfügen."
+msgstr "No matching styles to paste."
+
+#: build/editor/index.js:4
+msgid "Login-Status"
+msgstr "Login status"
+
+#: build/editor/index.js:4
+msgid "Benutzerrolle"
+msgstr "User role"
+
+#: build/editor/index.js:4
+msgid "Bestimmter Benutzer"
+msgstr "Specific user"
+
+#: build/editor/index.js:4
+msgid "Wochentage"
+msgstr "Weekdays"
+
+#: build/editor/index.js:4
+msgid "Uhrzeit (täglich)"
+msgstr "Time of day (daily)"
+
+#: build/editor/index.js:4
+msgid "Post-Typ"
+msgstr "Post type"
+
+#: build/editor/index.js:4
+msgid "Beitrags-ID"
+msgstr "Post ID"
+
+#: build/editor/index.js:4
+msgid "Kategorie / Schlagwort"
+msgstr "Category / tag"
+
+#: build/editor/index.js:4
+msgid "Seitentemplate"
+msgstr "Page template"
+
+#: build/editor/index.js:4
+msgid "Feldwert (ACF, Pods, Post-Meta)"
+msgstr "Field value (ACF, Pods, post meta)"
+
+#: build/editor/index.js:4
+msgid "Eigene Bedingung (Code)"
+msgstr "Custom condition (code)"
+
+#: build/editor/index.js:4
+msgid "Benutzer"
+msgstr "User"
+
+#: build/editor/index.js:4
+msgid "Datum und Zeit"
+msgstr "Date and time"
+
+#: build/editor/index.js:4
+msgid "Beitrag"
+msgstr "Post"
+
+#: build/editor/index.js:4
+msgid "Felder und Code"
+msgstr "Fields and code"
+
+#: build/editor/index.js:4
+msgid "ist nicht leer"
+msgstr "is not empty"
+
+#: build/editor/index.js:4
+msgid "ist leer"
+msgstr "is empty"
+
+#: build/editor/index.js:4
+msgid "ist gleich"
+msgstr "is equal to"
+
+#: build/editor/index.js:4
+msgid "ist nicht gleich"
+msgstr "is not equal to"
+
+#: build/editor/index.js:4
+msgid "enthält"
+msgstr "contains"
+
+#: build/editor/index.js:4
+msgid "ist grösser als"
+msgstr "is greater than"
+
+#: build/editor/index.js:4
+msgid "ist kleiner als"
+msgstr "is less than"
+
+#: build/editor/index.js:4
+msgid "ist wahr"
+msgstr "is true"
+
+#: build/editor/index.js:4
+msgid "ist falsch"
+msgstr "is false"
+
+#: build/editor/index.js:4
+msgid "Montag"
+msgstr "Monday"
+
+#: build/editor/index.js:4
+msgid "Dienstag"
+msgstr "Tuesday"
+
+#: build/editor/index.js:4
+msgid "Mittwoch"
+msgstr "Wednesday"
+
+#: build/editor/index.js:4
+msgid "Donnerstag"
+msgstr "Thursday"
+
+#: build/editor/index.js:4
+msgid "Freitag"
+msgstr "Friday"
+
+#: build/editor/index.js:4
+msgid "Samstag"
+msgstr "Saturday"
+
+#: build/editor/index.js:4
+msgid "Sonntag"
+msgstr "Sunday"
+
+#: build/editor/index.js:4
+msgid "Taxonomie"
+msgstr "Taxonomy"
+
+#: build/editor/index.js:4
+msgid "Begriffe (einer davon)"
+msgstr "Terms (any of them)"
+
+#: build/editor/index.js:4
+msgid "Besucher ist"
+msgstr "Visitor is"
+
+#: build/editor/index.js:4
+msgid "angemeldet"
+msgstr "logged in"
+
+#: build/editor/index.js:4
+msgid "nicht angemeldet"
+msgstr "not logged in"
+
+#: build/editor/index.js:4
+msgid "Rollen (eine davon)"
+msgstr "Roles (any of them)"
+
+#: build/editor/index.js:4
+msgid "Von"
+msgstr "From"
+
+#: build/editor/index.js:4
+msgid "Bis (exklusiv)"
+msgstr "Until (exclusive)"
+
+#: build/editor/index.js:4
+msgid "Zeitzone der Website. Ein Feld darf leer bleiben."
+msgstr "Time zone of the website. One field may stay empty."
+
+#: build/editor/index.js:4
+msgid "Bis"
+msgstr "Until"
+
+#: build/editor/index.js:4
+msgid "Post-Typen"
+msgstr "Post types"
+
+#: build/editor/index.js:4
+msgid "Beitrags-IDs"
+msgstr "Post IDs"
+
+#: build/editor/index.js:4
+msgid "Templates"
+msgstr "Templates"
+
+#: build/editor/index.js:4
+#: build/editor/index.js:7
+msgid "Feld wählen …"
+msgstr "Choose field …"
+
+#: build/editor/index.js:4
+msgid "Feld des aktuellen Beitrags, auch im Query Loop."
+msgstr "Field of the current post, also in a Query Loop."
+
+#: build/editor/index.js:4
+msgid "Zahlen werden als Zahl verglichen (auch mit Komma), sonst als Text. Datumsfelder: JJJJMMTT."
+msgstr "Numbers are compared as numbers (also with a decimal comma), otherwise as text. Date fields: YYYYMMDD."
+
+#: build/editor/index.js:4
+msgid "Keine eigenen Bedingungen registriert (Hook cf65_blocks/conditions/register)."
+msgstr "No custom conditions registered (hook cf65_blocks/conditions/register)."
+
+#: build/editor/index.js:4
+msgid "Bedingung"
+msgstr "Condition"
+
+#: build/editor/index.js:4
+msgid "Wählen …"
+msgstr "Choose …"
+
+#. translators: %s: condition id
+#: build/editor/index.js:5
+#, js-format
+msgid "%s (nicht registriert)"
+msgstr "%s (not registered)"
+
+#. translators: %d: rule number
+#: build/editor/index.js:6
+#, js-format
+msgid "Regel %d"
+msgstr "Rule %d"
+
+#. translators: %s: rule type
+#: build/editor/index.js:7
+#, js-format
+msgid "Unbekannte Regel „%s“ (neuere Plugin-Version?). Solange sie besteht, wird der Block nie angezeigt."
+msgstr "Unknown rule “%s” (newer plugin version?). As long as it exists, the block is never shown."
+
+#: build/editor/index.js:7
+msgid "Unvollständig – wird beim Speichern entfernt."
+msgstr "Incomplete – will be removed when saving."
+
+#: build/editor/index.js:7
+msgid "Regel entfernen"
+msgstr "Remove rule"
+
+#: build/editor/index.js:7
+#: build/settings/index.js:3
+msgid "Bedingte Anzeige"
+msgstr "Conditional display"
+
+#: build/editor/index.js:7
+msgid "Modus"
+msgstr "Mode"
+
+#: build/editor/index.js:7
+msgid "Anzeigen, wenn …"
+msgstr "Show if …"
+
+#: build/editor/index.js:7
+msgid "Ausblenden, wenn …"
+msgstr "Hide if …"
+
+#: build/editor/index.js:7
+msgid "Verknüpfung"
+msgstr "Logic"
+
+#: build/editor/index.js:7
+msgid "alle Regeln zutreffen (UND)"
+msgstr "all rules match (AND)"
+
+#: build/editor/index.js:7
+msgid "eine Regel zutrifft (ODER)"
+msgstr "any rule matches (OR)"
+
+#: build/editor/index.js:7
+msgid "Regel hinzufügen"
+msgstr "Add rule"
+
+#: build/editor/index.js:7
+msgid "Das Ergebnis hängt vom Besucher ab. Ein Page-Cache darf diese Seite nicht für alle gleich ausliefern (z. B. angemeldete Benutzer vom Cache ausnehmen)."
+msgstr "The result depends on the visitor. A page cache must not serve this page the same to everyone (e.g. exclude logged-in users from the cache)."
+
+#: build/editor/index.js:7
+msgid "Das Ergebnis hängt von der Zeit ab. Ein Page-Cache zeigt Änderungen erst nach Ablauf an."
+msgstr "The result depends on the time. A page cache only shows changes after it expires."
+
+#: build/editor/index.js:7
+msgid "Wird nur auf der Website geprüft. Im Editor bleibt der Block sichtbar (gestrichelter Rahmen)."
+msgstr "Only checked on the website. In the editor the block stays visible (dashed border)."
+
+#: build/editor/index.js:7
+msgid "Kein Wert im aktuellen Beitrag"
+msgstr "No value in the current post"
+
+#: build/editor/index.js:7
+msgid "Wert erst auf der Archivseite"
+msgstr "Value only on the archive page"
+
+#: build/editor/index.js:7
+msgid "Vorschau:"
+msgstr "Preview:"
+
+#: build/editor/index.js:7
+msgid "Im Frontend steht der Wert des jeweiligen Beitrags, im Query Loop pro Eintrag."
+msgstr "On the front end, the value of the respective post appears; in a Query Loop per item."
+
+#: build/editor/index.js:7
+msgid "Abstände"
+msgstr "Spacing"
+
+#: build/editor/index.js:7
+msgid "Aussenabstand oben"
+msgstr "Margin top"
+
+#: build/editor/index.js:7
+msgid "Aussenabstand unten"
+msgstr "Margin bottom"
+
+#: build/editor/index.js:7
+msgid "Rahmen"
+msgstr "Border"
+
+#: build/editor/index.js:7
+msgid "Rahmenfarbe"
+msgstr "Border color"
+
+#: build/editor/index.js:7
+msgid "Rahmen (Hover)"
+msgstr "Border (hover)"
+
+#: build/editor/index.js:7
+msgid "Klein"
+msgstr "Small"
+
+#: build/editor/index.js:7
+msgid "Schatten"
+msgstr "Shadow"
+
+#: build/editor/index.js:7
+msgid "Schatten (Hover)"
+msgstr "Shadow (hover)"
+
+#: build/editor/index.js:7
+msgid "Hintergrundfarbe"
+msgstr "Background color"
+
+#: build/editor/index.js:7
+msgid "Hintergrundbild"
+msgstr "Background image"
+
+#: build/editor/index.js:7
+msgid "Optional: Bild aus dem aktuellen Beitrag. Das gewählte Bild oben dient als Fallback."
+msgstr "Optional: image from the current post. The image chosen above serves as a fallback."
+
+#: build/editor/index.js:7
+msgid "Füllen"
+msgstr "Cover"
+
+#: build/editor/index.js:7
+msgid "Einpassen"
+msgstr "Contain"
+
+#: build/editor/index.js:7
+msgid "Originalgrösse"
+msgstr "Original size"
+
+#: build/editor/index.js:7
+msgid "Position"
+msgstr "Position"
+
+#: build/editor/index.js:7
+msgid "Wiederholen"
+msgstr "Repeat"
+
+#: build/editor/index.js:7
+msgid "Nicht wiederholen"
+msgstr "No repeat"
+
+#: build/editor/index.js:7
+msgid "Horizontal"
+msgstr "Horizontal"
+
+#: build/editor/index.js:7
+msgid "Vertikal"
+msgstr "Vertical"
+
+#: build/editor/index.js:7
+msgid "Fügt einen Platzhalter ein. Im Frontend steht dort der Wert des Beitrags."
+msgstr "Inserts a placeholder. On the front end, it shows the value of the post."
+
+#. translators: %d: number of repaired blocks
+#: build/editor/index.js:8
+#, js-format
+msgid "%d cf65-Block wurde automatisch repariert. Bitte speichern, um die Reparatur zu übernehmen."
+msgid_plural "%d cf65-Blöcke wurden automatisch repariert. Bitte speichern, um die Reparatur zu übernehmen."
+msgstr[0] "%d cf65 block was repaired automatically. Please save to keep the repair."
+msgstr[1] "%d cf65 blocks were repaired automatically. Please save to keep the repair."
+
+#: build/settings/index.js:1
+msgid "Gilt für alle Blöcke dieses Typs auf der ganzen Website und wird nur auf Seiten geladen, auf denen der Block vorkommt. Einstellungen und eigenes CSS am einzelnen Block haben Vorrang. Erlaubt sind dieselben Regeln wie beim eigenen CSS am Block."
+msgstr "Applies to all blocks of this type across the whole website and is only loaded on pages where the block appears. Settings and custom CSS on the individual block take precedence. The same rules as for custom CSS on the block are allowed."
+
+#: build/settings/index.js:1
+msgid "Zum Ändern fehlt die Berechtigung „unfiltered_html“. Vorhandenes CSS bleibt beim Speichern erhalten."
+msgstr "You lack the “unfiltered_html” capability to make changes. Existing CSS is kept when saving."
+
+#: build/settings/index.js:1
+msgid "Block"
+msgstr "Block"
+
+#. translators: %s: Name des Blocks.
+#: build/settings/index.js:2
+#, js-format
+msgid "%s (mit CSS)"
+msgstr "%s (with CSS)"
+
+#. translators: %s: CSS-Klasse des Blocktyps.
+#: build/settings/index.js:3
+#, js-format
+msgid "& steht für den Block selbst (%s)."
+msgstr "& stands for the block itself (%s)."
+
+#: build/settings/index.js:3
+msgid "Diese Farben erscheinen in der Farbauswahl aller Blöcke. Eine Änderung wirkt sofort auf der ganzen Website."
+msgstr "These colors appear in the color picker of all blocks. A change takes effect immediately across the whole website."
+
+#: build/settings/index.js:3
+msgid "Farbe wählen:"
+msgstr "Choose color:"
+
+#: build/settings/index.js:3
+msgid "Farbe entfernen? Blöcke, die sie verwenden, verlieren diese Farbe."
+msgstr "Remove color? Blocks that use it lose this color."
+
+#: build/settings/index.js:3
+msgid "Neue Farbe"
+msgstr "New color"
+
+#: build/settings/index.js:3
+msgid "z. B. Primär"
+msgstr "e.g. Primary"
+
+#: build/settings/index.js:3
+msgid "Farbe hinzufügen"
+msgstr "Add color"
+
+#: build/settings/index.js:3
+msgid "Mit einem API-Token Ihres Font-Awesome-Kontos lassen sich Icons im Editor suchen. Gewählte Icons werden als eigene Icons gespeichert; auf der Website wird nichts von Font Awesome geladen. Pro-Icons erfordern den Scope „svg_icons_pro“, den Font Awesome auf Anfrage freischaltet."
+msgstr "With an API token from your Font Awesome account, you can search for icons in the editor. Chosen icons are saved as custom icons; nothing from Font Awesome is loaded on the website. Pro icons require the “svg_icons_pro” scope, which Font Awesome enables on request."
+
+#: build/settings/index.js:3
+msgid "API-Tokens im Konto"
+msgstr "API tokens in your account"
+
+#: build/settings/index.js:3
+msgid "Verbunden: Free- und Pro-Icons verfügbar."
+msgstr "Connected: free and pro icons available."
+
+#: build/settings/index.js:3
+msgid "Verbunden: nur Free-Icons verfügbar (Scope „svg_icons_pro“ fehlt)."
+msgstr "Connected: only free icons available (scope “svg_icons_pro” missing)."
+
+#: build/settings/index.js:3
+msgid "Verbindung trennen"
+msgstr "Disconnect"
+
+#: build/settings/index.js:3
+msgid "API-Token"
+msgstr "API token"
+
+#: build/settings/index.js:3
+msgid "Verbinden"
+msgstr "Connect"
+
+#: build/settings/index.js:3
+msgid "Eigene SVG-Icons erscheinen in der Icon-Auswahl der Blöcke im Reiter „Eigene“. Sie sind einfarbig und übernehmen die Farbe des Blocks. Hochladen und Löschen wirken sofort."
+msgstr "Custom SVG icons appear in the blocks’ icon picker in the “Custom” tab. They are single-colored and take on the color of the block. Uploading and deleting take effect immediately."
+
+#: build/settings/index.js:3
+msgid "Das Icon ist mehrfarbig und wird einfarbig dargestellt. Bitte die Vorschau prüfen."
+msgstr "The icon is multicolored and is shown in a single color. Please check the preview."
+
+#: build/settings/index.js:3
+msgid "SVG-Dateien hochladen"
+msgstr "Upload SVG files"
+
+#: build/settings/index.js:3
+msgid "Löschen:"
+msgstr "Delete:"
+
+#: build/settings/index.js:3
+msgid "Icon löschen? Blöcke, die es verwenden, zeigen danach kein Icon mehr."
+msgstr "Delete icon? Blocks that use it will no longer show an icon."
+
+#: build/settings/index.js:3
+msgid "Löschen"
+msgstr "Delete"
+
+#: build/settings/index.js:3
+msgid "Dynamische Werte"
+msgstr "Dynamic values"
+
+#: build/settings/index.js:3
+msgid "Block-Stile, Stile kopieren/einfügen"
+msgstr "Block styles, copy/paste styles"
+
+#: build/settings/index.js:3
+msgid "Formen (Trenner, Bildform)"
+msgstr "Shapes (dividers, image shape)"
+
+#: build/settings/index.js:3
+msgid "Legt fest, was Personen mit dieser Rolle im Editor sehen. Gesperrte Blöcke fehlen beim Einfügen, vorhandene bleiben bearbeitbar. Ausgeblendete Einstellungen wirken weiter, wenn sie schon gesetzt sind. Hat jemand mehrere Rollen, gilt die grosszügigste."
+msgstr "Defines what people with this role see in the editor. Locked blocks are missing from the inserter; existing ones stay editable. Hidden settings keep working if they are already set. If someone has several roles, the most generous one applies."
+
+#: build/settings/index.js:3
+msgid "Rolle"
+msgstr "Role"
+
+#: build/settings/index.js:3
+msgid "Gilt auch für Administratoren, auch für Sie selbst."
+msgstr "Also applies to administrators, including yourself."
+
+#: build/settings/index.js:3
+msgid "Einstellungen im Editor"
+msgstr "Settings in the editor"
+
+#: build/settings/index.js:3
+msgid "Blöcke"
+msgstr "Blocks"
+
+#: build/settings/index.js:3
+msgid "Alle erlauben"
+msgstr "Allow all"
+
+#: build/settings/index.js:3
+msgid "Alle sperren"
+msgstr "Lock all"
+
+#: build/settings/index.js:3
+msgid "Farben und Typografie"
+msgstr "Colors and typography"
+
+#: build/settings/index.js:3
+msgid "Block-Stile"
+msgstr "Block styles"
+
+#: build/settings/index.js:3
+msgid "Eigene Icons"
+msgstr "Custom icons"
+
+#: build/settings/index.js:3
+#: build/settings/index.js:5
+msgid "Rollen"
+msgstr "Roles"
+
+#: build/settings/index.js:3
+#: build/settings/index.js:5
+msgid "Block-CSS"
+msgstr "Block CSS"
+
+#: build/settings/index.js:3
+msgid "Die Datei ist kein gültiges JSON."
+msgstr "The file is not valid JSON."
+
+#: build/settings/index.js:3
+msgid "Die Datei enthält keine Einstellungen."
+msgstr "The file contains no settings."
+
+#: build/settings/index.js:3
+msgid "Exportieren"
+msgstr "Export"
+
+#: build/settings/index.js:3
+msgid "Speichert die gewählten Einstellungen in einer JSON-Datei, z. B. für eine andere Website. Gespeichert wird der zuletzt gesicherte Stand."
+msgstr "Saves the chosen settings in a JSON file, e.g. for another website. The last saved state is exported."
+
+#: build/settings/index.js:3
+msgid "Datei herunterladen"
+msgstr "Download file"
+
+#: build/settings/index.js:3
+msgid "Importieren"
+msgstr "Import"
+
+#: build/settings/index.js:3
+msgid "Jeder gewählte Bereich wird vollständig durch den Inhalt der Datei ersetzt. Alle Werte werden dabei neu geprüft; Ungültiges entfällt."
+msgstr "Each chosen area is completely replaced by the content of the file. All values are checked again; anything invalid is dropped."
+
+#: build/settings/index.js:3
+msgid "Bitte zuerst die Änderungen speichern."
+msgstr "Please save your changes first."
+
+#: build/settings/index.js:3
+msgid "Datei wählen …"
+msgstr "Choose file …"
+
+#. translators: %s: Dateiname.
+#: build/settings/index.js:4
+#, js-format
+msgid "Bereiche aus „%s“:"
+msgstr "Areas from “%s”:"
+
+#: build/settings/index.js:4
+msgid "Block-CSS kann nur mit der Berechtigung „unfiltered_html“ importiert werden."
+msgstr "Block CSS can only be imported with the “unfiltered_html” capability."
+
+#: build/settings/index.js:4
+msgid "Importieren und ersetzen"
+msgstr "Import and replace"
+
+#: build/settings/index.js:5
+msgid "Untertitel"
+msgstr "Subtitle"
+
+#: build/settings/index.js:5
+msgid "Schriftgrösse Desktop"
+msgstr "Font size desktop"
+
+#: build/settings/index.js:5
+msgid "Schriftgrösse Tablet"
+msgstr "Font size tablet"
+
+#: build/settings/index.js:5
+msgid "Schriftgrösse Mobil"
+msgstr "Font size mobile"
+
+#: build/settings/index.js:5
+msgid "Keine"
+msgstr "None"
+
+#: build/settings/index.js:5
+msgid "Schriftart"
+msgstr "Font family"
+
+#: build/settings/index.js:5
+msgid "Schriftstärke"
+msgstr "Font weight"
+
+#: build/settings/index.js:5
+msgid "Zeilenhöhe"
+msgstr "Line height"
+
+#: build/settings/index.js:5
+msgid "Zeichenabstand"
+msgstr "Letter spacing"
+
+#: build/settings/index.js:5
+msgid "Gilt für die Blöcke Überschrift, Untertitel, Text und Button von cf65. Einstellungen am einzelnen Block haben Vorrang. Weitere Schriften lassen sich in der WordPress-Schriftbibliothek installieren."
+msgstr "Applies to the cf65 Heading, Subtitle, Text and Button blocks. Settings on the individual block take precedence. More fonts can be installed in the WordPress font library."
+
+#: build/settings/index.js:5
+msgid "Icons"
+msgstr "Icons"
+
+#: build/settings/index.js:5
+msgid "Import/Export"
+msgstr "Import/Export"
+
+#: build/settings/index.js:5
+msgid "Ungültige cf65-Blöcke automatisch reparieren"
+msgstr "Automatically repair invalid cf65 blocks"
+
+#: build/settings/index.js:5
+msgid "Beim Öffnen im Editor, ohne Datenverlust."
+msgstr "When opening in the editor, without data loss."
+
+#: build/settings/index.js:5
+msgid "Bedingte Anzeige auch für andere Blöcke"
+msgstr "Conditional display for other blocks too"
+
+#: build/settings/index.js:5
+msgid "Ausgeschaltet werden Bedingungen an WordPress-Blöcken ignoriert: Dort ausgeblendete Inhalte sind dann für alle sichtbar."
+msgstr "When turned off, conditions on WordPress blocks are ignored: content hidden there is then visible to everyone."
+
+#: build/settings/index.js:5
+msgid "Debug-Modus"
+msgstr "Debug mode"
+
+#: build/settings/index.js:5
+msgid "In wp-config.php eingeschaltet (CF65_BLOCKS_DEBUG)."
+msgstr "Turned on in wp-config.php (CF65_BLOCKS_DEBUG)."
+
+#: build/settings/index.js:5
+msgid "Misst die Ausgabezeit der Blöcke; nur für Administratoren sichtbar."
+msgstr "Measures the output time of the blocks; only visible to administrators."
+
+#: build/settings/index.js:5
+msgid "Einstellungen importiert."
+msgstr "Settings imported."
+
+#: build/settings/index.js:5
+msgid "Einstellungen gespeichert."
+msgstr "Settings saved."
+
+#: build/settings/index.js:5
+msgid "Speichern"
+msgstr "Save"
+
+#: build/blocks/accordion-item/block.json
+msgctxt "block title"
+msgid "Accordion-Eintrag (cf65)"
+msgstr "Accordion Item (cf65)"
+
+#: build/blocks/accordion-item/block.json
+msgctxt "block description"
+msgid "Eintrag eines Accordions: Titel (immer sichtbar) und aufklappbarer Inhalt."
+msgstr "Item of an accordion: title (always visible) and collapsible content."
+
+#: build/blocks/accordion/block.json
+msgctxt "block title"
+msgid "Accordion (cf65)"
+msgstr "Accordion (cf65)"
+
+#: build/blocks/accordion/block.json
+msgctxt "block description"
+msgid "Aufklappbare Einträge mit Titel und Inhalt; optional immer nur einer geöffnet. Funktioniert ohne JavaScript."
+msgstr "Collapsible items with title and content; optionally only one open at a time. Works without JavaScript."
+
+#: build/blocks/accordion/block.json
+msgctxt "block keyword"
+msgid "accordion"
+msgstr "accordion"
+
+#: build/blocks/accordion/block.json
+msgctxt "block keyword"
+msgid "akkordeon"
+msgstr "accordion"
+
+#: build/blocks/accordion/block.json
+msgctxt "block keyword"
+msgid "faq"
+msgstr "faq"
+
+#: build/blocks/accordion/block.json
+#: build/blocks/expand/block.json
+msgctxt "block keyword"
+msgid "aufklappen"
+msgstr "expand"
+
+#: build/blocks/accordion/block.json
+msgctxt "block keyword"
+msgid "toggle"
+msgstr "toggle"
+
+#: build/blocks/blockquote/block.json
+msgctxt "block title"
+msgid "Zitat (cf65)"
+msgstr "Quote (cf65)"
+
+#: build/blocks/blockquote/block.json
+msgctxt "block description"
+msgid "Zitat mit Quellenangabe, Akzentlinie und responsiver Schriftgrösse."
+msgstr "Quote with source, accent line and responsive font size."
+
+#: build/blocks/blockquote/block.json
+#: build/blocks/testimonial/block.json
+msgctxt "block keyword"
+msgid "zitat"
+msgstr "quote"
+
+#: build/blocks/blockquote/block.json
+msgctxt "block keyword"
+msgid "quote"
+msgstr "quote"
+
+#: build/blocks/blockquote/block.json
+msgctxt "block keyword"
+msgid "blockquote"
+msgstr "blockquote"
+
+#: build/blocks/button/block.json
+msgctxt "block title"
+msgid "Button (cf65)"
+msgstr "Button (cf65)"
+
+#: build/blocks/button/block.json
+msgctxt "block description"
+msgid "Link-Button mit Farben und Hintergrund inkl. Hover, responsiver Grösse und Innenabstand."
+msgstr "Link button with colors and background incl. hover, responsive size and padding."
+
+#: build/blocks/button/block.json
+#: build/blocks/icon-button/block.json
+msgctxt "block keyword"
+msgid "button"
+msgstr "button"
+
+#: build/blocks/button/block.json
+#: build/blocks/icon-button/block.json
+msgctxt "block keyword"
+msgid "link"
+msgstr "link"
+
+#: build/blocks/button/block.json
+msgctxt "block keyword"
+msgid "schaltfläche"
+msgstr "button"
+
+#: build/blocks/call-to-action/block.json
+msgctxt "block title"
+msgid "Call to Action (cf65)"
+msgstr "Call to Action (cf65)"
+
+#: build/blocks/call-to-action/block.json
+msgctxt "block description"
+msgid "Handlungsaufforderung mit Titel, Text und Button; untereinander oder Button rechts daneben."
+msgstr "Call to action with title, text and button; stacked or with the button to the right."
+
+#: build/blocks/call-to-action/block.json
+msgctxt "block keyword"
+msgid "cta"
+msgstr "cta"
+
+#: build/blocks/call-to-action/block.json
+msgctxt "block keyword"
+msgid "call to action"
+msgstr "call to action"
+
+#: build/blocks/call-to-action/block.json
+msgctxt "block keyword"
+msgid "aufforderung"
+msgstr "prompt"
+
+#: build/blocks/call-to-action/block.json
+#: build/blocks/hero/block.json
+msgctxt "block keyword"
+msgid "banner"
+msgstr "banner"
+
+#: build/blocks/call-to-action/block.json
+msgctxt "block keyword"
+msgid "aktion"
+msgstr "promotion"
+
+#: build/blocks/card/block.json
+msgctxt "block title"
+msgid "Karte (cf65)"
+msgstr "Card (cf65)"
+
+#: build/blocks/card/block.json
+msgctxt "block description"
+msgid "Karte mit Bild, Titel, Text und Button als frei änderbare Innenblöcke."
+msgstr "Card with image, title, text and button as freely editable inner blocks."
+
+#: build/blocks/card/block.json
+#: build/blocks/map/block.json
+msgctxt "block keyword"
+msgid "karte"
+msgstr "card"
+
+#: build/blocks/card/block.json
+msgctxt "block keyword"
+msgid "card"
+msgstr "card"
+
+#: build/blocks/card/block.json
+#: build/blocks/icon-box/block.json
+msgctxt "block keyword"
+msgid "box"
+msgstr "box"
+
+#: build/blocks/card/block.json
+#: build/blocks/image-box/block.json
+msgctxt "block keyword"
+msgid "teaser"
+msgstr "teaser"
+
+#: build/blocks/carousel-slide/block.json
+msgctxt "block title"
+msgid "Folie (cf65)"
+msgstr "Slide (cf65)"
+
+#: build/blocks/carousel-slide/block.json
+msgctxt "block description"
+msgid "Eine Folie des Carousels mit beliebigem Inhalt."
+msgstr "One slide of the carousel with any content."
+
+#: build/blocks/carousel/block.json
+msgctxt "block title"
+msgid "Carousel (cf65)"
+msgstr "Carousel (cf65)"
+
+#: build/blocks/carousel/block.json
+msgctxt "block description"
+msgid "Folien nebeneinander zum Wischen, mit Pfeilen und Punkten. Ohne JavaScript bleibt eine waagrecht scrollbare Liste."
+msgstr "Slides side by side to swipe, with arrows and dots. Without JavaScript, a horizontally scrollable list remains."
+
+#: build/blocks/carousel/block.json
+msgctxt "block keyword"
+msgid "carousel"
+msgstr "carousel"
+
+#: build/blocks/carousel/block.json
+msgctxt "block keyword"
+msgid "karussell"
+msgstr "carousel"
+
+#: build/blocks/carousel/block.json
+msgctxt "block keyword"
+msgid "slider"
+msgstr "slider"
+
+#: build/blocks/carousel/block.json
+msgctxt "block keyword"
+msgid "folien"
+msgstr "slides"
+
+#: build/blocks/carousel/block.json
+msgctxt "block keyword"
+msgid "slideshow"
+msgstr "slideshow"
+
+#: build/blocks/column/block.json
+msgctxt "block title"
+msgid "Spalte (cf65)"
+msgstr "Column (cf65)"
+
+#: build/blocks/column/block.json
+msgctxt "block description"
+msgid "Einzelne Spalte mit responsiver Breite, Innenabstand und Hintergrundfarbe."
+msgstr "Single column with responsive width, padding and background color."
+
+#: build/blocks/columns/block.json
+msgctxt "block title"
+msgid "Spalten (cf65)"
+msgstr "Columns (cf65)"
+
+#: build/blocks/columns/block.json
+msgctxt "block description"
+msgid "Spalten-Container mit responsivem Abstand und vertikaler Ausrichtung; stapelt auf Mobilgeräten."
+msgstr "Column container with responsive gap and vertical alignment; stacks on mobile devices."
+
+#: build/blocks/columns/block.json
+msgctxt "block keyword"
+msgid "spalten"
+msgstr "columns"
+
+#: build/blocks/columns/block.json
+msgctxt "block keyword"
+msgid "columns"
+msgstr "columns"
+
+#: build/blocks/columns/block.json
+msgctxt "block keyword"
+msgid "layout"
+msgstr "layout"
+
+#: build/blocks/columns/block.json
+#: build/blocks/feature-grid/block.json
+#: build/blocks/posts/block.json
+msgctxt "block keyword"
+msgid "raster"
+msgstr "grid"
+
+#: build/blocks/count-up/block.json
+msgctxt "block title"
+msgid "Count Up (cf65)"
+msgstr "Count Up (cf65)"
+
+#: build/blocks/count-up/block.json
+msgctxt "block description"
+msgid "Zahl, die beim Sichtbarwerden hochzählt (z. B. „CHF 1'200+“). Ohne JavaScript steht der Endwert da."
+msgstr "Number that counts up when it becomes visible (e.g. “$1,200+”). Without JavaScript, the final value is shown."
+
+#: build/blocks/count-up/block.json
+#: build/blocks/number-box/block.json
+msgctxt "block keyword"
+msgid "zahl"
+msgstr "number"
+
+#: build/blocks/count-up/block.json
+msgctxt "block keyword"
+msgid "zähler"
+msgstr "counter"
+
+#: build/blocks/count-up/block.json
+#: build/blocks/number-box/block.json
+msgctxt "block keyword"
+msgid "counter"
+msgstr "counter"
+
+#: build/blocks/count-up/block.json
+msgctxt "block keyword"
+msgid "count up"
+msgstr "count up"
+
+#: build/blocks/count-up/block.json
+msgctxt "block keyword"
+msgid "hochzählen"
+msgstr "count up"
+
+#: build/blocks/countdown/block.json
+msgctxt "block title"
+msgid "Countdown (cf65)"
+msgstr "Countdown (cf65)"
+
+#: build/blocks/countdown/block.json
+msgctxt "block description"
+msgid "Zählt bis zu einem Datum herunter (Tage, Stunden, Minuten, Sekunden). Nach Ablauf: bei 0 stehen bleiben, Text anzeigen oder ausblenden."
+msgstr "Counts down to a date (days, hours, minutes, seconds). After expiry: stop at 0, show text or hide."
+
+#: build/blocks/countdown/block.json
+msgctxt "block keyword"
+msgid "countdown"
+msgstr "countdown"
+
+#: build/blocks/countdown/block.json
+msgctxt "block keyword"
+msgid "timer"
+msgstr "timer"
+
+#: build/blocks/countdown/block.json
+msgctxt "block keyword"
+msgid "zeit"
+msgstr "time"
+
+#: build/blocks/countdown/block.json
+msgctxt "block keyword"
+msgid "datum"
+msgstr "date"
+
+#: build/blocks/countdown/block.json
+msgctxt "block keyword"
+msgid "ablauf"
+msgstr "expiry"
+
+#: build/blocks/divider/block.json
+msgctxt "block title"
+msgid "Trennlinie (cf65)"
+msgstr "Divider Line (cf65)"
+
+#: build/blocks/divider/block.json
+msgctxt "block description"
+msgid "Horizontale Linie mit Stil, Stärke, Farbe sowie responsiver Breite und Ausrichtung."
+msgstr "Horizontal line with style, thickness, color and responsive width and alignment."
+
+#: build/blocks/divider/block.json
+msgctxt "block keyword"
+msgid "linie"
+msgstr "line"
+
+#: build/blocks/divider/block.json
+msgctxt "block keyword"
+msgid "trennlinie"
+msgstr "divider line"
+
+#: build/blocks/divider/block.json
+msgctxt "block keyword"
+msgid "divider"
+msgstr "divider"
+
+#: build/blocks/divider/block.json
+msgctxt "block keyword"
+msgid "hr"
+msgstr "hr"
+
+#: build/blocks/expand/block.json
+msgctxt "block title"
+msgid "Mehr anzeigen (cf65)"
+msgstr "Show More (cf65)"
+
+#: build/blocks/expand/block.json
+msgctxt "block description"
+msgid "Kürzt langen Inhalt auf eine einstellbare Höhe; der Button „Mehr anzeigen“ klappt ihn auf. Ohne JavaScript ist alles sichtbar."
+msgstr "Shortens long content to an adjustable height; the “Show more” button expands it. Without JavaScript, everything is visible."
+
+#: build/blocks/expand/block.json
+msgctxt "block keyword"
+msgid "expand"
+msgstr "expand"
+
+#: build/blocks/expand/block.json
+msgctxt "block keyword"
+msgid "mehr"
+msgstr "more"
+
+#: build/blocks/expand/block.json
+msgctxt "block keyword"
+msgid "show more"
+msgstr "show more"
+
+#: build/blocks/expand/block.json
+msgctxt "block keyword"
+msgid "weiterlesen"
+msgstr "read more"
+
+#: build/blocks/feature-grid/block.json
+msgctxt "block title"
+msgid "Feature-Raster (cf65)"
+msgstr "Feature Grid (cf65)"
+
+#: build/blocks/feature-grid/block.json
+msgctxt "block description"
+msgid "Raster mit gleich breiten Zellen, z. B. Karten; Spaltenzahl pro Gerät einstellbar."
+msgstr "Grid with equally wide cells, e.g. cards; number of columns adjustable per device."
+
+#: build/blocks/feature-grid/block.json
+msgctxt "block keyword"
+msgid "grid"
+msgstr "grid"
+
+#: build/blocks/feature-grid/block.json
+msgctxt "block keyword"
+msgid "karten"
+msgstr "cards"
+
+#: build/blocks/feature-grid/block.json
+msgctxt "block keyword"
+msgid "features"
+msgstr "features"
+
+#: build/blocks/feature-grid/block.json
+msgctxt "block keyword"
+msgid "kacheln"
+msgstr "tiles"
+
+#: build/blocks/feature/block.json
+msgctxt "block title"
+msgid "Feature (cf65)"
+msgstr "Feature (cf65)"
+
+#: build/blocks/feature/block.json
+msgctxt "block description"
+msgid "Bild und Inhalt nebeneinander (zwei Spalten); Bild links oder rechts, auf Mobilgeräten immer oben."
+msgstr "Image and content side by side (two columns); image left or right, always on top on mobile devices."
+
+#: build/blocks/feature/block.json
+#: build/blocks/icon-box/block.json
+msgctxt "block keyword"
+msgid "feature"
+msgstr "feature"
+
+#: build/blocks/feature/block.json
+msgctxt "block keyword"
+msgid "bild und text"
+msgstr "image and text"
+
+#: build/blocks/feature/block.json
+msgctxt "block keyword"
+msgid "media"
+msgstr "media"
+
+#: build/blocks/feature/block.json
+#: build/blocks/icon-box/block.json
+#: build/blocks/icon-label/block.json
+msgctxt "block keyword"
+msgid "merkmal"
+msgstr "feature"
+
+#: build/blocks/heading/block.json
+msgctxt "block title"
+msgid "Überschrift (cf65)"
+msgstr "Heading (cf65)"
+
+#: build/blocks/heading/block.json
+msgctxt "block description"
+msgid "Überschrift mit responsiver Schriftgrösse, Ausrichtung und Farben inkl. Hover."
+msgstr "Heading with responsive font size, alignment and colors incl. hover."
+
+#: build/blocks/heading/block.json
+msgctxt "block keyword"
+msgid "heading"
+msgstr "heading"
+
+#: build/blocks/heading/block.json
+msgctxt "block keyword"
+msgid "titel"
+msgstr "title"
+
+#: build/blocks/heading/block.json
+msgctxt "block keyword"
+msgid "überschrift"
+msgstr "heading"
+
+#: build/blocks/hero/block.json
+msgctxt "block title"
+msgid "Hero (cf65)"
+msgstr "Hero (cf65)"
+
+#: build/blocks/hero/block.json
+msgctxt "block description"
+msgid "Grosser Einstiegsbereich mit Hintergrundbild, Farb-Overlay, Mindesthöhe und begrenzter Inhaltsbreite."
+msgstr "Large intro area with background image, color overlay, minimum height and limited content width."
+
+#: build/blocks/hero/block.json
+msgctxt "block keyword"
+msgid "hero"
+msgstr "hero"
+
+#: build/blocks/hero/block.json
+msgctxt "block keyword"
+msgid "header"
+msgstr "header"
+
+#: build/blocks/hero/block.json
+msgctxt "block keyword"
+msgid "cover"
+msgstr "cover"
+
+#: build/blocks/hero/block.json
+msgctxt "block keyword"
+msgid "titelbild"
+msgstr "cover image"
+
+#: build/blocks/horizontal-scroller/block.json
+msgctxt "block title"
+msgid "Horizontal Scroller (cf65)"
+msgstr "Horizontal Scroller (cf65)"
+
+#: build/blocks/horizontal-scroller/block.json
+msgctxt "block description"
+msgid "Beliebige Blöcke in einer waagrecht scrollbaren Reihe, optional mit Pfeilen."
+msgstr "Any blocks in a horizontally scrollable row, optionally with arrows."
+
+#: build/blocks/horizontal-scroller/block.json
+msgctxt "block keyword"
+msgid "scroller"
+msgstr "scroller"
+
+#: build/blocks/horizontal-scroller/block.json
+msgctxt "block keyword"
+msgid "horizontal"
+msgstr "horizontal"
+
+#: build/blocks/horizontal-scroller/block.json
+msgctxt "block keyword"
+msgid "scrollen"
+msgstr "scroll"
+
+#: build/blocks/horizontal-scroller/block.json
+msgctxt "block keyword"
+msgid "reihe"
+msgstr "row"
+
+#: build/blocks/horizontal-scroller/block.json
+msgctxt "block keyword"
+msgid "leiste"
+msgstr "strip"
+
+#: build/blocks/icon-box/block.json
+msgctxt "block title"
+msgid "Icon-Box (cf65)"
+msgstr "Icon Box (cf65)"
+
+#: build/blocks/icon-box/block.json
+msgctxt "block description"
+msgid "Box mit Icon, Titel und Text; Icon oben oder links neben dem Inhalt."
+msgstr "Box with icon, title and text; icon on top or to the left of the content."
+
+#: build/blocks/icon-box/block.json
+msgctxt "block keyword"
+msgid "icon box"
+msgstr "icon box"
+
+#: build/blocks/icon-box/block.json
+msgctxt "block keyword"
+msgid "leistung"
+msgstr "service"
+
+#: build/blocks/icon-button/block.json
+msgctxt "block title"
+msgid "Icon-Button (cf65)"
+msgstr "Icon Button (cf65)"
+
+#: build/blocks/icon-button/block.json
+msgctxt "block description"
+msgid "Runder oder eckiger Link-Button nur mit Icon; Beschriftung für Screenreader."
+msgstr "Round or square link button with an icon only; label for screen readers."
+
+#: build/blocks/icon-button/block.json
+#: build/blocks/icon-label/block.json
+#: build/blocks/icon-list/block.json
+#: build/blocks/icon/block.json
+msgctxt "block keyword"
+msgid "icon"
+msgstr "icon"
+
+#: build/blocks/icon-label/block.json
+msgctxt "block title"
+msgid "Icon mit Text (cf65)"
+msgstr "Icon with Text (cf65)"
+
+#: build/blocks/icon-label/block.json
+msgctxt "block description"
+msgid "Icon und kurzer Text nebeneinander, z. B. für Kontaktangaben oder Merkmale."
+msgstr "Icon and short text side by side, e.g. for contact details or features."
+
+#: build/blocks/icon-label/block.json
+msgctxt "block keyword"
+msgid "label"
+msgstr "label"
+
+#: build/blocks/icon-label/block.json
+#: build/blocks/text/block.json
+msgctxt "block keyword"
+msgid "text"
+msgstr "text"
+
+#: build/blocks/icon-list-item/block.json
+msgctxt "block title"
+msgid "Icon-Listeneintrag (cf65)"
+msgstr "Icon List Item (cf65)"
+
+#: build/blocks/icon-list-item/block.json
+msgctxt "block description"
+msgid "Eintrag einer Icon-Liste, optional mit eigenem Icon."
+msgstr "Item of an icon list, optionally with its own icon."
+
+#: build/blocks/icon-list/block.json
+msgctxt "block title"
+msgid "Icon-Liste (cf65)"
+msgstr "Icon List (cf65)"
+
+#: build/blocks/icon-list/block.json
+msgctxt "block description"
+msgid "Liste mit Icon statt Aufzählungszeichen; ein Icon für alle oder pro Eintrag."
+msgstr "List with an icon instead of bullets; one icon for all or per item."
+
+#: build/blocks/icon-list/block.json
+#: build/blocks/posts/block.json
+msgctxt "block keyword"
+msgid "liste"
+msgstr "list"
+
+#: build/blocks/icon-list/block.json
+msgctxt "block keyword"
+msgid "aufzählung"
+msgstr "bullet list"
+
+#: build/blocks/icon-list/block.json
+msgctxt "block keyword"
+msgid "checkliste"
+msgstr "checklist"
+
+#: build/blocks/icon/block.json
+msgctxt "block title"
+msgid "Icon (cf65)"
+msgstr "Icon (cf65)"
+
+#: build/blocks/icon/block.json
+msgctxt "block description"
+msgid "Einzelnes Icon mit Grösse, Farbe inkl. Hover und optionaler Hintergrundform."
+msgstr "Single icon with size, color incl. hover and optional background shape."
+
+#: build/blocks/icon/block.json
+msgctxt "block keyword"
+msgid "symbol"
+msgstr "symbol"
+
+#: build/blocks/icon/block.json
+msgctxt "block keyword"
+msgid "piktogramm"
+msgstr "pictogram"
+
+#: build/blocks/image-box/block.json
+msgctxt "block title"
+msgid "Bild-Box (cf65)"
+msgstr "Image Box (cf65)"
+
+#: build/blocks/image-box/block.json
+msgctxt "block description"
+msgid "Box mit Hintergrundbild, Overlay und Text darauf; Overlay ändert sich beim Überfahren."
+msgstr "Box with a background image, overlay and text on top; the overlay changes on hover."
+
+#: build/blocks/image-box/block.json
+msgctxt "block keyword"
+msgid "image box"
+msgstr "image box"
+
+#: build/blocks/image-box/block.json
+#: build/blocks/image/block.json
+msgctxt "block keyword"
+msgid "bild"
+msgstr "image"
+
+#: build/blocks/image-box/block.json
+msgctxt "block keyword"
+msgid "kachel"
+msgstr "tile"
+
+#: build/blocks/image-box/block.json
+msgctxt "block keyword"
+msgid "overlay"
+msgstr "overlay"
+
+#: build/blocks/image/block.json
+msgctxt "block title"
+msgid "Bild (cf65)"
+msgstr "Image (cf65)"
+
+#: build/blocks/image/block.json
+msgctxt "block description"
+msgid "Bild aus der Mediathek mit responsiver Breite, Ausrichtung, Eckenradius und Bildunterschrift."
+msgstr "Image from the media library with responsive width, alignment, border radius and caption."
+
+#: build/blocks/image/block.json
+msgctxt "block keyword"
+msgid "image"
+msgstr "image"
+
+#: build/blocks/image/block.json
+msgctxt "block keyword"
+msgid "foto"
+msgstr "photo"
+
+#: build/blocks/map/block.json
+msgctxt "block title"
+msgid "Landkarte (cf65)"
+msgstr "Map (cf65)"
+
+#: build/blocks/map/block.json
+msgctxt "block description"
+msgid "OpenStreetMap-Karte mit Markierung. Lädt erst auf Klick; bis dahin keine Verbindung zu OpenStreetMap."
+msgstr "OpenStreetMap map with a marker. Only loads on click; until then no connection to OpenStreetMap."
+
+#: build/blocks/map/block.json
+msgctxt "block keyword"
+msgid "map"
+msgstr "map"
+
+#: build/blocks/map/block.json
+msgctxt "block keyword"
+msgid "openstreetmap"
+msgstr "openstreetmap"
+
+#: build/blocks/map/block.json
+msgctxt "block keyword"
+msgid "osm"
+msgstr "osm"
+
+#: build/blocks/map/block.json
+msgctxt "block keyword"
+msgid "standort"
+msgstr "location"
+
+#: build/blocks/map/block.json
+msgctxt "block keyword"
+msgid "anfahrt"
+msgstr "directions"
+
+#: build/blocks/notification/block.json
+msgctxt "block title"
+msgid "Hinweis (cf65)"
+msgstr "Notification (cf65)"
+
+#: build/blocks/notification/block.json
+msgctxt "block description"
+msgid "Hinweisbox (Info, Erfolg, Warnung, Fehler) mit Icon und optionalem Schliessen-Button."
+msgstr "Notice box (info, success, warning, error) with icon and optional close button."
+
+#: build/blocks/notification/block.json
+msgctxt "block keyword"
+msgid "hinweis"
+msgstr "notice"
+
+#: build/blocks/notification/block.json
+msgctxt "block keyword"
+msgid "notification"
+msgstr "notification"
+
+#: build/blocks/notification/block.json
+msgctxt "block keyword"
+msgid "alert"
+msgstr "alert"
+
+#: build/blocks/notification/block.json
+msgctxt "block keyword"
+msgid "info"
+msgstr "info"
+
+#: build/blocks/notification/block.json
+msgctxt "block keyword"
+msgid "warnung"
+msgstr "warning"
+
+#: build/blocks/notification/block.json
+msgctxt "block keyword"
+msgid "meldung"
+msgstr "message"
+
+#: build/blocks/number-box/block.json
+msgctxt "block title"
+msgid "Zahlen-Box (cf65)"
+msgstr "Number Box (cf65)"
+
+#: build/blocks/number-box/block.json
+msgctxt "block description"
+msgid "Grosse Zahl (z. B. „250+“ oder „98 %“) mit Titel und Text; optional hochzählend beim Scrollen."
+msgstr "Large number (e.g. “250+” or “98%”) with title and text; optionally counting up on scroll."
+
+#: build/blocks/number-box/block.json
+msgctxt "block keyword"
+msgid "number"
+msgstr "number"
+
+#: build/blocks/number-box/block.json
+msgctxt "block keyword"
+msgid "statistik"
+msgstr "statistics"
+
+#: build/blocks/number-box/block.json
+msgctxt "block keyword"
+msgid "kennzahl"
+msgstr "key figure"
+
+#: build/blocks/posts/block.json
+msgctxt "block title"
+msgid "Beiträge (cf65)"
+msgstr "Posts (cf65)"
+
+#: build/blocks/posts/block.json
+msgctxt "block description"
+msgid "Beiträge oder eigene Inhaltstypen als Raster: als Karte, Liste oder mit eigenem Item-Template. Filter, Sortierung (auch nach Feldern) und Seitenzahlen."
+msgstr "Posts or custom content types as a grid: as cards, a list or with a custom item template. Filters, sorting (also by fields) and page numbers."
+
+#: build/blocks/posts/block.json
+msgctxt "block keyword"
+msgid "beiträge"
+msgstr "posts"
+
+#: build/blocks/posts/block.json
+msgctxt "block keyword"
+msgid "posts"
+msgstr "posts"
+
+#: build/blocks/posts/block.json
+msgctxt "block keyword"
+msgid "query"
+msgstr "query"
+
+#: build/blocks/posts/block.json
+msgctxt "block keyword"
+msgid "loop"
+msgstr "loop"
+
+#: build/blocks/posts/block.json
+msgctxt "block keyword"
+msgid "blog"
+msgstr "blog"
+
+#: build/blocks/price/block.json
+msgctxt "block title"
+msgid "Preis (cf65)"
+msgstr "Price (cf65)"
+
+#: build/blocks/price/block.json
+msgctxt "block description"
+msgid "Preis mit Währung, Betrag, Zeitraum und optional durchgestrichenem alten Preis."
+msgstr "Price with currency, amount, period and an optional struck-through old price."
+
+#: build/blocks/price/block.json
+#: build/blocks/pricing-box/block.json
+msgctxt "block keyword"
+msgid "preis"
+msgstr "price"
+
+#: build/blocks/price/block.json
+msgctxt "block keyword"
+msgid "price"
+msgstr "price"
+
+#: build/blocks/price/block.json
+msgctxt "block keyword"
+msgid "betrag"
+msgstr "amount"
+
+#: build/blocks/price/block.json
+msgctxt "block keyword"
+msgid "kosten"
+msgstr "cost"
+
+#: build/blocks/price/block.json
+#: build/blocks/pricing-box/block.json
+msgctxt "block keyword"
+msgid "tarif"
+msgstr "plan"
+
+#: build/blocks/pricing-box/block.json
+msgctxt "block title"
+msgid "Preis-Box (cf65)"
+msgstr "Pricing Box (cf65)"
+
+#: build/blocks/pricing-box/block.json
+msgctxt "block description"
+msgid "Tarif mit Titel, Preis, Leistungsliste und Button; optional hervorgehoben mit Badge (z. B. „Beliebt“)."
+msgstr "Plan with title, price, list of services and button; optionally highlighted with a badge (e.g. “Popular”)."
+
+#: build/blocks/pricing-box/block.json
+msgctxt "block keyword"
+msgid "pricing"
+msgstr "pricing"
+
+#: build/blocks/pricing-box/block.json
+msgctxt "block keyword"
+msgid "paket"
+msgstr "package"
+
+#: build/blocks/pricing-box/block.json
+msgctxt "block keyword"
+msgid "abo"
+msgstr "subscription"
+
+#: build/blocks/pricing-box/block.json
+msgctxt "block keyword"
+msgid "preistabelle"
+msgstr "pricing table"
+
+#: build/blocks/progress-bar/block.json
+msgctxt "block title"
+msgid "Fortschrittsbalken (cf65)"
+msgstr "Progress Bar (cf65)"
+
+#: build/blocks/progress-bar/block.json
+msgctxt "block description"
+msgid "Balken mit Bezeichnung und Prozentwert, z. B. für Kenntnisse oder Projektstand; füllt sich beim Sichtbarwerden."
+msgstr "Bar with label and percentage, e.g. for skills or project progress; fills when it becomes visible."
+
+#: build/blocks/progress-bar/block.json
+#: build/blocks/progress-circle/block.json
+msgctxt "block keyword"
+msgid "progress"
+msgstr "progress"
+
+#: build/blocks/progress-bar/block.json
+#: build/blocks/progress-circle/block.json
+msgctxt "block keyword"
+msgid "fortschritt"
+msgstr "progress"
+
+#: build/blocks/progress-bar/block.json
+msgctxt "block keyword"
+msgid "balken"
+msgstr "bar"
+
+#: build/blocks/progress-bar/block.json
+msgctxt "block keyword"
+msgid "skill"
+msgstr "skill"
+
+#: build/blocks/progress-bar/block.json
+#: build/blocks/progress-circle/block.json
+msgctxt "block keyword"
+msgid "prozent"
+msgstr "percent"
+
+#: build/blocks/progress-circle/block.json
+msgctxt "block title"
+msgid "Fortschrittskreis (cf65)"
+msgstr "Progress Circle (cf65)"
+
+#: build/blocks/progress-circle/block.json
+msgctxt "block description"
+msgid "Kreis mit Prozentwert in der Mitte und Bezeichnung; füllt sich beim Sichtbarwerden."
+msgstr "Circle with a percentage in the middle and a label; fills when it becomes visible."
+
+#: build/blocks/progress-circle/block.json
+msgctxt "block keyword"
+msgid "kreis"
+msgstr "circle"
+
+#: build/blocks/progress-circle/block.json
+msgctxt "block keyword"
+msgid "circle"
+msgstr "circle"
+
+#: build/blocks/separator/block.json
+msgctxt "block title"
+msgid "Trenner (cf65)"
+msgstr "Separator (cf65)"
+
+#: build/blocks/separator/block.json
+msgctxt "block description"
+msgid "Dekorative Form (z. B. Welle, Kurve, Schräge, Berge, Wolken) als Übergang zwischen Abschnitten."
+msgstr "Decorative shape (e.g. wave, curve, slant, mountains, clouds) as a transition between sections."
+
+#: build/blocks/separator/block.json
+msgctxt "block keyword"
+msgid "trenner"
+msgstr "separator"
+
+#: build/blocks/separator/block.json
+msgctxt "block keyword"
+msgid "separator"
+msgstr "separator"
+
+#: build/blocks/separator/block.json
+msgctxt "block keyword"
+msgid "welle"
+msgstr "wave"
+
+#: build/blocks/separator/block.json
+msgctxt "block keyword"
+msgid "form"
+msgstr "shape"
+
+#: build/blocks/separator/block.json
+msgctxt "block keyword"
+msgid "shape"
+msgstr "shape"
+
+#: build/blocks/social-buttons/block.json
+msgctxt "block title"
+msgid "Social Buttons (cf65)"
+msgstr "Social Buttons (cf65)"
+
+#: build/blocks/social-buttons/block.json
+msgctxt "block description"
+msgid "Links zu Social-Media-Profilen mit Marken-Icons, optional in Markenfarben."
+msgstr "Links to social media profiles with brand icons, optionally in brand colors."
+
+#: build/blocks/social-buttons/block.json
+msgctxt "block keyword"
+msgid "social"
+msgstr "social"
+
+#: build/blocks/social-buttons/block.json
+msgctxt "block keyword"
+msgid "facebook"
+msgstr "facebook"
+
+#: build/blocks/social-buttons/block.json
+msgctxt "block keyword"
+msgid "instagram"
+msgstr "instagram"
+
+#: build/blocks/social-buttons/block.json
+msgctxt "block keyword"
+msgid "teilen"
+msgstr "share"
+
+#: build/blocks/social-buttons/block.json
+msgctxt "block keyword"
+msgid "profile"
+msgstr "profiles"
+
+#: build/blocks/spacer/block.json
+msgctxt "block title"
+msgid "Abstandhalter (cf65)"
+msgstr "Spacer (cf65)"
+
+#: build/blocks/spacer/block.json
+msgctxt "block description"
+msgid "Leerer Abstand mit responsiver Höhe."
+msgstr "Empty space with responsive height."
+
+#: build/blocks/spacer/block.json
+msgctxt "block keyword"
+msgid "abstand"
+msgstr "spacing"
+
+#: build/blocks/spacer/block.json
+msgctxt "block keyword"
+msgid "spacer"
+msgstr "spacer"
+
+#: build/blocks/spacer/block.json
+msgctxt "block keyword"
+msgid "leerraum"
+msgstr "whitespace"
+
+#: build/blocks/subtitle/block.json
+msgctxt "block title"
+msgid "Untertitel (cf65)"
+msgstr "Subtitle (cf65)"
+
+#: build/blocks/subtitle/block.json
+msgctxt "block description"
+msgid "Kurzer Text über oder unter einer Überschrift, z. B. in Grossbuchstaben mit Buchstabenabstand."
+msgstr "Short text above or below a heading, e.g. in capitals with letter spacing."
+
+#: build/blocks/subtitle/block.json
+msgctxt "block keyword"
+msgid "untertitel"
+msgstr "subtitle"
+
+#: build/blocks/subtitle/block.json
+msgctxt "block keyword"
+msgid "subtitle"
+msgstr "subtitle"
+
+#: build/blocks/subtitle/block.json
+msgctxt "block keyword"
+msgid "kicker"
+msgstr "kicker"
+
+#: build/blocks/subtitle/block.json
+msgctxt "block keyword"
+msgid "dachzeile"
+msgstr "eyebrow"
+
+#: build/blocks/tab/block.json
+msgctxt "block title"
+msgid "Tab (cf65)"
+msgstr "Tab (cf65)"
+
+#: build/blocks/tab/block.json
+msgctxt "block description"
+msgid "Ein Reiter der Tabs: Titel und Inhalt."
+msgstr "One tab of the tabs: title and content."
+
+#: build/blocks/table-of-contents/block.json
+msgctxt "block title"
+msgid "Inhaltsverzeichnis (cf65)"
+msgstr "Table of Contents (cf65)"
+
+#: build/blocks/table-of-contents/block.json
+msgctxt "block description"
+msgid "Listet die Überschriften des Beitrags als Links auf; bleibt automatisch aktuell. Überschriften ohne Anker erhalten beim Anzeigen eine ID."
+msgstr "Lists the headings of the post as links; stays up to date automatically. Headings without an anchor get an ID when displayed."
+
+#: build/blocks/table-of-contents/block.json
+msgctxt "block keyword"
+msgid "inhaltsverzeichnis"
+msgstr "table of contents"
+
+#: build/blocks/table-of-contents/block.json
+msgctxt "block keyword"
+msgid "table of contents"
+msgstr "table of contents"
+
+#: build/blocks/table-of-contents/block.json
+msgctxt "block keyword"
+msgid "toc"
+msgstr "toc"
+
+#: build/blocks/table-of-contents/block.json
+msgctxt "block keyword"
+msgid "inhalt"
+msgstr "contents"
+
+#: build/blocks/table-of-contents/block.json
+msgctxt "block keyword"
+msgid "überschriften"
+msgstr "headings"
+
+#: build/blocks/tabs/block.json
+msgctxt "block title"
+msgid "Tabs (cf65)"
+msgstr "Tabs (cf65)"
+
+#: build/blocks/tabs/block.json
+msgctxt "block description"
+msgid "Inhalte in Reitern, bedienbar mit Maus und Tastatur. Ohne JavaScript erscheinen die Tabs als Abschnitte untereinander."
+msgstr "Content in tabs, operable with mouse and keyboard. Without JavaScript, the tabs appear as sections one below the other."
+
+#: build/blocks/tabs/block.json
+msgctxt "block keyword"
+msgid "tabs"
+msgstr "tabs"
+
+#: build/blocks/tabs/block.json
+msgctxt "block keyword"
+msgid "reiter"
+msgstr "tabs"
+
+#: build/blocks/tabs/block.json
+msgctxt "block keyword"
+msgid "registerkarten"
+msgstr "tabbed content"
+
+#: build/blocks/tabs/block.json
+msgctxt "block keyword"
+msgid "tab"
+msgstr "tab"
+
+#: build/blocks/team-member/block.json
+msgctxt "block title"
+msgid "Team-Mitglied (cf65)"
+msgstr "Team Member (cf65)"
+
+#: build/blocks/team-member/block.json
+msgctxt "block description"
+msgid "Foto, Name, Funktion, Kurztext und Social-Links einer Person; Foto oben oder links."
+msgstr "Photo, name, role, short text and social links of a person; photo on top or to the left."
+
+#: build/blocks/team-member/block.json
+msgctxt "block keyword"
+msgid "team"
+msgstr "team"
+
+#: build/blocks/team-member/block.json
+msgctxt "block keyword"
+msgid "person"
+msgstr "person"
+
+#: build/blocks/team-member/block.json
+msgctxt "block keyword"
+msgid "mitarbeiter"
+msgstr "staff"
+
+#: build/blocks/team-member/block.json
+msgctxt "block keyword"
+msgid "profil"
+msgstr "profile"
+
+#: build/blocks/team-member/block.json
+msgctxt "block keyword"
+msgid "member"
+msgstr "member"
+
+#: build/blocks/testimonial/block.json
+msgctxt "block title"
+msgid "Testimonial (cf65)"
+msgstr "Testimonial (cf65)"
+
+#: build/blocks/testimonial/block.json
+msgctxt "block description"
+msgid "Kundenstimme mit Zitat-Icon, Text und Person (rundes Foto, Name, Funktion nebeneinander)."
+msgstr "Customer testimonial with quote icon, text and person (round photo, name, role side by side)."
+
+#: build/blocks/testimonial/block.json
+msgctxt "block keyword"
+msgid "testimonial"
+msgstr "testimonial"
+
+#: build/blocks/testimonial/block.json
+msgctxt "block keyword"
+msgid "kundenstimme"
+msgstr "customer review"
+
+#: build/blocks/testimonial/block.json
+msgctxt "block keyword"
+msgid "referenz"
+msgstr "reference"
+
+#: build/blocks/testimonial/block.json
+msgctxt "block keyword"
+msgid "bewertung"
+msgstr "rating"
+
+#: build/blocks/text/block.json
+msgctxt "block title"
+msgid "Text (cf65)"
+msgstr "Text (cf65)"
+
+#: build/blocks/text/block.json
+msgctxt "block description"
+msgid "Textabsatz mit responsiver Schriftgrösse, Ausrichtung und Farben inkl. Hover."
+msgstr "Paragraph with responsive font size, alignment and colors incl. hover."
+
+#: build/blocks/text/block.json
+msgctxt "block keyword"
+msgid "absatz"
+msgstr "paragraph"
+
+#: build/blocks/text/block.json
+msgctxt "block keyword"
+msgid "paragraph"
+msgstr "paragraph"
+
+#: build/blocks/timeline-item/block.json
+msgctxt "block title"
+msgid "Zeitleisten-Eintrag (cf65)"
+msgstr "Timeline Item (cf65)"
+
+#: build/blocks/timeline-item/block.json
+msgctxt "block description"
+msgid "Eintrag einer Zeitleiste mit Datum, Titel und Text; Inhalt frei wählbar."
+msgstr "Item of a timeline with date, title and text; content freely selectable."
+
+#: build/blocks/timeline/block.json
+msgctxt "block title"
+msgid "Zeitleiste (cf65)"
+msgstr "Timeline (cf65)"
+
+#: build/blocks/timeline/block.json
+msgctxt "block description"
+msgid "Senkrechte Zeitleiste mit Punkten; Einträge links oder abwechselnd links und rechts (Desktop)."
+msgstr "Vertical timeline with dots; items on the left or alternating left and right (desktop)."
+
+#: build/blocks/timeline/block.json
+msgctxt "block keyword"
+msgid "timeline"
+msgstr "timeline"
+
+#: build/blocks/timeline/block.json
+msgctxt "block keyword"
+msgid "zeitleiste"
+msgstr "timeline"
+
+#: build/blocks/timeline/block.json
+msgctxt "block keyword"
+msgid "chronik"
+msgstr "chronicle"
+
+#: build/blocks/timeline/block.json
+msgctxt "block keyword"
+msgid "verlauf"
+msgstr "history"
+
+#: build/blocks/timeline/block.json
+msgctxt "block keyword"
+msgid "geschichte"
+msgstr "story"
+
+#: build/blocks/video-popup/block.json
+msgctxt "block title"
+msgid "Video Popup (cf65)"
+msgstr "Video Popup (cf65)"
+
+#: build/blocks/video-popup/block.json
+msgctxt "block description"
+msgid "Vorschaubild mit Play-Button; das Video (YouTube, Vimeo oder Mediathek) öffnet sich in einem Popup. Der Player lädt erst beim Klick."
+msgstr "Thumbnail with a play button; the video (YouTube, Vimeo or media library) opens in a popup. The player only loads on click."
+
+#: build/blocks/video-popup/block.json
+msgctxt "block keyword"
+msgid "video"
+msgstr "video"
+
+#: build/blocks/video-popup/block.json
+msgctxt "block keyword"
+msgid "popup"
+msgstr "popup"
+
+#: build/blocks/video-popup/block.json
+msgctxt "block keyword"
+msgid "lightbox"
+msgstr "lightbox"
+
+#: build/blocks/video-popup/block.json
+msgctxt "block keyword"
+msgid "youtube"
+msgstr "youtube"
+
+#: build/blocks/video-popup/block.json
+msgctxt "block keyword"
+msgid "vimeo"
+msgstr "vimeo"

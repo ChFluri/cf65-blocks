@@ -4,7 +4,8 @@
  *
  * Entfernt nur Plugin-Optionen und Transients mit dem Präfix `cf65_blocks_`
  * sowie den CSS-Cache (Post-Meta `_cf65_blocks_css`). Block-Inhalte in
- * Beiträgen bleiben erhalten (siehe Umsetzplan Kap. 2.2).
+ * Beiträgen bleiben erhalten (siehe Umsetzplan Kap. 2.2). In einem Netzwerk
+ * (Multisite) gilt das für jede Seite.
  *
  * @package Cf65\Blocks
  */
@@ -15,27 +16,46 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-global $wpdb;
+/**
+ * Entfernt die Daten der aktuellen Seite.
+ */
+function cf65_blocks_uninstall_site(): void {
+	global $wpdb;
 
-$cf65_blocks_like = $wpdb->esc_like( 'cf65_blocks_' ) . '%';
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Einmalige Bereinigung, kein Cache nötig.
+	$options = $wpdb->get_col(
+		$wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'cf65_blocks_' ) . '%' )
+	);
 
-// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Einmalige Bereinigung, kein Cache nötig.
-$cf65_blocks_options = $wpdb->get_col(
-	$wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $cf65_blocks_like )
-);
+	foreach ( $options as $option ) {
+		delete_option( $option );
+	}
 
-foreach ( $cf65_blocks_options as $cf65_blocks_option ) {
-	delete_option( $cf65_blocks_option );
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Einmalige Bereinigung, kein Cache nötig.
+	$wpdb->query(
+		$wpdb->prepare(
+			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+			$wpdb->esc_like( '_transient_cf65_blocks_' ) . '%',
+			$wpdb->esc_like( '_transient_timeout_cf65_blocks_' ) . '%'
+		)
+	);
+
+	// CSS-Cache aller Beiträge (wird bei Bedarf neu berechnet).
+	delete_post_meta_by_key( '_cf65_blocks_css' );
 }
 
-// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Einmalige Bereinigung, kein Cache nötig.
-$wpdb->query(
-	$wpdb->prepare(
-		"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
-		$wpdb->esc_like( '_transient_cf65_blocks_' ) . '%',
-		$wpdb->esc_like( '_transient_timeout_cf65_blocks_' ) . '%'
-	)
-);
-
-// CSS-Cache aller Beiträge (wird bei Bedarf neu berechnet).
-delete_post_meta_by_key( '_cf65_blocks_css' );
+if ( is_multisite() ) {
+	$cf65_blocks_sites = get_sites(
+		array(
+			'fields' => 'ids',
+			'number' => 0,
+		)
+	);
+	foreach ( $cf65_blocks_sites as $cf65_blocks_site_id ) {
+		switch_to_blog( (int) $cf65_blocks_site_id );
+		cf65_blocks_uninstall_site();
+		restore_current_blog();
+	}
+} else {
+	cf65_blocks_uninstall_site();
+}

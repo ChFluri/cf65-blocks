@@ -1,0 +1,78 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/feature-grid\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Mitte": [
+                "Middle"
+            ],
+            "Oben": [
+                "Top"
+            ],
+            "Unten": [
+                "Bottom"
+            ],
+            "Vertikale Ausrichtung": [
+                "Vertical alignment"
+            ],
+            "Gleich hoch": [
+                "Equal height"
+            ],
+            "Spalten": [
+                "Columns"
+            ],
+            "Standard (Desktop 3, Tablet wie Desktop, Mobil 1)": [
+                "Default (desktop 3, tablet like desktop, mobile 1)"
+            ],
+            "%s Spalten": [
+                "%s columns"
+            ],
+            "Standard (gleich hoch)": [
+                "Default (equal height)"
+            ],
+            "Raster": [
+                "Grid"
+            ],
+            "Abstand horizontal": [
+                "Horizontal gap"
+            ],
+            "Abstand vertikal": [
+                "Vertical gap"
+            ]
+        }
+    }
+}

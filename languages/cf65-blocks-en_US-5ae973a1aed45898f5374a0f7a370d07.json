@@ -1,0 +1,141 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/button\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Zentriert": [
+                "Center"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Blocksatz": [
+                "Justify"
+            ],
+            "Ausrichtung": [
+                "Alignment"
+            ],
+            "Textausrichtung": [
+                "Text alignment"
+            ],
+            "Typografie": [
+                "Typography"
+            ],
+            "Schriftgr\u00f6sse": [
+                "Font size"
+            ],
+            "Gr\u00f6sse": [
+                "Size"
+            ],
+            "Text (Hover)": [
+                "Text (hover)"
+            ],
+            "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop.": [
+                "Optional: value from the current post, also in a Query Loop."
+            ],
+            "Felder konnten nicht geladen werden.": [
+                "Fields could not be loaded."
+            ],
+            "Wert aus dem Begriff der Archivseite (Kategorie, Schlagwort \u2026). Ausserhalb von Archiven und wenn er leer ist, gilt der statische Wert.": [
+                "Value from the term of the archive page (category, tag \u2026). Outside archives and when it is empty, the static value applies."
+            ],
+            "Wert aus dem aktuellen Beitrag. Ist er leer, gilt der statische Wert.": [
+                "Value from the current post. If it is empty, the static value applies."
+            ],
+            "Dynamischer Wert": [
+                "Dynamic value"
+            ],
+            "Wird geladen \u2026": [
+                "Loading \u2026"
+            ],
+            "Kein (statischer Wert)": [
+                "None (static value)"
+            ],
+            "Nicht verf\u00fcgbares Feld": [
+                "Unavailable field"
+            ],
+            "Link": [
+                "Link"
+            ],
+            "Fallback-URL": [
+                "Fallback URL"
+            ],
+            "URL": [
+                "URL"
+            ],
+            "Ung\u00fcltige oder nicht erlaubte URL \u2013 der Link wird nicht ausgegeben.": [
+                "Invalid or disallowed URL \u2013 the link is not output."
+            ],
+            "In neuem Tab \u00f6ffnen": [
+                "Open in new tab"
+            ],
+            "Hintergrund": [
+                "Background"
+            ],
+            "Hintergrund (Hover)": [
+                "Background (hover)"
+            ],
+            "Abst\u00e4nde & Form": [
+                "Spacing & shape"
+            ],
+            "Innenabstand vertikal": [
+                "Vertical padding"
+            ],
+            "Innenabstand horizontal": [
+                "Horizontal padding"
+            ],
+            "Eckenradius": [
+                "Border radius"
+            ],
+            "Button-Text \u2026": [
+                "Button text \u2026"
+            ]
+        }
+    }
+}

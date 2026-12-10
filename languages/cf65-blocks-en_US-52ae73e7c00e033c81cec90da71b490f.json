@@ -1,0 +1,36 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/accordion-item\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Eintrag": [
+                "Item"
+            ],
+            "Beim Laden ge\u00f6ffnet": [
+                "Open on load"
+            ],
+            "Bei \u201eImmer nur einen Eintrag \u00f6ffnen\u201c bleibt nur der erste ge\u00f6ffnete Eintrag offen.": [
+                "With \u201cOnly one item open at a time\u201d, only the first open item stays open."
+            ],
+            "Titel \u2026": [
+                "Title \u2026"
+            ]
+        }
+    }
+}

@@ -30,6 +30,7 @@ use Cf65\Blocks\Conditions\Evaluator;
 use Cf65\Blocks\Debug\DebugMode;
 use Cf65\Blocks\Dynamic\DynamicRegistry;
 use Cf65\Blocks\Dynamic\DynamicRenderer;
+use Cf65\Blocks\I18n\Translations;
 use Cf65\Blocks\Icons\CustomIcons;
 use Cf65\Blocks\Icons\FontAwesome;
 use Cf65\Blocks\Icons\IconRenderer;
@@ -76,6 +77,7 @@ final class Plugin {
 		$sort       = new SortFields( $registry );
 		$conditions = new ConditionRegistry();
 
+		( new Translations( PLUGIN_FILE ) )->register_hooks();
 		( new DebugMode() )->register_hooks();
 		( new Panels() )->register_hooks();
 		( new Registry( PLUGIN_DIR ) )->register_hooks();

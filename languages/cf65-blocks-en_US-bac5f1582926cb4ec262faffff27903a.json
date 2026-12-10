@@ -1,0 +1,321 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/settings\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Name": [
+                "Name"
+            ],
+            "Die Datei ist zu gross (h\u00f6chstens 100 KB).": [
+                "The file is too large (100 KB at most)."
+            ],
+            "Button": [
+                "Button"
+            ],
+            "Die Datei ist kein Export von cf65 Blocks.": [
+                "The file is not a cf65 Blocks export."
+            ],
+            "Die Datei stammt aus einer neueren Version von cf65 Blocks. Bitte zuerst das Plugin aktualisieren.": [
+                "The file comes from a newer version of cf65 Blocks. Please update the plugin first."
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Allgemein": [
+                "General"
+            ],
+            "Font Awesome": [
+                "Font Awesome"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Typografie": [
+                "Typography"
+            ],
+            "\u00dcberschrift %d": [
+                "Heading %d"
+            ],
+            "Entfernen": [
+                "Remove"
+            ],
+            "GROSSBUCHSTABEN": [
+                "UPPERCASE"
+            ],
+            "kleinbuchstaben": [
+                "lowercase"
+            ],
+            "Wortanf\u00e4nge Gross": [
+                "Capitalize Words"
+            ],
+            "Schreibweise": [
+                "Letter case"
+            ],
+            "Farbe": [
+                "Color"
+            ],
+            "Das CSS ist zu lang oder enth\u00e4lt unzul\u00e4ssige Zeichen und wird nicht ausgegeben.": [
+                "The CSS is too long or contains disallowed characters and is not output."
+            ],
+            "Unvollst\u00e4ndig oder nicht erlaubt, wird nicht ausgegeben:": [
+                "Incomplete or not allowed, not output:"
+            ],
+            "Ganzer Block": [
+                "Whole block"
+            ],
+            "Eigenes CSS": [
+                "Custom CSS"
+            ],
+            "Klick f\u00fcgt eine Regel f\u00fcr diesen Teil ein:": [
+                "Click to insert a rule for this part:"
+            ],
+            "CSS": [
+                "CSS"
+            ],
+            "Transformieren": [
+                "Transform"
+            ],
+            "Bewegungseffekte": [
+                "Motion effects"
+            ],
+            "Bedingte Anzeige": [
+                "Conditional display"
+            ],
+            "Gilt f\u00fcr alle Bl\u00f6cke dieses Typs auf der ganzen Website und wird nur auf Seiten geladen, auf denen der Block vorkommt. Einstellungen und eigenes CSS am einzelnen Block haben Vorrang. Erlaubt sind dieselben Regeln wie beim eigenen CSS am Block.": [
+                "Applies to all blocks of this type across the whole website and is only loaded on pages where the block appears. Settings and custom CSS on the individual block take precedence. The same rules as for custom CSS on the block are allowed."
+            ],
+            "Zum \u00c4ndern fehlt die Berechtigung \u201eunfiltered_html\u201c. Vorhandenes CSS bleibt beim Speichern erhalten.": [
+                "You lack the \u201cunfiltered_html\u201d capability to make changes. Existing CSS is kept when saving."
+            ],
+            "Block": [
+                "Block"
+            ],
+            "%s (mit CSS)": [
+                "%s (with CSS)"
+            ],
+            "& steht f\u00fcr den Block selbst (%s).": [
+                "& stands for the block itself (%s)."
+            ],
+            "Diese Farben erscheinen in der Farbauswahl aller Bl\u00f6cke. Eine \u00c4nderung wirkt sofort auf der ganzen Website.": [
+                "These colors appear in the color picker of all blocks. A change takes effect immediately across the whole website."
+            ],
+            "Farbe w\u00e4hlen:": [
+                "Choose color:"
+            ],
+            "Farbe entfernen? Bl\u00f6cke, die sie verwenden, verlieren diese Farbe.": [
+                "Remove color? Blocks that use it lose this color."
+            ],
+            "Neue Farbe": [
+                "New color"
+            ],
+            "z. B. Prim\u00e4r": [
+                "e.g. Primary"
+            ],
+            "Farbe hinzuf\u00fcgen": [
+                "Add color"
+            ],
+            "Mit einem API-Token Ihres Font-Awesome-Kontos lassen sich Icons im Editor suchen. Gew\u00e4hlte Icons werden als eigene Icons gespeichert; auf der Website wird nichts von Font Awesome geladen. Pro-Icons erfordern den Scope \u201esvg_icons_pro\u201c, den Font Awesome auf Anfrage freischaltet.": [
+                "With an API token from your Font Awesome account, you can search for icons in the editor. Chosen icons are saved as custom icons; nothing from Font Awesome is loaded on the website. Pro icons require the \u201csvg_icons_pro\u201d scope, which Font Awesome enables on request."
+            ],
+            "API-Tokens im Konto": [
+                "API tokens in your account"
+            ],
+            "Verbunden: Free- und Pro-Icons verf\u00fcgbar.": [
+                "Connected: free and pro icons available."
+            ],
+            "Verbunden: nur Free-Icons verf\u00fcgbar (Scope \u201esvg_icons_pro\u201c fehlt).": [
+                "Connected: only free icons available (scope \u201csvg_icons_pro\u201d missing)."
+            ],
+            "Verbindung trennen": [
+                "Disconnect"
+            ],
+            "API-Token": [
+                "API token"
+            ],
+            "Verbinden": [
+                "Connect"
+            ],
+            "Eigene SVG-Icons erscheinen in der Icon-Auswahl der Bl\u00f6cke im Reiter \u201eEigene\u201c. Sie sind einfarbig und \u00fcbernehmen die Farbe des Blocks. Hochladen und L\u00f6schen wirken sofort.": [
+                "Custom SVG icons appear in the blocks\u2019 icon picker in the \u201cCustom\u201d tab. They are single-colored and take on the color of the block. Uploading and deleting take effect immediately."
+            ],
+            "Das Icon ist mehrfarbig und wird einfarbig dargestellt. Bitte die Vorschau pr\u00fcfen.": [
+                "The icon is multicolored and is shown in a single color. Please check the preview."
+            ],
+            "SVG-Dateien hochladen": [
+                "Upload SVG files"
+            ],
+            "L\u00f6schen:": [
+                "Delete:"
+            ],
+            "Icon l\u00f6schen? Bl\u00f6cke, die es verwenden, zeigen danach kein Icon mehr.": [
+                "Delete icon? Blocks that use it will no longer show an icon."
+            ],
+            "L\u00f6schen": [
+                "Delete"
+            ],
+            "Dynamische Werte": [
+                "Dynamic values"
+            ],
+            "Block-Stile, Stile kopieren\/einf\u00fcgen": [
+                "Block styles, copy\/paste styles"
+            ],
+            "Formen (Trenner, Bildform)": [
+                "Shapes (dividers, image shape)"
+            ],
+            "Legt fest, was Personen mit dieser Rolle im Editor sehen. Gesperrte Bl\u00f6cke fehlen beim Einf\u00fcgen, vorhandene bleiben bearbeitbar. Ausgeblendete Einstellungen wirken weiter, wenn sie schon gesetzt sind. Hat jemand mehrere Rollen, gilt die grossz\u00fcgigste.": [
+                "Defines what people with this role see in the editor. Locked blocks are missing from the inserter; existing ones stay editable. Hidden settings keep working if they are already set. If someone has several roles, the most generous one applies."
+            ],
+            "Rolle": [
+                "Role"
+            ],
+            "Gilt auch f\u00fcr Administratoren, auch f\u00fcr Sie selbst.": [
+                "Also applies to administrators, including yourself."
+            ],
+            "Einstellungen im Editor": [
+                "Settings in the editor"
+            ],
+            "Bl\u00f6cke": [
+                "Blocks"
+            ],
+            "Alle erlauben": [
+                "Allow all"
+            ],
+            "Alle sperren": [
+                "Lock all"
+            ],
+            "Farben und Typografie": [
+                "Colors and typography"
+            ],
+            "Block-Stile": [
+                "Block styles"
+            ],
+            "Eigene Icons": [
+                "Custom icons"
+            ],
+            "Rollen": [
+                "Roles"
+            ],
+            "Block-CSS": [
+                "Block CSS"
+            ],
+            "Die Datei ist kein g\u00fcltiges JSON.": [
+                "The file is not valid JSON."
+            ],
+            "Die Datei enth\u00e4lt keine Einstellungen.": [
+                "The file contains no settings."
+            ],
+            "Exportieren": [
+                "Export"
+            ],
+            "Speichert die gew\u00e4hlten Einstellungen in einer JSON-Datei, z. B. f\u00fcr eine andere Website. Gespeichert wird der zuletzt gesicherte Stand.": [
+                "Saves the chosen settings in a JSON file, e.g. for another website. The last saved state is exported."
+            ],
+            "Datei herunterladen": [
+                "Download file"
+            ],
+            "Importieren": [
+                "Import"
+            ],
+            "Jeder gew\u00e4hlte Bereich wird vollst\u00e4ndig durch den Inhalt der Datei ersetzt. Alle Werte werden dabei neu gepr\u00fcft; Ung\u00fcltiges entf\u00e4llt.": [
+                "Each chosen area is completely replaced by the content of the file. All values are checked again; anything invalid is dropped."
+            ],
+            "Bitte zuerst die \u00c4nderungen speichern.": [
+                "Please save your changes first."
+            ],
+            "Datei w\u00e4hlen \u2026": [
+                "Choose file \u2026"
+            ],
+            "Bereiche aus \u201e%s\u201c:": [
+                "Areas from \u201c%s\u201d:"
+            ],
+            "Block-CSS kann nur mit der Berechtigung \u201eunfiltered_html\u201c importiert werden.": [
+                "Block CSS can only be imported with the \u201cunfiltered_html\u201d capability."
+            ],
+            "Importieren und ersetzen": [
+                "Import and replace"
+            ],
+            "Untertitel": [
+                "Subtitle"
+            ],
+            "Schriftgr\u00f6sse Desktop": [
+                "Font size desktop"
+            ],
+            "Schriftgr\u00f6sse Tablet": [
+                "Font size tablet"
+            ],
+            "Schriftgr\u00f6sse Mobil": [
+                "Font size mobile"
+            ],
+            "Keine": [
+                "None"
+            ],
+            "Schriftart": [
+                "Font family"
+            ],
+            "Schriftst\u00e4rke": [
+                "Font weight"
+            ],
+            "Zeilenh\u00f6he": [
+                "Line height"
+            ],
+            "Zeichenabstand": [
+                "Letter spacing"
+            ],
+            "Gilt f\u00fcr die Bl\u00f6cke \u00dcberschrift, Untertitel, Text und Button von cf65. Einstellungen am einzelnen Block haben Vorrang. Weitere Schriften lassen sich in der WordPress-Schriftbibliothek installieren.": [
+                "Applies to the cf65 Heading, Subtitle, Text and Button blocks. Settings on the individual block take precedence. More fonts can be installed in the WordPress font library."
+            ],
+            "Icons": [
+                "Icons"
+            ],
+            "Import\/Export": [
+                "Import\/Export"
+            ],
+            "Ung\u00fcltige cf65-Bl\u00f6cke automatisch reparieren": [
+                "Automatically repair invalid cf65 blocks"
+            ],
+            "Beim \u00d6ffnen im Editor, ohne Datenverlust.": [
+                "When opening in the editor, without data loss."
+            ],
+            "Bedingte Anzeige auch f\u00fcr andere Bl\u00f6cke": [
+                "Conditional display for other blocks too"
+            ],
+            "Ausgeschaltet werden Bedingungen an WordPress-Bl\u00f6cken ignoriert: Dort ausgeblendete Inhalte sind dann f\u00fcr alle sichtbar.": [
+                "When turned off, conditions on WordPress blocks are ignored: content hidden there is then visible to everyone."
+            ],
+            "Debug-Modus": [
+                "Debug mode"
+            ],
+            "In wp-config.php eingeschaltet (CF65_BLOCKS_DEBUG).": [
+                "Turned on in wp-config.php (CF65_BLOCKS_DEBUG)."
+            ],
+            "Misst die Ausgabezeit der Bl\u00f6cke; nur f\u00fcr Administratoren sichtbar.": [
+                "Measures the output time of the blocks; only visible to administrators."
+            ],
+            "Einstellungen importiert.": [
+                "Settings imported."
+            ],
+            "Einstellungen gespeichert.": [
+                "Settings saved."
+            ],
+            "Speichern": [
+                "Save"
+            ]
+        }
+    }
+}

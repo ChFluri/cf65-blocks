@@ -1,0 +1,72 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/feature\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Mitte": [
+                "Middle"
+            ],
+            "Oben": [
+                "Top"
+            ],
+            "Unten": [
+                "Bottom"
+            ],
+            "Vertikale Ausrichtung": [
+                "Vertical alignment"
+            ],
+            "Gleich hoch": [
+                "Equal height"
+            ],
+            "Abstand": [
+                "Gap"
+            ],
+            "Standard (Mitte)": [
+                "Default (middle)"
+            ],
+            "Feature": [
+                "Feature"
+            ],
+            "Bild rechts": [
+                "Image on the right"
+            ],
+            "Tauscht die Spalten auf Desktop und Tablet. Auf Mobilger\u00e4ten steht das Bild immer oben.": [
+                "Swaps the columns on desktop and tablet. On mobile devices the image is always on top."
+            ]
+        }
+    }
+}

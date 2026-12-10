@@ -8,7 +8,7 @@ Erweiterte Gutenberg-Blöcke für WordPress mit
 - **Update-Sicherheit** ohne Blockfehler nach Plugin-Updates
 - **Debug-Modus** mit Performance-Messung
 
-> Status: in Entwicklung (Phase 1). Noch nicht für produktive Sites geeignet.
+> Version 1.0. Sprachen: Deutsch (Quelle) und Englisch (`en_US`).
 > Umsetzungsplan: [docs/UMSETZPLAN.md](docs/UMSETZPLAN.md) · Benutzung der Blöcke: [docs/BENUTZUNG.md](docs/BENUTZUNG.md)
 
 ## Voraussetzungen
@@ -40,6 +40,8 @@ npm run lint           # ESLint, Stylelint, package.json
 npm run test:unit      # Vitest
 npm run test:e2e       # Playwright gegen wp-env (Port 8889)
 
+npm run patterns       # Vorlagen (patterns/*.html) neu erzeugen
+npm run i18n           # POT/PO abgleichen, MO/PHP/JSON erzeugen (nach build, wp-env läuft)
 npm run dist           # Build + Plugin-ZIP mit SHA-256 nach dist/
 ```
 

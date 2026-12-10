@@ -1,0 +1,790 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/editor\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Name": [
+                "Name"
+            ],
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Stil": [
+                "Style"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Gr\u00f6sse": [
+                "Size"
+            ],
+            "Breite": [
+                "Width"
+            ],
+            "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop.": [
+                "Optional: value from the current post, also in a Query Loop."
+            ],
+            "Felder konnten nicht geladen werden.": [
+                "Fields could not be loaded."
+            ],
+            "Wert aus dem Begriff der Archivseite (Kategorie, Schlagwort \u2026). Ausserhalb von Archiven und wenn er leer ist, gilt der statische Wert.": [
+                "Value from the term of the archive page (category, tag \u2026). Outside archives and when it is empty, the static value applies."
+            ],
+            "Wert aus dem aktuellen Beitrag. Ist er leer, gilt der statische Wert.": [
+                "Value from the current post. If it is empty, the static value applies."
+            ],
+            "Dynamischer Wert": [
+                "Dynamic value"
+            ],
+            "Wird geladen \u2026": [
+                "Loading \u2026"
+            ],
+            "Kein (statischer Wert)": [
+                "None (static value)"
+            ],
+            "Nicht verf\u00fcgbares Feld": [
+                "Unavailable field"
+            ],
+            "Hintergrund": [
+                "Background"
+            ],
+            "Hintergrund (Hover)": [
+                "Background (hover)"
+            ],
+            "Innenabstand vertikal": [
+                "Vertical padding"
+            ],
+            "Innenabstand horizontal": [
+                "Horizontal padding"
+            ],
+            "Eckenradius": [
+                "Border radius"
+            ],
+            "Mitte": [
+                "Middle"
+            ],
+            "Oben": [
+                "Top"
+            ],
+            "Unten": [
+                "Bottom"
+            ],
+            "Durchgezogen": [
+                "Solid"
+            ],
+            "Gestrichelt": [
+                "Dashed"
+            ],
+            "Gepunktet": [
+                "Dotted"
+            ],
+            "Doppelt": [
+                "Double"
+            ],
+            "Standard (Mitte)": [
+                "Default (middle)"
+            ],
+            "Deckkraft": [
+                "Opacity"
+            ],
+            "Welle": [
+                "Wave"
+            ],
+            "Kurve": [
+                "Curve"
+            ],
+            "Schr\u00e4ge": [
+                "Slant"
+            ],
+            "Dreieck": [
+                "Triangle"
+            ],
+            "Wellen": [
+                "Waves"
+            ],
+            "Berge": [
+                "Mountains"
+            ],
+            "Zickzack": [
+                "Zigzag"
+            ],
+            "Pfeil": [
+                "Arrow"
+            ],
+            "Wolken": [
+                "Clouds"
+            ],
+            "Schwung": [
+                "Swoosh"
+            ],
+            "Buch": [
+                "Book"
+            ],
+            "Pyramiden": [
+                "Pyramids"
+            ],
+            "Blob %d": [
+                "Blob %d"
+            ],
+            "Form": [
+                "Shape"
+            ],
+            "H\u00f6he": [
+                "Height"
+            ],
+            "Autor": [
+                "Author"
+            ],
+            "Mittel": [
+                "Medium"
+            ],
+            "Gross": [
+                "Large"
+            ],
+            "Feld": [
+                "Field"
+            ],
+            "Vergleich": [
+                "Comparison"
+            ],
+            "Autoren": [
+                "Authors"
+            ],
+            "Zeitraum": [
+                "Period"
+            ],
+            "Entfernen": [
+                "Remove"
+            ],
+            "Normal": [
+                "Normal"
+            ],
+            "Bild ersetzen": [
+                "Replace image"
+            ],
+            "Bild w\u00e4hlen": [
+                "Choose image"
+            ],
+            "Lage %d": [
+                "Layer %d"
+            ],
+            "Farbe": [
+                "Color"
+            ],
+            "Waagrecht spiegeln": [
+                "Flip horizontally"
+            ],
+            "Umkehren": [
+                "Invert"
+            ],
+            "Lage entfernen": [
+                "Remove layer"
+            ],
+            "Formen am Rand": [
+                "Shapes at the edge"
+            ],
+            "Rand": [
+                "Edge"
+            ],
+            "Lage hinzuf\u00fcgen": [
+                "Add layer"
+            ],
+            "Bis zu drei Lagen pro Rand; sp\u00e4tere Lagen liegen vorne. Ohne Farbe weiss.": [
+                "Up to three layers per edge; later layers are in front. Without a color: white."
+            ],
+            "Bildform": [
+                "Image shape"
+            ],
+            "Keine (rechteckig)": [
+                "None (rectangular)"
+            ],
+            "Schneidet das Bild in eine organische Form. Wirkt am besten bei quadratischen Bildern.": [
+                "Cuts the image into an organic shape. Works best with square images."
+            ],
+            "Das CSS ist zu lang oder enth\u00e4lt unzul\u00e4ssige Zeichen und wird nicht ausgegeben.": [
+                "The CSS is too long or contains disallowed characters and is not output."
+            ],
+            "Unvollst\u00e4ndig oder nicht erlaubt, wird nicht ausgegeben:": [
+                "Incomplete or not allowed, not output:"
+            ],
+            "Ganzer Block": [
+                "Whole block"
+            ],
+            "Eigenes CSS": [
+                "Custom CSS"
+            ],
+            "Klick f\u00fcgt eine Regel f\u00fcr diesen Teil ein:": [
+                "Click to insert a rule for this part:"
+            ],
+            "CSS": [
+                "CSS"
+            ],
+            "Gilt nur f\u00fcr diesen Block. & steht f\u00fcr den Block selbst.": [
+                "Applies to this block only. & stands for the block itself."
+            ],
+            "Dieser Block hat eigenes CSS. Es bleibt beim Speichern erhalten; zum \u00c4ndern fehlt die Berechtigung.": [
+                "This block has custom CSS. It is kept when saving; you lack the permission to change it."
+            ],
+            "Oben links": [
+                "Top left"
+            ],
+            "Oben Mitte": [
+                "Top center"
+            ],
+            "Oben rechts": [
+                "Top right"
+            ],
+            "Mitte links": [
+                "Center left"
+            ],
+            "Mitte rechts": [
+                "Center right"
+            ],
+            "Unten links": [
+                "Bottom left"
+            ],
+            "Unten Mitte": [
+                "Bottom center"
+            ],
+            "Unten rechts": [
+                "Bottom right"
+            ],
+            "Transformieren": [
+                "Transform"
+            ],
+            "Zustand": [
+                "State"
+            ],
+            "Hover": [
+                "Hover"
+            ],
+            "Verschieben waagrecht": [
+                "Move horizontally"
+            ],
+            "Verschieben senkrecht": [
+                "Move vertically"
+            ],
+            "Drehen (Grad)": [
+                "Rotate (degrees)"
+            ],
+            "Skalieren": [
+                "Scale"
+            ],
+            "Neigen waagrecht (Grad)": [
+                "Skew horizontally (degrees)"
+            ],
+            "Neigen senkrecht (Grad)": [
+                "Skew vertically (degrees)"
+            ],
+            "Ursprung": [
+                "Origin"
+            ],
+            "Werte beim Dar\u00fcberfahren mit der Maus; der \u00dcbergang dauert 0,3 s.": [
+                "Values when hovering with the mouse; the transition takes 0.3 s."
+            ],
+            "Transformieren zur\u00fccksetzen": [
+                "Reset transform"
+            ],
+            "Einblenden": [
+                "Fade in"
+            ],
+            "Von unten": [
+                "From below"
+            ],
+            "Von oben": [
+                "From above"
+            ],
+            "Von links": [
+                "From the left"
+            ],
+            "Von rechts": [
+                "From the right"
+            ],
+            "Heranzoomen": [
+                "Zoom in"
+            ],
+            "Herauszoomen": [
+                "Zoom out"
+            ],
+            "Eindrehen": [
+                "Spin in"
+            ],
+            "Eigene Werte": [
+                "Custom values"
+            ],
+            "Abbremsen (Standard)": [
+                "Decelerate (default)"
+            ],
+            "Weich": [
+                "Smooth"
+            ],
+            "Beschleunigen": [
+                "Accelerate"
+            ],
+            "Beschleunigen und abbremsen": [
+                "Accelerate and decelerate"
+            ],
+            "Gleichm\u00e4ssig": [
+                "Linear"
+            ],
+            "Mit \u00dcberschwingen": [
+                "With overshoot"
+            ],
+            "Aus": [
+                "Off"
+            ],
+            "Beim Hereinkommen": [
+                "On entering"
+            ],
+            "Beim Hinausgehen": [
+                "On leaving"
+            ],
+            "Beides": [
+                "Both"
+            ],
+            "Bewegungseffekte": [
+                "Motion effects"
+            ],
+            "Effekt": [
+                "Effect"
+            ],
+            "Keiner": [
+                "None"
+            ],
+            "Beim Einblenden": [
+                "On appearance"
+            ],
+            "Beim Scrollen": [
+                "On scroll"
+            ],
+            "Einmal, sobald der Block ins Bild kommt.": [
+                "Once, as soon as the block comes into view."
+            ],
+            "Abh\u00e4ngig vom Weg des Blocks durch das Fenster.": [
+                "Depends on the block\u2019s path through the window."
+            ],
+            "Art": [
+                "Kind"
+            ],
+            "Start waagrecht": [
+                "Start horizontal"
+            ],
+            "Start senkrecht": [
+                "Start vertical"
+            ],
+            "Start Skalierung": [
+                "Start scale"
+            ],
+            "Start Drehung (Grad)": [
+                "Start rotation (degrees)"
+            ],
+            "Start Deckkraft": [
+                "Start opacity"
+            ],
+            "Dauer (ms)": [
+                "Duration (ms)"
+            ],
+            "Verz\u00f6gerung (ms)": [
+                "Delay (ms)"
+            ],
+            "Verlauf": [
+                "Easing"
+            ],
+            "Senkrecht verschieben (px)": [
+                "Move vertically (px)"
+            ],
+            "Positiv: Der Block kommt von weiter unten und l\u00e4uft schneller als die Seite.": [
+                "Positive: the block comes from further down and moves faster than the page."
+            ],
+            "Waagrecht verschieben (px)": [
+                "Move horizontally (px)"
+            ],
+            "Skalierung am Rand": [
+                "Scale at the edge"
+            ],
+            "Unsch\u00e4rfe": [
+                "Blur"
+            ],
+            "Unsch\u00e4rfe am Rand (px)": [
+                "Blur at the edge (px)"
+            ],
+            "Ausschalten auf": [
+                "Turn off on"
+            ],
+            "Vorschau abspielen": [
+                "Play preview"
+            ],
+            "Im Editor nur \u00fcber die Vorschau sichtbar. Wer im System \u201eBewegung reduzieren\u201c eingestellt hat, sieht keine Bewegung.": [
+                "In the editor only visible via the preview. Anyone who has set \u201cReduce motion\u201d in their system sees no motion."
+            ],
+            "Block-Stil": [
+                "Block style"
+            ],
+            "Eigene Werte an diesem Block haben Vorrang vor dem Stil.": [
+                "Custom values on this block take precedence over the style."
+            ],
+            "Eigene Werte entfernen": [
+                "Remove custom values"
+            ],
+            "Vom Stil l\u00f6sen": [
+                "Detach from style"
+            ],
+            "Stil \u00fcberall aktualisieren": [
+                "Update style everywhere"
+            ],
+            "Umbenennen": [
+                "Rename"
+            ],
+            "Neuer Name": [
+                "New name"
+            ],
+            "Stil l\u00f6schen": [
+                "Delete style"
+            ],
+            "Stil l\u00f6schen? Alle Bl\u00f6cke auf der Website, die ihn verwenden, verlieren dieses Aussehen.": [
+                "Delete style? All blocks on the website that use it lose this appearance."
+            ],
+            "Als neuen Stil speichern": [
+                "Save as new style"
+            ],
+            "Stil speichern": [
+                "Save style"
+            ],
+            "Stile kopieren und einf\u00fcgen": [
+                "Copy and paste styles"
+            ],
+            "Stile kopieren": [
+                "Copy styles"
+            ],
+            "Stile kopiert.": [
+                "Styles copied."
+            ],
+            "Der Browser erlaubt das Kopieren nicht (Speicher gesperrt).": [
+                "The browser does not allow copying (storage blocked)."
+            ],
+            "Stile einf\u00fcgen": [
+                "Paste styles"
+            ],
+            "Stile eingef\u00fcgt.": [
+                "Styles pasted."
+            ],
+            "Keine passenden Stile zum Einf\u00fcgen.": [
+                "No matching styles to paste."
+            ],
+            "Login-Status": [
+                "Login status"
+            ],
+            "Benutzerrolle": [
+                "User role"
+            ],
+            "Bestimmter Benutzer": [
+                "Specific user"
+            ],
+            "Wochentage": [
+                "Weekdays"
+            ],
+            "Uhrzeit (t\u00e4glich)": [
+                "Time of day (daily)"
+            ],
+            "Post-Typ": [
+                "Post type"
+            ],
+            "Beitrags-ID": [
+                "Post ID"
+            ],
+            "Kategorie \/ Schlagwort": [
+                "Category \/ tag"
+            ],
+            "Seitentemplate": [
+                "Page template"
+            ],
+            "Feldwert (ACF, Pods, Post-Meta)": [
+                "Field value (ACF, Pods, post meta)"
+            ],
+            "Eigene Bedingung (Code)": [
+                "Custom condition (code)"
+            ],
+            "Benutzer": [
+                "User"
+            ],
+            "Datum und Zeit": [
+                "Date and time"
+            ],
+            "Beitrag": [
+                "Post"
+            ],
+            "Felder und Code": [
+                "Fields and code"
+            ],
+            "ist nicht leer": [
+                "is not empty"
+            ],
+            "ist leer": [
+                "is empty"
+            ],
+            "ist gleich": [
+                "is equal to"
+            ],
+            "ist nicht gleich": [
+                "is not equal to"
+            ],
+            "enth\u00e4lt": [
+                "contains"
+            ],
+            "ist gr\u00f6sser als": [
+                "is greater than"
+            ],
+            "ist kleiner als": [
+                "is less than"
+            ],
+            "ist wahr": [
+                "is true"
+            ],
+            "ist falsch": [
+                "is false"
+            ],
+            "Montag": [
+                "Monday"
+            ],
+            "Dienstag": [
+                "Tuesday"
+            ],
+            "Mittwoch": [
+                "Wednesday"
+            ],
+            "Donnerstag": [
+                "Thursday"
+            ],
+            "Freitag": [
+                "Friday"
+            ],
+            "Samstag": [
+                "Saturday"
+            ],
+            "Sonntag": [
+                "Sunday"
+            ],
+            "Taxonomie": [
+                "Taxonomy"
+            ],
+            "Begriffe (einer davon)": [
+                "Terms (any of them)"
+            ],
+            "Besucher ist": [
+                "Visitor is"
+            ],
+            "angemeldet": [
+                "logged in"
+            ],
+            "nicht angemeldet": [
+                "not logged in"
+            ],
+            "Rollen (eine davon)": [
+                "Roles (any of them)"
+            ],
+            "Von": [
+                "From"
+            ],
+            "Bis (exklusiv)": [
+                "Until (exclusive)"
+            ],
+            "Zeitzone der Website. Ein Feld darf leer bleiben.": [
+                "Time zone of the website. One field may stay empty."
+            ],
+            "Bis": [
+                "Until"
+            ],
+            "Post-Typen": [
+                "Post types"
+            ],
+            "Beitrags-IDs": [
+                "Post IDs"
+            ],
+            "Templates": [
+                "Templates"
+            ],
+            "Feld w\u00e4hlen \u2026": [
+                "Choose field \u2026"
+            ],
+            "Feld des aktuellen Beitrags, auch im Query Loop.": [
+                "Field of the current post, also in a Query Loop."
+            ],
+            "Zahlen werden als Zahl verglichen (auch mit Komma), sonst als Text. Datumsfelder: JJJJMMTT.": [
+                "Numbers are compared as numbers (also with a decimal comma), otherwise as text. Date fields: YYYYMMDD."
+            ],
+            "Keine eigenen Bedingungen registriert (Hook cf65_blocks\/conditions\/register).": [
+                "No custom conditions registered (hook cf65_blocks\/conditions\/register)."
+            ],
+            "Bedingung": [
+                "Condition"
+            ],
+            "W\u00e4hlen \u2026": [
+                "Choose \u2026"
+            ],
+            "%s (nicht registriert)": [
+                "%s (not registered)"
+            ],
+            "Regel %d": [
+                "Rule %d"
+            ],
+            "Unbekannte Regel \u201e%s\u201c (neuere Plugin-Version?). Solange sie besteht, wird der Block nie angezeigt.": [
+                "Unknown rule \u201c%s\u201d (newer plugin version?). As long as it exists, the block is never shown."
+            ],
+            "Unvollst\u00e4ndig \u2013 wird beim Speichern entfernt.": [
+                "Incomplete \u2013 will be removed when saving."
+            ],
+            "Regel entfernen": [
+                "Remove rule"
+            ],
+            "Bedingte Anzeige": [
+                "Conditional display"
+            ],
+            "Modus": [
+                "Mode"
+            ],
+            "Anzeigen, wenn \u2026": [
+                "Show if \u2026"
+            ],
+            "Ausblenden, wenn \u2026": [
+                "Hide if \u2026"
+            ],
+            "Verkn\u00fcpfung": [
+                "Logic"
+            ],
+            "alle Regeln zutreffen (UND)": [
+                "all rules match (AND)"
+            ],
+            "eine Regel zutrifft (ODER)": [
+                "any rule matches (OR)"
+            ],
+            "Regel hinzuf\u00fcgen": [
+                "Add rule"
+            ],
+            "Das Ergebnis h\u00e4ngt vom Besucher ab. Ein Page-Cache darf diese Seite nicht f\u00fcr alle gleich ausliefern (z. B. angemeldete Benutzer vom Cache ausnehmen).": [
+                "The result depends on the visitor. A page cache must not serve this page the same to everyone (e.g. exclude logged-in users from the cache)."
+            ],
+            "Das Ergebnis h\u00e4ngt von der Zeit ab. Ein Page-Cache zeigt \u00c4nderungen erst nach Ablauf an.": [
+                "The result depends on the time. A page cache only shows changes after it expires."
+            ],
+            "Wird nur auf der Website gepr\u00fcft. Im Editor bleibt der Block sichtbar (gestrichelter Rahmen).": [
+                "Only checked on the website. In the editor the block stays visible (dashed border)."
+            ],
+            "Kein Wert im aktuellen Beitrag": [
+                "No value in the current post"
+            ],
+            "Wert erst auf der Archivseite": [
+                "Value only on the archive page"
+            ],
+            "Vorschau:": [
+                "Preview:"
+            ],
+            "Im Frontend steht der Wert des jeweiligen Beitrags, im Query Loop pro Eintrag.": [
+                "On the front end, the value of the respective post appears; in a Query Loop per item."
+            ],
+            "Abst\u00e4nde": [
+                "Spacing"
+            ],
+            "Aussenabstand oben": [
+                "Margin top"
+            ],
+            "Aussenabstand unten": [
+                "Margin bottom"
+            ],
+            "Rahmen": [
+                "Border"
+            ],
+            "Rahmenfarbe": [
+                "Border color"
+            ],
+            "Rahmen (Hover)": [
+                "Border (hover)"
+            ],
+            "Klein": [
+                "Small"
+            ],
+            "Schatten": [
+                "Shadow"
+            ],
+            "Schatten (Hover)": [
+                "Shadow (hover)"
+            ],
+            "Hintergrundfarbe": [
+                "Background color"
+            ],
+            "Hintergrundbild": [
+                "Background image"
+            ],
+            "Optional: Bild aus dem aktuellen Beitrag. Das gew\u00e4hlte Bild oben dient als Fallback.": [
+                "Optional: image from the current post. The image chosen above serves as a fallback."
+            ],
+            "F\u00fcllen": [
+                "Cover"
+            ],
+            "Einpassen": [
+                "Contain"
+            ],
+            "Originalgr\u00f6sse": [
+                "Original size"
+            ],
+            "Position": [
+                "Position"
+            ],
+            "Wiederholen": [
+                "Repeat"
+            ],
+            "Nicht wiederholen": [
+                "No repeat"
+            ],
+            "Horizontal": [
+                "Horizontal"
+            ],
+            "Vertikal": [
+                "Vertical"
+            ],
+            "F\u00fcgt einen Platzhalter ein. Im Frontend steht dort der Wert des Beitrags.": [
+                "Inserts a placeholder. On the front end, it shows the value of the post."
+            ],
+            "%d cf65-Block wurde automatisch repariert. Bitte speichern, um die Reparatur zu \u00fcbernehmen.": [
+                "%d cf65 block was repaired automatically. Please save to keep the repair.",
+                "%d cf65 blocks were repaired automatically. Please save to keep the repair."
+            ]
+        }
+    }
+}

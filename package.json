@@ -1,6 +1,6 @@
 {
 	"name": "cf65-blocks",
-	"version": "0.1.0-dev",
+	"version": "1.0.0",
 	"private": true,
 	"description": "Erweiterte Gutenberg-Blöcke mit Dynamic Content (ACF, Pods), Conditional Display und erweiterten Einstellungen pro Block.",
 	"author": "ChFluri",
@@ -28,6 +28,7 @@
 	"files": [
 		"cf65-blocks.php",
 		"uninstall.php",
+		"readme.txt",
 		"LICENSE",
 		"includes",
 		"build",
@@ -70,6 +71,7 @@
 		"build:settings": "wp-scripts build index=./index.js --webpack-src-dir=src/settings --output-path=build/settings",
 		"icons": "node bin/icons.mjs",
 		"patterns": "vitest run src/patterns --update",
+		"i18n": "node bin/i18n.mjs",
 		"start:editor": "wp-scripts start index=./index.js --webpack-src-dir=src/editor --output-path=build/editor",
 		"start:blocks": "node bin/blocks.mjs start",
 		"start:advanced": "wp-scripts start motion=./view.js index=./style.js --webpack-src-dir=src/advanced --output-path=build/advanced",

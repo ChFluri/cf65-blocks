@@ -1,0 +1,99 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/hero\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Textausrichtung": [
+                "Text alignment"
+            ],
+            "Mitte": [
+                "Middle"
+            ],
+            "Oben": [
+                "Top"
+            ],
+            "Unten": [
+                "Bottom"
+            ],
+            "Abstand zwischen Elementen": [
+                "Space between elements"
+            ],
+            "Standard (50 %)": [
+                "Default (50 %)"
+            ],
+            "Hero": [
+                "Hero"
+            ],
+            "Mindesth\u00f6he": [
+                "Minimum height"
+            ],
+            "Maximale Inhaltsbreite": [
+                "Maximum content width"
+            ],
+            "Inhalt vertikal": [
+                "Content vertical"
+            ],
+            "Inhalt horizontal": [
+                "Content horizontal"
+            ],
+            "Overlay": [
+                "Overlay"
+            ],
+            "Deckkraft": [
+                "Opacity"
+            ],
+            "Wirkt nur mit einer Overlay-Farbe; dunkelt das Hintergrundbild f\u00fcr besser lesbaren Text ab.": [
+                "Only works with an overlay color; darkens the background image for more readable text."
+            ]
+        }
+    }
+}

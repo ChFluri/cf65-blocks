@@ -114,7 +114,7 @@ const pricingBox = ( name, amount, text, items, featured = false ) => [
 	},
 	[
 		[ 'cf65/heading', { content: name, level: 3 } ],
-		[ 'cf65/price', { amount, period: 'pro Monat' } ],
+		[ 'cf65/price', { amount, currency: 'CHF', period: 'pro Monat' } ],
 		[ 'cf65/text', { content: text } ],
 		[
 			'cf65/icon-list',

@@ -1,0 +1,102 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/icon-list-item\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Mehr anzeigen": [
+                "Show more"
+            ],
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Eintrag": [
+                "Item"
+            ],
+            "Solid": [
+                "Solid"
+            ],
+            "Regular": [
+                "Regular"
+            ],
+            "Light": [
+                "Light"
+            ],
+            "Thin": [
+                "Thin"
+            ],
+            "Duotone": [
+                "Duotone"
+            ],
+            "Sharp Solid": [
+                "Sharp Solid"
+            ],
+            "Sharp Regular": [
+                "Sharp Regular"
+            ],
+            "Sharp Light": [
+                "Sharp Light"
+            ],
+            "Sharp Thin": [
+                "Sharp Thin"
+            ],
+            "Sharp Duotone": [
+                "Sharp Duotone"
+            ],
+            "Marken": [
+                "Brands"
+            ],
+            "Stil": [
+                "Style"
+            ],
+            "Suchbegriff eingeben (englisch, z. B. \u201ehouse\u201c).": [
+                "Enter a search term (in English, e.g. \u201chouse\u201d)."
+            ],
+            "Keine Icons in diesem Stil gefunden. Pro-Stile erfordern den passenden Zugang.": [
+                "No icons found in this style. Pro styles require the matching access."
+            ],
+            "Icon w\u00e4hlen": [
+                "Choose icon"
+            ],
+            "Zur\u00fccksetzen": [
+                "Reset"
+            ],
+            "Icons suchen \u2026": [
+                "Search icons \u2026"
+            ],
+            "Allgemein": [
+                "General"
+            ],
+            "Eigene": [
+                "Custom"
+            ],
+            "Font Awesome": [
+                "Font Awesome"
+            ],
+            "Keine Icons gefunden.": [
+                "No icons found."
+            ],
+            "Eigenes Icon": [
+                "Custom icon"
+            ],
+            "Leer: Icon der Liste.": [
+                "Empty: icon of the list."
+            ],
+            "Eintrag \u2026": [
+                "Item \u2026"
+            ]
+        }
+    }
+}

@@ -1,0 +1,52 @@
+=== cf65 Blocks ===
+Contributors: chfluri
+Tags: blocks, gutenberg, dynamic content, acf, pods
+Requires at least: 6.7
+Tested up to: 7.2
+Requires PHP: 8.5
+Stable tag: 1.0.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Advanced Gutenberg blocks with dynamic content (ACF, Pods), conditional display and extended settings per block.
+
+== Description ==
+
+cf65 Blocks adds 48 blocks to the block editor and extends them with settings that otherwise need several plugins:
+
+* **Blocks:** headings, text, buttons, images, columns, hero, cards, icon boxes, lists, pricing, team, testimonials, accordion, tabs, carousel, countdown, progress bars, video popup, OpenStreetMap map, table of contents, a posts grid and more.
+* **Dynamic content** from WordPress, ACF and Pods for text, links, images and backgrounds, also in a Query Loop and on archive pages.
+* **Conditional display** by login status, role, date and time, post data or field values, evaluated on the server.
+* **Per-block settings:** responsive values, hover states, motion effects, transform, shape dividers, image shapes and scoped custom CSS.
+* **Site settings:** global colors and typography, reusable block styles, custom SVG icons, Font Awesome via API token, a role manager, CSS per block type and import/export (also via WP-CLI).
+* **Patterns:** 12 sections made of cf65 blocks.
+* **Update safety:** saved markup is versioned and tested; invalid blocks are repaired in the editor without data loss.
+
+Interactive blocks use the Interactivity API and work without JavaScript. Maps and videos connect to third parties only after a click.
+
+The plugin is distributed through GitHub releases, not through WordPress.org.
+
+= Translations =
+
+The source language is German (Swiss spelling). An English (en_US) translation is included, also for the patterns.
+
+== Installation ==
+
+1. Download `cf65-blocks.zip` from the GitHub releases and check the SHA-256 checksum.
+2. In WordPress, go to *Plugins → Add New → Upload Plugin* and upload the ZIP.
+3. Activate the plugin. The blocks appear in the category *cf65 Blocks*; settings are under *Settings → cf65 Blocks*.
+
+== Frequently Asked Questions ==
+
+= Do I need ACF or Pods? =
+
+No. Both are optional. Without them, dynamic content uses WordPress fields and post meta.
+
+= What happens to my content when I uninstall the plugin? =
+
+Uninstalling removes the plugin's options, transients and CSS cache (on every site of a network). The block content in your posts stays in place.
+
+== Changelog ==
+
+= 1.0.0 =
+* First stable release. See CHANGELOG.md for details.

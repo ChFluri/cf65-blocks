@@ -1,0 +1,90 @@
+{
+    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/number-box\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Textausrichtung": [
+                "Text alignment"
+            ],
+            "Schriftgr\u00f6sse": [
+                "Font size"
+            ],
+            "Mitte": [
+                "Middle"
+            ],
+            "Oben": [
+                "Top"
+            ],
+            "Unten": [
+                "Bottom"
+            ],
+            "Abstand zwischen Elementen": [
+                "Space between elements"
+            ],
+            "Zahl": [
+                "Number"
+            ],
+            "Zahlen-Box": [
+                "Number Box"
+            ],
+            "Hochz\u00e4hlen": [
+                "Count up"
+            ],
+            "Z\u00e4hlt beim Sichtbarwerden von 0 auf die Zahl hoch (nur auf der Website, nicht bei \u201eBewegung reduzieren\u201c).": [
+                "Counts up from 0 to the number when it becomes visible (only on the website, not with \u201cReduce motion\u201d)."
+            ],
+            "z. B. 250+": [
+                "e.g. 250+"
+            ]
+        }
+    }
+}
