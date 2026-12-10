@@ -786,6 +786,7 @@ Bei Karte und Liste wählen Sie unter *Elemente und Reihenfolge* aus Beitragsbil
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
+| Layout → Abfrage | Beiträge des aktuellen Archivs | für Archiv-Vorlagen, siehe unten |
 | Layout → Abfrage | Inhaltstyp | alle öffentlichen Typen ausser Medien; ein Wechsel setzt die Filter zurück |
 | Layout → Abfrage | Anzahl pro Seite | 1–50, Standard 6 |
 | Layout → Abfrage | Überspringen | 0–100, z. B. wenn ein anderer Block die ersten Beiträge schon zeigt |
@@ -804,6 +805,8 @@ Bei Karte und Liste wählen Sie unter *Elemente und Reihenfolge* aus Beitragsbil
 | Style → Farben | Eintrag (Hintergrund, Rahmen), Titel, Datum/Autor, Text, Button/Seitenzahlen | |
 
 **Seitenzahlen:** Jede Seite hat eine eigene Adresse, z. B. `…/news/?cf65-page-ab12cd34=2#cf65-posts-ab12cd34`. Das funktioniert ohne JavaScript, mit Seiten-Caches und mit mehreren Blöcken auf einer Seite (jeder Block hat seinen eigenen Parameter). Der Link springt an den Anfang des Blocks. Hat der Block einen eigenen HTML-Anker, wird dieser verwendet. Gezeigt werden erste und letzte Seite, die aktuelle und je eine daneben, dazwischen „…“.
+
+**Archive gestalten (Beiträge des aktuellen Archivs):** Für News- und Blog-Übersichten schalten Sie unter *Layout → Abfrage* „Beiträge des aktuellen Archivs“ ein und setzen den Block in eine Archiv-Vorlage, z. B. einen **Blocksy Content Block** vom Typ *Archive* (Blocksy Pro) oder ein Archiv-Template im Website-Editor. Auf Kategorie-, Schlagwort-, Autor-, Datums- und Suchseiten sowie auf der Beitragsseite zeigt der Block dann genau die Beiträge dieser Seite. Anzahl und Reihenfolge bestimmt WordPress (*Einstellungen → Lesen → Blogseiten zeigen maximal*) bzw. das Theme; Überspringen, Sortierung und Filter sind ausgeblendet. Die Seitenzahlen führen zu den Seiten des Archivs (`…/category/news/page/2/`). Darstellung, Item-Template und Farben stehen wie gewohnt zur Verfügung. In der Editor-Vorschau und ausserhalb von Archiven zeigt der Block die neuesten Einträge des gewählten Inhaltstyps (Inhaltstyp und Anzahl pro Seite).
 
 **Was nie erscheint:** Entwürfe, private und passwortgeschützte Beiträge, auch nicht für angemeldete Redakteure. Sortiert wird nur nach Feldern, die der Editor zur Auswahl anbietet. Ein von Hand eingetragener anderer Meta-Schlüssel wird ignoriert (Sortierung nach Datum).
 
@@ -1342,6 +1345,7 @@ Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `inc
 - **Meta-Sortierung:** nur Schlüssel aus `Posts\SortFields` (Provider `acf`, `pods`, `meta` des Post-Typs, Name `^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$`, also keine geschützten `_`-Schlüssel). Benannte Meta-Klausel `cf65_sort` mit `EXISTS` oder `NOT EXISTS`, damit Beiträge ohne Wert nicht wegfallen. Zweitsortierung Datum absteigend.
 - **Feste Layouts:** `Posts\ItemRenderer`, Markup `<ul class="cf65-posts__grid" role="list"><li class="cf65-posts__item"><article class="cf65-posts__card">…`.
 - **Item-Template:** Die Innenblöcke werden pro Beitrag mit Kontext `postId`/`postType` gerendert (wie `core/post-template`, inklusive globalem `$post`). Verschachtelung höchstens 2 Ebenen.
+- **Archiv-Abfrage** (`inheritQuery: true`): `Posts\ArchiveQuery::main()` liefert `$wp_the_query`, wenn die Anfrage kein REST-Aufruf ist und `is_archive()`, `is_home()` oder `is_search()` gilt (nicht `is_singular()`). Ausgegeben werden davon nur veröffentlichte Beiträge ohne Passwort; Seitenzahlen über `get_pagenum_link()` (höchstens 1000 Seiten). Sonst baut `QueryBuilder` die Abfrage nur aus `postType`, `perPage`, `pagination` und `excludeCurrent` (`QueryBuilder::without_filters()`).
 - **Seitenzahlen:** `Posts\Pagination`, Parameter `cf65-page-<uniqueId>` (Wert `^[1-9][0-9]{0,3}$`, sonst Seite 1). Die aktuelle Seite ist `<a aria-current="page">` ohne `href`.
 - **REST** (nur mit `edit_posts`, nur für den Editor): `GET /wp-json/cf65-blocks/v1/posts/sort-fields?postType=…` liefert `[{ name, label }]`, `POST /wp-json/cf65-blocks/v1/posts/preview` mit `{ attributes, postId }` die IDs der ersten Seite (`[{ id, type }]`). Eine öffentliche Route gibt es nicht.
 - **Editor:** Karte und Liste über `ServerSideRender` (POST), Item-Template über `BlockContextProvider` und `__experimentalUseBlockPreview` (wie `core/post-template`).

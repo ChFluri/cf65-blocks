@@ -5,6 +5,7 @@
 
 /** Felder, die die Abfrage bestimmen (für Vorschau-Abruf und Abhängigkeiten). */
 export const QUERY_ATTRIBUTES = [
+	'inheritQuery',
 	'postType',
 	'perPage',
 	'offset',

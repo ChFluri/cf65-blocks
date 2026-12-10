@@ -7,11 +7,12 @@
 	"category": "cf65-blocks",
 	"icon": "grid-view",
 	"description": "Beiträge oder eigene Inhaltstypen als Raster: als Karte, Liste oder mit eigenem Item-Template. Filter, Sortierung (auch nach Feldern) und Seitenzahlen.",
-	"keywords": [ "beiträge", "posts", "query", "loop", "liste", "raster", "blog" ],
+	"keywords": [ "beiträge", "posts", "query", "loop", "liste", "raster", "blog", "archiv" ],
 	"textdomain": "cf65-blocks",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {
 		"uniqueId": { "type": "string" },
+		"inheritQuery": { "type": "boolean", "default": false },
 		"postType": { "type": "string", "default": "post" },
 		"perPage": { "type": "number", "default": 6 },
 		"offset": { "type": "number", "default": 0 },

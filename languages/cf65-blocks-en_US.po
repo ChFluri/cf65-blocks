@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: English (United States)\n"
 "Last-Translator: cf65\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-10T10:40:00+00:00\n"
+"PO-Revision-Date: 2026-12-10T17:01:52+00:00\n"
 "POT-Creation-Date: 2026-12-10T10:18:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: cf65 Blocks 1.0.0\n"
@@ -690,7 +690,7 @@ msgstr "Page %d"
 msgid "Nächste Seite"
 msgstr "Next page"
 
-#: includes/Posts/PostsRenderer.php:159
+#: includes/Posts/PostsRenderer.php:166
 msgid "Seiten"
 msgstr "Pages"
 
@@ -706,15 +706,15 @@ msgstr "The block has no style settings that can be saved."
 msgid "Diesen Stil gibt es nicht mehr."
 msgstr "This style no longer exists."
 
-#: includes/Settings/GlobalStyles.php:284
+#: includes/Settings/GlobalStyles.php:291
 msgid "System (serifenlos)"
 msgstr "System (sans-serif)"
 
-#: includes/Settings/GlobalStyles.php:288
+#: includes/Settings/GlobalStyles.php:295
 msgid "System (Serifen)"
 msgstr "System (serif)"
 
-#: includes/Settings/GlobalStyles.php:292
+#: includes/Settings/GlobalStyles.php:299
 msgid "System (Schreibmaschine)"
 msgstr "System (monospace)"
 
@@ -2938,6 +2938,18 @@ msgid "Abfrage"
 msgstr "Query"
 
 #: build/blocks/posts/index.js:5
+msgid "Beiträge des aktuellen Archivs"
+msgstr "Posts of the current archive"
+
+#: build/blocks/posts/index.js:5
+msgid "Auf Archivseiten (Kategorie, Schlagwort, Autor, Datum, Blog, Suche) zeigt der Block die Beiträge des Archivs; Anzahl und Reihenfolge bestimmt WordPress bzw. das Theme. Für die Vorschau und ausserhalb von Archiven gelten Inhaltstyp und Anzahl unten."
+msgstr "On archive pages (category, tag, author, date, blog, search) the block shows the posts of the archive; WordPress or the theme sets their number and order. The preview and pages outside archives use the content type and number below."
+
+#: build/blocks/posts/index.js:5
+msgid "Für Archiv-Vorlagen, z. B. einen Blocksy Content Block vom Typ „Archive“."
+msgstr "For archive templates, e.g. a Blocksy Content Block of type “Archive”."
+
+#: build/blocks/posts/index.js:5
 msgid "Inhaltstyp"
 msgstr "Content type"
 
@@ -2998,6 +3010,10 @@ msgstr "Ascending"
 #: build/blocks/posts/index.js:5
 msgid "Seitenzahlen"
 msgstr "Page numbers"
+
+#: build/blocks/posts/index.js:5
+msgid "Im Archiv die Seiten des Archivs (…/page/2/)."
+msgstr "In an archive, the pages of the archive (…/page/2/)."
 
 #: build/blocks/posts/index.js:5
 msgid "Links zu weiteren Seiten unter dem Raster (eigener URL-Parameter pro Block)."
@@ -5499,6 +5515,11 @@ msgstr "loop"
 msgctxt "block keyword"
 msgid "blog"
 msgstr "blog"
+
+#: build/blocks/posts/block.json
+msgctxt "block keyword"
+msgid "archiv"
+msgstr "archive"
 
 #: build/blocks/price/block.json
 msgctxt "block title"

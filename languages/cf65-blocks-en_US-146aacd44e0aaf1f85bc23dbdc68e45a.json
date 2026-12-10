@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-10T10:40:00+00:00",
+    "translation-revision-date": "2026-12-10T17:01:52+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/posts\/index.js",
     "domain": "messages",
@@ -163,6 +163,15 @@
             "Abfrage": [
                 "Query"
             ],
+            "Beitr\u00e4ge des aktuellen Archivs": [
+                "Posts of the current archive"
+            ],
+            "Auf Archivseiten (Kategorie, Schlagwort, Autor, Datum, Blog, Suche) zeigt der Block die Beitr\u00e4ge des Archivs; Anzahl und Reihenfolge bestimmt WordPress bzw. das Theme. F\u00fcr die Vorschau und ausserhalb von Archiven gelten Inhaltstyp und Anzahl unten.": [
+                "On archive pages (category, tag, author, date, blog, search) the block shows the posts of the archive; WordPress or the theme sets their number and order. The preview and pages outside archives use the content type and number below."
+            ],
+            "F\u00fcr Archiv-Vorlagen, z. B. einen Blocksy Content Block vom Typ \u201eArchive\u201c.": [
+                "For archive templates, e.g. a Blocksy Content Block of type \u201cArchive\u201d."
+            ],
             "Inhaltstyp": [
                 "Content type"
             ],
@@ -207,6 +216,9 @@
             ],
             "Seitenzahlen": [
                 "Page numbers"
+            ],
+            "Im Archiv die Seiten des Archivs (\u2026\/page\/2\/).": [
+                "In an archive, the pages of the archive (\u2026\/page\/2\/)."
             ],
             "Links zu weiteren Seiten unter dem Raster (eigener URL-Parameter pro Block).": [
                 "Links to further pages below the grid (own URL parameter per block)."

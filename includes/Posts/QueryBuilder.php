@@ -115,6 +115,21 @@ final class QueryBuilder {
 	}
 
 	/**
+	 * Mit `inheritQuery` gilt ausserhalb von Archiven (Einzelansicht, Seite,
+	 * Editor-Vorschau) nur Inhaltstyp, Anzahl und Seitenzahlen: die neuesten
+	 * Beiträge. Filter und Sortierung bestimmt im Archiv WordPress.
+	 *
+	 * @param array<mixed> $attributes Attribute.
+	 * @return array<mixed>
+	 */
+	public static function without_filters( array $attributes ): array {
+		if ( true !== ( $attributes['inheritQuery'] ?? null ) ) {
+			return $attributes;
+		}
+		return \array_intersect_key( $attributes, \array_flip( array( 'postType', 'perPage', 'pagination', 'excludeCurrent' ) ) );
+	}
+
+	/**
 	 * Abfrage-Argumente oder null (ungültiger Post-Typ).
 	 *
 	 * @param array<mixed> $attributes Attribute des Blocks.
@@ -122,7 +137,8 @@ final class QueryBuilder {
 	 * @return array<string, mixed>|null
 	 */
 	public function build( array $attributes, int $page = 1 ): ?array {
-		$type = $this->post_type( $attributes['postType'] ?? null );
+		$attributes = self::without_filters( $attributes );
+		$type       = $this->post_type( $attributes['postType'] ?? null );
 		if ( null === $type ) {
 			return null;
 		}

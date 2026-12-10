@@ -9,7 +9,9 @@
  *   der Query Loop) – dynamische Werte zeigen so den jeweiligen Beitrag.
  *
  * Seitenzahlen sind Links mit eigenem URL-Parameter ({@see Pagination}),
- * ohne JavaScript.
+ * ohne JavaScript. Mit „Beiträge des aktuellen Archivs“ übernimmt der Block
+ * auf Archivseiten die Hauptabfrage samt deren Seitenzahlen
+ * ({@see ArchiveQuery}).
  *
  * @package Cf65\Blocks
  */
@@ -104,19 +106,34 @@ final class PostsRenderer {
 			$current = (int) \get_queried_object_id();
 		}
 
-		$builder = new QueryBuilder( QueryEnvironment::from_wordpress( $this->sort_fields, $current ) );
-		$param   = Pagination::param( $attributes['uniqueId'] ?? null );
-		// Nur lesend: Seitenzahl für die Abfrage, streng geprüft (keine Formularaktion).
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$page = Pagination::current( isset( $_GET[ $param ] ) ? \wp_unslash( $_GET[ $param ] ) : null );
-		$args = $builder->build( $attributes, $page );
-		if ( null === $args ) {
-			return '';
+		$anchor   = self::anchor( $attributes );
+		$fragment = '' !== $anchor ? '#' . $anchor : '';
+		$main     = ArchiveQuery::main( $attributes );
+		if ( null !== $main ) {
+			// Archiv: Beiträge und Seitenzahlen der Hauptabfrage (…/page/2/).
+			$posts            = ArchiveQuery::posts( $main );
+			[ $page, $total ] = ArchiveQuery::pages( $main );
+			$url              = static fn ( int $target ): string => \get_pagenum_link( $target, false ) . $fragment;
+		} else {
+			$builder = new QueryBuilder( QueryEnvironment::from_wordpress( $this->sort_fields, $current ) );
+			$param   = Pagination::param( $attributes['uniqueId'] ?? null );
+			// Nur lesend: Seitenzahl für die Abfrage, streng geprüft (keine Formularaktion).
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$page = Pagination::current( isset( $_GET[ $param ] ) ? \wp_unslash( $_GET[ $param ] ) : null );
+			$args = $builder->build( $attributes, $page );
+			if ( null === $args ) {
+				return '';
+			}
+			$query  = new \WP_Query( $args );
+			$posts  = \array_values( \array_filter( (array) $query->posts, static fn ( mixed $post ): bool => $post instanceof \WP_Post ) );
+			$limits = QueryBuilder::without_filters( $attributes );
+			$total  = QueryBuilder::total_pages(
+				(int) $query->found_posts,
+				QueryBuilder::int_in( $limits['offset'] ?? null, 0, QueryBuilder::MAX_OFFSET, 0 ),
+				QueryBuilder::per_page( $limits )
+			);
+			$url    = static fn ( int $target ): string => ( 1 === $target ? \remove_query_arg( $param ) : \add_query_arg( $param, $target ) ) . $fragment;
 		}
-
-		$query  = new \WP_Query( $args );
-		$posts  = \array_values( \array_filter( (array) $query->posts, static fn ( mixed $post ): bool => $post instanceof \WP_Post ) );
-		$anchor = self::anchor( $attributes );
 		$id     = Sanitizer::unique_id( $attributes['uniqueId'] ?? null );
 		$layout = \in_array( $attributes['layout'] ?? null, array( 'list', 'template' ), true ) ? $attributes['layout'] : 'card';
 		$extra  = array( 'class' => 'cf65-block cf65-posts' . ( null !== $id ? ' cf65-' . $id : '' ) . ' is-layout-' . $layout );
@@ -146,18 +163,7 @@ final class PostsRenderer {
 		$html .= '</ul>';
 
 		if ( 'numbers' === ( $attributes['pagination'] ?? null ) ) {
-			$total    = QueryBuilder::total_pages(
-				(int) $query->found_posts,
-				QueryBuilder::int_in( $attributes['offset'] ?? null, 0, QueryBuilder::MAX_OFFSET, 0 ),
-				QueryBuilder::per_page( $attributes )
-			);
-			$fragment = '' !== $anchor ? '#' . $anchor : '';
-			$html    .= Pagination::html(
-				$page,
-				$total,
-				static fn ( int $target ): string => ( 1 === $target ? \remove_query_arg( $param ) : \add_query_arg( $param, $target ) ) . $fragment,
-				\__( 'Seiten', 'cf65-blocks' )
-			);
+			$html .= Pagination::html( $page, $total, $url, \__( 'Seiten', 'cf65-blocks' ) );
 		}
 		return $html . '</div>';
 	}

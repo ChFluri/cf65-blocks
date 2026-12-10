@@ -172,10 +172,33 @@ export default function QueryPanel( { attributes, setAttributes } ) {
 	const selectedAuthors = Array.isArray( attributes.authors )
 		? attributes.authors
 		: [];
+	const inherit = attributes.inheritQuery === true;
 
 	return (
 		<>
 			<PanelBody title={ __( 'Abfrage', 'cf65-blocks' ) }>
+				<ToggleControl
+					__nextHasNoMarginBottom
+					label={ __(
+						'Beiträge des aktuellen Archivs',
+						'cf65-blocks'
+					) }
+					help={
+						inherit
+							? __(
+									'Auf Archivseiten (Kategorie, Schlagwort, Autor, Datum, Blog, Suche) zeigt der Block die Beiträge des Archivs; Anzahl und Reihenfolge bestimmt WordPress bzw. das Theme. Für die Vorschau und ausserhalb von Archiven gelten Inhaltstyp und Anzahl unten.',
+									'cf65-blocks'
+								)
+							: __(
+									'Für Archiv-Vorlagen, z. B. einen Blocksy Content Block vom Typ „Archive“.',
+									'cf65-blocks'
+								)
+					}
+					checked={ inherit }
+					onChange={ ( next ) =>
+						setAttributes( { inheritQuery: next } )
+					}
+				/>
 				<SelectControl
 					__nextHasNoMarginBottom
 					__next40pxDefaultSize
@@ -211,108 +234,136 @@ export default function QueryPanel( { attributes, setAttributes } ) {
 						setAttributes( { perPage: next ?? 6 } )
 					}
 				/>
-				<RangeControl
-					__nextHasNoMarginBottom
-					__next40pxDefaultSize
-					label={ __( 'Überspringen', 'cf65-blocks' ) }
-					help={ __(
-						'Die ersten Beiträge auslassen, z. B. wenn ein anderer Block sie schon zeigt.',
-						'cf65-blocks'
-					) }
-					min={ 0 }
-					max={ 100 }
-					value={ attributes.offset ?? 0 }
-					onChange={ ( next ) =>
-						setAttributes( { offset: next ?? 0 } )
-					}
-				/>
-				<SelectControl
-					__nextHasNoMarginBottom
-					__next40pxDefaultSize
-					label={ __( 'Sortieren nach', 'cf65-blocks' ) }
-					value={ attributes.orderBy ?? 'date' }
-					options={ ORDER_BY }
-					onChange={ ( next ) => setAttributes( { orderBy: next } ) }
-				/>
-				{ attributes.orderBy === 'meta' && (
+				{ ! inherit && (
 					<>
+						<RangeControl
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+							label={ __( 'Überspringen', 'cf65-blocks' ) }
+							help={ __(
+								'Die ersten Beiträge auslassen, z. B. wenn ein anderer Block sie schon zeigt.',
+								'cf65-blocks'
+							) }
+							min={ 0 }
+							max={ 100 }
+							value={ attributes.offset ?? 0 }
+							onChange={ ( next ) =>
+								setAttributes( { offset: next ?? 0 } )
+							}
+						/>
 						<SelectControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'Feld', 'cf65-blocks' ) }
-							help={
-								sortFields.length
-									? undefined
-									: __(
-											'Keine sortierbaren Felder für diesen Inhaltstyp gefunden.',
+							label={ __( 'Sortieren nach', 'cf65-blocks' ) }
+							value={ attributes.orderBy ?? 'date' }
+							options={ ORDER_BY }
+							onChange={ ( next ) =>
+								setAttributes( { orderBy: next } )
+							}
+						/>
+						{ attributes.orderBy === 'meta' && (
+							<>
+								<SelectControl
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+									label={ __( 'Feld', 'cf65-blocks' ) }
+									help={
+										sortFields.length
+											? undefined
+											: __(
+													'Keine sortierbaren Felder für diesen Inhaltstyp gefunden.',
+													'cf65-blocks'
+												)
+									}
+									value={ attributes.metaKey ?? '' }
+									options={ [
+										{
+											label: __(
+												'— wählen —',
+												'cf65-blocks'
+											),
+											value: '',
+										},
+										...sortFields.map( ( field ) => ( {
+											label: field.label,
+											value: field.name,
+										} ) ),
+									] }
+									onChange={ ( next ) =>
+										setAttributes( { metaKey: next } )
+									}
+								/>
+								<SelectControl
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+									label={ __( 'Vergleich', 'cf65-blocks' ) }
+									value={ attributes.metaType ?? 'text' }
+									options={ [
+										{
+											label: __(
+												'Als Text',
+												'cf65-blocks'
+											),
+											value: 'text',
+										},
+										{
+											label: __(
+												'Als Zahl',
+												'cf65-blocks'
+											),
+											value: 'number',
+										},
+									] }
+									onChange={ ( next ) =>
+										setAttributes( { metaType: next } )
+									}
+								/>
+							</>
+						) }
+						{ attributes.orderBy !== 'rand' && (
+							<SelectControl
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+								label={ __( 'Reihenfolge', 'cf65-blocks' ) }
+								value={ attributes.order ?? 'desc' }
+								options={ [
+									{
+										label: __(
+											'Absteigend',
 											'cf65-blocks'
-										)
-							}
-							value={ attributes.metaKey ?? '' }
-							options={ [
-								{
-									label: __( '— wählen —', 'cf65-blocks' ),
-									value: '',
-								},
-								...sortFields.map( ( field ) => ( {
-									label: field.label,
-									value: field.name,
-								} ) ),
-							] }
-							onChange={ ( next ) =>
-								setAttributes( { metaKey: next } )
-							}
-						/>
-						<SelectControl
-							__nextHasNoMarginBottom
-							__next40pxDefaultSize
-							label={ __( 'Vergleich', 'cf65-blocks' ) }
-							value={ attributes.metaType ?? 'text' }
-							options={ [
-								{
-									label: __( 'Als Text', 'cf65-blocks' ),
-									value: 'text',
-								},
-								{
-									label: __( 'Als Zahl', 'cf65-blocks' ),
-									value: 'number',
-								},
-							] }
-							onChange={ ( next ) =>
-								setAttributes( { metaType: next } )
-							}
-						/>
+										),
+										value: 'desc',
+									},
+									{
+										label: __(
+											'Aufsteigend',
+											'cf65-blocks'
+										),
+										value: 'asc',
+									},
+								] }
+								onChange={ ( next ) =>
+									setAttributes( { order: next } )
+								}
+							/>
+						) }
 					</>
-				) }
-				{ attributes.orderBy !== 'rand' && (
-					<SelectControl
-						__nextHasNoMarginBottom
-						__next40pxDefaultSize
-						label={ __( 'Reihenfolge', 'cf65-blocks' ) }
-						value={ attributes.order ?? 'desc' }
-						options={ [
-							{
-								label: __( 'Absteigend', 'cf65-blocks' ),
-								value: 'desc',
-							},
-							{
-								label: __( 'Aufsteigend', 'cf65-blocks' ),
-								value: 'asc',
-							},
-						] }
-						onChange={ ( next ) =>
-							setAttributes( { order: next } )
-						}
-					/>
 				) }
 				<SelectControl
 					__nextHasNoMarginBottom
 					__next40pxDefaultSize
 					label={ __( 'Seitenzahlen', 'cf65-blocks' ) }
-					help={ __(
-						'Links zu weiteren Seiten unter dem Raster (eigener URL-Parameter pro Block).',
-						'cf65-blocks'
-					) }
+					help={
+						inherit
+							? __(
+									'Im Archiv die Seiten des Archivs (…/page/2/).',
+									'cf65-blocks'
+								)
+							: __(
+									'Links zu weiteren Seiten unter dem Raster (eigener URL-Parameter pro Block).',
+									'cf65-blocks'
+								)
+					}
 					value={ attributes.pagination ?? 'none' }
 					options={ [
 						{ label: __( 'Ohne', 'cf65-blocks' ), value: 'none' },
@@ -327,81 +378,90 @@ export default function QueryPanel( { attributes, setAttributes } ) {
 				/>
 			</PanelBody>
 
-			<PanelBody
-				title={ __( 'Filter', 'cf65-blocks' ) }
-				initialOpen={ false }
-			>
-				{ taxonomies.map( ( taxonomy ) => (
-					<TermsField
-						key={ taxonomy.slug }
-						taxonomy={ taxonomy }
-						value={
-							Array.isArray( taxQuery[ taxonomy.slug ] )
-								? taxQuery[ taxonomy.slug ]
-								: []
-						}
-						onChange={ ( ids ) =>
+			{ ! inherit && (
+				<PanelBody
+					title={ __( 'Filter', 'cf65-blocks' ) }
+					initialOpen={ false }
+				>
+					{ taxonomies.map( ( taxonomy ) => (
+						<TermsField
+							key={ taxonomy.slug }
+							taxonomy={ taxonomy }
+							value={
+								Array.isArray( taxQuery[ taxonomy.slug ] )
+									? taxQuery[ taxonomy.slug ]
+									: []
+							}
+							onChange={ ( ids ) =>
+								setAttributes( {
+									taxQuery: setTaxTerms(
+										taxQuery,
+										taxonomy.slug,
+										ids
+									),
+								} )
+							}
+						/>
+					) ) }
+					<FormTokenField
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Autoren', 'cf65-blocks' ) }
+						value={ selectedAuthors.map(
+							( id ) => authorById.get( id ) ?? String( id )
+						) }
+						suggestions={ authors.map( ( user ) => user.name ) }
+						__experimentalExpandOnFocus
+						onChange={ ( tokens ) => {
+							const ids = tokens
+								.map( ( token ) =>
+									authorByName.get(
+										typeof token === 'string'
+											? token
+											: token.value
+									)
+								)
+								.filter( ( id ) => Number.isInteger( id ) );
 							setAttributes( {
-								taxQuery: setTaxTerms(
-									taxQuery,
-									taxonomy.slug,
-									ids
-								),
-							} )
+								authors: ids.length ? ids : undefined,
+							} );
+						} }
+					/>
+					<IdsField
+						label={ __(
+							'Nur diese Beiträge (IDs)',
+							'cf65-blocks'
+						) }
+						help={ __( 'Durch Komma getrennt.', 'cf65-blocks' ) }
+						value={ attributes.include }
+						onChange={ ( ids ) =>
+							setAttributes( { include: ids } )
 						}
 					/>
-				) ) }
-				<FormTokenField
-					__nextHasNoMarginBottom
-					__next40pxDefaultSize
-					label={ __( 'Autoren', 'cf65-blocks' ) }
-					value={ selectedAuthors.map(
-						( id ) => authorById.get( id ) ?? String( id )
-					) }
-					suggestions={ authors.map( ( user ) => user.name ) }
-					__experimentalExpandOnFocus
-					onChange={ ( tokens ) => {
-						const ids = tokens
-							.map( ( token ) =>
-								authorByName.get(
-									typeof token === 'string'
-										? token
-										: token.value
-								)
-							)
-							.filter( ( id ) => Number.isInteger( id ) );
-						setAttributes( {
-							authors: ids.length ? ids : undefined,
-						} );
-					} }
-				/>
-				<IdsField
-					label={ __( 'Nur diese Beiträge (IDs)', 'cf65-blocks' ) }
-					help={ __( 'Durch Komma getrennt.', 'cf65-blocks' ) }
-					value={ attributes.include }
-					onChange={ ( ids ) => setAttributes( { include: ids } ) }
-				/>
-				<IdsField
-					label={ __(
-						'Beiträge ausschliessen (IDs)',
-						'cf65-blocks'
-					) }
-					help={ __( 'Durch Komma getrennt.', 'cf65-blocks' ) }
-					value={ attributes.exclude }
-					onChange={ ( ids ) => setAttributes( { exclude: ids } ) }
-				/>
-				<ToggleControl
-					__nextHasNoMarginBottom
-					label={ __(
-						'Aktuellen Beitrag ausschliessen',
-						'cf65-blocks'
-					) }
-					checked={ attributes.excludeCurrent !== false }
-					onChange={ ( next ) =>
-						setAttributes( { excludeCurrent: next } )
-					}
-				/>
-			</PanelBody>
+					<IdsField
+						label={ __(
+							'Beiträge ausschliessen (IDs)',
+							'cf65-blocks'
+						) }
+						help={ __( 'Durch Komma getrennt.', 'cf65-blocks' ) }
+						value={ attributes.exclude }
+						onChange={ ( ids ) =>
+							setAttributes( { exclude: ids } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __(
+							'Aktuellen Beitrag ausschliessen',
+							'cf65-blocks'
+						) }
+						checked={ attributes.excludeCurrent !== false }
+						onChange={ ( next ) =>
+							setAttributes( { excludeCurrent: next } )
+						}
+					/>
+				</PanelBody>
+			) }
 		</>
 	);
 }

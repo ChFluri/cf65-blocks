@@ -13,6 +13,7 @@ namespace Cf65\Blocks\Tests\Unit\Posts;
 
 use Brain\Monkey\Functions;
 use Cf65\Blocks\Dynamic\DynamicRegistry;
+use Cf65\Blocks\Posts\ArchiveQuery;
 use Cf65\Blocks\Posts\ItemRenderer;
 use Cf65\Blocks\Posts\Pagination;
 use Cf65\Blocks\Posts\PostsRenderer;
@@ -179,6 +180,49 @@ final class PostsTest extends TestCase {
 		self::assertArrayNotHasKey( 'post__not_in', $args ?? array() );
 
 		self::assertCount( QueryBuilder::MAX_IDS, QueryBuilder::ids( \range( 1, 80 ) ) );
+	}
+
+	public function test_inherit_query_ignores_filters(): void {
+		$attributes = array(
+			'inheritQuery'   => true,
+			'postType'       => 'post',
+			'perPage'        => 3,
+			'offset'         => 2,
+			'orderBy'        => 'title',
+			'order'          => 'asc',
+			'pagination'     => 'numbers',
+			'excludeCurrent' => true,
+			'taxQuery'       => array( 'category' => array( 5 ) ),
+		);
+		self::assertSame(
+			array(
+				'postType'       => 'post',
+				'perPage'        => 3,
+				'pagination'     => 'numbers',
+				'excludeCurrent' => true,
+			),
+			QueryBuilder::without_filters( $attributes )
+		);
+		$args = $this->builder()->build( $attributes );
+		self::assertIsArray( $args );
+		self::assertSame( 0, $args['offset'] );
+		self::assertSame( 'date', $args['orderby'] );
+		self::assertSame( 'DESC', $args['order'] );
+		self::assertArrayNotHasKey( 'tax_query', $args );
+		// Ohne inheritQuery bleibt alles.
+		$attributes['inheritQuery'] = 'true';
+		self::assertSame( $attributes, QueryBuilder::without_filters( $attributes ) );
+	}
+
+	public function test_archive_query_needs_inherit_and_main_query(): void {
+		Functions\when( 'wp_is_serving_rest_request' )->justReturn( false );
+		self::assertNull( ArchiveQuery::main( array() ) );
+		self::assertNull( ArchiveQuery::main( array( 'inheritQuery' => 1 ) ) );
+		unset( $GLOBALS['wp_the_query'] );
+		self::assertNull( ArchiveQuery::main( array( 'inheritQuery' => true ) ) );
+		$GLOBALS['wp_the_query'] = new \stdClass();
+		self::assertNull( ArchiveQuery::main( array( 'inheritQuery' => true ) ) );
+		unset( $GLOBALS['wp_the_query'] );
 	}
 
 	public function test_total_pages(): void {

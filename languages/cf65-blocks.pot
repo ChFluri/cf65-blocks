@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T10:39:47+00:00\n"
+"POT-Creation-Date: 2026-12-10T17:01:39+00:00\n"
 "Project-Id-Version: cf65 Blocks 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ChFluri/cf65-blocks/issues\n"
 "X-Domain: cf65-blocks\n"
@@ -690,7 +690,7 @@ msgstr ""
 msgid "Nächste Seite"
 msgstr ""
 
-#: includes/Posts/PostsRenderer.php:159
+#: includes/Posts/PostsRenderer.php:166
 msgid "Seiten"
 msgstr ""
 
@@ -706,15 +706,15 @@ msgstr ""
 msgid "Diesen Stil gibt es nicht mehr."
 msgstr ""
 
-#: includes/Settings/GlobalStyles.php:284
+#: includes/Settings/GlobalStyles.php:291
 msgid "System (serifenlos)"
 msgstr ""
 
-#: includes/Settings/GlobalStyles.php:288
+#: includes/Settings/GlobalStyles.php:295
 msgid "System (Serifen)"
 msgstr ""
 
-#: includes/Settings/GlobalStyles.php:292
+#: includes/Settings/GlobalStyles.php:299
 msgid "System (Schreibmaschine)"
 msgstr ""
 
@@ -2938,6 +2938,18 @@ msgid "Abfrage"
 msgstr ""
 
 #: build/blocks/posts/index.js:5
+msgid "Beiträge des aktuellen Archivs"
+msgstr ""
+
+#: build/blocks/posts/index.js:5
+msgid "Auf Archivseiten (Kategorie, Schlagwort, Autor, Datum, Blog, Suche) zeigt der Block die Beiträge des Archivs; Anzahl und Reihenfolge bestimmt WordPress bzw. das Theme. Für die Vorschau und ausserhalb von Archiven gelten Inhaltstyp und Anzahl unten."
+msgstr ""
+
+#: build/blocks/posts/index.js:5
+msgid "Für Archiv-Vorlagen, z. B. einen Blocksy Content Block vom Typ „Archive“."
+msgstr ""
+
+#: build/blocks/posts/index.js:5
 msgid "Inhaltstyp"
 msgstr ""
 
@@ -2997,6 +3009,10 @@ msgstr ""
 
 #: build/blocks/posts/index.js:5
 msgid "Seitenzahlen"
+msgstr ""
+
+#: build/blocks/posts/index.js:5
+msgid "Im Archiv die Seiten des Archivs (…/page/2/)."
 msgstr ""
 
 #: build/blocks/posts/index.js:5
@@ -5498,6 +5514,11 @@ msgstr ""
 #: build/blocks/posts/block.json
 msgctxt "block keyword"
 msgid "blog"
+msgstr ""
+
+#: build/blocks/posts/block.json
+msgctxt "block keyword"
+msgid "archiv"
 msgstr ""
 
 #: build/blocks/price/block.json
