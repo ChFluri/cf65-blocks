@@ -8,7 +8,7 @@ Erweiterte Gutenberg-Blöcke für WordPress mit
 - **Update-Sicherheit** ohne Blockfehler nach Plugin-Updates
 - **Debug-Modus** mit Performance-Messung
 
-> Version 1.0. Sprachen: Deutsch (Quelle) und Englisch (`en_US`).
+> Version 1.1. Sprachen: Deutsch (Quelle) und Englisch (`en_US`).
 > Umsetzungsplan: [docs/UMSETZPLAN.md](docs/UMSETZPLAN.md) · Benutzung der Blöcke: [docs/BENUTZUNG.md](docs/BENUTZUNG.md)
 
 ## Voraussetzungen
