@@ -59,6 +59,7 @@
 		"@wordpress/url": "^5.2.0",
 		"jsdom": "^31.0.1",
 		"lucide-static": "^1.79.0",
+		"sass": "^1.109.0",
 		"simple-icons": "^16.38.1",
 		"vite": "^8.3.8",
 		"vitest": "^5.1.1"

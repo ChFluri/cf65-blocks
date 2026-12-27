@@ -159,6 +159,12 @@
 					"attr": "buttonColor",
 					"property": "--cf65-posts-button",
 					"type": "color"
+				},
+				{
+					"attr": "buttonColor",
+					"property": "color",
+					"type": "color",
+					"selector": " .cf65-posts__button"
 				}
 			]
 		}
