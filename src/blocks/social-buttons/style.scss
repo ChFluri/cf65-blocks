@@ -7,8 +7,12 @@
 	flex-wrap: wrap;
 	gap: 0.5em;
 	margin-inline: 0;
-	padding-inline-start: 0;
 	list-style: none;
+}
+
+// Volle Spezifität: Themes wie Blocksy rücken jede Liste ein (`ul`).
+.cf65-social-buttons {
+	padding-inline-start: 0;
 }
 
 :where(.cf65-social-buttons) .cf65-social-buttons__link {

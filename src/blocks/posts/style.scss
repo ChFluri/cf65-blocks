@@ -16,8 +16,12 @@
 	grid-template-columns: repeat(var(--cf65-columns, 3), minmax(0, 1fr));
 	gap: var(--cf65-posts-gap, 2em);
 	margin: 0;
-	padding: 0;
 	list-style: none;
+}
+
+// Volle Spezifität: Themes wie Blocksy rücken jede Liste ein (`ul`).
+.cf65-posts__grid {
+	padding: 0;
 }
 
 @media (max-width: 1024px) {
@@ -86,13 +90,15 @@
 	color: var(--cf65-posts-title, inherit);
 }
 
-:where(.cf65-posts__title) a {
-	color: inherit;
+// Volle Spezifität: Die Link-Farbe des Themes (`a`) darf die Titelfarbe nicht
+// überschreiben. Ohne Titelfarbe gilt die Überschriftenfarbe des Themes.
+.cf65-posts__title a {
+	color: var(--cf65-posts-title, inherit);
 	text-decoration: none;
 }
 
-:where(.cf65-posts__title) a:hover,
-:where(.cf65-posts__title) a:focus-visible {
+.cf65-posts__title a:hover,
+.cf65-posts__title a:focus-visible {
 	text-decoration: underline;
 }
 
