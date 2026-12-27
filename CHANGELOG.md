@@ -5,6 +5,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ## [Unreleased]
 
+## [1.1.0] – 2026-12-27
+
 ### Hinzugefügt
 
 - **Posts-Block: Beiträge des aktuellen Archivs** (Phase 11A): In Archiv-Vorlagen, z. B. einem Blocksy Content Block vom Typ *Archive* oder einem Archiv-Template im Website-Editor, zeigt der Block die Beiträge der angezeigten Kategorie-, Schlagwort-, Autor-, Datums-, Such- oder Beitragsseite, mit den Seitenzahlen des Archivs (`…/page/2/`).
@@ -99,5 +101,6 @@ Erste stabile Version.
 
 - Debug-Modus: Die Blockmessung startet auf `pre_render_block` mit spätester statt frühester Priorität, damit kurzgeschlossene Blöcke (z. B. ausgeblendete) keinen offenen Timer hinterlassen.
 
-[Unreleased]: https://github.com/ChFluri/cf65-blocks/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/ChFluri/cf65-blocks/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ChFluri/cf65-blocks/releases/tag/v1.0.0
