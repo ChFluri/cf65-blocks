@@ -5,6 +5,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ## [Unreleased]
 
+## [1.2.0] – 2026-12-30
+
 ### Hinzugefügt
 
 - **Rahmen-Animation**: Bereich im Tab Style von Accordion, Call to Action, Karte, Carousel-Folie, Spalten, Spalte, Feature, Feature-Raster, Hero, Icon-Box, Bild-Box, Hinweis, Zahlen-Box, Preis-Box, Team-Mitglied und Testimonial. Ein leuchtendes Licht (oder zwei, oder ein drehender Verlauf) läuft um den Rahmen; Farben, Breite, Länge, Umlaufzeit, Leuchten, Richtung und „Nur bei Hover“ einstellbar. Reines CSS ohne Skript, steht bei „Bewegung reduzieren“ still.
@@ -105,6 +107,7 @@ Erste stabile Version.
 
 - Debug-Modus: Die Blockmessung startet auf `pre_render_block` mit spätester statt frühester Priorität, damit kurzgeschlossene Blöcke (z. B. ausgeblendete) keinen offenen Timer hinterlassen.
 
-[Unreleased]: https://github.com/ChFluri/cf65-blocks/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/ChFluri/cf65-blocks/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ChFluri/cf65-blocks/releases/tag/v1.0.0

@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, dynamic content, acf, pods
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.5
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ No. Both are optional. Without them, dynamic content uses WordPress fields and p
 Uninstalling removes the plugin's options, transients and CSS cache (on every site of a network). The block content in your posts stays in place.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: border animation for box and section blocks. A glowing light, two lights or a rotating gradient run around the border (Style tab).
 
 = 1.1.0 =
 * New: the Posts block can show the posts of the current archive (archive templates).
