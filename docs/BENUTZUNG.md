@@ -40,6 +40,7 @@ Stand: Version 1.3.0. Beschrieben sind alle Funktionen des Plugins; was danach g
    - [Font Awesome](#331-font-awesome)
    - [Vorlagen (Patterns)](#332-vorlagen-patterns)
    - [Sprachen](#333-sprachen)
+   - [Stackable-Blöcke umwandeln](#334-stackable-blöcke-umwandeln)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -1248,6 +1249,33 @@ Die Oberfläche des Plugins ist auf Deutsch geschrieben (Schweizer Schreibweise 
 - Deutsche Websites (Deutschland, Schweiz, Österreich) zeigen die Originaltexte; eine eigene `de_DE`-Fassung mit „ß“ gibt es bewusst nicht.
 - Für andere Sprachen erscheinen die deutschen Texte.
 - Gespeicherte Texte ändern sich beim Sprachwechsel nicht. Einzige Ausnahme: Der Standard-Linktext der Landkarte („Auf OpenStreetMap öffnen“) wird bei der Ausgabe übersetzt, solange kein eigener Linktext gesetzt ist.
+
+### 3.34 Stackable-Blöcke umwandeln
+
+Ersetzt die Stackable-Blöcke eines Inhalts durch cf65-Blöcke, z. B. bei einer Blocksy-Starter-Site. Stackable darf dabei aktiv oder schon deaktiviert sein.
+
+1. **Vorher eine Sicherung** der Website anlegen.
+2. Seite, Beitrag oder Content Block im Editor öffnen.
+3. **Optionen** (⋮ oben rechts) → **Stackable-Blöcke umwandeln** (ab WordPress 7.2 im Untermenü **Panels**). Der Dialog zeigt die Anzahl Blöcke und was danach zu prüfen ist.
+4. **Umwandeln**, Ergebnis kontrollieren, **speichern**. Bis zum Speichern stellt *Rückgängig* den alten Inhalt wieder her, danach die Revisionen.
+
+Umgewandelt wird immer nur der geöffnete Inhalt. Stackable erst entfernen, wenn alle Inhalte umgewandelt sind.
+
+| Stackable | cf65 |
+|---|---|
+| Columns, Column | Spalten, Spalte |
+| Heading, Text, Subtitle | Überschrift, Text, Untertitel (Heading als `p` wird Text) |
+| Button, Button Group | Button, Button-Gruppe |
+| Image, Icon, Icon Label, Spacer | Bild, Icon, Icon mit Text, Abstandhalter |
+| Count Up, Video Popup | Count Up, Video Popup |
+| Carousel, Horizontal Scroller | Carousel, Horizontal Scroller |
+
+- **Übrige Blöcke** (andere Stackable-Blöcke, Shortcodes, Blöcke anderer Plugins) bleiben unverändert, auch innerhalb von Spalten.
+- **Werte ohne cf65-Einstellung**, z. B. ein Rahmen nur rechts oder ein Versatz, stehen danach unter *Erweitert → Eigenes CSS*. Das braucht beim Speichern die Berechtigung `unfiltered_html`; der Dialog warnt, wenn sie fehlt.
+- **Icons** werden als eigene Icons gespeichert (Name `custom-stackable-…`), gleiche Icons nur einmal. Neue Icons speichern dürfen nur Administratoren. Sie zählen zur Höchstzahl von 200.
+- **Farben des Themes** bleiben verknüpft. Design-Vorgaben von Stackable werden durch ihren Wert ersetzt.
+- **Link über eine ganze Spalte:** Den Link erhält die erste Überschrift, sonst der erste Text; er bedeckt weiterhin die ganze Spalte.
+- **Nicht übernommen** werden Icons in Buttons, Links auf Bildern und Icons sowie das Überblenden im Carousel. Der Dialog meldet das.
 
 ## 4. Erlaubte Werte
 

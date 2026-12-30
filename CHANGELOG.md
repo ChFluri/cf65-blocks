@@ -5,6 +5,10 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ## [Unreleased]
 
+### Hinzugefügt
+
+- **Stackable-Blöcke umwandeln** (Optionen-Menü des Editors): ersetzt die Stackable-Blöcke des geöffneten Inhalts durch cf65-Blöcke, auch wenn Stackable nicht mehr aktiv ist. Unterstützt Spalten, Überschrift, Text, Untertitel, Button, Button-Gruppe, Bild, Icon, Icon mit Text, Abstandhalter, Count Up, Video Popup, Carousel und Horizontal Scroller. Fremde und nicht unterstützte Blöcke bleiben unverändert; was sich nicht übertragen lässt, zeigt der Dialog vorher an.
+
 ## [1.3.0] – 2026-12-30
 
 ### Hinzugefügt

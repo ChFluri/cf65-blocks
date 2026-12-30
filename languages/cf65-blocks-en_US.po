@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: English (United States)\n"
 "Last-Translator: cf65\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-30T10:36:39+00:00\n"
+"PO-Revision-Date: 2026-12-30T11:31:44+00:00\n"
 "POT-Creation-Date: 2026-12-10T10:18:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: cf65 Blocks 1.3.0\n"
@@ -1221,6 +1221,7 @@ msgstr "Heading level of the titles"
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
+#: build/editor/index.js:7
 msgid "Solid"
 msgstr "Solid"
 
@@ -1231,6 +1232,7 @@ msgstr "Solid"
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
+#: build/editor/index.js:7
 msgid "Regular"
 msgstr "Regular"
 
@@ -1241,6 +1243,7 @@ msgstr "Regular"
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
+#: build/editor/index.js:7
 msgid "Light"
 msgstr "Light"
 
@@ -1251,6 +1254,7 @@ msgstr "Light"
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
+#: build/editor/index.js:7
 msgid "Thin"
 msgstr "Thin"
 
@@ -1261,6 +1265,7 @@ msgstr "Thin"
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
+#: build/editor/index.js:7
 msgid "Duotone"
 msgstr "Duotone"
 
@@ -1271,6 +1276,7 @@ msgstr "Duotone"
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
+#: build/editor/index.js:7
 msgid "Sharp Solid"
 msgstr "Sharp Solid"
 
@@ -1281,6 +1287,7 @@ msgstr "Sharp Solid"
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
+#: build/editor/index.js:7
 msgid "Sharp Regular"
 msgstr "Sharp Regular"
 
@@ -1291,6 +1298,7 @@ msgstr "Sharp Regular"
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
+#: build/editor/index.js:7
 msgid "Sharp Light"
 msgstr "Sharp Light"
 
@@ -1301,6 +1309,7 @@ msgstr "Sharp Light"
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
+#: build/editor/index.js:7
 msgid "Sharp Thin"
 msgstr "Sharp Thin"
 
@@ -1311,6 +1320,7 @@ msgstr "Sharp Thin"
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
+#: build/editor/index.js:7
 msgid "Sharp Duotone"
 msgstr "Sharp Duotone"
 
@@ -1321,6 +1331,7 @@ msgstr "Sharp Duotone"
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
+#: build/editor/index.js:7
 msgid "Marken"
 msgstr "Brands"
 
@@ -1333,7 +1344,7 @@ msgstr "Brands"
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
 #: build/editor/index.js:4
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Stil"
 msgstr "Style"
 
@@ -1597,7 +1608,7 @@ msgstr "Text"
 #: build/blocks/team-member/index.js:1
 #: build/blocks/testimonial/index.js:1
 #: build/blocks/text/index.js:1
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 #: build/settings/index.js:5
 msgid "Standard"
 msgstr "Default"
@@ -1629,7 +1640,7 @@ msgstr "Default"
 #: build/blocks/team-member/index.js:1
 #: build/blocks/testimonial/index.js:1
 #: build/blocks/text/index.js:1
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Links"
 msgstr "Left"
 
@@ -1670,7 +1681,7 @@ msgstr "Center"
 #: build/blocks/team-member/index.js:1
 #: build/blocks/testimonial/index.js:1
 #: build/blocks/text/index.js:1
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Rechts"
 msgstr "Right"
 
@@ -1857,7 +1868,7 @@ msgstr "Font size"
 #: build/blocks/spacer/index.js:1
 #: build/blocks/subtitle/index.js:1
 #: build/blocks/text/index.js:1
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Grösse"
 msgstr "Size"
 
@@ -1869,7 +1880,7 @@ msgstr "Accent line"
 #: build/blocks/column/index.js:1
 #: build/blocks/divider/index.js:1
 #: build/blocks/image/index.js:1
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Breite"
 msgstr "Width"
 
@@ -1913,7 +1924,7 @@ msgstr "Add source …"
 #: build/blocks/team-member/index.js:1
 #: build/blocks/testimonial/index.js:1
 #: build/editor/index.js:4
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Mitte"
 msgstr "Middle"
 
@@ -1935,7 +1946,7 @@ msgstr "Middle"
 #: build/blocks/team-member/index.js:1
 #: build/blocks/testimonial/index.js:1
 #: build/editor/index.js:3
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Oben"
 msgstr "Top"
 
@@ -1957,7 +1968,7 @@ msgstr "Top"
 #: build/blocks/team-member/index.js:1
 #: build/blocks/testimonial/index.js:1
 #: build/editor/index.js:3
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Unten"
 msgstr "Bottom"
 
@@ -1989,7 +2000,7 @@ msgid "Anordnung"
 msgstr "Arrangement"
 
 #: build/blocks/button-group/index.js:1
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Position"
 msgstr "Position"
 
@@ -2049,7 +2060,7 @@ msgstr "Value from the current post. If it is empty, the static value applies."
 #: build/blocks/icon-button/index.js:1
 #: build/blocks/image/index.js:1
 #: build/editor/index.js:4
-#: build/editor/index.js:7
+#: build/editor/index.js:16
 msgid "Dynamischer Wert"
 msgstr "Dynamic value"
 
@@ -2057,7 +2068,7 @@ msgstr "Dynamic value"
 #: build/blocks/icon-button/index.js:1
 #: build/blocks/image/index.js:1
 #: build/editor/index.js:4
-#: build/editor/index.js:7
+#: build/editor/index.js:16
 msgid "Wird geladen …"
 msgstr "Loading …"
 
@@ -2106,14 +2117,14 @@ msgstr "Open in new tab"
 #: build/blocks/icon-button/index.js:1
 #: build/blocks/map/index.js:2
 #: build/blocks/social-buttons/index.js:2
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Hintergrund"
 msgstr "Background"
 
 #: build/blocks/button/index.js:1
 #: build/blocks/icon-button/index.js:1
 #: build/blocks/social-buttons/index.js:2
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Hintergrund (Hover)"
 msgstr "Background (hover)"
 
@@ -2122,12 +2133,12 @@ msgid "Abstände & Form"
 msgstr "Spacing & shape"
 
 #: build/blocks/button/index.js:1
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Innenabstand vertikal"
 msgstr "Vertical padding"
 
 #: build/blocks/button/index.js:1
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Innenabstand horizontal"
 msgstr "Horizontal padding"
 
@@ -2140,7 +2151,7 @@ msgstr "Horizontal padding"
 #: build/blocks/progress-bar/index.js:1
 #: build/blocks/social-buttons/index.js:2
 #: build/blocks/video-popup/index.js:1
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Eckenradius"
 msgstr "Border radius"
 
@@ -2353,22 +2364,22 @@ msgid "Abgelaufen: Der Block ist auf der Website ausgeblendet."
 msgstr "Expired: the block is hidden on the website."
 
 #: build/blocks/divider/index.js:1
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Durchgezogen"
 msgstr "Solid"
 
 #: build/blocks/divider/index.js:1
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Gestrichelt"
 msgstr "Dashed"
 
 #: build/blocks/divider/index.js:1
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Gepunktet"
 msgstr "Dotted"
 
 #: build/blocks/divider/index.js:1
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Doppelt"
 msgstr "Double"
 
@@ -2471,7 +2482,7 @@ msgid "Überschrift eingeben …"
 msgstr "Enter heading …"
 
 #: build/blocks/hero/index.js:1
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Standard (50 %)"
 msgstr "Default (50 %)"
 
@@ -2770,7 +2781,7 @@ msgstr "Gradients"
 
 #. translators: %d: Deckkraft in Prozent.
 #: build/blocks/image-box/index.js:2
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 #, js-format
 msgid "%d %%"
 msgstr "%d %%"
@@ -2993,7 +3004,7 @@ msgid "Vorschaubild"
 msgstr "Thumbnail"
 
 #: build/blocks/posts/index.js:3
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Mittel"
 msgstr "Medium"
 
@@ -3002,7 +3013,7 @@ msgid "Mittelgross"
 msgstr "Medium large"
 
 #: build/blocks/posts/index.js:3
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Gross"
 msgstr "Large"
 
@@ -3424,8 +3435,8 @@ msgid "Nach unten"
 msgstr "Move down"
 
 #: build/blocks/social-buttons/index.js:2
-#: build/editor/index.js:7
-#: build/editor/index.js:8
+#: build/editor/index.js:16
+#: build/editor/index.js:17
 #: build/settings/index.js:3
 msgid "Entfernen"
 msgstr "Remove"
@@ -3685,12 +3696,12 @@ msgid "Seitenverhältnis"
 msgstr "Aspect ratio"
 
 #: build/blocks/video-popup/index.js:1
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Bild ersetzen"
 msgstr "Replace image"
 
 #: build/blocks/video-popup/index.js:1
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Bild wählen"
 msgstr "Choose image"
 
@@ -4043,7 +4054,7 @@ msgid "Effekt"
 msgstr "Effect"
 
 #: build/editor/index.js:4
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Keiner"
 msgstr "None"
 
@@ -4396,7 +4407,7 @@ msgid "Templates"
 msgstr "Templates"
 
 #: build/editor/index.js:4
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Feld wählen …"
 msgstr "Choose field …"
 
@@ -4491,116 +4502,199 @@ msgstr "The result depends on the time. A page cache only shows changes after it
 msgid "Wird nur auf der Website geprüft. Im Editor bleibt der Block sichtbar (gestrichelter Rahmen)."
 msgstr "Only checked on the website. In the editor the block stays visible (dashed border)."
 
-#: build/editor/index.js:7
+#. translators: %s: Blockname.
+#: build/editor/index.js:8
+#, js-format
+msgid "%s: noch nicht unterstützt, bleibt unverändert."
+msgstr "%s: not supported yet, stays unchanged."
+
+#. translators: 1: Blockname, 2: Adresse.
+#: build/editor/index.js:9
+#, js-format
+msgid "%1$s: Link auf %2$s bitte neu setzen."
+msgstr "%1$s: please set the link to %2$s again."
+
+#. translators: %s: Blockname.
+#: build/editor/index.js:10
+#, js-format
+msgid "%s: Das Icon im Button wird nicht übernommen."
+msgstr "%s: the icon in the button is not carried over."
+
+#. translators: %s: Blockname.
+#: build/editor/index.js:11
+#, js-format
+msgid "%s: Die Folien gleiten, statt zu überblenden."
+msgstr "%s: slides move instead of fading."
+
+#. translators: 1: Blockname, 2: Anzahl Folien.
+#: build/editor/index.js:12
+#, js-format
+msgid "%1$s: zeigt eine Folie statt %2$s gleichzeitig."
+msgstr "%1$s: shows one slide at a time instead of %2$s."
+
+#. translators: 1: Blockname, 2: Name der Einstellung.
+#: build/editor/index.js:13
+#, js-format
+msgid "%1$s: Einstellung „%2$s“ wird nicht übernommen."
+msgstr "%1$s: the setting “%2$s” is not carried over."
+
+#: build/editor/index.js:13
+#: build/editor/index.js:17
+msgid "Stackable-Blöcke umwandeln"
+msgstr "Convert Stackable blocks"
+
+#. translators: %d: Anzahl Blöcke.
+#: build/editor/index.js:14
+#, js-format
+msgid "%d Stackable-Block wird durch cf65-Blöcke ersetzt."
+msgid_plural "%d Stackable-Blöcke werden durch cf65-Blöcke ersetzt."
+msgstr[0] "%d Stackable block will be replaced with cf65 blocks."
+msgstr[1] "%d Stackable blocks will be replaced with cf65 blocks."
+
+#: build/editor/index.js:14
+msgid "Dieser Inhalt enthält keine Stackable-Blöcke, die sich umwandeln lassen."
+msgstr "This content has no Stackable blocks that can be converted."
+
+#: build/editor/index.js:14
+msgid "Mit deinem Konto geht beim Speichern eigenes CSS verloren, das für einen Teil der Gestaltung nötig ist. Am besten wandelt ein Administrator diesen Inhalt um."
+msgstr "With your account, custom CSS that part of the design needs is lost when saving. It is best if an administrator converts this content."
+
+#: build/editor/index.js:14
+msgid "Bitte danach prüfen:"
+msgstr "Please check afterwards:"
+
+#. translators: %s: Fehlermeldung.
+#: build/editor/index.js:15
+#, js-format
+msgid "Die Icons konnten nicht gespeichert werden, der Inhalt ist unverändert: %s"
+msgstr "The icons could not be saved, the content is unchanged: %s"
+
+#: build/editor/index.js:15
+msgid "Abbrechen"
+msgstr "Cancel"
+
+#. translators: %d: Anzahl Blöcke.
+#: build/editor/index.js:16
+#, js-format
+msgid "%d Stackable-Block umgewandelt. Bitte prüfen und speichern."
+msgid_plural "%d Stackable-Blöcke umgewandelt. Bitte prüfen und speichern."
+msgstr[0] "%d Stackable block converted. Please check and save."
+msgstr[1] "%d Stackable blocks converted. Please check and save."
+
+#: build/editor/index.js:16
+msgid "Umwandeln"
+msgstr "Convert"
+
+#: build/editor/index.js:16
 msgid "Kein Wert im aktuellen Beitrag"
 msgstr "No value in the current post"
 
-#: build/editor/index.js:7
+#: build/editor/index.js:16
 msgid "Wert erst auf der Archivseite"
 msgstr "Value only on the archive page"
 
-#: build/editor/index.js:7
+#: build/editor/index.js:16
 msgid "Vorschau:"
 msgstr "Preview:"
 
-#: build/editor/index.js:7
+#: build/editor/index.js:16
 msgid "Im Frontend steht der Wert des jeweiligen Beitrags, im Query Loop pro Eintrag."
 msgstr "On the front end, the value of the respective post appears; in a Query Loop per item."
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Abstände"
 msgstr "Spacing"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Aussenabstand oben"
 msgstr "Margin top"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Aussenabstand unten"
 msgstr "Margin bottom"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Rahmen"
 msgstr "Border"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Rahmenfarbe"
 msgstr "Border color"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Rahmen (Hover)"
 msgstr "Border (hover)"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Klein"
 msgstr "Small"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Schatten"
 msgstr "Shadow"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Schatten (Hover)"
 msgstr "Shadow (hover)"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Hintergrundfarbe"
 msgstr "Background color"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Hintergrundbild"
 msgstr "Background image"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Optional: Bild aus dem aktuellen Beitrag. Das gewählte Bild oben dient als Fallback."
 msgstr "Optional: image from the current post. The image chosen above serves as a fallback."
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Füllen"
 msgstr "Cover"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Einpassen"
 msgstr "Contain"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Originalgrösse"
 msgstr "Original size"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Wiederholen"
 msgstr "Repeat"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Nicht wiederholen"
 msgstr "No repeat"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Horizontal"
 msgstr "Horizontal"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Vertikal"
 msgstr "Vertical"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Farbschicht über dem Bild"
 msgstr "Color overlay on the image"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Farbschicht"
 msgstr "Color overlay"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Deckkraft der Farbschicht"
 msgstr "Overlay opacity"
 
-#: build/editor/index.js:8
+#: build/editor/index.js:17
 msgid "Fügt einen Platzhalter ein. Im Frontend steht dort der Wert des Beitrags."
 msgstr "Inserts a placeholder. On the front end, it shows the value of the post."
 
 #. translators: %d: number of repaired blocks
-#: build/editor/index.js:9
+#: build/editor/index.js:18
 #, js-format
 msgid "%d cf65-Block wurde automatisch repariert. Bitte speichern, um die Reparatur zu übernehmen."
 msgid_plural "%d cf65-Blöcke wurden automatisch repariert. Bitte speichern, um die Reparatur zu übernehmen."

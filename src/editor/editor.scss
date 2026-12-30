@@ -205,3 +205,18 @@
 	gap: 12px;
 	padding-top: 12px;
 }
+
+// Dialog „Stackable-Blöcke umwandeln“ (src/convert).
+.cf65-convert__notes {
+	max-height: 40vh;
+	padding-left: 1.5em;
+	overflow-y: auto;
+	list-style: disc;
+}
+
+.cf65-convert__actions {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+	margin-top: 24px;
+}
