@@ -86,6 +86,13 @@
 		},
 		"styles": []
 	},
+	"borderAnimation": {
+		"tab": "style",
+		"attributes": {
+			"cf65BorderAnimation": { "type": "object" }
+		},
+		"styles": []
+	},
 	"blob": {
 		"tab": "style",
 		"attributes": {

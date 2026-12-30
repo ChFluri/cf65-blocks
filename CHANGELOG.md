@@ -5,6 +5,10 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ## [Unreleased]
 
+### Hinzugefügt
+
+- **Rahmen-Animation**: Bereich im Tab Style von Accordion, Call to Action, Karte, Carousel-Folie, Spalten, Spalte, Feature, Feature-Raster, Hero, Icon-Box, Bild-Box, Hinweis, Zahlen-Box, Preis-Box, Team-Mitglied und Testimonial. Ein leuchtendes Licht (oder zwei, oder ein drehender Verlauf) läuft um den Rahmen; Farben, Breite, Länge, Umlaufzeit, Leuchten, Richtung und „Nur bei Hover“ einstellbar. Reines CSS ohne Skript, steht bei „Bewegung reduzieren“ still.
+
 ## [1.1.0] – 2026-12-27
 
 ### Hinzugefügt

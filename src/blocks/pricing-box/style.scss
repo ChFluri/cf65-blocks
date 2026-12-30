@@ -19,7 +19,7 @@
 }
 
 // Button ans Ende, damit Buttons in einer Reihe auf einer Linie stehen.
-:where(.cf65-pricing-box) > :last-child:is(.cf65-button, .cf65-icon-button) {
+:where(.cf65-pricing-box) > :is(:last-child, :has(+ .cf65-border-anim)):is(.cf65-button, .cf65-icon-button) {
 	margin-block-start: auto;
 }
 

@@ -1010,6 +1010,23 @@ Abschnitts-Blöcke erhalten im Tab **Style** den Bereich **Formen am Rand**: **H
 
 Die Formen liegen über dem Inhalt am Rand des Blocks; genügend Innenabstand oben bzw. unten einplanen. Sie sind für Screenreader ausgeblendet und im Editor sofort sichtbar.
 
+#### Rahmen-Animation
+
+Ein leuchtendes Licht läuft um den Rand des Blocks. Der Bereich **Rahmen-Animation** steht im Tab **Style** von **Accordion**, **Call to Action**, **Karte**, **Carousel-Folie**, **Spalten**, **Spalte**, **Feature**, **Feature-Raster**, **Hero**, **Icon-Box**, **Bild-Box**, **Hinweis**, **Zahlen-Box**, **Preis-Box**, **Team-Mitglied** und **Testimonial**.
+
+| Einstellung | Hinweis |
+|---|---|
+| Animation | *Keine*, *Umlaufendes Licht*, *Zwei Lichter* (gegenüber), *Drehender Verlauf* (ganzer Rahmen) |
+| Lichtbreite | 1–20 px, Standard 2 |
+| Lichtlänge | Anteil am Umlauf, 5–100 %, Standard 25 (*Zwei Lichter* teilen sich die Länge) |
+| Umlaufzeit | 0,5–30 s, Standard 4 |
+| Leuchten | Schein um das Licht, 0–60 px, Standard 8; 0 schaltet ihn ab |
+| Gegen den Uhrzeigersinn | kehrt die Richtung um |
+| Nur bei Hover | Licht erscheint erst beim Darüberfahren oder wenn ein Element im Block den Fokus hat |
+| Farben: Licht, Zweite Farbe | ohne Farbe die Textfarbe; die zweite Farbe färbt den Schweif bzw. die andere Hälfte des Verlaufs |
+
+Das Licht läuft auf dem normalen **Rahmen** des Blocks und folgt dessen Breite und Eckenradius. Typisch: dunkler Hintergrund, dünner dezenter Rahmen, Eckenradius `16px` und eine kräftige Lichtfarbe. Im Editor ist die Animation sofort sichtbar. Bei der Bild-Box läuft das Licht innen am Rand, das Leuchten nach aussen ist dort abgeschnitten; ebenso in Bereichen, die Überstehendes abschneiden (Carousel). Wer im System „Bewegung reduzieren“ eingestellt hat, sieht das Licht ohne Bewegung.
+
 #### Bildform (Blob-Maske)
 
 **Bild**, **Bild-Box** und **Team-Mitglied** haben im Tab **Style** den Bereich **Bildform**: Das Bild wird in eine von **12 organischen Formen** (Blob 1–12) geschnitten. Bei der Bild-Box wird die ganze Box geformt. Am besten wirken quadratische Bilder; andere Seitenverhältnisse verzerren die Form entsprechend. *Keine (rechteckig)* schaltet die Form ab.
@@ -1225,6 +1242,7 @@ Das Plugin prüft alle Stilwerte im Editor und **beim Speichern nochmals auf dem
 | Zahl | Zahl ohne Einheit (Punkt als Dezimaltrennzeichen); CSS-Variable | `1.1`, `.9` |
 | Bewegungseffekte | nur bekannte Felder; Zahlen werden auf ihren Bereich begrenzt (z. B. Dauer 100–5000 ms) | – |
 | Formen am Rand | Ränder `top`/`bottom`, je höchstens 3 Lagen; Form aus der Liste, Farbe und Höhe wie oben, Deckkraft 0–1 | – |
+| Rahmen-Animation | nur bekannte Felder; Farben wie oben, Zahlen werden auf ihren Bereich begrenzt | – |
 | Bildform, Blob | nur Namen aus der mitgelieferten Liste | `blob-03` |
 | Farbverlauf | beide Farben wie oben, Winkel 0–360 (ganzzahlig gerundet) | `{"from":"#f00","to":"#00f","angle":90}` |
 | Link-URL | `http`, `https`, `mailto`, `tel`, relativ; max. 2048 Zeichen | `https://example.com`, `mailto:info@example.com` |
@@ -1401,6 +1419,13 @@ Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `inc
   ```
 
   `Advanced\Dividers` prüft (`sanitize()`) und baut das Markup: `<div class="cf65-dividers cf65-dividers--bottom" aria-hidden="true">` mit einem `<svg class="cf65-dividers__layer">` pro Lage (`fill`, `opacity`, Höhe als `--cf65-dv-h`, `--cf65-dv-h-t`, `--cf65-dv-h-m`), eingesetzt vor dem schliessenden Tag des Blocks; der Block erhält `cf65-has-dividers` (`position: relative`). Im Editor per Portal in das Block-Element. Gemeinsame Fälle: `tests/fixtures/advanced/dividers.json`.
+- **Rahmen-Animation:** Panel `borderAnimation` (Tab Style, Attribut `cf65BorderAnimation`), in `block.json` unter `supports.cf65.panels` gewählt. Nur für Blöcke mit einem Container als äusserem Element (kein `<p>`, `<ul>`, `<details>`). Im Role Manager gehört es zu den Bewegungseffekten. Format:
+
+  ```json
+  { "type": "light", "color": "#00e5ff", "color2": "#7c3aed", "width": 2, "length": 25, "duration": 4000, "glow": 8, "reverse": true, "hover": true }
+  ```
+
+  `type`: `light`, `double`, `gradient`. `Advanced\BorderAnimation` prüft (`sanitize()`) und setzt `<span class="cf65-border-anim is-type-light" aria-hidden="true">` mit Variablen `--cf65-ba-*` vor dem schliessenden Tag ein; der Block erhält `cf65-has-border-anim` (`position: relative`). Der Verlauf dreht über `@property --cf65-ba-angle`. CSS mit `:last-child` am Block muss das Element berücksichtigen (`:has(+ .cf65-border-anim)`). Spiegel: `src/advanced/border-animation.js`, Fälle: `tests/fixtures/advanced/border-animation.json`.
 - **Blob-Maske:** Panel `blob` (Attribut `styleBlob`, Blob-Name). Klasse `cf65-blob` und Variable `--cf65-blob` (`url("data:image/svg+xml,…")`) am Block; CSS-`mask-image` auf dem Bild (bei der Bild-Box auf dem ganzen Block).
 - **Icon:** Attribute von `cf65/icon`: `shapeType` (`circle`, `square`, `rounded`, `blob`), `shapeBlob`, `iconGradient`, `shapeGradient` (`{ from, to, angle? }`). `Advanced\IconStyle::output()` liefert die Klassen `cf65-icon--shape-<form>`, `has-icon-gradient`, `has-shape-gradient` und die Variablen `--cf65-icon-paint` (`url(#cf65-ig-<uniqueId>)`), `--cf65-blob`, `--cf65-shape-bg` (`linear-gradient(…)`). Der Icon-Verlauf ist ein SVG-`linearGradient` (`userSpaceOnUse`, Endpunkte in Prozent wie bei CSS-Winkeln), den der Renderer als unsichtbares `<svg class="cf65-icon-defs">` nach dem öffnenden Tag einsetzt; er färbt `fill` bzw. `stroke` der Icons mit `currentColor`. Spiegel: `src/advanced/icon-style.js`, Fälle: `tests/fixtures/advanced/icon-style.json`.
 - **Assets:** dasselbe Stylesheet `build/advanced/index.css`, nur auf Seiten mit einer dieser Optionen; kein Skript.
@@ -1447,7 +1472,7 @@ Blöcke aus Templates, Patterns oder anderen Beiträgen (z. B. im Query Loop) re
 - Geprüft werden nur Attribute, die ein Block in seiner `block.json` deklariert. Unbekannte Attribute bleiben erhalten, werden aber nie ausgegeben. So gehen bei einem Downgrade keine Daten verloren.
 - Blöcke können einzelne Attribute an eine Berechtigung binden (`supports.cf65.capabilities`). Fehlt sie dem speichernden Benutzer, gilt der bisher gespeicherte Wert desselben Blocks; gibt es keinen, wird das Attribut entfernt. Genutzt wird das für eigenes CSS (`customCss`: `unfiltered_html`).
 - Bewegungseffekte (`cf65Motion`) werden an cf65-Blöcken geprüft: unbekannte Felder fallen weg, Zahlen werden begrenzt, ein unbekannter Typ entfernt das Attribut.
-- Formen am Rand (`cf65Dividers`), Bildformen (`styleBlob`, `shapeBlob`), Icon-Formen (`shapeType`) und Verläufe (`iconGradient`, `shapeGradient`) werden ebenso geprüft; ungültige Teile fallen weg, ein ganz ungültiger Wert entfernt das Attribut.
+- Rahmen-Animation (`cf65BorderAnimation`), Formen am Rand (`cf65Dividers`), Bildformen (`styleBlob`, `shapeBlob`), Icon-Formen (`shapeType`) und Verläufe (`iconGradient`, `shapeGradient`) werden ebenso geprüft; ungültige Teile fallen weg, ein ganz ungültiger Wert entfernt das Attribut.
 - Bedingungen (`cf65Conditions`) werden an jedem Block geprüft, auch an WordPress-Blöcken (siehe *Bedingte Anzeige* oben).
 - Bindungen (`dynamic`) werden nur auf ihre Struktur geprüft: bekannte Schlüssel, gültige Kennungen, deklarierte Attribute. Bindungen an nicht verfügbare Provider bleiben erhalten, damit z. B. ein vorübergehend deaktiviertes ACF keine Bindungen löscht.
 - Texte in Blöcken (RichText) filtert WordPress wie üblich über kses.

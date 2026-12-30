@@ -1,0 +1,50 @@
+{
+	"$comment": "Gemeinsame Fälle für Advanced\\BorderAnimation (PHP) und src/advanced/border-animation.js.",
+	"cases": [
+		{ "name": "kein Wert", "input": {}, "sanitized": null, "output": null },
+		{ "name": "Text statt Objekt", "input": { "cf65BorderAnimation": "light" }, "sanitized": null, "output": null },
+		{ "name": "unbekannter Typ", "input": { "cf65BorderAnimation": { "type": "explode", "color": "#fff" } }, "sanitized": null, "output": null },
+		{
+			"name": "nur Typ",
+			"input": { "cf65BorderAnimation": { "type": "light" } },
+			"sanitized": { "type": "light" },
+			"output": { "classes": [ "cf65-border-anim", "is-type-light" ], "style": "" }
+		},
+		{
+			"name": "alle Felder, Rahmenbreite des Blocks",
+			"input": {
+				"styleBorderWidth": "3px", "styleBorderStyle": "solid",
+				"cf65BorderAnimation": { "type": "double", "color": "#00e5ff", "color2": "var(--wp--preset--color--accent)", "width": 3, "length": 40, "duration": 6000, "glow": 0, "reverse": true, "hover": true }
+			},
+			"sanitized": { "type": "double", "color": "#00e5ff", "color2": "var(--wp--preset--color--accent)", "width": 3, "length": 40, "duration": 6000, "glow": 0, "reverse": true, "hover": true },
+			"output": {
+				"classes": [ "cf65-border-anim", "is-type-double", "is-reverse", "is-hover" ],
+				"style": "--cf65-ba-c1:#00e5ff;--cf65-ba-c2:var(--wp--preset--color--accent);--cf65-ba-w:3px;--cf65-ba-len:40%;--cf65-ba-dur:6000ms;--cf65-ba-glow:0px;--cf65-ba-border:3px"
+			}
+		},
+		{
+			"name": "Standardwerte ohne Ausgabe",
+			"input": { "cf65BorderAnimation": { "type": "gradient", "width": 2, "length": 25, "duration": 4000, "glow": 8 } },
+			"sanitized": { "type": "gradient", "width": 2, "length": 25, "duration": 4000, "glow": 8 },
+			"output": { "classes": [ "cf65-border-anim", "is-type-gradient" ], "style": "" }
+		},
+		{
+			"name": "Zahlen begrenzt und gerundet, Ungültiges fällt weg",
+			"input": { "cf65BorderAnimation": { "type": "light", "color": "red;}body{display:none", "width": 99, "length": 1, "duration": 1500.5, "glow": "8", "reverse": "yes", "hover": 1, "evil": "<script>" } },
+			"sanitized": { "type": "light", "width": 20, "length": 5, "duration": 1501 },
+			"output": { "classes": [ "cf65-border-anim", "is-type-light" ], "style": "--cf65-ba-w:20px;--cf65-ba-len:5%;--cf65-ba-dur:1501ms" }
+		},
+		{
+			"name": "Rahmen ohne Stil zählt nicht",
+			"input": { "styleBorderWidth": "3px", "cf65BorderAnimation": { "type": "light" } },
+			"sanitized": { "type": "light" },
+			"output": { "classes": [ "cf65-border-anim", "is-type-light" ], "style": "" }
+		},
+		{
+			"name": "Rahmenbreite in Prozent oder negativ zählt nicht",
+			"input": { "styleBorderWidth": "-3px", "styleBorderStyle": "solid", "cf65BorderAnimation": { "type": "light" } },
+			"sanitized": { "type": "light" },
+			"output": { "classes": [ "cf65-border-anim", "is-type-light" ], "style": "" }
+		}
+	]
+}

@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-10T17:01:52+00:00",
+    "translation-revision-date": "2026-12-30T09:28:20+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -201,6 +201,54 @@
             ],
             "Bild w\u00e4hlen": [
                 "Choose image"
+            ],
+            "Keine": [
+                "None"
+            ],
+            "Umlaufendes Licht": [
+                "Orbiting light"
+            ],
+            "Zwei Lichter": [
+                "Two lights"
+            ],
+            "Drehender Verlauf": [
+                "Rotating gradient"
+            ],
+            "Rahmen-Animation": [
+                "Border animation"
+            ],
+            "Animation": [
+                "Animation"
+            ],
+            "Folgt Breite und Eckenradius aus \u201eRahmen\u201c. Wer im System \u201eBewegung reduzieren\u201c eingestellt hat, sieht das Licht ohne Bewegung.": [
+                "Follows the width and corner radius set under \u201cBorder\u201d. Visitors who enabled \u201cReduce motion\u201d in their system see the light without movement."
+            ],
+            "Lichtbreite (px)": [
+                "Light width (px)"
+            ],
+            "Lichtl\u00e4nge (Anteil in %)": [
+                "Light length (share in %)"
+            ],
+            "Umlaufzeit (s)": [
+                "Time per lap (s)"
+            ],
+            "Leuchten (px)": [
+                "Glow (px)"
+            ],
+            "Gegen den Uhrzeigersinn": [
+                "Counterclockwise"
+            ],
+            "Nur bei Hover": [
+                "Only on hover"
+            ],
+            "Farben der Rahmen-Animation": [
+                "Border animation colors"
+            ],
+            "Licht": [
+                "Light"
+            ],
+            "Zweite Farbe": [
+                "Second color"
             ],
             "Lage %d": [
                 "Layer %d"

@@ -25,7 +25,7 @@
 			"selectors": {
 				"Spalte": ".cf65-column"
 			},
-			"panels": [ "margin", "padding", "border", "shadow", "backgroundColor", "backgroundImage", "dividers" ],
+			"panels": [ "margin", "padding", "border", "borderAnimation", "shadow", "backgroundColor", "backgroundImage", "dividers" ],
 			"styles": [
 				{
 					"attr": "gap",

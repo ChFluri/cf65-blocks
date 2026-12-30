@@ -62,7 +62,7 @@
 }
 
 // Ohne Funktion: Name auf Höhe der Fotomitte.
-:where(.cf65-testimonial > .cf65-image:first-of-type + :last-child) {
+:where(.cf65-testimonial > .cf65-image:first-of-type + :is(:last-child, :has(+ .cf65-border-anim))) {
 	grid-row: span 2;
 	align-self: center;
 }

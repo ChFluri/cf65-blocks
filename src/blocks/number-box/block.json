@@ -35,6 +35,7 @@
 				"margin",
 				"padding",
 				"border",
+				"borderAnimation",
 				"shadow",
 				"backgroundColor",
 				"backgroundImage"

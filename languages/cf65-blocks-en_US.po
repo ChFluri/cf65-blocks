@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: English (United States)\n"
 "Last-Translator: cf65\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-10T17:01:52+00:00\n"
+"PO-Revision-Date: 2026-12-30T09:28:20+00:00\n"
 "POT-Creation-Date: 2026-12-10T10:18:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: cf65 Blocks 1.1.0\n"
@@ -3575,6 +3575,71 @@ msgstr "Video Popup"
 msgid "YouTube- oder Vimeo-Adresse einfügen oder ein Video aus der Mediathek wählen."
 msgstr "Insert a YouTube or Vimeo address or choose a video from the media library."
 
+#: build/editor/index.js:1
+#: build/settings/index.js:5
+msgid "Keine"
+msgstr "None"
+
+#: build/editor/index.js:1
+msgid "Umlaufendes Licht"
+msgstr "Orbiting light"
+
+#: build/editor/index.js:1
+msgid "Zwei Lichter"
+msgstr "Two lights"
+
+#: build/editor/index.js:1
+msgid "Drehender Verlauf"
+msgstr "Rotating gradient"
+
+#: build/editor/index.js:1
+msgid "Rahmen-Animation"
+msgstr "Border animation"
+
+#: build/editor/index.js:1
+msgid "Animation"
+msgstr "Animation"
+
+#: build/editor/index.js:1
+msgid "Folgt Breite und Eckenradius aus „Rahmen“. Wer im System „Bewegung reduzieren“ eingestellt hat, sieht das Licht ohne Bewegung."
+msgstr "Follows the width and corner radius set under “Border”. Visitors who enabled “Reduce motion” in their system see the light without movement."
+
+#: build/editor/index.js:1
+msgid "Lichtbreite (px)"
+msgstr "Light width (px)"
+
+#: build/editor/index.js:1
+msgid "Lichtlänge (Anteil in %)"
+msgstr "Light length (share in %)"
+
+#: build/editor/index.js:1
+msgid "Umlaufzeit (s)"
+msgstr "Time per lap (s)"
+
+#: build/editor/index.js:1
+msgid "Leuchten (px)"
+msgstr "Glow (px)"
+
+#: build/editor/index.js:1
+msgid "Gegen den Uhrzeigersinn"
+msgstr "Counterclockwise"
+
+#: build/editor/index.js:1
+msgid "Nur bei Hover"
+msgstr "Only on hover"
+
+#: build/editor/index.js:1
+msgid "Farben der Rahmen-Animation"
+msgstr "Border animation colors"
+
+#: build/editor/index.js:1
+msgid "Licht"
+msgstr "Light"
+
+#: build/editor/index.js:1
+msgid "Zweite Farbe"
+msgstr "Second color"
+
 #. translators: %d: Nummer der Lage.
 #: build/editor/index.js:4
 #, js-format
@@ -4602,10 +4667,6 @@ msgstr "Font size tablet"
 #: build/settings/index.js:5
 msgid "Schriftgrösse Mobil"
 msgstr "Font size mobile"
-
-#: build/settings/index.js:5
-msgid "Keine"
-msgstr "None"
 
 #: build/settings/index.js:5
 msgid "Schriftart"

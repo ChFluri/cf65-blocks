@@ -31,6 +31,7 @@ declare( strict_types = 1 );
 
 namespace Cf65\Blocks\Security;
 
+use Cf65\Blocks\Advanced\BorderAnimation;
 use Cf65\Blocks\Advanced\CustomCss;
 use Cf65\Blocks\Advanced\Dividers;
 use Cf65\Blocks\Advanced\IconStyle;
@@ -204,15 +205,16 @@ final class AttributeGuard {
 	 */
 	private static function structured(): array {
 		return array(
-			Motion::ATTRIBUTE      => Motion::sanitize( ... ),
-			Dividers::ATTRIBUTE    => Dividers::sanitize( ... ),
-			'styleBlob'            => Shapes::blob_name( ... ),
-			'iconGradient'         => IconStyle::gradient( ... ),
-			'shapeGradient'        => IconStyle::gradient( ... ),
-			'shapeType'            => IconStyle::shape( ... ),
-			'shapeBlob'            => Shapes::blob_name( ... ),
-			CustomCss::ATTRIBUTE   => CustomCss::sanitize( ... ),
-			BlockStyles::ATTRIBUTE => Sanitizer::unique_id( ... ),
+			Motion::ATTRIBUTE          => Motion::sanitize( ... ),
+			Dividers::ATTRIBUTE        => Dividers::sanitize( ... ),
+			BorderAnimation::ATTRIBUTE => BorderAnimation::sanitize( ... ),
+			'styleBlob'                => Shapes::blob_name( ... ),
+			'iconGradient'             => IconStyle::gradient( ... ),
+			'shapeGradient'            => IconStyle::gradient( ... ),
+			'shapeType'                => IconStyle::shape( ... ),
+			'shapeBlob'                => Shapes::blob_name( ... ),
+			CustomCss::ATTRIBUTE       => CustomCss::sanitize( ... ),
+			BlockStyles::ATTRIBUTE     => Sanitizer::unique_id( ... ),
 		);
 	}
 
