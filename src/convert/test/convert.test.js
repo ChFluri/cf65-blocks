@@ -302,6 +302,29 @@ describe( 'Spalten', () => {
 		] );
 	} );
 
+	it( 'Link der Spalte: ein Versatz begrenzt die Klickfläche nicht', () => {
+		const link =
+			'<a class="stk-link stk-block-link" href="/karte/" aria-hidden="true"></a>';
+		const moved = text( {
+			positionNum: { top: -30, right: '', bottom: '', left: '' },
+		} );
+		const { first } = convert(
+			columns( {}, column( {}, moved + text(), link ) )
+		);
+		const { attributes } = first.innerBlocks[ 0 ].innerBlocks[ 0 ];
+		expect( attributes.customCss ?? '' ).not.toMatch(
+			/position|translate|transform/
+		);
+		expect( attributes.styleMarginTop ).toEqual( {
+			desktop: '-30px',
+			mobile: '-30px',
+		} );
+		expect( attributes.styleMarginBottom ).toEqual( {
+			desktop: '54px',
+			mobile: '46px',
+		} );
+	} );
+
 	it( 'Ausrichtung gilt für die Kindblöcke', () => {
 		const { first } = convert(
 			columns( {}, column( { contentAlign: 'right' }, text() ) )

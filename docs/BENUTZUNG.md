@@ -1256,7 +1256,7 @@ Ersetzt die Stackable-Blöcke eines Inhalts durch cf65-Blöcke, z. B. bei einer 
 
 1. **Vorher eine Sicherung** der Website anlegen.
 2. Seite, Beitrag oder Content Block im Editor öffnen.
-3. **Optionen** (⋮ oben rechts) → **Stackable-Blöcke umwandeln** (ab WordPress 7.2 im Untermenü **Panels**). Der Dialog zeigt die Anzahl Blöcke und was danach zu prüfen ist.
+3. **Optionen** (⋮ oben rechts) → **Stackable-Blöcke umwandeln** (ab WordPress 7.2 im Untermenü **Panels**, deutsch **Bedienfelder**). Der Dialog zeigt die Anzahl Blöcke und was danach zu prüfen ist.
 4. **Umwandeln**, Ergebnis kontrollieren, **speichern**. Bis zum Speichern stellt *Rückgängig* den alten Inhalt wieder her, danach die Revisionen.
 
 Umgewandelt wird immer nur der geöffnete Inhalt. Stackable erst entfernen, wenn alle Inhalte umgewandelt sind.
@@ -1274,7 +1274,7 @@ Umgewandelt wird immer nur der geöffnete Inhalt. Stackable erst entfernen, wenn
 - **Werte ohne cf65-Einstellung**, z. B. ein Rahmen nur rechts oder ein Versatz, stehen danach unter *Erweitert → Eigenes CSS*. Das braucht beim Speichern die Berechtigung `unfiltered_html`; der Dialog warnt, wenn sie fehlt.
 - **Icons** werden als eigene Icons gespeichert (Name `custom-stackable-…`), gleiche Icons nur einmal. Neue Icons speichern dürfen nur Administratoren. Sie zählen zur Höchstzahl von 200.
 - **Farben des Themes** bleiben verknüpft. Design-Vorgaben von Stackable werden durch ihren Wert ersetzt.
-- **Link über eine ganze Spalte:** Den Link erhält die erste Überschrift, sonst der erste Text; er bedeckt weiterhin die ganze Spalte.
+- **Link über eine ganze Spalte:** Den Link erhält die erste Überschrift, sonst der erste Text; er bedeckt weiterhin die ganze Spalte. Ziel ändern: den verlinkten Text anklicken und den Link in der Werkzeugleiste bearbeiten. Die Fläche entsteht durch die Regel `a::after` unter *Erweitert → Eigenes CSS* der Spalte.
 - **Nicht übernommen** werden Icons in Buttons, Links auf Bildern und Icons sowie das Überblenden im Carousel. Der Dialog meldet das.
 
 ## 4. Erlaubte Werte

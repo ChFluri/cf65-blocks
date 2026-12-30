@@ -17,7 +17,7 @@
  * Hintergrund 24px, im Container 32px; unter 768px sind es 16, 8, 16 und 24px.
  */
 import Reader, { addSides, uniform } from './reader';
-import { add, DEVICES, isEmpty, length, SIDES } from './values';
+import { add, DEVICES, isEmpty, length, SIDES, isPlain } from './values';
 
 export const PREFIX = 'stackable/';
 
@@ -60,11 +60,12 @@ const CONTENT_WIDTHS = {
 
 /**
  * @typedef {Object} Context
- * @property {Object[]} notes   Hinweise für den Benutzer.
- * @property {Map}      icons   SVG → Icon-Name.
- * @property {Object}   [align] Geerbte Textausrichtung.
- * @property {boolean}  [last]  Letzter Block im Elternblock (kein Abstand unten).
- * @property {boolean}  [flush] Abstände regelt der Elternblock.
+ * @property {Object[]} notes    Hinweise für den Benutzer.
+ * @property {Map}      icons    SVG → Icon-Name.
+ * @property {Object}   [align]  Geerbte Textausrichtung.
+ * @property {boolean}  [last]   Letzter Block im Elternblock (kein Abstand unten).
+ * @property {boolean}  [linked] In einer Spalte, die als Ganzes verlinkt ist.
+ * @property {boolean}  [flush]  Abstände regelt der Elternblock.
  */
 
 // * Attribute ohne Wert weglassen.
@@ -93,6 +94,55 @@ function fontWeight( block ) {
 				'fontWeight',
 				WEIGHTS.find( ( w ) => w === text )
 			);
+}
+
+/**
+ * Versatz über Aussenabstände statt `position: relative`: In einer
+ * verlinkten Spalte darf der Text die Klickfläche nicht begrenzen
+ * (`position`, `translate` und `transform` täten das).
+ *
+ * @param {Reader} block      Block.
+ * @param {Object} attributes Attribute mit den bisherigen Abständen (werden ergänzt).
+ * @param {Object} offset     Versatz pro Gerät und Seite.
+ */
+function offsetByMargin( block, attributes, offset ) {
+	const negate = ( value ) => {
+		if ( ! value || value === '0' ) {
+			return value;
+		}
+		return value.startsWith( '-' ) ? value.slice( 1 ) : `-${ value }`;
+	};
+	const current = { move: '0', top: '0', bottom: '0' };
+	const result = { top: {}, bottom: {} };
+	for ( const device of DEVICES ) {
+		const sides = offset[ device ];
+		const top = attributes.styleMarginTop?.[ device ];
+		const bottom = attributes.styleMarginBottom?.[ device ];
+		if ( ! sides && ! top && ! bottom ) {
+			continue;
+		}
+		current.move = sides?.top ?? negate( sides?.bottom ) ?? current.move;
+		current.top = top ?? current.top;
+		current.bottom = bottom ?? current.bottom;
+		result.top[ device ] = add( current.top, current.move );
+		result.bottom[ device ] = add( current.bottom, negate( current.move ) );
+
+		const shift = sides?.left ?? negate( sides?.right );
+		block.css( '&', 'margin-left', shift, device );
+		block.css( '&', 'margin-right', negate( shift ), device );
+	}
+	for ( const [ side, key ] of [
+		[ 'top', 'styleMarginTop' ],
+		[ 'bottom', 'styleMarginBottom' ],
+	] ) {
+		if ( Object.values( result[ side ] ).every( isPlain ) ) {
+			attributes[ key ] = result[ side ];
+		} else {
+			// Verschiedene Einheiten: `calc()` geht nur als eigenes CSS.
+			delete attributes[ key ];
+			block.cssEach( '&', `margin-${ side }`, result[ side ] );
+		}
+	}
 }
 
 /**
@@ -164,7 +214,9 @@ function common( block, context ) {
 
 	const offset = block.sides( 'positionNum' );
 	const position = block.get( 'position' );
-	if ( offset ) {
+	if ( offset && context.linked && ! context.noMargin ) {
+		offsetByMargin( block, attributes, offset );
+	} else if ( offset ) {
 		block.css( '&', 'position', position ?? 'relative' );
 		for ( const side of SIDES ) {
 			for ( const device of DEVICES ) {
@@ -407,7 +459,12 @@ const children = ( list, context ) =>
 	);
 
 // * Umgebung ohne Angaben, die nur für einen Block gelten.
-const base = ( { notes, icons, align } ) => ( { notes, icons, align } );
+const base = ( { notes, icons, align, linked } ) => ( {
+	notes,
+	icons,
+	align,
+	linked,
+} );
 
 /* ---------------------------------------------------------------- Spalten */
 
@@ -639,8 +696,12 @@ function convertColumn( column, context, { width, spacing } = {} ) {
 	}
 
 	const align = column.choice( 'contentAlign', TEXT_ALIGN );
+	const link = column.find(
+		':scope > .stk-block-link, :scope > * > .stk-block-link'
+	);
 	const inner = children( column.inner, {
 		...base( context ),
+		linked: Boolean( link ),
 		align: align ? { ...context.align, ...align } : context.align,
 		flush: horizontal,
 	} );
@@ -650,9 +711,6 @@ function convertColumn( column, context, { width, spacing } = {} ) {
 		// Fremde Blöcke haben die Ausrichtung nur geerbt.
 		column.cssEach( '&', 'text-align', align ?? context.align );
 	}
-	const link = column.find(
-		':scope > .stk-block-link, :scope > * > .stk-block-link'
-	);
 	if ( link ) {
 		stretchLink( column, link, inner, context );
 	}
@@ -727,20 +785,13 @@ function stretchLink( column, link, inner, context ) {
 	}
 	anchor.innerHTML = target.attributes.content;
 	target.attributes.content = anchor.outerHTML;
-	// Ein versetzter Text (`position: relative`) würde die Fläche begrenzen.
-	const css = target.attributes.customCss;
-	if ( css?.includes( 'position: relative;' ) ) {
-		const top = /\ttop: (-?[0-9.]+[a-z]+);/.exec( css )?.[ 1 ];
-		target.attributes.customCss = css
-			.replace( '\tposition: relative;\n', '' )
-			.replace( /\ttop: [^;]+;/, `\ttranslate: 0 ${ top ?? '0' };` );
-	}
 	column.css( '&', 'position', 'relative' );
 	column.css( 'a', 'color', 'inherit' );
 	column.css( 'a', 'text-decoration', 'none' );
 	column.css( 'a::after', 'content', '""' );
 	column.css( 'a::after', 'position', 'absolute' );
 	column.css( 'a::after', 'inset', '0' );
+	column.css( 'a::after', 'z-index', '1' );
 }
 
 /* ----------------------------------------------------------------- Inhalt */
