@@ -338,7 +338,7 @@ const MODE_OPTIONS = [
 	{ value: 'in-out', label: __( 'Beides', 'cf65-blocks' ) },
 ];
 
-const DEVICE_LABELS = {
+export const DEVICE_LABELS = {
 	desktop: __( 'Desktop', 'cf65-blocks' ),
 	tablet: __( 'Tablet', 'cf65-blocks' ),
 	mobile: __( 'Mobil', 'cf65-blocks' ),

@@ -5,6 +5,14 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ## [Unreleased]
 
+### Hinzugefügt
+
+- Block **Button-Gruppe (cf65)** (`cf65/button-group`): Buttons und Icon-Buttons neben- oder untereinander, Position und Abstand pro Gerät.
+- **Farbschicht über dem Bild** (Tab Style): Farbe und Deckkraft zwischen Hintergrundbild und Inhalt, bei Spalten, Spalte, Karte, Call to Action, Feature, Feature-Raster, Icon-Box, Zahlen-Box, Preis-Box, Team-Mitglied und Testimonial.
+- **Sichtbarkeit** (Tab Erweitert): Deckkraft und Ausblenden pro Gerät für jeden cf65-Block mit `uniqueId`.
+- **Schriftstärke** für Text, Überschrift, Untertitel und Button.
+- **Mindesthöhe** pro Gerät für Spalten und Spalte.
+
 ## [1.2.0] – 2026-12-30
 
 ### Hinzugefügt

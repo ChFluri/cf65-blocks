@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-30T09:28:20+00:00",
+    "translation-revision-date": "2026-12-30T10:36:39+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/posts\/index.js",
     "domain": "messages",
@@ -67,6 +67,9 @@
             "Text": [
                 "Text"
             ],
+            "Abstand": [
+                "Gap"
+            ],
             "Eckenradius": [
                 "Border radius"
             ],
@@ -75,9 +78,6 @@
             ],
             "Spalten": [
                 "Columns"
-            ],
-            "Abstand": [
-                "Gap"
             ],
             "Standard (Desktop 3, Tablet wie Desktop, Mobil 1)": [
                 "Default (desktop 3, tablet like desktop, mobile 1)"

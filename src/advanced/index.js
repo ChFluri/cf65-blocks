@@ -27,6 +27,7 @@ import { addFilter } from '@wordpress/hooks';
 import { AdvancedPanels, StylePanels } from '../components/inspector-tabs';
 import { isPanelHidden } from '../editor/roles';
 import { blockPanels } from '../extensions/panels/definitions';
+import { sanitizeColor } from '../security/sanitize';
 import {
 	ATTRIBUTE as BORDER_ANIMATION,
 	BorderAnimationMarkup,
@@ -46,10 +47,13 @@ import { MotionPanel, TransformPanel } from './panels';
 import { usePreview } from './preview';
 import { blobUrl } from './shapes';
 import { transformClasses } from './transform';
+import { VisibilityPanel } from './visibility-panel';
 
 const PANELS = [
 	'transform',
 	'motion',
+	'overlay',
+	'visibility',
 	'dividers',
 	'borderAnimation',
 	'blob',
@@ -178,6 +182,9 @@ const withAdvancedPanels = createHigherOrderComponent(
 							{ edit.transform && (
 								<TransformPanel { ...panelProps } />
 							) }
+							{ edit.visibility && (
+								<VisibilityPanel { ...panelProps } />
+							) }
 							{ edit.customCss && (
 								<CustomCssPanel
 									key={ clientId }
@@ -217,6 +224,9 @@ function AdvancedBlock( { BlockListBlock, blockProps, support } ) {
 	const added = [
 		...( support.transform ? transformClasses( attributes ) : [] ),
 		...( preview?.classes ?? [] ),
+		...( support.overlay && sanitizeColor( attributes.styleOverlayColor )
+			? [ 'cf65-has-overlay' ]
+			: [] ),
 		...( blob ? [ 'cf65-blob' ] : [] ),
 		...( dividers ? [ 'cf65-has-dividers' ] : [] ),
 		...( support.borderAnimation &&

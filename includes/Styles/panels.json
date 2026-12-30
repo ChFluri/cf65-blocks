@@ -79,6 +79,17 @@
 			"styleBackgroundImage": { "kind": "image", "style": "background-image" }
 		}
 	},
+	"overlay": {
+		"tab": "style",
+		"attributes": {
+			"styleOverlayColor": { "type": "string" },
+			"styleOverlayOpacity": { "type": "string" }
+		},
+		"styles": [
+			{ "attr": "styleOverlayColor", "property": "--cf65-ov-color", "type": "color" },
+			{ "attr": "styleOverlayOpacity", "property": "--cf65-ov-opacity", "type": "enum", "values": [ "0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "1" ] }
+		]
+	},
 	"dividers": {
 		"tab": "style",
 		"attributes": {
@@ -137,6 +148,17 @@
 			"cf65Motion": { "type": "object" }
 		},
 		"styles": []
+	},
+	"visibility": {
+		"tab": "advanced",
+		"auto": true,
+		"attributes": {
+			"styleOpacity": { "type": "string" },
+			"cf65Hide": { "type": "array" }
+		},
+		"styles": [
+			{ "attr": "styleOpacity", "property": "opacity", "type": "number" }
+		]
 	},
 	"customCss": {
 		"tab": "advanced",

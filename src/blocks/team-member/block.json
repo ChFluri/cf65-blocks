@@ -41,7 +41,7 @@
 				"borderAnimation",
 				"shadow",
 				"backgroundColor",
-				"backgroundImage",
+				"backgroundImage", "overlay",
 				"blob"
 			],
 			"styles": [

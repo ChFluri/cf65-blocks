@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-30T09:28:20+00:00",
+    "translation-revision-date": "2026-12-30T10:36:39+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -58,6 +58,18 @@
             "Breite": [
                 "Width"
             ],
+            "Mitte": [
+                "Middle"
+            ],
+            "Oben": [
+                "Top"
+            ],
+            "Unten": [
+                "Bottom"
+            ],
+            "Position": [
+                "Position"
+            ],
             "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop.": [
                 "Optional: value from the current post, also in a Query Loop."
             ],
@@ -97,15 +109,6 @@
             "Eckenradius": [
                 "Border radius"
             ],
-            "Mitte": [
-                "Middle"
-            ],
-            "Oben": [
-                "Top"
-            ],
-            "Unten": [
-                "Bottom"
-            ],
             "Durchgezogen": [
                 "Solid"
             ],
@@ -120,6 +123,9 @@
             ],
             "Standard (Mitte)": [
                 "Default (middle)"
+            ],
+            "Standard (50 %)": [
+                "Default (50 %)"
             ],
             "Deckkraft": [
                 "Opacity"
@@ -165,6 +171,9 @@
             ],
             "Form": [
                 "Shape"
+            ],
+            "%d %%": [
+                "%d %%"
             ],
             "H\u00f6he": [
                 "Height"
@@ -502,6 +511,15 @@
             "Im Editor nur \u00fcber die Vorschau sichtbar. Wer im System \u201eBewegung reduzieren\u201c eingestellt hat, sieht keine Bewegung.": [
                 "In the editor only visible via the preview. Anyone who has set \u201cReduce motion\u201d in their system sees no motion."
             ],
+            "Sichtbarkeit": [
+                "Visibility"
+            ],
+            "Ausblenden auf": [
+                "Hide on"
+            ],
+            "Im Editor bleibt der Block sichtbar. Der Inhalt steht weiterhin im HTML der Seite.": [
+                "The block stays visible in the editor. Its content remains in the HTML of the page."
+            ],
             "Block-Stil": [
                 "Block style"
             ],
@@ -811,9 +829,6 @@
             "Originalgr\u00f6sse": [
                 "Original size"
             ],
-            "Position": [
-                "Position"
-            ],
             "Wiederholen": [
                 "Repeat"
             ],
@@ -825,6 +840,15 @@
             ],
             "Vertikal": [
                 "Vertical"
+            ],
+            "Farbschicht \u00fcber dem Bild": [
+                "Color overlay on the image"
+            ],
+            "Farbschicht": [
+                "Color overlay"
+            ],
+            "Deckkraft der Farbschicht": [
+                "Overlay opacity"
             ],
             "F\u00fcgt einen Platzhalter ein. Im Frontend steht dort der Wert des Beitrags.": [
                 "Inserts a placeholder. On the front end, it shows the value of the post."

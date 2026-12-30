@@ -11,8 +11,9 @@ import { createBlock } from '@wordpress/blocks';
  * @return {Object} Übertragbare Stil-Attribute.
  */
 function styleAttributes( attributes ) {
-	const { textAlign, fontSize, textColor, textColorHover } = attributes;
-	return { textAlign, fontSize, textColor, textColorHover };
+	const { textAlign, fontSize, fontWeight, textColor, textColorHover } =
+		attributes;
+	return { textAlign, fontSize, fontWeight, textColor, textColorHover };
 }
 
 const transforms = {

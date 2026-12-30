@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-30T09:28:20+00:00",
+    "translation-revision-date": "2026-12-30T10:36:39+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/hero\/index.js",
     "domain": "messages",
@@ -67,14 +67,14 @@
             "Abstand zwischen Elementen": [
                 "Space between elements"
             ],
+            "Mindesth\u00f6he": [
+                "Minimum height"
+            ],
             "Standard (50 %)": [
                 "Default (50 %)"
             ],
             "Hero": [
                 "Hero"
-            ],
-            "Mindesth\u00f6he": [
-                "Minimum height"
             ],
             "Maximale Inhaltsbreite": [
                 "Maximum content width"

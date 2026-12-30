@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-30T09:28:20+00:00",
+    "translation-revision-date": "2026-12-30T10:36:39+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/settings\/index.js",
     "domain": "messages",
@@ -48,6 +48,9 @@
             ],
             "Typografie": [
                 "Typography"
+            ],
+            "Schriftst\u00e4rke": [
+                "Font weight"
             ],
             "\u00dcberschrift %d": [
                 "Heading %d"
@@ -267,9 +270,6 @@
             ],
             "Schriftart": [
                 "Font family"
-            ],
-            "Schriftst\u00e4rke": [
-                "Font weight"
             ],
             "Zeilenh\u00f6he": [
                 "Line height"

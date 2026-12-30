@@ -12,6 +12,9 @@
  * - Shape Divider: SVG-Lagen vor dem schliessenden Tag (Dividers).
  * - Rahmen-Animation: Licht-Element vor dem schliessenden Tag
  *   (BorderAnimation), reines CSS.
+ * - Farbschicht über dem Hintergrundbild: Klasse `cf65-has-overlay`, Werte
+ *   aus dem CSS-Generator (`--cf65-ov-*`).
+ * - Sichtbarkeit: Klassen `cf65-hide-<gerät>` (Visibility).
  * - Blob-Maske: Klasse `cf65-blob` und Variable `--cf65-blob` (Shapes).
  * - Icon-Block: Verläufe und Hintergrundform (IconStyle), SVG-Verlauf nach
  *   dem öffnenden Tag.
@@ -119,6 +122,11 @@ final class AdvancedRenderer {
 			$classes = \array_merge( $classes, $motion['classes'] );
 			$style[] = $motion['style'];
 		}
+
+		if ( null !== Sanitizer::color( $attributes['styleOverlayColor'] ?? null ) ) {
+			$classes[] = 'cf65-has-overlay';
+		}
+		$classes = \array_merge( $classes, Visibility::classes( $attributes[ Visibility::ATTRIBUTE ] ?? null ) );
 
 		$blob = Shapes::blob_url( $attributes['styleBlob'] ?? null );
 		if ( null !== $blob ) {

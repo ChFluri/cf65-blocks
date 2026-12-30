@@ -113,22 +113,26 @@ Viele Blöcke haben dieselben Grundeinstellungen. Sie gelten für das **äussere
 | Schatten | Style | Keiner, Klein, Mittel, Gross – auch für Hover |
 | Hintergrundfarbe | Style | Hintergrund, Hintergrund (Hover) |
 | Hintergrundbild | Style | Bild aus der Mediathek, *Dynamischer Wert* (z. B. Beitragsbild), Grösse (Füllen, Einpassen, Originalgrösse), Position, Wiederholen |
+| Farbschicht über dem Bild | Style | Farbe und Deckkraft (Standard 50 %) einer Schicht zwischen Hintergrund und Inhalt, damit Text auf Bildern lesbar bleibt. Für Spalten, Spalte, Karte, Call to Action, Feature, Feature-Raster, Icon-Box, Zahlen-Box, Preis-Box, Team-Mitglied und Testimonial; Hero und Bild-Box haben eine eigene |
+| Sichtbarkeit | Erweitert | Deckkraft des ganzen Blocks; Ausblenden auf Desktop, Tablet oder Mobil. Bei jedem cf65-Block ausser dem Icon-Listen-Eintrag |
 
 Welche Blöcke welche Panels haben:
 
 | Block | Panels |
 |---|---|
-| Text, Überschrift, Untertitel, Spalten | alle |
+| Text, Überschrift, Untertitel | alle ausser Farbschicht |
+| Spalten | alle |
 | Zitat | Abstände, Schatten, Hintergrundfarbe (Rahmen über die eigene Akzentlinie) |
 | Abstandhalter, Trenner | Aussenabstand, Hintergrundfarbe |
 | Trennlinie | Aussenabstand |
 | Icon mit Text, Icon-Liste | Abstände, Rahmen, Hintergrundfarbe |
 | Icon, Icon-Button, Social Buttons | Aussenabstand |
 | Button, Bild | Abstände (nur Aussenabstand) |
-| Spalte | Rahmen, Rahmenfarbe, Schatten, Hintergrundbild (Innenabstand und Hintergrundfarbe hat die Spalte schon selbst) |
+| Spalte | Rahmen, Rahmenfarbe, Schatten, Hintergrundbild, Farbschicht (Innenabstand und Hintergrundfarbe hat die Spalte schon selbst) |
 
 Hinweise:
 
+- **Ausblenden pro Gerät** ist reines CSS: Der Inhalt steht weiterhin im HTML und wird geladen. Im Editor bleibt der Block sichtbar. Soll er gar nicht ausgegeben werden, hilft die [bedingte Anzeige](#321-bedingte-anzeige).
 - Wer eine Rahmenbreite einträgt, bekommt automatisch den Stil *Durchgezogen*; ohne Stil zeichnet der Browser keinen Rahmen.
 - Aussenabstände setzen sich auch gegen die Abstandsregeln von WordPress-Layouts durch (z. B. beim ersten Block im Inhalt).
 - **Dynamisches Hintergrundbild:** Ist ein Wert vorhanden, setzt der Server ihn direkt am Element; sonst gilt das gewählte Bild aus der Mediathek als Fallback. Im Editor zeigt der Block eine Vorschau mit dem Wert des Beitrags bzw. des Query-Loop-Eintrags.
@@ -152,10 +156,11 @@ Spezifität: Die Grundstile der Blöcke stehen in `:where()` (Spezifität 0), da
 | Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Beitragstitel, siehe [3.20](#320-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv; Links, Zentriert, Rechts, Blocksatz |
 | Style → Typografie | Schriftgrösse | responsiv |
+| Style → Typografie | Schriftstärke | 100–900; wirkt nur, soweit die Schrift diese Stärke enthält |
 | Style → Farben | Text, Text (Hover) | |
 | Erweitert → HTML | HTML-Tag (`h1`–`h6`) | gleicher Wert wie die Überschriftenebene |
 
-Umwandeln: Überschrift ↔ Text (cf65). Ausrichtung, Schriftgrösse und Farben werden dabei übernommen.
+Umwandeln: Überschrift ↔ Text (cf65). Ausrichtung, Schriftgrösse, Schriftstärke und Farben werden dabei übernommen.
 
 ### 3.2 Text (`cf65/text`)
 
@@ -166,6 +171,7 @@ Textabsatz (`<p>`) mit denselben Einstellungen wie die Überschrift, ohne Ebene/
 | Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, z. B. Datum, siehe [3.20](#320-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv; inkl. Blocksatz |
 | Style → Typografie | Schriftgrösse | responsiv |
+| Style → Typografie | Schriftstärke | 100–900; wirkt nur, soweit die Schrift diese Stärke enthält |
 | Style → Farben | Text, Text (Hover) | |
 
 Bedienung wie beim WordPress-Absatz: **Enter** teilt den Absatz in zwei Text-Blöcke, **Rücktaste** am Anfang führt ihn mit dem vorherigen zusammen.
@@ -187,6 +193,7 @@ Link-Button. Der Text wird direkt im Button bearbeitet; erlaubt sind **fett** un
 | Layout → Link | In neuem Tab öffnen | setzt `target="_blank"` und `rel="noopener"` |
 | Layout → Ausrichtung | Textausrichtung | responsiv; Links, Zentriert, Rechts (Position des Buttons) |
 | Style → Typografie | Schriftgrösse | responsiv |
+| Style → Typografie | Schriftstärke | 100–900; wirkt nur, soweit die Schrift diese Stärke enthält |
 | Style → Farben | Text, Text (Hover), Hintergrund, Hintergrund (Hover) | |
 | Style → Abstände & Form | Innenabstand vertikal, Innenabstand horizontal | responsiv |
 | Style → Abstände & Form | Eckenradius | |
@@ -194,6 +201,16 @@ Link-Button. Der Text wird direkt im Button bearbeitet; erlaubt sind **fett** un
 Ohne Einstellungen erscheint der Button dunkel (`#1e1e1e`) mit weisser Schrift, Innenabstand `0.75em 1.5em` und Radius `4px`. Farbwechsel beim Hover sind animiert, ausser im Betriebssystem ist „Bewegung reduzieren“ aktiv.
 
 **URL:** Erlaubt sind `http:`, `https:`, `mailto:`, `tel:` sowie relative Adressen (`/kontakt`, `#anker`). Bei einer ungültigen oder nicht erlaubten URL (z. B. `javascript:`) zeigt das Feld einen Hinweis und der Button wird ohne Link ausgegeben.
+
+#### Button-Gruppe (`cf65/button-group`)
+
+Mehrere Buttons oder Icon-Buttons zusammen. Vorlage: zwei Buttons.
+
+| Ort | Einstellung | Hinweis |
+|---|---|---|
+| Layout → Button-Gruppe | Anordnung | responsiv; *Nebeneinander* (Standard, bricht bei Platzmangel um) oder *Untereinander* |
+| Layout → Button-Gruppe | Position | responsiv; Links, Mitte, Rechts |
+| Layout → Button-Gruppe | Abstand | responsiv, Standard `0.75em` |
 
 ### 3.4 Bild (`cf65/image`)
 
@@ -229,6 +246,7 @@ Neu eingefügt enthält *Spalten* zwei leere Spalten.
 | Layout → Spalten | Anzahl | 1–6; beim Verringern werden die **letzten Spalten samt Inhalt entfernt** |
 | Layout → Spalten | Abstand | responsiv; Standard `2em` |
 | Layout → Spalten | Vertikale Ausrichtung | responsiv; Oben, Mitte, Unten, Gleich hoch |
+| Layout → Spalten | Mindesthöhe | responsiv; z. B. `60vh` für einen hohen Abschnitt mit Hintergrundbild |
 
 **Einzelne Spalte:**
 
@@ -236,6 +254,7 @@ Neu eingefügt enthält *Spalten* zwei leere Spalten.
 |---|---|---|
 | Layout → Grösse | Breite | responsiv; z. B. `33%` |
 | Layout → Grösse | Innenabstand | responsiv |
+| Layout → Grösse | Mindesthöhe | responsiv |
 | Style → Farben | Hintergrund | |
 
 Verhalten der Breiten:
@@ -288,12 +307,12 @@ Kurzer Text über oder unter einer Überschrift (Dachzeile). Grundstil: kleiner,
 |---|---|---|
 | Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, siehe [3.20](#320-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv |
-| Style → Typografie, Farben | Schriftgrösse, Text, Text (Hover) | wie beim Text-Block |
+| Style → Typografie, Farben | Schriftgrösse, Schriftstärke, Text, Text (Hover) | wie beim Text-Block |
 | Style → Schreibweise | Gross-/Kleinschreibung | Normal, GROSSBUCHSTABEN, kleinbuchstaben, Wortanfänge Gross |
 | Style → Schreibweise | Buchstabenabstand | z. B. `0.1em` |
 | Layout/Style | Panels | alle |
 
-Umwandeln: Untertitel ↔ Text (cf65) und Überschrift (cf65); Ausrichtung, Schriftgrösse und Farben bleiben.
+Umwandeln: Untertitel ↔ Text (cf65) und Überschrift (cf65); Ausrichtung, Schriftgrösse, Schriftstärke und Farben bleiben.
 
 ### 3.10 Zitat (`cf65/blockquote`)
 
@@ -1110,7 +1129,7 @@ Im Tab **Style** steht zuoberst der Bereich **Block-Stil**. Ein Stil ist ein ges
 | Stil überall aktualisieren | Übernimmt die eigenen Werte dieses Blocks in den Stil. Wirkt sofort auf der ganzen Website, auch wenn der Beitrag noch nicht gespeichert ist. |
 | Umbenennen, Stil löschen | Nach dem Löschen verlieren alle Blöcke, die den Stil verwenden, dieses Aussehen. |
 
-Stile anwenden können alle, die Beiträge bearbeiten. Erstellen, ändern und löschen dürfen nur Benutzer mit `edit_theme_options`, normalerweise Administratoren. Nicht Teil eines Stils sind Inhalte, Bilder, Formen am Rand, Rahmen-Animation, Transformieren, Bewegungseffekte und eigenes CSS.
+Stile anwenden können alle, die Beiträge bearbeiten. Erstellen, ändern und löschen dürfen nur Benutzer mit `edit_theme_options`, normalerweise Administratoren. Nicht Teil eines Stils sind Inhalte, Bilder, Formen am Rand, Rahmen-Animation, Transformieren, Bewegungseffekte, Farbschicht, Ausblenden pro Gerät und eigenes CSS.
 
 #### Stile kopieren und einfügen
 
@@ -1243,6 +1262,8 @@ Das Plugin prüft alle Stilwerte im Editor und **beim Speichern nochmals auf dem
 | Bewegungseffekte | nur bekannte Felder; Zahlen werden auf ihren Bereich begrenzt (z. B. Dauer 100–5000 ms) | – |
 | Formen am Rand | Ränder `top`/`bottom`, je höchstens 3 Lagen; Form aus der Liste, Farbe und Höhe wie oben, Deckkraft 0–1 | – |
 | Rahmen-Animation | nur bekannte Felder; Farben wie oben, Zahlen werden auf ihren Bereich begrenzt | – |
+| Schriftstärke, Deckkraft der Farbschicht | nur die Werte aus der Auswahl (100–900 bzw. 0.1–1) | `600`, `0.5` |
+| Ausblenden | nur `desktop`, `tablet`, `mobile` | `["mobile"]` |
 | Bildform, Blob | nur Namen aus der mitgelieferten Liste | `blob-03` |
 | Farbverlauf | beide Farben wie oben, Winkel 0–360 (ganzzahlig gerundet) | `{"from":"#f00","to":"#00f","angle":90}` |
 | Link-URL | `http`, `https`, `mailto`, `tel`, relativ; max. 2048 Zeichen | `https://example.com`, `mailto:info@example.com` |
@@ -1338,7 +1359,7 @@ Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `inc
 
 - **Panels** wählt ein Block in `block.json` unter `supports.cf65.panels`, z. B. `[ "margin", "padding", "border", "shadow", "backgroundColor", "backgroundImage" ]`. Die Definitionen stehen in `includes/Styles/panels.json`. PHP (`Styles\Panels::apply()` über den Filter `block_type_metadata`) und JS (`withPanels()` in `src/extensions/panels/definitions.js`) ergänzen daraus Attribute (Präfix `style…`, bestehende bleiben), Einträge in `supports.cf65.styles` und Bindungen in `supports.cf65.dynamic`. Generator, Guard, CSS-Cache, Payload-Tests und Dynamic Content gelten damit ohne weiteren Code.
 - **Editor:** Die Panels erscheinen per Slot/Fill am Ende der Tabs *Layout* und *Style* (`LayoutPanels`, `StylePanels` aus `src/components/inspector-tabs.js`).
-- **Automatische Panels:** Panels mit `"auto": true` (bisher `transform` und `motion`, Tab `advanced`) erhält jeder cf65-Block mit Attribut `uniqueId` ohne Eintrag in `block.json`; `Panels::apply()` hängt sie an `supports.cf65.panels` an.
+- **Automatische Panels:** Panels mit `"auto": true` (bisher `transform`, `motion` und `visibility`, Tab `advanced`) erhält jeder cf65-Block mit Attribut `uniqueId` ohne Eintrag in `block.json`; `Panels::apply()` hängt sie an `supports.cf65.panels` an.
 - **Style-Map-Einträge** (`supports.cf65.styles`): `attr`, `property`, `type` (`color`, `length`, `angle`, `number`, `enum`, `image`), optional `values` (enum), `responsive`, `state: "hover"`, `selector` (Nachfahre, z. B. `" .cf65-icon"`), `hoverScope`, `deviceVar` und neu `boost` (Blockklasse dreifach, Spezifität 0,3,0).
 - **Typ `image`:** Wert `{ url, id? }`; Ausgabe `url(…)` ohne Anführungszeichen. URL wie bei Bildern geprüft, zusätzlich ohne runde Klammern; der Guard normalisiert das Objekt.
 - **Dynamisches Hintergrundbild:** Bindung `dynamic.styleBackgroundImage` (`kind: image`, `style: background-image`). Der Renderer setzt `style="background-image:url(…)"` auf das erste Element des Blocks; ohne Wert bleibt das statische Bild aus dem CSS.
@@ -1427,6 +1448,7 @@ Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `inc
 
   `type`: `light`, `double`, `gradient`. `Advanced\BorderAnimation` prüft (`sanitize()`) und setzt `<span class="cf65-border-anim is-type-light" aria-hidden="true">` mit Variablen `--cf65-ba-*` vor dem schliessenden Tag ein; der Block erhält `cf65-has-border-anim` (`position: relative`). Der Verlauf dreht über `@property --cf65-ba-angle`. CSS mit `:last-child` am Block muss das Element berücksichtigen (`:has(+ .cf65-border-anim)`). Spiegel: `src/advanced/border-animation.js`, Fälle: `tests/fixtures/advanced/border-animation.json`.
 - **Blob-Maske:** Panel `blob` (Attribut `styleBlob`, Blob-Name). Klasse `cf65-blob` und Variable `--cf65-blob` (`url("data:image/svg+xml,…")`) am Block; CSS-`mask-image` auf dem Bild (bei der Bild-Box auf dem ganzen Block).
+- **Farbschicht und Sichtbarkeit:** Panel `overlay` mit `styleOverlayColor` (`--cf65-ov-color`) und `styleOverlayOpacity` (`"0.1"`–`"1"`, `--cf65-ov-opacity`); ist eine gültige Farbe gesetzt, ergänzt `AdvancedRenderer` die Klasse `cf65-has-overlay` (Schicht als `::before`, `z-index: -1`, Block mit `isolation: isolate`). `styleOpacity` (0–1) setzt `opacity`. `cf65Hide` ist eine Liste aus `desktop`, `tablet`, `mobile` und wird zu `cf65-hide-<gerät>` (`Advanced\Visibility`, Spiegel `src/advanced/visibility.js`).
 - **Icon:** Attribute von `cf65/icon`: `shapeType` (`circle`, `square`, `rounded`, `blob`), `shapeBlob`, `iconGradient`, `shapeGradient` (`{ from, to, angle? }`). `Advanced\IconStyle::output()` liefert die Klassen `cf65-icon--shape-<form>`, `has-icon-gradient`, `has-shape-gradient` und die Variablen `--cf65-icon-paint` (`url(#cf65-ig-<uniqueId>)`), `--cf65-blob`, `--cf65-shape-bg` (`linear-gradient(…)`). Der Icon-Verlauf ist ein SVG-`linearGradient` (`userSpaceOnUse`, Endpunkte in Prozent wie bei CSS-Winkeln), den der Renderer als unsichtbares `<svg class="cf65-icon-defs">` nach dem öffnenden Tag einsetzt; er färbt `fill` bzw. `stroke` der Icons mit `currentColor`. Spiegel: `src/advanced/icon-style.js`, Fälle: `tests/fixtures/advanced/icon-style.json`.
 - **Assets:** dasselbe Stylesheet `build/advanced/index.css`, nur auf Seiten mit einer dieser Optionen; kein Skript.
 

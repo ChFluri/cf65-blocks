@@ -1,0 +1,81 @@
+{
+    "translation-revision-date": "2026-12-30T10:36:39+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "build\/blocks\/button-group\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Layout": [
+                "Layout"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "Erweitert": [
+                "Advanced"
+            ],
+            "Wert": [
+                "Value"
+            ],
+            "Einheit": [
+                "Unit"
+            ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Mitte": [
+                "Middle"
+            ],
+            "Oben": [
+                "Top"
+            ],
+            "Unten": [
+                "Bottom"
+            ],
+            "Standard (nebeneinander)": [
+                "Default (side by side)"
+            ],
+            "Nebeneinander": [
+                "Side by side"
+            ],
+            "Untereinander": [
+                "Stacked"
+            ],
+            "Button-Gruppe": [
+                "Button group"
+            ],
+            "Anordnung": [
+                "Arrangement"
+            ],
+            "Position": [
+                "Position"
+            ],
+            "Abstand": [
+                "Gap"
+            ]
+        }
+    }
+}

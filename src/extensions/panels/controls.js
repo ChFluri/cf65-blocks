@@ -16,6 +16,7 @@ import {
 import { __ } from '@wordpress/i18n';
 
 import LengthControl from '../../components/length-control';
+import { opacityOptions } from '../../components/opacity-options';
 import ResponsiveLength from '../../components/responsive-length';
 import { withBinding } from '../../dynamic/binding';
 import DynamicControl from '../../dynamic/dynamic-control';
@@ -415,5 +416,43 @@ export function BackgroundPanel( {
 				</PanelBody>
 			) }
 		</>
+	);
+}
+
+/**
+ * Farbschicht zwischen Hintergrundbild und Inhalt.
+ *
+ * @param {Object}                  props
+ * @param {Object}                  props.attributes    Attribute.
+ * @param {(attrs: Object) => void} props.setAttributes Setter.
+ * @return {Element} Panel.
+ */
+export function OverlayPanel( { attributes, setAttributes } ) {
+	return (
+		<PanelColorSettings
+			title={ __( 'Farbschicht über dem Bild', 'cf65-blocks' ) }
+			initialOpen={ false }
+			colorSettings={ [
+				{
+					label: __( 'Farbschicht', 'cf65-blocks' ),
+					value: attributes.styleOverlayColor,
+					onChange: ( next ) =>
+						setAttributes( { styleOverlayColor: next } ),
+				},
+			] }
+		>
+			<Select
+				label={ __( 'Deckkraft der Farbschicht', 'cf65-blocks' ) }
+				value={ attributes.styleOverlayOpacity }
+				options={ opacityOptions(
+					PANELS.overlay.styles,
+					'styleOverlayOpacity',
+					__( 'Standard (50 %)', 'cf65-blocks' )
+				) }
+				onChange={ ( next ) =>
+					setAttributes( { styleOverlayOpacity: next } )
+				}
+			/>
+		</PanelColorSettings>
 	);
 }

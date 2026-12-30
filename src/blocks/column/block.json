@@ -14,6 +14,7 @@
 		"markupVersion": { "type": "number", "default": 1 },
 		"width": { "type": "object" },
 		"padding": { "type": "object" },
+		"minHeight": { "type": "object" },
 		"backgroundColor": { "type": "string" }
 	},
 	"supports": {
@@ -22,7 +23,7 @@
 		"className": true,
 		"reusable": false,
 		"cf65": {
-			"panels": [ "border", "borderAnimation", "shadow", "backgroundImage", "dividers" ],
+			"panels": [ "border", "borderAnimation", "shadow", "backgroundImage", "overlay", "dividers" ],
 			"styles": [
 				{
 					"attr": "width",
@@ -34,6 +35,12 @@
 				{
 					"attr": "padding",
 					"property": "padding",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "minHeight",
+					"property": "min-height",
 					"type": "length",
 					"responsive": true
 				},

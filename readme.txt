@@ -12,7 +12,7 @@ Advanced Gutenberg blocks with dynamic content (ACF, Pods), conditional display 
 
 == Description ==
 
-cf65 Blocks adds 48 blocks to the block editor and extends them with settings that otherwise need several plugins:
+cf65 Blocks adds 49 blocks to the block editor and extends them with settings that otherwise need several plugins:
 
 * **Blocks:** headings, text, buttons, images, columns, hero, cards, icon boxes, lists, pricing, team, testimonials, accordion, tabs, carousel, countdown, progress bars, video popup, OpenStreetMap map, table of contents, a posts grid and more.
 * **Dynamic content** from WordPress, ACF and Pods for text, links, images and backgrounds, also in a Query Loop and on archive pages.
