@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, dynamic content, acf, pods
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.5
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,12 @@ No. Both are optional. Without them, dynamic content uses WordPress fields and p
 Uninstalling removes the plugin's options, transients and CSS cache (on every site of a network). The block content in your posts stays in place.
 
 == Changelog ==
+
+= 1.3.0 =
+* New: Button Group block for buttons and icon buttons, side by side or stacked.
+* New: color overlay between background image and content (Style tab).
+* New: visibility settings with opacity and hiding per device (Advanced tab).
+* New: font weight for text, heading, subtitle and button; minimum height per device for columns and column.
 
 = 1.2.0 =
 * New: border animation for box and section blocks. A glowing light, two lights or a rotating gradient run around the border (Style tab).
