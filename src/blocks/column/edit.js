@@ -57,6 +57,11 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								attribute="padding"
 								label={ __( 'Innenabstand', 'cf65-blocks' ) }
 							/>
+							<ResponsiveLength
+								{ ...props }
+								attribute="minHeight"
+								label={ __( 'Mindesthöhe', 'cf65-blocks' ) }
+							/>
 						</PanelBody>
 					}
 					style={

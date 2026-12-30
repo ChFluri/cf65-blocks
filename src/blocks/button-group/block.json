@@ -1,0 +1,55 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cf65/button-group",
+	"version": "0.1.0",
+	"title": "Button-Gruppe (cf65)",
+	"category": "cf65-blocks",
+	"icon": "button",
+	"description": "Mehrere Buttons neben- oder untereinander, pro Gerät einstellbar.",
+	"keywords": [ "buttons", "gruppe", "button group" ],
+	"textdomain": "cf65-blocks",
+	"allowedBlocks": [ "cf65/button", "cf65/icon-button" ],
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"markupVersion": { "type": "number", "default": 1 },
+		"direction": { "type": "object" },
+		"justify": { "type": "object" },
+		"gap": { "type": "object" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"cf65": {
+			"selectors": {
+				"Button": ".cf65-button__link"
+			},
+			"panels": [ "margin" ],
+			"styles": [
+				{
+					"attr": "direction",
+					"property": "--cf65-group-direction",
+					"type": "enum",
+					"values": [ "row", "column" ],
+					"responsive": true
+				},
+				{
+					"attr": "justify",
+					"property": "--cf65-group-justify",
+					"type": "enum",
+					"values": [ "flex-start", "center", "flex-end" ],
+					"responsive": true
+				},
+				{
+					"attr": "gap",
+					"property": "gap",
+					"type": "length",
+					"responsive": true
+				}
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

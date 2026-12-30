@@ -17,6 +17,7 @@ import { sanitizeCssImage, sanitizeUniqueId } from '../../security/sanitize';
 import {
 	BackgroundPanel,
 	BorderPanel,
+	OverlayPanel,
 	ShadowPanel,
 	SpacingPanel,
 } from './controls';
@@ -82,6 +83,9 @@ const withPanels = createHigherOrderComponent(
 								<ShadowPanel { ...panelProps } />
 							) }
 							<BackgroundPanel { ...panelProps } />
+							{ panels.includes( 'overlay' ) && (
+								<OverlayPanel { ...panelProps } />
+							) }
 						</StylePanels.Fill>
 					</>
 				) }

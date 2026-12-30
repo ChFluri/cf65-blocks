@@ -63,7 +63,8 @@ export function styleAttributes( blockType ) {
 				.filter(
 					( { attr, type } ) =>
 						type !== 'image' &&
-						! ( attr in PANELS.transform.attributes )
+						! ( attr in PANELS.transform.attributes ) &&
+						! ( attr in PANELS.overlay.attributes )
 				)
 				.map( ( { attr } ) => attr )
 		),

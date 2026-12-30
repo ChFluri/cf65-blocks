@@ -14,6 +14,7 @@
 		"uniqueId": { "type": "string" },
 		"markupVersion": { "type": "number", "default": 1 },
 		"gap": { "type": "object" },
+		"minHeight": { "type": "object" },
 		"verticalAlign": { "type": "object" }
 	},
 	"supports": {
@@ -25,11 +26,17 @@
 			"selectors": {
 				"Spalte": ".cf65-column"
 			},
-			"panels": [ "margin", "padding", "border", "borderAnimation", "shadow", "backgroundColor", "backgroundImage", "dividers" ],
+			"panels": [ "margin", "padding", "border", "borderAnimation", "shadow", "backgroundColor", "backgroundImage", "overlay", "dividers" ],
 			"styles": [
 				{
 					"attr": "gap",
 					"property": "gap",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "minHeight",
+					"property": "min-height",
 					"type": "length",
 					"responsive": true
 				},

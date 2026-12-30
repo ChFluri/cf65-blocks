@@ -37,6 +37,7 @@ use Cf65\Blocks\Advanced\Dividers;
 use Cf65\Blocks\Advanced\IconStyle;
 use Cf65\Blocks\Advanced\Motion;
 use Cf65\Blocks\Advanced\Shapes;
+use Cf65\Blocks\Advanced\Visibility;
 use Cf65\Blocks\Blocks\Registry;
 use Cf65\Blocks\Conditions\Rules;
 use Cf65\Blocks\Dynamic\Binding;
@@ -208,6 +209,7 @@ final class AttributeGuard {
 			Motion::ATTRIBUTE          => Motion::sanitize( ... ),
 			Dividers::ATTRIBUTE        => Dividers::sanitize( ... ),
 			BorderAnimation::ATTRIBUTE => BorderAnimation::sanitize( ... ),
+			Visibility::ATTRIBUTE      => Visibility::sanitize( ... ),
 			'styleBlob'                => Shapes::blob_name( ... ),
 			'iconGradient'             => IconStyle::gradient( ... ),
 			'shapeGradient'            => IconStyle::gradient( ... ),

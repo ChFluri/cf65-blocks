@@ -5,6 +5,16 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ## [Unreleased]
 
+## [1.3.0] – 2026-12-30
+
+### Hinzugefügt
+
+- Block **Button-Gruppe (cf65)** (`cf65/button-group`): Buttons und Icon-Buttons neben- oder untereinander, Position und Abstand pro Gerät.
+- **Farbschicht über dem Bild** (Tab Style): Farbe und Deckkraft zwischen Hintergrundbild und Inhalt, bei Spalten, Spalte, Karte, Call to Action, Feature, Feature-Raster, Icon-Box, Zahlen-Box, Preis-Box, Team-Mitglied und Testimonial.
+- **Sichtbarkeit** (Tab Erweitert): Deckkraft und Ausblenden pro Gerät für jeden cf65-Block mit `uniqueId`.
+- **Schriftstärke** für Text, Überschrift, Untertitel und Button.
+- **Mindesthöhe** pro Gerät für Spalten und Spalte.
+
 ## [1.2.0] – 2026-12-30
 
 ### Hinzugefügt
@@ -107,7 +117,8 @@ Erste stabile Version.
 
 - Debug-Modus: Die Blockmessung startet auf `pre_render_block` mit spätester statt frühester Priorität, damit kurzgeschlossene Blöcke (z. B. ausgeblendete) keinen offenen Timer hinterlassen.
 
-[Unreleased]: https://github.com/ChFluri/cf65-blocks/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/ChFluri/cf65-blocks/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ChFluri/cf65-blocks/releases/tag/v1.0.0

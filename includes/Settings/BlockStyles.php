@@ -107,11 +107,12 @@ final class BlockStyles {
 	 * @return list<string>
 	 */
 	public static function style_attributes( array $map ): array {
-		$transform = Panels::definitions()['transform']['attributes'] ?? array();
-		$names     = array();
+		$panels   = Panels::definitions();
+		$excluded = (array) ( $panels['transform']['attributes'] ?? array() ) + (array) ( $panels['overlay']['attributes'] ?? array() );
+		$names    = array();
 		foreach ( $map as $entry ) {
 			$attr = \is_array( $entry ) ? ( $entry['attr'] ?? null ) : null;
-			if ( \is_string( $attr ) && 'image' !== ( $entry['type'] ?? null ) && ! ( \is_array( $transform ) && \array_key_exists( $attr, $transform ) ) ) {
+			if ( \is_string( $attr ) && 'image' !== ( $entry['type'] ?? null ) && ! \array_key_exists( $attr, $excluded ) ) {
 				$names[ $attr ] = true;
 			}
 		}

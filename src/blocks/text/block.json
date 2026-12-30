@@ -16,6 +16,7 @@
 		"content": { "type": "string", "default": "" },
 		"textAlign": { "type": "object" },
 		"fontSize": { "type": "object" },
+		"fontWeight": { "type": "string" },
 		"textColor": { "type": "string" },
 		"textColorHover": { "type": "string" }
 	},
@@ -43,6 +44,12 @@
 					"property": "font-size",
 					"type": "length",
 					"responsive": true
+				},
+				{
+					"attr": "fontWeight",
+					"property": "font-weight",
+					"type": "enum",
+					"values": [ "100", "200", "300", "400", "500", "600", "700", "800", "900" ]
 				},
 				{ "attr": "textColor", "property": "color", "type": "color" },
 				{

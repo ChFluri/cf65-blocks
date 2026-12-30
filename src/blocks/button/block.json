@@ -18,6 +18,7 @@
 		"opensInNewTab": { "type": "boolean", "default": false },
 		"textAlign": { "type": "object" },
 		"fontSize": { "type": "object" },
+		"fontWeight": { "type": "string" },
 		"paddingBlock": { "type": "object" },
 		"paddingInline": { "type": "object" },
 		"borderRadius": { "type": "string" },
@@ -59,6 +60,13 @@
 					"property": "font-size",
 					"type": "length",
 					"responsive": true,
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "fontWeight",
+					"property": "font-weight",
+					"type": "enum",
+					"values": [ "100", "200", "300", "400", "500", "600", "700", "800", "900" ],
 					"selector": " .cf65-button__link"
 				},
 				{

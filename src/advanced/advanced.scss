@@ -264,6 +264,55 @@
 	}
 }
 
+// Farbschicht über dem Hintergrundbild, unter dem Inhalt (wie beim Hero).
+// Die Werte stehen am Block; `inherit` holt sie genau von dort, und ein
+// verschachtelter Block ohne eigene Deckkraft erhält den Standard.
+@property --cf65-ov-opacity {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 0.5;
+}
+
+.cf65-has-overlay {
+	position: relative;
+	isolation: isolate;
+}
+
+.cf65-has-overlay::before {
+	--cf65-ov-opacity: inherit;
+
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	background-color: var(--cf65-ov-color);
+	opacity: var(--cf65-ov-opacity);
+	pointer-events: none;
+}
+
+// Pro Gerät ausgeblendet (Breakpoints wie der CSS-Generator).
+@media (min-width: 1025px) {
+
+	.cf65-hide-desktop {
+		display: none !important;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+
+	.cf65-hide-tablet {
+		display: none !important;
+	}
+}
+
+@media (max-width: 767px) {
+
+	.cf65-hide-mobile {
+		display: none !important;
+	}
+}
+
 // Shape Divider: Lagen am unteren Rand; der obere Rand ist gespiegelt.
 .cf65-has-dividers {
 	position: relative;

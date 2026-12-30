@@ -2,7 +2,7 @@
  * Gemeinsame Inspector-Panels für Textblöcke (Heading, Text, …):
  * responsive Ausrichtung, responsive Schriftgrösse, Text- und Hover-Farbe.
  *
- * Erwartet die Attribute `textAlign`, `fontSize`, `textColor`,
+ * Erwartet die Attribute `textAlign`, `fontSize`, `fontWeight`, `textColor`,
  * `textColorHover` (siehe `supports.cf65.styles` im jeweiligen block.json).
  */
 import { PanelColorSettings } from '@wordpress/block-editor';
@@ -58,6 +58,19 @@ export function AlignmentPanel( {
 	);
 }
 
+const WEIGHT_OPTIONS = [
+	{ label: __( 'Standard', 'cf65-blocks' ), value: '' },
+	{ label: __( '100 – Haarfein', 'cf65-blocks' ), value: '100' },
+	{ label: __( '200 – Extraleicht', 'cf65-blocks' ), value: '200' },
+	{ label: __( '300 – Leicht', 'cf65-blocks' ), value: '300' },
+	{ label: __( '400 – Normal', 'cf65-blocks' ), value: '400' },
+	{ label: __( '500 – Medium', 'cf65-blocks' ), value: '500' },
+	{ label: __( '600 – Halbfett', 'cf65-blocks' ), value: '600' },
+	{ label: __( '700 – Fett', 'cf65-blocks' ), value: '700' },
+	{ label: __( '800 – Extrafett', 'cf65-blocks' ), value: '800' },
+	{ label: __( '900 – Schwarz', 'cf65-blocks' ), value: '900' },
+];
+
 /**
  * @param {Object}                  props
  * @param {Object}                  props.attributes    Block-Attribute.
@@ -86,6 +99,16 @@ export function TypographyColorPanels( {
 						/>
 					) }
 				</ResponsiveControl>
+				<SelectControl
+					__nextHasNoMarginBottom
+					__next40pxDefaultSize
+					label={ __( 'Schriftstärke', 'cf65-blocks' ) }
+					value={ attributes.fontWeight ?? '' }
+					options={ WEIGHT_OPTIONS }
+					onChange={ ( next ) =>
+						setAttributes( { fontWeight: next || undefined } )
+					}
+				/>
 			</PanelBody>
 			<PanelColorSettings
 				title={ __( 'Farben', 'cf65-blocks' ) }

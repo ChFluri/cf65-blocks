@@ -40,7 +40,7 @@
 				"borderAnimation",
 				"shadow",
 				"backgroundColor",
-				"backgroundImage"
+				"backgroundImage", "overlay"
 			],
 			"styles": [
 				{

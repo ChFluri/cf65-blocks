@@ -101,6 +101,11 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								attribute="gap"
 								label={ __( 'Abstand', 'cf65-blocks' ) }
 							/>
+							<ResponsiveLength
+								{ ...props }
+								attribute="minHeight"
+								label={ __( 'Mindesthöhe', 'cf65-blocks' ) }
+							/>
 							<ResponsiveControl
 								label={ __(
 									'Vertikale Ausrichtung',

@@ -7,6 +7,9 @@
 import buttonMetadata from './button/block.json';
 import buttonDeprecated from './button/deprecated';
 import buttonSave from './button/save';
+import buttonGroupMetadata from './button-group/block.json';
+import buttonGroupDeprecated from './button-group/deprecated';
+import buttonGroupSave from './button-group/save';
 import columnMetadata from './column/block.json';
 import columnDeprecated from './column/deprecated';
 import columnSave from './column/save';
@@ -152,6 +155,11 @@ const DEFINITIONS = [
 		metadata: buttonMetadata,
 		save: buttonSave,
 		deprecated: buttonDeprecated,
+	},
+	{
+		metadata: buttonGroupMetadata,
+		save: buttonGroupSave,
+		deprecated: buttonGroupDeprecated,
 	},
 	{ metadata: imageMetadata, save: imageSave, deprecated: imageDeprecated },
 	{

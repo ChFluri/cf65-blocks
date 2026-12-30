@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-30T09:28:20+00:00",
+    "translation-revision-date": "2026-12-30T10:36:39+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/heading\/index.js",
     "domain": "messages",
@@ -64,6 +64,33 @@
             "Textausrichtung": [
                 "Text alignment"
             ],
+            "100 \u2013 Haarfein": [
+                "100 \u2013 Thin"
+            ],
+            "200 \u2013 Extraleicht": [
+                "200 \u2013 Extra light"
+            ],
+            "300 \u2013 Leicht": [
+                "300 \u2013 Light"
+            ],
+            "400 \u2013 Normal": [
+                "400 \u2013 Normal"
+            ],
+            "500 \u2013 Medium": [
+                "500 \u2013 Medium"
+            ],
+            "600 \u2013 Halbfett": [
+                "600 \u2013 Semibold"
+            ],
+            "700 \u2013 Fett": [
+                "700 \u2013 Bold"
+            ],
+            "800 \u2013 Extrafett": [
+                "800 \u2013 Extra bold"
+            ],
+            "900 \u2013 Schwarz": [
+                "900 \u2013 Black"
+            ],
             "Typografie": [
                 "Typography"
             ],
@@ -72,6 +99,9 @@
             ],
             "Gr\u00f6sse": [
                 "Size"
+            ],
+            "Schriftst\u00e4rke": [
+                "Font weight"
             ],
             "Text (Hover)": [
                 "Text (hover)"

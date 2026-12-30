@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-30T09:28:20+00:00",
+    "translation-revision-date": "2026-12-30T10:36:39+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/horizontal-scroller\/index.js",
     "domain": "messages",
@@ -46,6 +46,9 @@
             "Standard": [
                 "Default"
             ],
+            "Abstand": [
+                "Gap"
+            ],
             "Bezeichnung": [
                 "Label"
             ],
@@ -54,9 +57,6 @@
             ],
             "Pfeile, Hintergrund": [
                 "Arrows, background"
-            ],
-            "Abstand": [
-                "Gap"
             ],
             "Am Anfang": [
                 "At the start"

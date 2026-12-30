@@ -14,6 +14,7 @@ const shared = ( attributes ) => ( {
 	content: attributes.content,
 	textAlign: attributes.textAlign,
 	fontSize: attributes.fontSize,
+	fontWeight: attributes.fontWeight,
 	textColor: attributes.textColor,
 	textColorHover: attributes.textColorHover,
 	anchor: attributes.anchor,
