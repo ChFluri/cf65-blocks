@@ -9,13 +9,18 @@
 	"icon": "align-pull-left",
 	"description": "Einzelne Spalte mit responsiver Breite, Innenabstand und Hintergrundfarbe.",
 	"textdomain": "cf65-blocks",
+	"usesContext": [ "postId", "postType" ],
 	"attributes": {
 		"uniqueId": { "type": "string" },
 		"markupVersion": { "type": "number", "default": 1 },
 		"width": { "type": "object" },
 		"padding": { "type": "object" },
 		"minHeight": { "type": "object" },
-		"backgroundColor": { "type": "string" }
+		"backgroundColor": { "type": "string" },
+		"linkUrl": { "type": "string" },
+		"linkNewTab": { "type": "boolean", "default": false },
+		"linkLabel": { "type": "string" },
+		"dynamic": { "type": "object" }
 	},
 	"supports": {
 		"html": false,
@@ -23,7 +28,23 @@
 		"className": true,
 		"reusable": false,
 		"cf65": {
-			"panels": [ "border", "borderAnimation", "shadow", "backgroundImage", "overlay", "dividers" ],
+			"panels": [
+				"border",
+				"borderAnimation",
+				"shadow",
+				"backgroundImage",
+				"overlay",
+				"dividers"
+			],
+			"urls": { "linkUrl": "link" },
+			"dynamic": {
+				"linkUrl": {
+					"kind": "link",
+					"tag": "a",
+					"class": "cf65-column__link",
+					"newTab": "linkNewTab"
+				}
+			},
 			"styles": [
 				{
 					"attr": "width",

@@ -16,8 +16,9 @@
  * Rand jeder Spalte 12px (0 bei einer einzelnen), Innenabstand mit
  * Hintergrund 24px, im Container 32px; unter 768px sind es 16, 8, 16 und 24px.
  */
+import { sanitizeUrl } from '../security/sanitize';
 import Reader, { addSides, uniform } from './reader';
-import { add, DEVICES, isEmpty, length, SIDES, isPlain } from './values';
+import { add, DEVICES, isEmpty, length, SIDES } from './values';
 
 export const PREFIX = 'stackable/';
 
@@ -60,12 +61,11 @@ const CONTENT_WIDTHS = {
 
 /**
  * @typedef {Object} Context
- * @property {Object[]} notes    Hinweise für den Benutzer.
- * @property {Map}      icons    SVG → Icon-Name.
- * @property {Object}   [align]  Geerbte Textausrichtung.
- * @property {boolean}  [last]   Letzter Block im Elternblock (kein Abstand unten).
- * @property {boolean}  [linked] In einer Spalte, die als Ganzes verlinkt ist.
- * @property {boolean}  [flush]  Abstände regelt der Elternblock.
+ * @property {Object[]} notes   Hinweise für den Benutzer.
+ * @property {Map}      icons   SVG → Icon-Name.
+ * @property {Object}   [align] Geerbte Textausrichtung.
+ * @property {boolean}  [last]  Letzter Block im Elternblock (kein Abstand unten).
+ * @property {boolean}  [flush] Abstände regelt der Elternblock.
  */
 
 // * Attribute ohne Wert weglassen.
@@ -94,55 +94,6 @@ function fontWeight( block ) {
 				'fontWeight',
 				WEIGHTS.find( ( w ) => w === text )
 			);
-}
-
-/**
- * Versatz über Aussenabstände statt `position: relative`: In einer
- * verlinkten Spalte darf der Text die Klickfläche nicht begrenzen
- * (`position`, `translate` und `transform` täten das).
- *
- * @param {Reader} block      Block.
- * @param {Object} attributes Attribute mit den bisherigen Abständen (werden ergänzt).
- * @param {Object} offset     Versatz pro Gerät und Seite.
- */
-function offsetByMargin( block, attributes, offset ) {
-	const negate = ( value ) => {
-		if ( ! value || value === '0' ) {
-			return value;
-		}
-		return value.startsWith( '-' ) ? value.slice( 1 ) : `-${ value }`;
-	};
-	const current = { move: '0', top: '0', bottom: '0' };
-	const result = { top: {}, bottom: {} };
-	for ( const device of DEVICES ) {
-		const sides = offset[ device ];
-		const top = attributes.styleMarginTop?.[ device ];
-		const bottom = attributes.styleMarginBottom?.[ device ];
-		if ( ! sides && ! top && ! bottom ) {
-			continue;
-		}
-		current.move = sides?.top ?? negate( sides?.bottom ) ?? current.move;
-		current.top = top ?? current.top;
-		current.bottom = bottom ?? current.bottom;
-		result.top[ device ] = add( current.top, current.move );
-		result.bottom[ device ] = add( current.bottom, negate( current.move ) );
-
-		const shift = sides?.left ?? negate( sides?.right );
-		block.css( '&', 'margin-left', shift, device );
-		block.css( '&', 'margin-right', negate( shift ), device );
-	}
-	for ( const [ side, key ] of [
-		[ 'top', 'styleMarginTop' ],
-		[ 'bottom', 'styleMarginBottom' ],
-	] ) {
-		if ( Object.values( result[ side ] ).every( isPlain ) ) {
-			attributes[ key ] = result[ side ];
-		} else {
-			// Verschiedene Einheiten: `calc()` geht nur als eigenes CSS.
-			delete attributes[ key ];
-			block.cssEach( '&', `margin-${ side }`, result[ side ] );
-		}
-	}
 }
 
 /**
@@ -214,9 +165,7 @@ function common( block, context ) {
 
 	const offset = block.sides( 'positionNum' );
 	const position = block.get( 'position' );
-	if ( offset && context.linked && ! context.noMargin ) {
-		offsetByMargin( block, attributes, offset );
-	} else if ( offset ) {
+	if ( offset ) {
 		block.css( '&', 'position', position ?? 'relative' );
 		for ( const side of SIDES ) {
 			for ( const device of DEVICES ) {
@@ -459,11 +408,10 @@ const children = ( list, context ) =>
 	);
 
 // * Umgebung ohne Angaben, die nur für einen Block gelten.
-const base = ( { notes, icons, align, linked } ) => ( {
+const base = ( { notes, icons, align } ) => ( {
 	notes,
 	icons,
 	align,
-	linked,
 } );
 
 /* ---------------------------------------------------------------- Spalten */
@@ -701,7 +649,6 @@ function convertColumn( column, context, { width, spacing } = {} ) {
 	);
 	const inner = children( column.inner, {
 		...base( context ),
-		linked: Boolean( link ),
 		align: align ? { ...context.align, ...align } : context.align,
 		flush: horizontal,
 	} );
@@ -711,10 +658,8 @@ function convertColumn( column, context, { width, spacing } = {} ) {
 		// Fremde Blöcke haben die Ausrichtung nur geerbt.
 		column.cssEach( '&', 'text-align', align ?? context.align );
 	}
-	if ( link ) {
-		stretchLink( column, link, inner, context );
-	}
 
+	const linked = linkAttributes( column, link, context );
 	const attributes = {
 		...common( column, {
 			...base( context ),
@@ -729,21 +674,48 @@ function convertColumn( column, context, { width, spacing } = {} ) {
 			column.lengths( 'containerHeight' ),
 			column.lengths( 'blockHeight' )
 		),
+		...linked,
+		linkLabel: linked.linkUrl && linkLabel( link, inner ),
 	};
 	return finish( column, 'cf65/column', attributes, inner, context );
 }
 
 /**
- * Link über die ganze Spalte: cf65-Spalten haben keinen, darum bekommt die
- * erste Überschrift (sonst der erste Text) den Link, der per CSS die ganze
- * Spalte bedeckt.
+ * Link eines Blocks als `linkUrl` und `linkNewTab`. Adressen, die cf65 nicht
+ * ausgibt, werden gemeldet.
  *
- * @param {Reader}   column  Spalte.
- * @param {Element}  link    Link-Element.
- * @param {Object[]} inner   Umgewandelter Inhalt.
- * @param {Context}  context Umgebung.
+ * @param {Reader}       block   Block.
+ * @param {Element|null} link    Link-Element.
+ * @param {Context}      context Umgebung.
+ * @return {Object} Attribute.
  */
-function stretchLink( column, link, inner, context ) {
+function linkAttributes( block, link, context ) {
+	const href = link?.getAttribute( 'href' );
+	if ( ! href ) {
+		return {};
+	}
+	if ( sanitizeUrl( href ) === null ) {
+		context.notes.push( { block: block.name, type: 'link', value: href } );
+		return {};
+	}
+	return {
+		linkUrl: href,
+		linkNewTab:
+			link.getAttribute( 'target' ) === '_blank' ? true : undefined,
+	};
+}
+
+/**
+ * Beschriftung eines Links ohne eigenen Text: Titel des Links, sonst die
+ * erste Überschrift, der erste Text oder der erste Button der Spalte.
+ *
+ * @param {Element}  link  Link-Element.
+ * @param {Object[]} inner Umgewandelter Inhalt.
+ * @return {string|undefined} Text ohne Formatierung.
+ */
+function linkLabel( link, inner ) {
+	const own =
+		link.getAttribute( 'aria-label' ) || link.getAttribute( 'title' );
 	const all = [];
 	const collect = ( nodes ) =>
 		nodes.forEach( ( node ) => {
@@ -751,47 +723,25 @@ function stretchLink( column, link, inner, context ) {
 			collect( node.inner ?? [] );
 		} );
 	collect( inner );
-	const free = ( name ) =>
-		all.find(
-			( node ) =>
-				node.name === name &&
-				node.attributes.content &&
-				! /<a[\s>]/i.test( node.attributes.content )
-		);
-	const target = free( 'cf65/heading' ) ?? free( 'cf65/text' );
-	const href = link.getAttribute( 'href' );
-	if ( ! href ) {
-		return;
-	}
-	// Ein Button mit demselben Ziel macht den Link überflüssig.
-	const path = ( url ) => url?.replace( /^.*(?=#)/, '' );
-	const same = all.some(
-		( node ) =>
-			node.name === 'cf65/button' &&
-			path( node.attributes.url ) === path( href )
+	const text = ( name ) => {
+		for ( const node of all ) {
+			if ( node.name === name && node.attributes.content ) {
+				const holder = link.ownerDocument.createElement( 'div' );
+				holder.innerHTML = node.attributes.content;
+				const value = holder.textContent.replace( /\s+/g, ' ' ).trim();
+				if ( value ) {
+					return value;
+				}
+			}
+		}
+		return undefined;
+	};
+	return (
+		own?.trim() ||
+		text( 'cf65/heading' ) ||
+		text( 'cf65/text' ) ||
+		text( 'cf65/button' )
 	);
-	if ( ! target && same ) {
-		return;
-	}
-	if ( ! target ) {
-		context.notes.push( { block: column.name, type: 'link', value: href } );
-		return;
-	}
-	const anchor = link.ownerDocument.createElement( 'a' );
-	anchor.setAttribute( 'href', href );
-	if ( link.getAttribute( 'target' ) === '_blank' ) {
-		anchor.setAttribute( 'target', '_blank' );
-		anchor.setAttribute( 'rel', 'noopener' );
-	}
-	anchor.innerHTML = target.attributes.content;
-	target.attributes.content = anchor.outerHTML;
-	column.css( '&', 'position', 'relative' );
-	column.css( 'a', 'color', 'inherit' );
-	column.css( 'a', 'text-decoration', 'none' );
-	column.css( 'a::after', 'content', '""' );
-	column.css( 'a::after', 'position', 'absolute' );
-	column.css( 'a::after', 'inset', '0' );
-	column.css( 'a::after', 'z-index', '1' );
 }
 
 /* ----------------------------------------------------------------- Inhalt */
@@ -1027,14 +977,6 @@ function convertImage( block, context ) {
 		block.css( '&::after', 'background-color', overlay );
 		block.css( '&::after', 'opacity', String( overlayOpacity ) );
 	}
-	const link = block.find( 'a[href]' );
-	if ( link ) {
-		context.notes.push( {
-			block: block.name,
-			type: 'link',
-			value: link.getAttribute( 'href' ),
-		} );
-	}
 	block.get( 'imageAlt' );
 
 	return {
@@ -1052,6 +994,7 @@ function convertImage( block, context ) {
 				context.align ?? { desktop: 'center' },
 			imageWidth: width,
 			borderRadius: ownCorners.value,
+			...linkAttributes( block, block.find( 'a:has( img )' ), context ),
 		},
 		inner: [],
 	};
@@ -1082,19 +1025,12 @@ function iconShape( block ) {
 }
 
 function convertIcon( block, context ) {
-	const link = block.find( 'a[href]' );
-	if ( link ) {
-		context.notes.push( {
-			block: block.name,
-			type: 'link',
-			value: link.getAttribute( 'href' ),
-		} );
-	}
 	return {
 		name: 'cf65/icon',
 		attributes: {
 			...common( block, context ),
 			icon: iconName( block, context ),
+			...linkAttributes( block, block.find( 'a[href]' ), context ),
 			textAlign:
 				block.choice( 'contentAlign', TEXT_ALIGN ) ?? context.align,
 			size: block.lengths( 'iconSize' ) ?? { desktop: '36px' },

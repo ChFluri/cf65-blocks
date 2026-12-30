@@ -11,6 +11,7 @@ import { useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
 import InspectorTabs from '../../components/inspector-tabs';
+import LinkPanel from '../../components/link-panel';
 import ResponsiveLength from '../../components/responsive-length';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
 import useBlockCss from '../../styles/use-block-css';
@@ -19,7 +20,12 @@ import metadata from './block.json';
 
 const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
 
-export default function Edit( { attributes, setAttributes, clientId } ) {
+export default function Edit( {
+	attributes,
+	setAttributes,
+	clientId,
+	context,
+} ) {
 	const { uniqueId } = attributes;
 
 	useUniqueId( clientId, uniqueId, setAttributes );
@@ -46,23 +52,45 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 			<InspectorControls>
 				<InspectorTabs
 					layout={
-						<PanelBody title={ __( 'Grösse', 'cf65-blocks' ) }>
-							<ResponsiveLength
+						<>
+							<PanelBody title={ __( 'Grösse', 'cf65-blocks' ) }>
+								<ResponsiveLength
+									{ ...props }
+									attribute="width"
+									label={ __( 'Breite', 'cf65-blocks' ) }
+								/>
+								<ResponsiveLength
+									{ ...props }
+									attribute="padding"
+									label={ __(
+										'Innenabstand',
+										'cf65-blocks'
+									) }
+								/>
+								<ResponsiveLength
+									{ ...props }
+									attribute="minHeight"
+									label={ __( 'Mindesthöhe', 'cf65-blocks' ) }
+								/>
+							</PanelBody>
+							<LinkPanel
 								{ ...props }
-								attribute="width"
-								label={ __( 'Breite', 'cf65-blocks' ) }
+								postType={ context?.postType }
+								labelAttribute="linkLabel"
+								help={ __(
+									'Die ganze Spalte wird anklickbar. Buttons und Links darin behalten ihr eigenes Ziel.',
+									'cf65-blocks'
+								) }
+								warning={
+									! attributes.linkLabel?.trim()
+										? __(
+												'Ohne Beschriftung ist der Link für Screenreader nicht verständlich.',
+												'cf65-blocks'
+											)
+										: undefined
+								}
 							/>
-							<ResponsiveLength
-								{ ...props }
-								attribute="padding"
-								label={ __( 'Innenabstand', 'cf65-blocks' ) }
-							/>
-							<ResponsiveLength
-								{ ...props }
-								attribute="minHeight"
-								label={ __( 'Mindesthöhe', 'cf65-blocks' ) }
-							/>
-						</PanelBody>
+						</>
 					}
 					style={
 						<PanelColorSettings

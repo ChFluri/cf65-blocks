@@ -12,6 +12,7 @@ import { __ } from '@wordpress/i18n';
 
 import InspectorTabs from '../../components/inspector-tabs';
 import LengthControl from '../../components/length-control';
+import LinkPanel from '../../components/link-panel';
 import ResponsiveLength from '../../components/responsive-length';
 import { AlignmentPanel } from '../../components/text-style-panels';
 import { withBinding } from '../../dynamic/binding';
@@ -142,6 +143,18 @@ export default function Edit( {
 								}
 							/>
 						</PanelBody>
+						<LinkPanel
+							{ ...props }
+							postType={ context?.postType }
+							warning={
+								! isDynamic && ! alt?.trim()
+									? __(
+											'Ohne Alternativtext ist der Link für Screenreader nicht verständlich.',
+											'cf65-blocks'
+										)
+									: undefined
+							}
+						/>
 						<AlignmentPanel { ...props } justify={ false } />
 					</>
 				}

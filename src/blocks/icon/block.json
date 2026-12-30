@@ -9,6 +9,7 @@
 	"description": "Einzelnes Icon mit Grösse, Farbe inkl. Hover und optionaler Hintergrundform.",
 	"keywords": [ "icon", "symbol", "piktogramm" ],
 	"textdomain": "cf65-blocks",
+	"usesContext": [ "postId", "postType" ],
 	"attributes": {
 		"uniqueId": { "type": "string" },
 		"markupVersion": { "type": "number", "default": 1 },
@@ -24,7 +25,10 @@
 		"shapeType": { "type": "string" },
 		"shapeBlob": { "type": "string" },
 		"shapeGradient": { "type": "object" },
-		"iconGradient": { "type": "object" }
+		"iconGradient": { "type": "object" },
+		"linkUrl": { "type": "string" },
+		"linkNewTab": { "type": "boolean", "default": false },
+		"dynamic": { "type": "object" }
 	},
 	"supports": {
 		"html": false,
@@ -36,6 +40,15 @@
 				"SVG": "svg"
 			},
 			"panels": [ "margin" ],
+			"urls": { "linkUrl": "link" },
+			"dynamic": {
+				"linkUrl": {
+					"kind": "link",
+					"tag": "a",
+					"class": "cf65-icon__link",
+					"newTab": "linkNewTab"
+				}
+			},
 			"styles": [
 				{
 					"attr": "textAlign",

@@ -287,42 +287,60 @@ describe( 'Spalten', () => {
 		} );
 	} );
 
-	it( 'Link der Spalte: am Text, ohne Text als Hinweis', () => {
-		const link =
-			'<a class="stk-link stk-block-link" href="/karte/" aria-hidden="true"></a>';
-		const linked = convert( columns( {}, column( {}, text(), link ) ) );
-		expect( linked.markup ).toContain( '<a href="/karte/">Text</a>' );
-		expect( linked.notes ).toEqual( [] );
-
-		const spacer = block( 'spacer', { height: 10 }, '<div></div>' );
+	it( 'Link der Spalte wird übernommen, Beschriftung aus dem Text', () => {
+		const link = ( href, target = '' ) =>
+			`<a class="stk-link stk-block-link" href="${ href }"${ target } aria-hidden="true"></a>`;
+		const { first, notes } = convert(
+			columns(
+				{},
+				column(
+					{},
+					text( {}, 'Zur <strong>Karte</strong>' ),
+					link( '/karte/', ' target="_blank"' )
+				)
+			)
+		);
+		expect( first.innerBlocks[ 0 ].attributes ).toMatchObject( {
+			linkUrl: '/karte/',
+			linkNewTab: true,
+			linkLabel: 'Zur Karte',
+		} );
 		expect(
-			convert( columns( {}, column( {}, spacer, link ) ) ).notes
-		).toEqual( [
-			{ block: 'stackable/column', type: 'link', value: '/karte/' },
+			first.innerBlocks[ 0 ].innerBlocks[ 0 ].attributes.content
+		).toBe( 'Zur <strong>Karte</strong>' );
+		expect( notes ).toEqual( [] );
+
+		const bad = 'javascript:alert(1)';
+		const refused = convert(
+			columns( {}, column( {}, text(), link( bad ) ) )
+		);
+		expect( refused.first.innerBlocks[ 0 ].attributes ).not.toHaveProperty(
+			'linkUrl'
+		);
+		expect( refused.notes ).toEqual( [
+			{ block: 'stackable/column', type: 'link', value: bad },
 		] );
 	} );
 
-	it( 'Link der Spalte: ein Versatz begrenzt die Klickfläche nicht', () => {
-		const link =
-			'<a class="stk-link stk-block-link" href="/karte/" aria-hidden="true"></a>';
-		const moved = text( {
-			positionNum: { top: -30, right: '', bottom: '', left: '' },
-		} );
-		const { first } = convert(
-			columns( {}, column( {}, moved + text(), link ) )
+	it( 'Links von Bild und Icon werden übernommen', () => {
+		const { blocks, notes } = convert(
+			block(
+				'image',
+				{ imageUrl: 'https://example.com/b.jpg' },
+				'<div><a class="stk-link" href="/bild/"><figure><img src="https://example.com/b.jpg" alt="Ein Bild"/></figure></a></div>'
+			) +
+				block(
+					'icon',
+					{ icon: '<svg viewBox="0 0 1 1"><path d="M0 0h1"/></svg>' },
+					'<div><a class="stk-link" href="/icon/" target="_blank"></a></div>'
+				)
 		);
-		const { attributes } = first.innerBlocks[ 0 ].innerBlocks[ 0 ];
-		expect( attributes.customCss ?? '' ).not.toMatch(
-			/position|translate|transform/
-		);
-		expect( attributes.styleMarginTop ).toEqual( {
-			desktop: '-30px',
-			mobile: '-30px',
+		expect( blocks[ 0 ].attributes.linkUrl ).toBe( '/bild/' );
+		expect( blocks[ 1 ].attributes ).toMatchObject( {
+			linkUrl: '/icon/',
+			linkNewTab: true,
 		} );
-		expect( attributes.styleMarginBottom ).toEqual( {
-			desktop: '54px',
-			mobile: '46px',
-		} );
+		expect( notes ).toEqual( [] );
 	} );
 
 	it( 'Ausrichtung gilt für die Kindblöcke', () => {

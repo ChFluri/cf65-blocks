@@ -188,7 +188,7 @@ Link-Button. Der Text wird direkt im Button bearbeitet; erlaubt sind **fett** un
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Layout → Link | URL | siehe unten; bei dynamischem Link die Fallback-URL |
+| Layout → Link | URL | Adresse einfügen oder den Titel einer Seite tippen und auswählen; bei dynamischem Link die Fallback-URL |
 | Layout → Link | Dynamischer Wert | *Link zum Beitrag* des aktuellen Beitrags, siehe [3.20](#320-dynamische-werte) |
 | Werkzeugleiste | Dynamischer Wert | Platzhalter in der Beschriftung, z. B. Beitragstitel |
 | Layout → Link | In neuem Tab öffnen | setzt `target="_blank"` und `rel="noopener"` |
@@ -223,6 +223,7 @@ Nach dem Einfügen erscheint ein Platzhalter mit *Hochladen*, *Mediathek* und *U
 |---|---|---|
 | Layout → Bild | Dynamischer Wert | *Beitragsbild* des aktuellen Beitrags, siehe [3.20](#320-dynamische-werte) |
 | Layout → Bild | Alternativtext | wird aus der Mediathek übernommen; leer lassen bei rein dekorativen Bildern |
+| Layout → Link | URL, Dynamischer Wert, In neuem Tab öffnen | wie beim [Button](#33-button-cf65button); verlinkt das Bild, nicht die Bildunterschrift. Der Alternativtext beschreibt dann das Ziel |
 | Layout → Ausrichtung | Textausrichtung | responsiv; richtet Bild und Bildunterschrift aus |
 | Style → Grösse & Form | Breite | responsiv |
 | Style → Grösse & Form | Eckenradius | |
@@ -256,6 +257,8 @@ Neu eingefügt enthält *Spalten* zwei leere Spalten.
 | Layout → Grösse | Breite | responsiv; z. B. `33%` |
 | Layout → Grösse | Innenabstand | responsiv |
 | Layout → Grösse | Mindesthöhe | responsiv |
+| Layout → Link | URL, Dynamischer Wert, In neuem Tab öffnen | wie beim [Button](#33-button-cf65button); die **ganze Spalte** wird anklickbar. Buttons und Links darin behalten ihr eigenes Ziel |
+| Layout → Link | Beschriftung für Screenreader | erscheint, sobald ein Link gesetzt ist; Pflicht für Barrierefreiheit |
 | Style → Farben | Hintergrund | |
 
 Verhalten der Breiten:
@@ -341,6 +344,7 @@ Icons übernehmen die Textfarbe; die Grösse steuert jeweils *Icon-Grösse* bzw.
 | Ort | Einstellung | Hinweis |
 |---|---|---|
 | Layout → Icon | Icon, Beschriftung für Screenreader | ohne Beschriftung gilt das Icon als Dekoration (`aria-hidden`), mit Beschriftung als Bild (`role="img"`) |
+| Layout → Link | URL, Dynamischer Wert, In neuem Tab öffnen | wie beim [Button](#33-button-cf65button); mit Link braucht das Icon eine Beschriftung |
 | Layout → Ausrichtung | Textausrichtung | responsiv |
 | Style → Grösse | Grösse | responsiv |
 | Style → Farben | Icon, Icon (Hover), Form | *Form* = Hintergrund hinter dem Icon |
@@ -1274,8 +1278,8 @@ Umgewandelt wird immer nur der geöffnete Inhalt. Stackable erst entfernen, wenn
 - **Werte ohne cf65-Einstellung**, z. B. ein Rahmen nur rechts oder ein Versatz, stehen danach unter *Erweitert → Eigenes CSS*. Das braucht beim Speichern die Berechtigung `unfiltered_html`; der Dialog warnt, wenn sie fehlt.
 - **Icons** werden als eigene Icons gespeichert (Name `custom-stackable-…`), gleiche Icons nur einmal. Neue Icons speichern dürfen nur Administratoren. Sie zählen zur Höchstzahl von 200.
 - **Farben des Themes** bleiben verknüpft. Design-Vorgaben von Stackable werden durch ihren Wert ersetzt.
-- **Link über eine ganze Spalte:** Den Link erhält die erste Überschrift, sonst der erste Text; er bedeckt weiterhin die ganze Spalte. Ziel ändern: den verlinkten Text anklicken und den Link in der Werkzeugleiste bearbeiten. Die Fläche entsteht durch die Regel `a::after` unter *Erweitert → Eigenes CSS* der Spalte.
-- **Nicht übernommen** werden Icons in Buttons, Links auf Bildern und Icons sowie das Überblenden im Carousel. Der Dialog meldet das.
+- **Links** von Spalten, Bildern und Icons stehen danach unter *Layout → Link*. Spalten erhalten als Beschriftung für Screenreader die erste Überschrift, sonst den ersten Text.
+- **Nicht übernommen** werden Icons in Buttons und das Überblenden im Carousel. Der Dialog meldet das.
 
 ## 4. Erlaubte Werte
 
