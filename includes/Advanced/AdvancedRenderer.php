@@ -10,6 +10,8 @@
  *   dazu, die die Variablen anwendet.
  * - Motion: Klassen und Variablen aus Motion::output().
  * - Shape Divider: SVG-Lagen vor dem schliessenden Tag (Dividers).
+ * - Rahmen-Animation: Licht-Element vor dem schliessenden Tag
+ *   (BorderAnimation), reines CSS.
  * - Blob-Maske: Klasse `cf65-blob` und Variable `--cf65-blob` (Shapes).
  * - Icon-Block: Verläufe und Hintergrundform (IconStyle), SVG-Verlauf nach
  *   dem öffnenden Tag.
@@ -128,6 +130,12 @@ final class AdvancedRenderer {
 		if ( '' !== $dividers ) {
 			$classes[] = 'cf65-has-dividers';
 			$append    = $dividers;
+		}
+
+		$border = BorderAnimation::markup( $attributes );
+		if ( '' !== $border ) {
+			$classes[] = 'cf65-has-border-anim';
+			$append   .= $border;
 		}
 
 		if ( IconStyle::BLOCK === $name ) {

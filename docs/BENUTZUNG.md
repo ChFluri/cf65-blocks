@@ -1,6 +1,6 @@
 # cf65 Blocks – Benutzung
 
-Stand: Version 1.1.0. Beschrieben sind alle Funktionen des Plugins; was danach geplant ist, steht im [UMSETZPLAN.md](UMSETZPLAN.md).
+Stand: Version 1.2.0. Beschrieben sind alle Funktionen des Plugins; was danach geplant ist, steht im [UMSETZPLAN.md](UMSETZPLAN.md).
 
 ## Inhalt
 
@@ -29,7 +29,7 @@ Stand: Version 1.1.0. Beschrieben sind alle Funktionen des Plugins; was danach g
    - [Dynamische Werte](#320-dynamische-werte)
    - [Bedingte Anzeige](#321-bedingte-anzeige)
    - [Transformieren und Bewegungseffekte](#322-transformieren-und-bewegungseffekte)
-   - [Formen am Rand, Bildformen und Icon-Verläufe](#323-formen-am-rand-bildformen-und-icon-verläufe)
+   - [Formen am Rand, Rahmen-Animation, Bildformen und Icon-Verläufe](#323-formen-am-rand-rahmen-animation-bildformen-und-icon-verläufe)
    - [Eigenes CSS](#324-eigenes-css)
    - [Einstellungen, globale Farben und Typografie](#325-einstellungen-globale-farben-und-typografie)
    - [Block-Stile und Stile kopieren](#326-block-stile-und-stile-kopieren)
@@ -324,7 +324,7 @@ Icons übernehmen die Textfarbe; die Grösse steuert jeweils *Icon-Grösse* bzw.
 | Layout → Ausrichtung | Textausrichtung | responsiv |
 | Style → Grösse | Grösse | responsiv |
 | Style → Farben | Icon, Icon (Hover), Form | *Form* = Hintergrund hinter dem Icon |
-| Style → Hintergrundform | Form, Innenabstand, Eckenradius | Form: Kreis, Quadrat, Abgerundet oder Blob ([3.23](#323-formen-am-rand-bildformen-und-icon-verläufe)); ohne Form z. B. `12px` und `50%` für einen Kreis |
+| Style → Hintergrundform | Form, Innenabstand, Eckenradius | Form: Kreis, Quadrat, Abgerundet oder Blob ([3.23](#323-formen-am-rand-rahmen-animation-bildformen-und-icon-verläufe)); ohne Form z. B. `12px` und `50%` für einen Kreis |
 | Style → Verläufe | Icon, Form | Farbverläufe für Icon und Hintergrundform |
 
 #### Icon mit Text (`cf65/icon-label`)
@@ -991,7 +991,7 @@ Verhalten:
 
 > **Hinweis:** Transformieren und Bewegungseffekte wirken zusammen. Andere Seitenteile, die sich auf denselben Block beziehen (z. B. eigenes CSS mit `transform` am Block), können sie überschreiben. Bewegungen sollten den Inhalt unterstützen, nicht von ihm ablenken: sparsam einsetzen.
 
-### 3.23 Formen am Rand, Bildformen und Icon-Verläufe
+### 3.23 Formen am Rand, Rahmen-Animation, Bildformen und Icon-Verläufe
 
 #### Formen am Rand (Shape Divider)
 
@@ -1009,6 +1009,23 @@ Abschnitts-Blöcke erhalten im Tab **Style** den Bereich **Formen am Rand**: **H
 | Waagrecht spiegeln, Umkehren | *Umkehren* stellt die Form auf den Kopf (z. B. Welle von oben statt von unten) |
 
 Die Formen liegen über dem Inhalt am Rand des Blocks; genügend Innenabstand oben bzw. unten einplanen. Sie sind für Screenreader ausgeblendet und im Editor sofort sichtbar.
+
+#### Rahmen-Animation
+
+Ein leuchtendes Licht läuft um den Rand des Blocks. Der Bereich **Rahmen-Animation** steht im Tab **Style** von **Accordion**, **Call to Action**, **Karte**, **Carousel-Folie**, **Spalten**, **Spalte**, **Feature**, **Feature-Raster**, **Hero**, **Icon-Box**, **Bild-Box**, **Hinweis**, **Zahlen-Box**, **Preis-Box**, **Team-Mitglied** und **Testimonial**.
+
+| Einstellung | Hinweis |
+|---|---|
+| Animation | *Keine*, *Umlaufendes Licht*, *Zwei Lichter* (gegenüber), *Drehender Verlauf* (ganzer Rahmen) |
+| Lichtbreite | 1–20 px, Standard 2 |
+| Lichtlänge | Anteil am Umlauf, 5–100 %, Standard 25 (*Zwei Lichter* teilen sich die Länge) |
+| Umlaufzeit | 0,5–30 s, Standard 4 |
+| Leuchten | Schein um das Licht, 0–60 px, Standard 8; 0 schaltet ihn ab |
+| Gegen den Uhrzeigersinn | kehrt die Richtung um |
+| Nur bei Hover | Licht erscheint erst beim Darüberfahren oder wenn ein Element im Block den Fokus hat |
+| Farben: Licht, Zweite Farbe | ohne Farbe die Textfarbe; die zweite Farbe färbt den Schweif bzw. die andere Hälfte des Verlaufs |
+
+Das Licht läuft auf dem normalen **Rahmen** des Blocks und folgt dessen Breite und Eckenradius. Typisch: dunkler Hintergrund, dünner dezenter Rahmen, Eckenradius `16px` und eine kräftige Lichtfarbe. Im Editor ist die Animation sofort sichtbar. Bei der Bild-Box läuft das Licht innen am Rand, das Leuchten nach aussen ist dort abgeschnitten; ebenso in Bereichen, die Überstehendes abschneiden (Carousel). Wer im System „Bewegung reduzieren“ eingestellt hat, sieht das Licht ohne Bewegung.
 
 #### Bildform (Blob-Maske)
 
@@ -1093,13 +1110,13 @@ Im Tab **Style** steht zuoberst der Bereich **Block-Stil**. Ein Stil ist ein ges
 | Stil überall aktualisieren | Übernimmt die eigenen Werte dieses Blocks in den Stil. Wirkt sofort auf der ganzen Website, auch wenn der Beitrag noch nicht gespeichert ist. |
 | Umbenennen, Stil löschen | Nach dem Löschen verlieren alle Blöcke, die den Stil verwenden, dieses Aussehen. |
 
-Stile anwenden können alle, die Beiträge bearbeiten. Erstellen, ändern und löschen dürfen nur Benutzer mit `edit_theme_options`, normalerweise Administratoren. Nicht Teil eines Stils sind Inhalte, Bilder, Formen am Rand, Transformieren, Bewegungseffekte und eigenes CSS.
+Stile anwenden können alle, die Beiträge bearbeiten. Erstellen, ändern und löschen dürfen nur Benutzer mit `edit_theme_options`, normalerweise Administratoren. Nicht Teil eines Stils sind Inhalte, Bilder, Formen am Rand, Rahmen-Animation, Transformieren, Bewegungseffekte und eigenes CSS.
 
 #### Stile kopieren und einfügen
 
 In der Werkzeugleiste des Blocks öffnet das Pinsel-Symbol **Stile kopieren** und **Stile einfügen**. Das geht auch zwischen Beiträgen im selben Browser.
 
-- **Gleicher Blocktyp:** Das ganze Aussehen wird ersetzt, inklusive Block-Stil, Formen am Rand, Bildform und Icon-Verläufen.
+- **Gleicher Blocktyp:** Das ganze Aussehen wird ersetzt, inklusive Block-Stil, Formen am Rand, Rahmen-Animation, Bildform und Icon-Verläufen.
 - **Anderer Blocktyp:** Übernommen wird nur, was beide kennen (z. B. Abstände, Rahmen); der Rest bleibt.
 
 ### 3.27 Eigene Icons
@@ -1117,7 +1134,7 @@ Unter **Einstellungen → cf65 Blocks → Icons** laden Administratoren SVG-Date
 Unter **Einstellungen → cf65 Blocks → Rollen** legen Administratoren pro Benutzerrolle fest, was im Editor angeboten wird. Standardmässig ist alles erlaubt; neue Blöcke und Einstellungen sind es ebenfalls, bis sie jemand sperrt.
 
 - **Blöcke:** Gesperrte cf65-Blöcke fehlen beim Einfügen (Inserter, Schrägstrich-Befehl). Schon vorhandene Blöcke bleiben sichtbar und bearbeitbar. Unterblöcke (z. B. Accordion-Eintrag) folgen ihrem Elternblock und erscheinen nicht in der Liste.
-- **Einstellungen:** ausblendbar sind Dynamische Werte, Bedingte Anzeige, Block-Stile und Stile kopieren/einfügen, Formen (Trenner, Bildform), Bewegungseffekte, Transformieren und Eigenes CSS. Bereits gesetzte Werte wirken weiter, sie lassen sich nur nicht mehr ändern.
+- **Einstellungen:** ausblendbar sind Dynamische Werte, Bedingte Anzeige, Block-Stile und Stile kopieren/einfügen, Formen (Trenner, Bildform), Bewegungseffekte (inklusive Rahmen-Animation), Transformieren und Eigenes CSS. Bereits gesetzte Werte wirken weiter, sie lassen sich nur nicht mehr ändern.
 - **Mehrere Rollen:** Es gilt die grosszügigste. Gesperrt ist nur, was alle Rollen der Person sperren.
 - **Keine Rechteverwaltung:** Die Einstellung betrifft nur die Editor-Oberfläche. Was beim Speichern erlaubt ist (z. B. Eigenes CSS nur mit `unfiltered_html`), prüft der Server wie bisher. Inhalte über REST-API oder Import werden nicht nach Rollen gefiltert.
 - Nach einer Änderung muss der Editor neu geladen werden.
@@ -1225,6 +1242,7 @@ Das Plugin prüft alle Stilwerte im Editor und **beim Speichern nochmals auf dem
 | Zahl | Zahl ohne Einheit (Punkt als Dezimaltrennzeichen); CSS-Variable | `1.1`, `.9` |
 | Bewegungseffekte | nur bekannte Felder; Zahlen werden auf ihren Bereich begrenzt (z. B. Dauer 100–5000 ms) | – |
 | Formen am Rand | Ränder `top`/`bottom`, je höchstens 3 Lagen; Form aus der Liste, Farbe und Höhe wie oben, Deckkraft 0–1 | – |
+| Rahmen-Animation | nur bekannte Felder; Farben wie oben, Zahlen werden auf ihren Bereich begrenzt | – |
 | Bildform, Blob | nur Namen aus der mitgelieferten Liste | `blob-03` |
 | Farbverlauf | beide Farben wie oben, Winkel 0–360 (ganzzahlig gerundet) | `{"from":"#f00","to":"#00f","angle":90}` |
 | Link-URL | `http`, `https`, `mailto`, `tel`, relativ; max. 2048 Zeichen | `https://example.com`, `mailto:info@example.com` |
@@ -1390,7 +1408,7 @@ Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `inc
 - **Prüfung und Ausgabe:** `Advanced\Motion::sanitize()` (Guard beim Speichern) und `Motion::output()` (Klassen `cf65-motion-in` bzw. `cf65-motion-scroll`, `cf65-motion-off-<gerät>`, Variablen `--cf65-m-*` bzw. `--cf65-s-*` im `style`-Attribut); Spiegel in `src/advanced/motion.js`, gemeinsame Fälle in `tests/fixtures/motion/cases.json`.
 - **Assets:** `build/advanced/index.css` (Handle `cf65-blocks-advanced`) bei Transform oder Motion, `build/advanced/motion.js` (Handle `cf65-blocks-motion`, `defer`, ohne Abhängigkeiten) nur bei Motion. Einblenden: IntersectionObserver setzt `is-cf65-in`. Scrollen: CSS `animation-timeline: view()`, sonst setzt das Skript `--cf65-p` (0–1) und die Klasse `cf65-motion-js`. Alles Bewegte steht in `@media (scripting: enabled) and (prefers-reduced-motion: no-preference)`. Messpunkt `cf65-motion` per `performance.measure`.
 
-### Shape Divider, Blob-Masken und Icon-Verläufe
+### Shape Divider, Rahmen-Animation, Blob-Masken und Icon-Verläufe
 
 - **Formen:** `Advanced\Shapes` lädt `includes/Blocks/shapes.json` (Divider/Trenner, viewBox `0 0 1000 100`) und `includes/Advanced/blobs.json` (Blobs, viewBox `0 0 200 200`); Pfade nur mit erlaubten Zeichen. Spiegel: `src/advanced/shapes.js`. Eine neue Form ist ein Eintrag in der JSON-Datei (und eine Beschriftung in `shapes.js`).
 - **Divider:** Panel `dividers` (Tab Style, Attribut `cf65Dividers`), in `block.json` unter `supports.cf65.panels` gewählt. Format:
@@ -1401,6 +1419,13 @@ Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `inc
   ```
 
   `Advanced\Dividers` prüft (`sanitize()`) und baut das Markup: `<div class="cf65-dividers cf65-dividers--bottom" aria-hidden="true">` mit einem `<svg class="cf65-dividers__layer">` pro Lage (`fill`, `opacity`, Höhe als `--cf65-dv-h`, `--cf65-dv-h-t`, `--cf65-dv-h-m`), eingesetzt vor dem schliessenden Tag des Blocks; der Block erhält `cf65-has-dividers` (`position: relative`). Im Editor per Portal in das Block-Element. Gemeinsame Fälle: `tests/fixtures/advanced/dividers.json`.
+- **Rahmen-Animation:** Panel `borderAnimation` (Tab Style, Attribut `cf65BorderAnimation`), in `block.json` unter `supports.cf65.panels` gewählt. Nur für Blöcke mit einem Container als äusserem Element (kein `<p>`, `<ul>`, `<details>`). Im Role Manager gehört es zu den Bewegungseffekten. Format:
+
+  ```json
+  { "type": "light", "color": "#00e5ff", "color2": "#7c3aed", "width": 2, "length": 25, "duration": 4000, "glow": 8, "reverse": true, "hover": true }
+  ```
+
+  `type`: `light`, `double`, `gradient`. `Advanced\BorderAnimation` prüft (`sanitize()`) und setzt `<span class="cf65-border-anim is-type-light" aria-hidden="true">` mit Variablen `--cf65-ba-*` vor dem schliessenden Tag ein; der Block erhält `cf65-has-border-anim` (`position: relative`). Der Verlauf dreht über `@property --cf65-ba-angle`. CSS mit `:last-child` am Block muss das Element berücksichtigen (`:has(+ .cf65-border-anim)`). Spiegel: `src/advanced/border-animation.js`, Fälle: `tests/fixtures/advanced/border-animation.json`.
 - **Blob-Maske:** Panel `blob` (Attribut `styleBlob`, Blob-Name). Klasse `cf65-blob` und Variable `--cf65-blob` (`url("data:image/svg+xml,…")`) am Block; CSS-`mask-image` auf dem Bild (bei der Bild-Box auf dem ganzen Block).
 - **Icon:** Attribute von `cf65/icon`: `shapeType` (`circle`, `square`, `rounded`, `blob`), `shapeBlob`, `iconGradient`, `shapeGradient` (`{ from, to, angle? }`). `Advanced\IconStyle::output()` liefert die Klassen `cf65-icon--shape-<form>`, `has-icon-gradient`, `has-shape-gradient` und die Variablen `--cf65-icon-paint` (`url(#cf65-ig-<uniqueId>)`), `--cf65-blob`, `--cf65-shape-bg` (`linear-gradient(…)`). Der Icon-Verlauf ist ein SVG-`linearGradient` (`userSpaceOnUse`, Endpunkte in Prozent wie bei CSS-Winkeln), den der Renderer als unsichtbares `<svg class="cf65-icon-defs">` nach dem öffnenden Tag einsetzt; er färbt `fill` bzw. `stroke` der Icons mit `currentColor`. Spiegel: `src/advanced/icon-style.js`, Fälle: `tests/fixtures/advanced/icon-style.json`.
 - **Assets:** dasselbe Stylesheet `build/advanced/index.css`, nur auf Seiten mit einer dieser Optionen; kein Skript.
@@ -1447,7 +1472,7 @@ Blöcke aus Templates, Patterns oder anderen Beiträgen (z. B. im Query Loop) re
 - Geprüft werden nur Attribute, die ein Block in seiner `block.json` deklariert. Unbekannte Attribute bleiben erhalten, werden aber nie ausgegeben. So gehen bei einem Downgrade keine Daten verloren.
 - Blöcke können einzelne Attribute an eine Berechtigung binden (`supports.cf65.capabilities`). Fehlt sie dem speichernden Benutzer, gilt der bisher gespeicherte Wert desselben Blocks; gibt es keinen, wird das Attribut entfernt. Genutzt wird das für eigenes CSS (`customCss`: `unfiltered_html`).
 - Bewegungseffekte (`cf65Motion`) werden an cf65-Blöcken geprüft: unbekannte Felder fallen weg, Zahlen werden begrenzt, ein unbekannter Typ entfernt das Attribut.
-- Formen am Rand (`cf65Dividers`), Bildformen (`styleBlob`, `shapeBlob`), Icon-Formen (`shapeType`) und Verläufe (`iconGradient`, `shapeGradient`) werden ebenso geprüft; ungültige Teile fallen weg, ein ganz ungültiger Wert entfernt das Attribut.
+- Rahmen-Animation (`cf65BorderAnimation`), Formen am Rand (`cf65Dividers`), Bildformen (`styleBlob`, `shapeBlob`), Icon-Formen (`shapeType`) und Verläufe (`iconGradient`, `shapeGradient`) werden ebenso geprüft; ungültige Teile fallen weg, ein ganz ungültiger Wert entfernt das Attribut.
 - Bedingungen (`cf65Conditions`) werden an jedem Block geprüft, auch an WordPress-Blöcken (siehe *Bedingte Anzeige* oben).
 - Bindungen (`dynamic`) werden nur auf ihre Struktur geprüft: bekannte Schlüssel, gültige Kennungen, deklarierte Attribute. Bindungen an nicht verfügbare Provider bleiben erhalten, damit z. B. ein vorübergehend deaktiviertes ACF keine Bindungen löscht.
 - Texte in Blöcken (RichText) filtert WordPress wie üblich über kses.

@@ -15,6 +15,7 @@ export const STORE = 'cf65-blocks/styles';
 const COPY_EXTRA = [
 	ATTRIBUTE,
 	'cf65Dividers',
+	'cf65BorderAnimation',
 	'styleBlob',
 	'shapeType',
 	'shapeBlob',

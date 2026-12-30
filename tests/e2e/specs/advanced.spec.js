@@ -461,6 +461,89 @@ test.describe( 'Formen und Verläufe', () => {
 		await close();
 	} );
 
+	test( 'Rahmen-Animation: Licht im Frontend, ohne Skript', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		const post = await createPost( requestUtils, {
+			title: 'Rahmen-Animation',
+			content: heroBlock( 'b0rd3r01', {
+				styleBorderWidth: '3px',
+				styleBorderStyle: 'solid',
+				styleBorderRadius: '16px',
+				cf65BorderAnimation: { type: 'light', color: '#00ffff' },
+			} ),
+		} );
+		const { front, close } = await visit( page, post.id );
+		const hero = front.locator( '.cf65-b0rd3r01' );
+		const light = hero.locator( '> .cf65-border-anim' );
+
+		await expect( hero ).toHaveClass( /cf65-has-border-anim/ );
+		await expect( light ).toHaveCount( 1 );
+		await expect( front.locator( '#cf65-blocks-motion-js' ) ).toHaveCount(
+			0
+		);
+		// Genau auf dem Rahmen, gleicher Radius.
+		expect( await light.boundingBox() ).toEqual( await hero.boundingBox() );
+		expect( await css( light, 'border-top-left-radius' ) ).toBe( '16px' );
+		const angle = () =>
+			light.evaluate( ( element ) =>
+				window
+					.getComputedStyle( element, '::before' )
+					.getPropertyValue( '--cf65-ba-angle' )
+			);
+		const before = await angle();
+		await expect.poll( angle ).not.toBe( before );
+		await close();
+	} );
+
+	test( 'Editor: Rahmen-Animation einschalten und im Block sehen', async ( {
+		admin,
+		editor,
+		page,
+		requestUtils,
+	} ) => {
+		const post = await createPost( requestUtils, {
+			title: 'Rahmen-Animation Editor',
+			status: 'draft',
+			content: heroBlock( 'b0rd3r02', {
+				minHeight: { desktop: '300px' },
+			} ),
+		} );
+
+		await admin.editPost( post.id );
+		const hero = editor.canvas.locator( '.cf65-b0rd3r02' );
+		await editor.selectBlocks( hero );
+		await editor.openDocumentSettingsSidebar();
+		await page
+			.locator( '.interface-complementary-area' )
+			.getByRole( 'tab', { name: /^(Block)$/ } )
+			.click();
+		const sidebar = page.locator( '.cf65-inspector-tabs' );
+		await sidebar.getByRole( 'tab', { name: 'Style' } ).click();
+		await sidebar
+			.getByRole( 'button', { name: 'Rahmen-Animation', exact: true } )
+			.click();
+		await sidebar
+			.getByRole( 'combobox', { name: 'Animation' } )
+			.selectOption( 'double' );
+		await sidebar
+			.getByRole( 'checkbox', { name: 'Gegen den Uhrzeigersinn' } )
+			.check();
+
+		await expect(
+			hero.locator( '> .cf65-border-anim.is-type-double.is-reverse' )
+		).toHaveCount( 1 );
+		const block = await page.evaluate( () =>
+			window.wp.data.select( 'core/block-editor' ).getSelectedBlock()
+		);
+		expect( block.isValid ).toBe( true );
+		expect( block.attributes.cf65BorderAnimation ).toEqual( {
+			type: 'double',
+			reverse: true,
+		} );
+	} );
+
 	test( 'Blob-Maske am Bild', async ( { page, requestUtils } ) => {
 		const post = await createPost( requestUtils, {
 			title: 'Blob',

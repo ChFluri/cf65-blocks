@@ -1,14 +1,15 @@
 /**
  * Editor-Erweiterung der erweiterten Optionen (UMSETZPLAN Kap. 4.5, 4.7)
  * für cf65-Blöcke mit den Panels „transform“, „motion“ (automatisch),
- * „customCss“ (automatisch), „dividers“ und „blob“
+ * „customCss“ (automatisch), „dividers“, „borderAnimation“ und „blob“
  * (includes/Styles/panels.json).
  *
  * - Panels Transform/Motion/Eigenes CSS im Tab „Erweitert“, Divider/Bildform im Tab
  *   „Style“.
  * - Klassen und Variablen am Block wie im Frontend (AdvancedRenderer),
  *   damit Transform, Blob-Maske und Divider auch im Editor wirken.
- * - Divider-SVGs per Portal in das Block-Element (das gespeicherte Markup
+ * - Divider-SVGs und Licht der Rahmen-Animation per Portal in das
+ *   Block-Element (das gespeicherte Markup
  *   enthält sie nicht).
  * - Bewegung nur als Vorschau (Knopf im Panel).
  * - Eigenes CSS wirkt sofort, auch ohne ausgewählten Block.
@@ -26,6 +27,12 @@ import { addFilter } from '@wordpress/hooks';
 import { AdvancedPanels, StylePanels } from '../components/inspector-tabs';
 import { isPanelHidden } from '../editor/roles';
 import { blockPanels } from '../extensions/panels/definitions';
+import {
+	ATTRIBUTE as BORDER_ANIMATION,
+	BorderAnimationMarkup,
+	sanitizeBorderAnimation,
+} from './border-animation';
+import { BorderAnimationPanel } from './border-animation-panel';
 import { BlobPanel, DividersPanel } from './controls';
 import { ATTRIBUTE as CUSTOM_CSS } from './custom-css';
 import { CustomCssPanel, CustomCssStyle } from './custom-css-panel';
@@ -40,13 +47,21 @@ import { usePreview } from './preview';
 import { blobUrl } from './shapes';
 import { transformClasses } from './transform';
 
-const PANELS = [ 'transform', 'motion', 'dividers', 'blob', 'customCss' ];
+const PANELS = [
+	'transform',
+	'motion',
+	'dividers',
+	'borderAnimation',
+	'blob',
+	'customCss',
+];
 
 /** Panel → Schlüssel im Role Manager (src/editor/roles.js). */
 const ROLE_KEYS = {
 	transform: 'transform',
 	motion: 'motion',
 	dividers: 'shapes',
+	borderAnimation: 'motion',
 	blob: 'shapes',
 	customCss: 'customCss',
 };
@@ -87,15 +102,16 @@ function supported( name ) {
 const any = ( support ) => Object.values( support ).some( Boolean );
 
 /**
- * Divider-SVGs im Block-Element (Editor-Iframe). Ein leeres `<style>` dient
+ * Elemente im Block-Element (Editor-Iframe): Divider, Rahmen-Animation.
+ * Ein leeres `<style>` dient
  * als Anker, um das Dokument des Iframes zu finden.
  *
  * @param {Object}  props
  * @param {string}  props.clientId Block.
- * @param {unknown} props.value    Attribut `cf65Dividers`.
+ * @param {Element} props.children Inhalt.
  * @return {Element|null} Portal.
  */
-function DividersPortal( { clientId, value } ) {
+function BlockPortal( { clientId, children } ) {
 	const anchor = useRef();
 	const [ target, setTarget ] = useState( null );
 	useLayoutEffect( () => {
@@ -108,8 +124,7 @@ function DividersPortal( { clientId, value } ) {
 	return (
 		<>
 			<style ref={ anchor } />
-			{ target &&
-				createPortal( <DividersMarkup value={ value } />, target ) }
+			{ target && createPortal( children, target ) }
 		</>
 	);
 }
@@ -125,14 +140,19 @@ const withAdvancedPanels = createHigherOrderComponent(
 		const edit = editable( support );
 		const dividers =
 			support.dividers && sanitizeDividers( attributes[ DIVIDERS ] );
+		const borderAnimation =
+			support.borderAnimation &&
+			sanitizeBorderAnimation( attributes[ BORDER_ANIMATION ] );
 		return (
 			<>
 				<BlockEdit { ...props } />
-				{ dividers && (
-					<DividersPortal
-						clientId={ clientId }
-						value={ attributes[ DIVIDERS ] }
-					/>
+				{ ( dividers || borderAnimation ) && (
+					<BlockPortal clientId={ clientId }>
+						{ dividers && <DividersMarkup value={ dividers } /> }
+						{ borderAnimation && (
+							<BorderAnimationMarkup attributes={ attributes } />
+						) }
+					</BlockPortal>
 				) }
 				{ support.customCss && attributes[ CUSTOM_CSS ] && (
 					<CustomCssStyle attributes={ attributes } />
@@ -140,6 +160,9 @@ const withAdvancedPanels = createHigherOrderComponent(
 				{ isSelected && any( edit ) && (
 					<>
 						<StylePanels.Fill>
+							{ edit.borderAnimation && (
+								<BorderAnimationPanel { ...panelProps } />
+							) }
 							{ edit.dividers && (
 								<DividersPanel { ...panelProps } />
 							) }
@@ -196,6 +219,10 @@ function AdvancedBlock( { BlockListBlock, blockProps, support } ) {
 		...( preview?.classes ?? [] ),
 		...( blob ? [ 'cf65-blob' ] : [] ),
 		...( dividers ? [ 'cf65-has-dividers' ] : [] ),
+		...( support.borderAnimation &&
+		sanitizeBorderAnimation( attributes[ BORDER_ANIMATION ] )
+			? [ 'cf65-has-border-anim' ]
+			: [] ),
 	];
 	if ( ! added.length ) {
 		return <BlockListBlock { ...blockProps } />;

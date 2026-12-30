@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-10T17:01:52+00:00",
+    "translation-revision-date": "2026-12-30T09:28:20+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/settings\/index.js",
     "domain": "messages",
@@ -66,6 +66,9 @@
             ],
             "Schreibweise": [
                 "Letter case"
+            ],
+            "Keine": [
+                "None"
             ],
             "Farbe": [
                 "Color"
@@ -261,9 +264,6 @@
             ],
             "Schriftgr\u00f6sse Mobil": [
                 "Font size mobile"
-            ],
-            "Keine": [
-                "None"
             ],
             "Schriftart": [
                 "Font family"

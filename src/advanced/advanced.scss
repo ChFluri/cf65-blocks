@@ -324,6 +324,98 @@
 	}
 }
 
+// Rahmen-Animation: Licht-Element am Ende des Blocks. Es liegt genau auf dem
+// Rahmen; die Maske lässt vom Farbverlauf nur einen Ring stehen. Das Leuchten
+// sitzt am Element selbst, damit die Maske es nicht abschneidet.
+@property --cf65-ba-angle {
+	syntax: "<angle>";
+	inherits: false;
+	initial-value: 0deg;
+}
+
+@keyframes cf65-border-anim {
+
+	to {
+		--cf65-ba-angle: 360deg;
+	}
+}
+
+.cf65-has-border-anim {
+	position: relative;
+}
+
+.cf65-border-anim {
+	position: absolute;
+	inset: calc(-1 * var(--cf65-ba-border, 0px));
+	z-index: 1;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	filter: drop-shadow(0 0 var(--cf65-ba-glow, 8px) var(--cf65-ba-c1, currentcolor));
+}
+
+.cf65-border-anim::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	box-sizing: border-box;
+	padding: var(--cf65-ba-w, 2px);
+	border-radius: inherit;
+	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.cf65-border-anim.is-type-light::before {
+	background: conic-gradient(from var(--cf65-ba-angle), transparent calc(100% - var(--cf65-ba-len, 25%)), var(--cf65-ba-c2, var(--cf65-ba-c1, currentcolor)) calc(100% - var(--cf65-ba-len, 25%) / 2), var(--cf65-ba-c1, currentcolor));
+}
+
+// Beide Lichter teilen sich die Länge. Kein `min()` mit Prozent: Safari
+// löst es in Kegelverläufen nicht auf und zeigt dann nichts.
+.cf65-border-anim.is-type-double::before {
+	background: repeating-conic-gradient(from var(--cf65-ba-angle), transparent 0 calc(50% - var(--cf65-ba-len, 25%) / 2), var(--cf65-ba-c2, var(--cf65-ba-c1, currentcolor)) calc(50% - var(--cf65-ba-len, 25%) / 4), var(--cf65-ba-c1, currentcolor) 50%);
+}
+
+.cf65-border-anim.is-type-gradient::before {
+	background: conic-gradient(from var(--cf65-ba-angle), var(--cf65-ba-c1, currentcolor), var(--cf65-ba-c2, transparent), var(--cf65-ba-c1, currentcolor));
+}
+
+// Gespiegelt statt rückwärts: Der Schweif bleibt hinter dem Licht.
+.cf65-border-anim.is-reverse::before {
+	transform: scaleX(-1);
+}
+
+.cf65-border-anim.is-hover {
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.cf65-has-border-anim:hover > .cf65-border-anim.is-hover,
+.cf65-has-border-anim:focus-within > .cf65-border-anim.is-hover {
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.cf65-border-anim::before {
+		animation: cf65-border-anim var(--cf65-ba-dur, 4000ms) linear infinite;
+	}
+}
+
+// Standardrahmen der Pricing-Box (ohne eigene Breite im Block).
+.cf65-pricing-box > .cf65-border-anim {
+	--cf65-ba-border: 1px;
+}
+
+.cf65-pricing-box.is-featured > .cf65-border-anim {
+	--cf65-ba-border: 2px;
+}
+
+// Die Bild-Box schneidet am Innenrand ab: Licht innen am Rahmen.
+.cf65-image-box > .cf65-border-anim {
+	inset: 0;
+}
+
 // Blob-Maske (Bild, Bild-Box, Team-Mitglied).
 .cf65-image.cf65-blob img,
 .cf65-team-member.cf65-blob .cf65-image img,
