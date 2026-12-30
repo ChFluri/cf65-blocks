@@ -29,7 +29,7 @@ Stand: Version 1.2.0. Beschrieben sind alle Funktionen des Plugins; was danach g
    - [Dynamische Werte](#320-dynamische-werte)
    - [Bedingte Anzeige](#321-bedingte-anzeige)
    - [Transformieren und Bewegungseffekte](#322-transformieren-und-bewegungseffekte)
-   - [Formen am Rand, Bildformen und Icon-Verläufe](#323-formen-am-rand-bildformen-und-icon-verläufe)
+   - [Formen am Rand, Rahmen-Animation, Bildformen und Icon-Verläufe](#323-formen-am-rand-rahmen-animation-bildformen-und-icon-verläufe)
    - [Eigenes CSS](#324-eigenes-css)
    - [Einstellungen, globale Farben und Typografie](#325-einstellungen-globale-farben-und-typografie)
    - [Block-Stile und Stile kopieren](#326-block-stile-und-stile-kopieren)
@@ -991,7 +991,7 @@ Verhalten:
 
 > **Hinweis:** Transformieren und Bewegungseffekte wirken zusammen. Andere Seitenteile, die sich auf denselben Block beziehen (z. B. eigenes CSS mit `transform` am Block), können sie überschreiben. Bewegungen sollten den Inhalt unterstützen, nicht von ihm ablenken: sparsam einsetzen.
 
-### 3.23 Formen am Rand, Bildformen und Icon-Verläufe
+### 3.23 Formen am Rand, Rahmen-Animation, Bildformen und Icon-Verläufe
 
 #### Formen am Rand (Shape Divider)
 
@@ -1110,13 +1110,13 @@ Im Tab **Style** steht zuoberst der Bereich **Block-Stil**. Ein Stil ist ein ges
 | Stil überall aktualisieren | Übernimmt die eigenen Werte dieses Blocks in den Stil. Wirkt sofort auf der ganzen Website, auch wenn der Beitrag noch nicht gespeichert ist. |
 | Umbenennen, Stil löschen | Nach dem Löschen verlieren alle Blöcke, die den Stil verwenden, dieses Aussehen. |
 
-Stile anwenden können alle, die Beiträge bearbeiten. Erstellen, ändern und löschen dürfen nur Benutzer mit `edit_theme_options`, normalerweise Administratoren. Nicht Teil eines Stils sind Inhalte, Bilder, Formen am Rand, Transformieren, Bewegungseffekte und eigenes CSS.
+Stile anwenden können alle, die Beiträge bearbeiten. Erstellen, ändern und löschen dürfen nur Benutzer mit `edit_theme_options`, normalerweise Administratoren. Nicht Teil eines Stils sind Inhalte, Bilder, Formen am Rand, Rahmen-Animation, Transformieren, Bewegungseffekte und eigenes CSS.
 
 #### Stile kopieren und einfügen
 
 In der Werkzeugleiste des Blocks öffnet das Pinsel-Symbol **Stile kopieren** und **Stile einfügen**. Das geht auch zwischen Beiträgen im selben Browser.
 
-- **Gleicher Blocktyp:** Das ganze Aussehen wird ersetzt, inklusive Block-Stil, Formen am Rand, Bildform und Icon-Verläufen.
+- **Gleicher Blocktyp:** Das ganze Aussehen wird ersetzt, inklusive Block-Stil, Formen am Rand, Rahmen-Animation, Bildform und Icon-Verläufen.
 - **Anderer Blocktyp:** Übernommen wird nur, was beide kennen (z. B. Abstände, Rahmen); der Rest bleibt.
 
 ### 3.27 Eigene Icons
@@ -1134,7 +1134,7 @@ Unter **Einstellungen → cf65 Blocks → Icons** laden Administratoren SVG-Date
 Unter **Einstellungen → cf65 Blocks → Rollen** legen Administratoren pro Benutzerrolle fest, was im Editor angeboten wird. Standardmässig ist alles erlaubt; neue Blöcke und Einstellungen sind es ebenfalls, bis sie jemand sperrt.
 
 - **Blöcke:** Gesperrte cf65-Blöcke fehlen beim Einfügen (Inserter, Schrägstrich-Befehl). Schon vorhandene Blöcke bleiben sichtbar und bearbeitbar. Unterblöcke (z. B. Accordion-Eintrag) folgen ihrem Elternblock und erscheinen nicht in der Liste.
-- **Einstellungen:** ausblendbar sind Dynamische Werte, Bedingte Anzeige, Block-Stile und Stile kopieren/einfügen, Formen (Trenner, Bildform), Bewegungseffekte, Transformieren und Eigenes CSS. Bereits gesetzte Werte wirken weiter, sie lassen sich nur nicht mehr ändern.
+- **Einstellungen:** ausblendbar sind Dynamische Werte, Bedingte Anzeige, Block-Stile und Stile kopieren/einfügen, Formen (Trenner, Bildform), Bewegungseffekte (inklusive Rahmen-Animation), Transformieren und Eigenes CSS. Bereits gesetzte Werte wirken weiter, sie lassen sich nur nicht mehr ändern.
 - **Mehrere Rollen:** Es gilt die grosszügigste. Gesperrt ist nur, was alle Rollen der Person sperren.
 - **Keine Rechteverwaltung:** Die Einstellung betrifft nur die Editor-Oberfläche. Was beim Speichern erlaubt ist (z. B. Eigenes CSS nur mit `unfiltered_html`), prüft der Server wie bisher. Inhalte über REST-API oder Import werden nicht nach Rollen gefiltert.
 - Nach einer Änderung muss der Editor neu geladen werden.
@@ -1408,7 +1408,7 @@ Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `inc
 - **Prüfung und Ausgabe:** `Advanced\Motion::sanitize()` (Guard beim Speichern) und `Motion::output()` (Klassen `cf65-motion-in` bzw. `cf65-motion-scroll`, `cf65-motion-off-<gerät>`, Variablen `--cf65-m-*` bzw. `--cf65-s-*` im `style`-Attribut); Spiegel in `src/advanced/motion.js`, gemeinsame Fälle in `tests/fixtures/motion/cases.json`.
 - **Assets:** `build/advanced/index.css` (Handle `cf65-blocks-advanced`) bei Transform oder Motion, `build/advanced/motion.js` (Handle `cf65-blocks-motion`, `defer`, ohne Abhängigkeiten) nur bei Motion. Einblenden: IntersectionObserver setzt `is-cf65-in`. Scrollen: CSS `animation-timeline: view()`, sonst setzt das Skript `--cf65-p` (0–1) und die Klasse `cf65-motion-js`. Alles Bewegte steht in `@media (scripting: enabled) and (prefers-reduced-motion: no-preference)`. Messpunkt `cf65-motion` per `performance.measure`.
 
-### Shape Divider, Blob-Masken und Icon-Verläufe
+### Shape Divider, Rahmen-Animation, Blob-Masken und Icon-Verläufe
 
 - **Formen:** `Advanced\Shapes` lädt `includes/Blocks/shapes.json` (Divider/Trenner, viewBox `0 0 1000 100`) und `includes/Advanced/blobs.json` (Blobs, viewBox `0 0 200 200`); Pfade nur mit erlaubten Zeichen. Spiegel: `src/advanced/shapes.js`. Eine neue Form ist ein Eintrag in der JSON-Datei (und eine Beschriftung in `shapes.js`).
 - **Divider:** Panel `dividers` (Tab Style, Attribut `cf65Dividers`), in `block.json` unter `supports.cf65.panels` gewählt. Format:
