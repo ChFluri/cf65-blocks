@@ -324,7 +324,7 @@ Icons übernehmen die Textfarbe; die Grösse steuert jeweils *Icon-Grösse* bzw.
 | Layout → Ausrichtung | Textausrichtung | responsiv |
 | Style → Grösse | Grösse | responsiv |
 | Style → Farben | Icon, Icon (Hover), Form | *Form* = Hintergrund hinter dem Icon |
-| Style → Hintergrundform | Form, Innenabstand, Eckenradius | Form: Kreis, Quadrat, Abgerundet oder Blob ([3.23](#323-formen-am-rand-bildformen-und-icon-verläufe)); ohne Form z. B. `12px` und `50%` für einen Kreis |
+| Style → Hintergrundform | Form, Innenabstand, Eckenradius | Form: Kreis, Quadrat, Abgerundet oder Blob ([3.23](#323-formen-am-rand-rahmen-animation-bildformen-und-icon-verläufe)); ohne Form z. B. `12px` und `50%` für einen Kreis |
 | Style → Verläufe | Icon, Form | Farbverläufe für Icon und Hintergrundform |
 
 #### Icon mit Text (`cf65/icon-label`)
