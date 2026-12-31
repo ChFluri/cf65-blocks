@@ -5,6 +5,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ## [Unreleased]
 
+## [1.4.0] – 2026-12-31
+
 ### Hinzugefügt
 
 - **Link für Bild, Icon und ganze Spalte** (Layout → Link): Adresse, dynamischer Wert, neuer Tab. Buttons und Links in einer verlinkten Spalte behalten ihr eigenes Ziel.
@@ -124,7 +126,8 @@ Erste stabile Version.
 
 - Debug-Modus: Die Blockmessung startet auf `pre_render_block` mit spätester statt frühester Priorität, damit kurzgeschlossene Blöcke (z. B. ausgeblendete) keinen offenen Timer hinterlassen.
 
-[Unreleased]: https://github.com/ChFluri/cf65-blocks/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/ChFluri/cf65-blocks/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.0.0...v1.1.0

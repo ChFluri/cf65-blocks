@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, dynamic content, acf, pods
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.5
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,11 @@ No. Both are optional. Without them, dynamic content uses WordPress fields and p
 Uninstalling removes the plugin's options, transients and CSS cache (on every site of a network). The block content in your posts stays in place.
 
 == Changelog ==
+
+= 1.4.0 =
+* New: convert Stackable blocks to cf65 blocks, per post in the editor or for all content at once (Settings > cf65 Blocks), with restore.
+* New: links for image, icon and entire columns.
+* New: page search in the link field, also for button and icon button.
 
 = 1.3.0 =
 * New: Button Group block for buttons and icon buttons, side by side or stacked.
