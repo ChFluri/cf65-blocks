@@ -1,11 +1,8 @@
-import {
-	InspectorControls,
-	PanelColorSettings,
-	useBlockProps,
-} from '@wordpress/block-editor';
+import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import { Notice, PanelBody, TextControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
+import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import LengthControl from '../../components/length-control';
 import LinkPanel from '../../components/link-panel';
@@ -116,7 +113,7 @@ export default function Edit( {
 									}
 								/>
 							</PanelBody>
-							<PanelColorSettings
+							<ColorPanel
 								title={ __( 'Farben', 'cf65-blocks' ) }
 								colorSettings={ [
 									{
@@ -124,17 +121,13 @@ export default function Edit( {
 										value: attributes.color,
 										onChange: ( next ) =>
 											setAttributes( { color: next } ),
-									},
-									{
-										label: __(
-											'Icon (Hover)',
-											'cf65-blocks'
-										),
-										value: attributes.colorHover,
-										onChange: ( next ) =>
-											setAttributes( {
-												colorHover: next,
-											} ),
+										hover: {
+											value: attributes.colorHover,
+											onChange: ( next ) =>
+												setAttributes( {
+													colorHover: next,
+												} ),
+										},
 									},
 									{
 										label: __(
@@ -146,17 +139,13 @@ export default function Edit( {
 											setAttributes( {
 												backgroundColor: next,
 											} ),
-									},
-									{
-										label: __(
-											'Hintergrund (Hover)',
-											'cf65-blocks'
-										),
-										value: attributes.backgroundColorHover,
-										onChange: ( next ) =>
-											setAttributes( {
-												backgroundColorHover: next,
-											} ),
+										hover: {
+											value: attributes.backgroundColorHover,
+											onChange: ( next ) =>
+												setAttributes( {
+													backgroundColorHover: next,
+												} ),
+										},
 									},
 								] }
 							/>

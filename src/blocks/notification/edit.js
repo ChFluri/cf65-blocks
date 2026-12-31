@@ -1,6 +1,5 @@
 import {
 	InspectorControls,
-	PanelColorSettings,
 	useBlockProps,
 	useInnerBlocksProps,
 } from '@wordpress/block-editor';
@@ -12,6 +11,7 @@ import {
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
+import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import ResponsiveLength from '../../components/responsive-length';
 import { withPanels } from '../../extensions/panels/definitions';
@@ -140,7 +140,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									label={ __( 'Icon-Grösse', 'cf65-blocks' ) }
 								/>
 							</PanelBody>
-							<PanelColorSettings
+							<ColorPanel
 								title={ __( 'Farben', 'cf65-blocks' ) }
 								colorSettings={ [
 									{

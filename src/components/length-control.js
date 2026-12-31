@@ -1,5 +1,5 @@
 /**
- * Längeneingabe: Zahl + Einheit → String wie `32px`.
+ * Längeneingabe: Regler, Zahl und Einheit → String wie `32px`.
  *
  * Verwendet nur stabile Komponenten (kein __experimentalUnitControl).
  * Ungültige Eingaben werden zusätzlich serverseitig verworfen.
@@ -8,10 +8,14 @@ import {
 	Flex,
 	FlexBlock,
 	FlexItem,
+	RangeControl,
 	SelectControl,
 	TextControl,
 } from '@wordpress/components';
-import { __ } from '@wordpress/i18n';
+import { useContext, useState } from '@wordpress/element';
+import { __, sprintf } from '@wordpress/i18n';
+
+import { ControlHeader, LabelShown, ResetButton } from './control-header';
 
 export const UNITS = [ 'px', 'em', 'rem', '%', 'vw', 'vh' ];
 const PARSE = /^(-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+))(px|em|rem|%|vw|vh)$/;
@@ -27,46 +31,115 @@ export function parseLength( value ) {
 		: { number: '', unit: 'px' };
 }
 
+/** Bereich des Reglers pro Einheit; ins Zahlenfeld passt jeder Wert. */
+const SLIDER_MAX = { px: 100, em: 10, rem: 10, '%': 100, vw: 100, vh: 100 };
+
 /**
  * @param {Object}                           props
- * @param {string}                           [props.label]  Beschriftung (optional, z. B. innerhalb ResponsiveControl leer).
- * @param {string|undefined}                 props.value    Aktueller Wert.
- * @param {(next: string|undefined) => void} props.onChange Erhält String oder undefined.
+ * @param {string}                           [props.label]     Beschriftung.
+ * @param {string|undefined}                 props.value       Aktueller Wert.
+ * @param {(next: string|undefined) => void} props.onChange    Erhält String oder undefined.
+ * @param {string}                           [props.inherited] Wert, der ohne eigene Angabe gilt (Platzhalter).
+ * @param {number}                           [props.maxPx]     Ende des Reglers bei `px`.
+ * @param {boolean}                          [props.negative]  Regler auch für negative Werte.
+ * @param {boolean}                          [props.slider]    Regler anzeigen (Standard: ja).
+ * @param {Element}                          [props.tools]     Umschalter neben der Beschriftung.
  * @return {Element} Control.
  */
-export default function LengthControl( { label, value, onChange } ) {
-	const { number, unit } = parseLength( value );
+export default function LengthControl( {
+	label = __( 'Wert', 'cf65-blocks' ),
+	value,
+	onChange,
+	inherited,
+	maxPx = SLIDER_MAX.px,
+	negative = false,
+	slider = true,
+	tools,
+} ) {
+	const labelShown = useContext( LabelShown );
+	// Einheit, die vor der Zahl gewählt wurde.
+	const [ pickedUnit, setPickedUnit ] = useState();
+	const { number, unit: valueUnit } = parseLength( value );
+	const fallback = parseLength( inherited );
+	const unit = number === '' ? ( pickedUnit ?? fallback.unit ) : valueUnit;
 
-	const update = ( nextNumber, nextUnit ) => {
+	const update = ( nextNumber, nextUnit ) =>
 		onChange(
 			nextNumber === '' ? undefined : `${ nextNumber }${ nextUnit }`
 		);
-	};
 
+	const unitControl = (
+		<SelectControl
+			__nextHasNoMarginBottom
+			__next40pxDefaultSize
+			label={ __( 'Einheit', 'cf65-blocks' ) }
+			hideLabelFromVision
+			value={ unit }
+			options={ UNITS.map( ( u ) => ( { label: u, value: u } ) ) }
+			onChange={ ( next ) => {
+				setPickedUnit( next );
+				update( number, next );
+			} }
+		/>
+	);
+	const numberControl = (
+		<TextControl
+			__nextHasNoMarginBottom
+			__next40pxDefaultSize
+			label={ label }
+			hideLabelFromVision={ slider }
+			type="number"
+			step="any"
+			placeholder={ fallback.unit === unit ? fallback.number : '' }
+			value={ number }
+			onChange={ ( next ) => update( next, unit ) }
+		/>
+	);
+
+	if ( ! slider ) {
+		return (
+			<Flex align="flex-end">
+				<FlexBlock>{ numberControl }</FlexBlock>
+				<FlexItem>{ unitControl }</FlexItem>
+			</Flex>
+		);
+	}
+
+	const max = unit === 'px' ? maxPx : SLIDER_MAX[ unit ];
+	const current = number === '' ? undefined : Number( number );
 	return (
-		<Flex align="flex-end">
-			<FlexBlock>
-				<TextControl
+		<div className="cf65-control cf65-length">
+			{ ! labelShown && (
+				<ControlHeader label={ label }>{ tools }</ControlHeader>
+			) }
+			<div className="cf65-length__tools">
+				{ number !== '' && (
+					<ResetButton onClick={ () => onChange( undefined ) } />
+				) }
+				{ unitControl }
+			</div>
+			<div className="cf65-length__row">
+				<RangeControl
 					__nextHasNoMarginBottom
 					__next40pxDefaultSize
-					label={ label ?? __( 'Wert', 'cf65-blocks' ) }
-					type="number"
-					step="any"
-					value={ number }
-					onChange={ ( next ) => update( next, unit ) }
-				/>
-			</FlexBlock>
-			<FlexItem>
-				<SelectControl
-					__nextHasNoMarginBottom
-					__next40pxDefaultSize
-					label={ __( 'Einheit', 'cf65-blocks' ) }
+					label={ sprintf(
+						/* translators: %s: Name der Einstellung, z. B. „Breite“. */
+						__( '%s, Regler', 'cf65-blocks' ),
+						label
+					) }
 					hideLabelFromVision
-					value={ unit }
-					options={ UNITS.map( ( u ) => ( { label: u, value: u } ) ) }
-					onChange={ ( next ) => update( number, next ) }
+					withInputField={ false }
+					value={ current }
+					initialPosition={
+						fallback.unit === unit ? Number( fallback.number ) : 0
+					}
+					min={ Math.min( negative ? -max : 0, current ?? 0 ) }
+					max={ Math.max( max, current ?? 0 ) }
+					step={ unit === 'em' || unit === 'rem' ? 0.1 : 1 }
+					onChange={ ( next ) => update( String( next ), unit ) }
 				/>
-			</FlexItem>
-		</Flex>
+				{ numberControl }
+			</div>
+		</div>
 	);
 }

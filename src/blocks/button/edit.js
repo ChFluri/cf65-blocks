@@ -69,17 +69,13 @@ export default function Edit( {
 											setAttributes( {
 												backgroundColor: next,
 											} ),
-									},
-									{
-										label: __(
-											'Hintergrund (Hover)',
-											'cf65-blocks'
-										),
-										value: attributes.backgroundColorHover,
-										onChange: ( next ) =>
-											setAttributes( {
-												backgroundColorHover: next,
-											} ),
+										hover: {
+											value: attributes.backgroundColorHover,
+											onChange: ( next ) =>
+												setAttributes( {
+													backgroundColorHover: next,
+												} ),
+										},
 									},
 								] }
 							/>

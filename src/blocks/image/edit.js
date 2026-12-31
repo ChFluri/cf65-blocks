@@ -3,13 +3,13 @@ import {
 	InspectorControls,
 	MediaPlaceholder,
 	MediaReplaceFlow,
-	PanelColorSettings,
 	RichText,
 	useBlockProps,
 } from '@wordpress/block-editor';
 import { PanelBody, Placeholder, TextareaControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
+import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import LengthControl from '../../components/length-control';
 import LinkPanel from '../../components/link-panel';
@@ -176,7 +176,7 @@ export default function Edit( {
 								}
 							/>
 						</PanelBody>
-						<PanelColorSettings
+						<ColorPanel
 							title={ __( 'Farben', 'cf65-blocks' ) }
 							colorSettings={ [
 								{

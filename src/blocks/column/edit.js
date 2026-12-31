@@ -1,7 +1,6 @@
 import {
 	InnerBlocks,
 	InspectorControls,
-	PanelColorSettings,
 	store as blockEditorStore,
 	useBlockProps,
 	useInnerBlocksProps,
@@ -10,6 +9,7 @@ import { PanelBody } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
+import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import LinkPanel from '../../components/link-panel';
 import ResponsiveLength from '../../components/responsive-length';
@@ -93,7 +93,7 @@ export default function Edit( {
 						</>
 					}
 					style={
-						<PanelColorSettings
+						<ColorPanel
 							title={ __( 'Farben', 'cf65-blocks' ) }
 							colorSettings={ [
 								{

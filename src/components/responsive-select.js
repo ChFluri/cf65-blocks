@@ -1,17 +1,17 @@
 /**
- * Auswahlliste mit einem Wert pro Gerät (ResponsiveControl + SelectControl).
+ * Auswahl mit einem Wert pro Gerät: Icon-Knöpfe, wenn alle Optionen ein Icon
+ * haben, sonst eine Liste (ResponsiveControl + ChoiceControl).
  */
-import { SelectControl } from '@wordpress/components';
-
+import ChoiceControl from './choice-control';
 import ResponsiveControl from './responsive-control';
 
 /**
- * @param {Object}                                props
- * @param {Object}                                props.attributes    Block-Attribute.
- * @param {(next: Object) => void}                props.setAttributes Setter.
- * @param {string}                                props.attribute     Attributname (Objekt pro Gerät).
- * @param {string}                                props.label         Beschriftung.
- * @param {Array<{label: string, value: string}>} props.options       Optionen; '' = Standard.
+ * @param {Object}                                                props
+ * @param {Object}                                                props.attributes    Block-Attribute.
+ * @param {(next: Object) => void}                                props.setAttributes Setter.
+ * @param {string}                                                props.attribute     Attributname (Objekt pro Gerät).
+ * @param {string}                                                props.label         Beschriftung.
+ * @param {Array<{label: string, value: string, icon?: Element}>} props.options       Optionen; '' = Standard.
  * @return {Element} Control.
  */
 export default function ResponsiveSelect( {
@@ -28,12 +28,9 @@ export default function ResponsiveSelect( {
 			onChange={ ( next ) => setAttributes( { [ attribute ]: next } ) }
 		>
 			{ ( value, onChange ) => (
-				<SelectControl
-					__nextHasNoMarginBottom
-					__next40pxDefaultSize
+				<ChoiceControl
 					label={ label }
-					hideLabelFromVision
-					value={ value ?? '' }
+					value={ value }
 					options={ options }
 					onChange={ onChange }
 				/>

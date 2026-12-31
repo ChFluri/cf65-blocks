@@ -6,6 +6,7 @@ import {
 import { PanelBody } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 
+import { verticalIcons } from '../../components/control-icons';
 import InspectorTabs from '../../components/inspector-tabs';
 import ResponsiveLength from '../../components/responsive-length';
 import ResponsiveSelect from '../../components/responsive-select';
@@ -35,10 +36,26 @@ const COLUMN_OPTIONS = [
 
 const ALIGN_OPTIONS = [
 	{ label: __( 'Standard (gleich hoch)', 'cf65-blocks' ), value: '' },
-	{ label: __( 'Oben', 'cf65-blocks' ), value: 'start' },
-	{ label: __( 'Mitte', 'cf65-blocks' ), value: 'center' },
-	{ label: __( 'Unten', 'cf65-blocks' ), value: 'end' },
-	{ label: __( 'Gleich hoch', 'cf65-blocks' ), value: 'stretch' },
+	{
+		label: __( 'Oben', 'cf65-blocks' ),
+		value: 'start',
+		icon: verticalIcons.start,
+	},
+	{
+		label: __( 'Mitte', 'cf65-blocks' ),
+		value: 'center',
+		icon: verticalIcons.center,
+	},
+	{
+		label: __( 'Unten', 'cf65-blocks' ),
+		value: 'end',
+		icon: verticalIcons.end,
+	},
+	{
+		label: __( 'Gleich hoch', 'cf65-blocks' ),
+		value: 'stretch',
+		icon: verticalIcons.stretch,
+	},
 ];
 
 export default function Edit( { attributes, setAttributes, clientId } ) {

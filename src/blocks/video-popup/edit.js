@@ -10,7 +10,6 @@ import {
 	MediaReplaceFlow,
 	MediaUpload,
 	MediaUploadCheck,
-	PanelColorSettings,
 	useBlockProps,
 } from '@wordpress/block-editor';
 import {
@@ -22,6 +21,7 @@ import {
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
+import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import LengthControl from '../../components/length-control';
 import { withPanels } from '../../extensions/panels/definitions';
@@ -258,7 +258,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								}
 							/>
 						</PanelBody>
-						<PanelColorSettings
+						<ColorPanel
 							title={ __( 'Farben', 'cf65-blocks' ) }
 							colorSettings={ [
 								color(

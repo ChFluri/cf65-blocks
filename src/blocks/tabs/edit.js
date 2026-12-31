@@ -6,7 +6,6 @@
  */
 import {
 	InspectorControls,
-	PanelColorSettings,
 	RichText,
 	store as blockEditorStore,
 	useBlockProps,
@@ -18,6 +17,7 @@ import { useDispatch, useSelect } from '@wordpress/data';
 import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 
+import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import ResponsiveLength from '../../components/responsive-length';
 import { TitleLevelControl } from '../../components/title-level';
@@ -212,7 +212,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						</PanelBody>
 					}
 					style={
-						<PanelColorSettings
+						<ColorPanel
 							title={ __( 'Farben', 'cf65-blocks' ) }
 							colorSettings={ [
 								color(

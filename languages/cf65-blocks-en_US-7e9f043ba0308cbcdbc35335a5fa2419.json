@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T12:29:23+00:00",
+    "translation-revision-date": "2026-12-31T13:21:05+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/social-buttons\/index.js",
     "domain": "messages",
@@ -19,11 +19,26 @@
             "Erweitert": [
                 "Advanced"
             ],
+            "Hover (aktiv)": [
+                "Hover (active)"
+            ],
+            "Hover bearbeiten": [
+                "Edit hover"
+            ],
+            "Zur\u00fccksetzen": [
+                "Reset"
+            ],
+            "%s (Hover)": [
+                "%s (hover)"
+            ],
             "Wert": [
                 "Value"
             ],
             "Einheit": [
                 "Unit"
+            ],
+            "%s, Regler": [
+                "%s, slider"
             ],
             "Desktop": [
                 "Desktop"
@@ -73,9 +88,6 @@
             "Hintergrund": [
                 "Background"
             ],
-            "Hintergrund (Hover)": [
-                "Background (hover)"
-            ],
             "Eckenradius": [
                 "Border radius"
             ],
@@ -84,9 +96,6 @@
             ],
             "Gr\u00f6sse & Form": [
                 "Size & shape"
-            ],
-            "Icon (Hover)": [
-                "Icon (hover)"
             ],
             "Profile": [
                 "Profiles"

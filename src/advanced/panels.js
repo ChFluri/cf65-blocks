@@ -9,9 +9,10 @@ import {
 	RangeControl,
 	SelectControl,
 } from '@wordpress/components';
-import { useState } from '@wordpress/element';
+import { useContext, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
+import { LabelShown, ResetButton } from '../components/control-header';
 import LengthControl from '../components/length-control';
 import ResponsiveControl from '../components/responsive-control';
 import ResponsiveLength from '../components/responsive-length';
@@ -64,24 +65,36 @@ export function parseNumber( value ) {
  */
 function ValueRange( { label, value, onChange, kind, min, max, step } ) {
 	const parse = kind === 'angle' ? parseAngle : parseNumber;
+	const labelShown = useContext( LabelShown );
+	const number = parse( value );
 	return (
-		<RangeControl
-			__nextHasNoMarginBottom
-			__next40pxDefaultSize
-			label={ label }
-			value={ parse( value ) }
-			min={ min }
-			max={ max }
-			step={ step }
-			allowReset
-			onChange={ ( next ) => {
-				if ( next === undefined || next === null || next === '' ) {
-					onChange( undefined );
-					return;
-				}
-				onChange( kind === 'angle' ? `${ next }deg` : String( next ) );
-			} }
-		/>
+		<div className="cf65-control">
+			{ number !== undefined && (
+				<div className="cf65-length__tools">
+					<ResetButton onClick={ () => onChange( undefined ) } />
+				</div>
+			) }
+			<RangeControl
+				__nextHasNoMarginBottom
+				__next40pxDefaultSize
+				label={ label }
+				hideLabelFromVision={ labelShown }
+				value={ number }
+				initialPosition={ kind === 'angle' ? 0 : 1 }
+				min={ min }
+				max={ max }
+				step={ step }
+				onChange={ ( next ) => {
+					if ( next === undefined || next === null || next === '' ) {
+						onChange( undefined );
+						return;
+					}
+					onChange(
+						kind === 'angle' ? `${ next }deg` : String( next )
+					);
+				} }
+			/>
+		</div>
 	);
 }
 
@@ -159,7 +172,7 @@ export function TransformPanel( { attributes, setAttributes } ) {
 		>
 			<div
 				role="group"
-				className="cf65-responsive-control__devices cf65-transform-states"
+				className="cf65-segments cf65-transform-states"
 				aria-label={ __( 'Zustand', 'cf65-blocks' ) }
 			>
 				{ [
@@ -168,8 +181,6 @@ export function TransformPanel( { attributes, setAttributes } ) {
 				].map( ( [ key, label ] ) => (
 					<Button
 						key={ key }
-						size="small"
-						variant={ state === key ? 'primary' : 'tertiary' }
 						isPressed={ state === key }
 						onClick={ () => setState( key ) }
 					>
@@ -182,11 +193,13 @@ export function TransformPanel( { attributes, setAttributes } ) {
 					<ResponsiveLength
 						{ ...props }
 						attribute="styleTranslateX"
+						negative
 						label={ __( 'Verschieben waagrecht', 'cf65-blocks' ) }
 					/>
 					<ResponsiveLength
 						{ ...props }
 						attribute="styleTranslateY"
+						negative
 						label={ __( 'Verschieben senkrecht', 'cf65-blocks' ) }
 					/>
 					<ResponsiveRange
@@ -256,11 +269,13 @@ export function TransformPanel( { attributes, setAttributes } ) {
 						) }
 					</p>
 					<LengthControl
+						negative
 						label={ __( 'Verschieben waagrecht', 'cf65-blocks' ) }
 						value={ attributes.styleTranslateXHover }
 						onChange={ set( 'styleTranslateXHover' ) }
 					/>
 					<LengthControl
+						negative
 						label={ __( 'Verschieben senkrecht', 'cf65-blocks' ) }
 						value={ attributes.styleTranslateYHover }
 						onChange={ set( 'styleTranslateYHover' ) }

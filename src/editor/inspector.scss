@@ -1,0 +1,296 @@
+// Seitenleiste der cf65-Blöcke: Tabs, Panels und Bedienelemente.
+
+.cf65-inspector-tabs {
+	--cf65-ui-text: #1e1e1e;
+	--cf65-ui-muted: #757575;
+	--cf65-ui-line: #e0e0e0;
+	--cf65-ui-border: #949494;
+	--cf65-ui-accent: var(--wp-admin-theme-color, #3858e9);
+	--cf65-ui-accent-soft: rgba(var(--wp-admin-theme-color--rgb, 56, 88, 233), 0.1);
+
+	// Tabs: Icon über der Beschriftung, volle Breite.
+	> .components-tab-panel__tabs {
+		border-top: 1px solid var(--cf65-ui-line);
+		border-bottom: 1px solid var(--cf65-ui-line);
+		background: #f6f7f7;
+
+		> .components-tab-panel__tabs-item {
+			flex: 1;
+			justify-content: center;
+			// WordPress setzt die Höhe selbst mit !important.
+			height: 64px !important;
+			padding: 0 4px;
+
+			&.is-active {
+				background: #fff;
+			}
+		}
+	}
+
+	.components-panel__body {
+
+		> .components-panel__body-title {
+			margin-bottom: 0;
+		}
+
+		&.is-opened {
+			padding-top: 0;
+
+			> .components-panel__body-title {
+				margin: 0 -16px 16px;
+				border-bottom: 1px solid var(--cf65-ui-line);
+				background: #f6f7f7;
+				box-shadow: inset 3px 0 0 var(--cf65-ui-accent);
+			}
+		}
+	}
+
+	.components-panel__body-toggle {
+		font-weight: 600;
+	}
+
+	// Beschriftungen einheitlich, auch bei WordPress-Feldern.
+	.components-base-control__label,
+	.components-input-control__label {
+		color: var(--cf65-ui-text);
+		font-size: 13px !important;
+		font-weight: 400 !important;
+		text-transform: none !important;
+	}
+}
+
+.cf65-inspector-tabs__title {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	align-items: center;
+	line-height: 1.2;
+}
+
+// Bedienelement: Kopfzeile und Feld.
+.cf65-control {
+	position: relative;
+	margin: 0 0 20px;
+
+	.cf65-control {
+		position: static;
+		margin: 0;
+	}
+
+	// Den Abstand setzt das Bedienelement selbst.
+	.components-base-control.components-base-control {
+		margin-bottom: 0;
+	}
+}
+
+.cf65-control__header {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	min-height: 24px;
+	margin-bottom: 6px;
+}
+
+.cf65-control__label {
+	color: var(--cf65-ui-text);
+	font-size: 13px;
+	line-height: 1.3;
+}
+
+.cf65-control__end {
+	margin-left: auto;
+}
+
+.cf65-control__tool.components-button.has-icon {
+	position: relative;
+	min-width: 24px;
+	width: 24px;
+	height: 24px;
+	padding: 2px;
+	border-radius: 2px;
+
+	svg {
+		width: 18px;
+		height: 18px;
+	}
+
+	&.is-pressed {
+		color: var(--cf65-ui-text);
+		background: transparent;
+	}
+
+	// Punkt: Für Gerät bzw. Hover ist ein eigener Wert gesetzt.
+	&.has-value::after {
+		position: absolute;
+		top: 1px;
+		right: 1px;
+		width: 6px;
+		height: 6px;
+		border: 0;
+		border-radius: 50%;
+		background: var(--cf65-ui-accent);
+		content: "";
+	}
+}
+
+.cf65-control__hover.components-button.is-pressed.has-icon {
+	color: #1e1e1e;
+	background: #ffc700;
+}
+
+.cf65-control__reset.components-button.has-icon {
+	color: #cc1818;
+}
+
+// Geräte: nur das aktive, die anderen bei Hover oder Tastaturfokus.
+.cf65-devices {
+	display: inline-flex;
+	border-radius: 2px;
+
+	.cf65-control__tool:not(.is-pressed) {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	&.has-value:not(:hover, :focus-within) .is-pressed::after {
+		position: absolute;
+		top: 1px;
+		right: 1px;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--cf65-ui-accent);
+		content: "";
+	}
+
+	&:hover,
+	&:focus-within {
+		background: #f0f0f0;
+
+		.cf65-control__tool:not(.is-pressed) {
+			position: relative;
+			opacity: 1;
+			pointer-events: auto;
+		}
+
+		.cf65-control__tool.is-pressed {
+			color: #fff;
+			background: var(--cf65-ui-accent);
+		}
+	}
+}
+
+// Länge: Regler, Zahl, rechts oben Zurücksetzen und Einheit.
+.cf65-length__tools {
+	display: flex;
+	position: absolute;
+	top: 0;
+	right: 0;
+	gap: 2px;
+	align-items: center;
+
+	.components-select-control .components-input-control__container {
+		width: auto;
+		border-radius: 2px;
+		background: var(--cf65-ui-accent-soft);
+	}
+
+	.components-select-control select.components-select-control__input {
+		width: auto;
+		min-width: 0;
+		height: 24px;
+		min-height: 24px;
+		padding: 0 6px;
+		color: var(--cf65-ui-accent);
+		font-size: 11px;
+		text-align: center;
+	}
+
+	.components-input-control__suffix,
+	.components-input-control__backdrop {
+		display: none;
+	}
+}
+
+.cf65-length__row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 72px;
+	gap: 16px;
+	align-items: center;
+}
+
+// Auswahl als Icon-Knöpfe und Umschalter mit Text.
+.cf65-choice,
+.cf65-segments {
+	display: flex;
+	border: 1px solid var(--cf65-ui-border);
+	border-radius: 2px;
+
+	> .components-button {
+		flex: 1;
+		justify-content: center;
+		min-width: 0;
+		height: 36px;
+		padding: 0 4px;
+		border-radius: 0;
+
+		+ .components-button {
+			border-left: 1px solid var(--cf65-ui-border);
+		}
+
+		&.is-pressed,
+		&.is-pressed:hover:not(:disabled) {
+			color: var(--cf65-ui-accent);
+			background: var(--cf65-ui-accent-soft);
+			box-shadow: inset 0 0 0 1px var(--cf65-ui-accent);
+		}
+	}
+}
+
+.cf65-segments {
+	margin-bottom: 20px;
+}
+
+// Farbfeld.
+.cf65-color__dropdown {
+	display: block;
+}
+
+.cf65-color__bar.components-button {
+	gap: 12px;
+	justify-content: flex-start;
+	width: 100%;
+	height: 40px;
+	padding: 0 12px;
+	border: 1px solid var(--cf65-ui-line);
+	border-radius: 2px;
+
+	&[aria-expanded="true"] {
+		border-color: var(--cf65-ui-accent);
+	}
+}
+
+.cf65-color__swatch {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	border: 1px solid rgba(0, 0, 0, 0.2);
+	border-radius: 50%;
+
+	&.is-empty {
+		background: linear-gradient(to top right, transparent 47%, #949494 47%, #949494 53%, transparent 53%);
+	}
+}
+
+.cf65-color__value {
+	overflow: hidden;
+	color: #757575;
+	font-size: 12px;
+	text-overflow: ellipsis;
+}
+
+.cf65-color__popover {
+	width: 240px;
+	padding: 8px;
+}

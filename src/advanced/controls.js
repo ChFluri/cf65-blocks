@@ -203,14 +203,12 @@ export function DividersPanel( { attributes, setAttributes } ) {
 		>
 			<div
 				role="group"
-				className="cf65-responsive-control__devices"
+				className="cf65-segments"
 				aria-label={ __( 'Rand', 'cf65-blocks' ) }
 			>
 				{ Object.entries( POSITION_LABELS ).map( ( [ key, label ] ) => (
 					<Button
 						key={ key }
-						size="small"
-						variant={ position === key ? 'primary' : 'tertiary' }
 						isPressed={ position === key }
 						onClick={ () => setPosition( key ) }
 					>

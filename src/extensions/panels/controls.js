@@ -1,11 +1,7 @@
 /**
  * Bedienelemente der gemeinsamen Style-Panels (Werte: includes/Styles/panels.json).
  */
-import {
-	MediaUpload,
-	MediaUploadCheck,
-	PanelColorSettings,
-} from '@wordpress/block-editor';
+import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
 import {
 	Button,
 	Flex,
@@ -13,8 +9,13 @@ import {
 	PanelBody,
 	SelectControl,
 } from '@wordpress/components';
+import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
+import ChoiceControl from '../../components/choice-control';
+import ColorPanel, { ColorField } from '../../components/color-panel';
+import { HoverToggle } from '../../components/control-header';
+import { lineIcons } from '../../components/control-icons';
 import LengthControl from '../../components/length-control';
 import { opacityOptions } from '../../components/opacity-options';
 import ResponsiveLength from '../../components/responsive-length';
@@ -91,11 +92,13 @@ export function SpacingPanel( { panels, attributes, setAttributes } ) {
 					<ResponsiveLength
 						{ ...props }
 						attribute="styleMarginTop"
+						negative
 						label={ __( 'Aussenabstand oben', 'cf65-blocks' ) }
 					/>
 					<ResponsiveLength
 						{ ...props }
 						attribute="styleMarginBottom"
+						negative
 						label={ __( 'Aussenabstand unten', 'cf65-blocks' ) }
 					/>
 				</>
@@ -118,78 +121,6 @@ export function SpacingPanel( { panels, attributes, setAttributes } ) {
 	);
 }
 
-/**
- * Rahmen und Eckenradius.
- *
- * @param {Object}                  props
- * @param {Object}                  props.attributes    Attribute.
- * @param {(attrs: Object) => void} props.setAttributes Setter.
- * @return {Element} Panels.
- */
-export function BorderPanel( { attributes, setAttributes } ) {
-	return (
-		<>
-			<PanelBody
-				title={ __( 'Rahmen', 'cf65-blocks' ) }
-				initialOpen={ false }
-			>
-				<LengthControl
-					label={ __( 'Breite', 'cf65-blocks' ) }
-					value={ attributes.styleBorderWidth }
-					onChange={ ( next ) =>
-						setAttributes( {
-							styleBorderWidth: next,
-							// Ohne Stil wäre eine Breite unsichtbar.
-							...( next && ! attributes.styleBorderStyle
-								? { styleBorderStyle: 'solid' }
-								: {} ),
-						} )
-					}
-				/>
-				<Select
-					label={ __( 'Stil', 'cf65-blocks' ) }
-					value={ attributes.styleBorderStyle }
-					options={ enumOptions( 'border', 'styleBorderStyle', [
-						__( 'Keiner', 'cf65-blocks' ),
-						__( 'Durchgezogen', 'cf65-blocks' ),
-						__( 'Gestrichelt', 'cf65-blocks' ),
-						__( 'Gepunktet', 'cf65-blocks' ),
-						__( 'Doppelt', 'cf65-blocks' ),
-					] ) }
-					onChange={ ( next ) =>
-						setAttributes( { styleBorderStyle: next } )
-					}
-				/>
-				<LengthControl
-					label={ __( 'Eckenradius', 'cf65-blocks' ) }
-					value={ attributes.styleBorderRadius }
-					onChange={ ( next ) =>
-						setAttributes( { styleBorderRadius: next } )
-					}
-				/>
-			</PanelBody>
-			<PanelColorSettings
-				title={ __( 'Rahmenfarbe', 'cf65-blocks' ) }
-				initialOpen={ false }
-				colorSettings={ [
-					{
-						label: __( 'Rahmen', 'cf65-blocks' ),
-						value: attributes.styleBorderColor,
-						onChange: ( next ) =>
-							setAttributes( { styleBorderColor: next } ),
-					},
-					{
-						label: __( 'Rahmen (Hover)', 'cf65-blocks' ),
-						value: attributes.styleBorderColorHover,
-						onChange: ( next ) =>
-							setAttributes( { styleBorderColorHover: next } ),
-					},
-				] }
-			/>
-		</>
-	);
-}
-
 const SHADOW_LABELS = [
 	__( 'Keiner', 'cf65-blocks' ),
 	__( 'Klein', 'cf65-blocks' ),
@@ -198,41 +129,116 @@ const SHADOW_LABELS = [
 ];
 
 /**
- * Schatten (Voreinstellungen).
- *
  * @param {Object}                  props
  * @param {Object}                  props.attributes    Attribute.
  * @param {(attrs: Object) => void} props.setAttributes Setter.
- * @return {Element} Panel.
+ * @return {Element} Schatten (Voreinstellungen), normal und bei Hover.
  */
-export function ShadowPanel( { attributes, setAttributes } ) {
+function ShadowControl( { attributes, setAttributes } ) {
+	const [ isHover, setIsHover ] = useState( false );
+	const attr = isHover ? 'styleShadowHover' : 'styleShadow';
 	return (
-		<PanelBody
-			title={ __( 'Schatten', 'cf65-blocks' ) }
-			initialOpen={ false }
-		>
-			<Select
-				label={ __( 'Schatten', 'cf65-blocks' ) }
-				value={ attributes.styleShadow }
-				options={ enumOptions(
-					'shadow',
-					'styleShadow',
-					SHADOW_LABELS
-				) }
-				onChange={ ( next ) => setAttributes( { styleShadow: next } ) }
-			/>
-			<Select
-				label={ __( 'Schatten (Hover)', 'cf65-blocks' ) }
-				value={ attributes.styleShadowHover }
-				options={ enumOptions(
-					'shadow',
-					'styleShadowHover',
-					SHADOW_LABELS
-				) }
-				onChange={ ( next ) =>
-					setAttributes( { styleShadowHover: next } )
-				}
-			/>
+		<ChoiceControl
+			label={ __( 'Schatten', 'cf65-blocks' ) }
+			value={ attributes[ attr ] }
+			options={ enumOptions( 'shadow', attr, SHADOW_LABELS ) }
+			onChange={ ( next ) => setAttributes( { [ attr ]: next } ) }
+			tools={
+				<HoverToggle
+					active={ isHover }
+					onChange={ setIsHover }
+					hasValue={ !! attributes.styleShadowHover }
+				/>
+			}
+		/>
+	);
+}
+
+/**
+ * Rahmen, Eckenradius und Schatten.
+ *
+ * @param {Object}                  props
+ * @param {string[]}                props.panels        Aktive Panels.
+ * @param {Object}                  props.attributes    Attribute.
+ * @param {(attrs: Object) => void} props.setAttributes Setter.
+ * @return {Element|null} Panel.
+ */
+export function BorderShadowPanel( { panels, attributes, setAttributes } ) {
+	const border = panels.includes( 'border' );
+	const shadow = panels.includes( 'shadow' );
+	if ( ! border && ! shadow ) {
+		return null;
+	}
+	let title = __( 'Rahmen & Schatten', 'cf65-blocks' );
+	if ( ! shadow ) {
+		title = __( 'Rahmen', 'cf65-blocks' );
+	} else if ( ! border ) {
+		title = __( 'Schatten', 'cf65-blocks' );
+	}
+	return (
+		<PanelBody title={ title } initialOpen={ false }>
+			{ border && (
+				<>
+					<ChoiceControl
+						label={ __( 'Rahmen', 'cf65-blocks' ) }
+						value={ attributes.styleBorderStyle }
+						options={ enumOptions( 'border', 'styleBorderStyle', [
+							__( 'Keiner', 'cf65-blocks' ),
+							__( 'Durchgezogen', 'cf65-blocks' ),
+							__( 'Gestrichelt', 'cf65-blocks' ),
+							__( 'Gepunktet', 'cf65-blocks' ),
+							__( 'Doppelt', 'cf65-blocks' ),
+						] ).map( ( option ) => ( {
+							...option,
+							icon: lineIcons[ option.value ],
+						} ) ) }
+						onChange={ ( next ) =>
+							setAttributes( { styleBorderStyle: next } )
+						}
+					/>
+					<LengthControl
+						label={ __( 'Rahmenbreite', 'cf65-blocks' ) }
+						value={ attributes.styleBorderWidth }
+						maxPx={ 20 }
+						onChange={ ( next ) =>
+							setAttributes( {
+								styleBorderWidth: next,
+								// Ohne Stil wäre eine Breite unsichtbar.
+								...( next && ! attributes.styleBorderStyle
+									? { styleBorderStyle: 'solid' }
+									: {} ),
+							} )
+						}
+					/>
+					<ColorField
+						label={ __( 'Rahmenfarbe', 'cf65-blocks' ) }
+						value={ attributes.styleBorderColor }
+						onChange={ ( next ) =>
+							setAttributes( { styleBorderColor: next } )
+						}
+						hover={ {
+							value: attributes.styleBorderColorHover,
+							onChange: ( next ) =>
+								setAttributes( {
+									styleBorderColorHover: next,
+								} ),
+						} }
+					/>
+					<LengthControl
+						label={ __( 'Eckenradius', 'cf65-blocks' ) }
+						value={ attributes.styleBorderRadius }
+						onChange={ ( next ) =>
+							setAttributes( { styleBorderRadius: next } )
+						}
+					/>
+				</>
+			) }
+			{ shadow && (
+				<ShadowControl
+					attributes={ attributes }
+					setAttributes={ setAttributes }
+				/>
+			) }
 		</PanelBody>
 	);
 }
@@ -259,7 +265,7 @@ export function BackgroundPanel( {
 	return (
 		<>
 			{ panels.includes( 'backgroundColor' ) && (
-				<PanelColorSettings
+				<ColorPanel
 					title={ __( 'Hintergrundfarbe', 'cf65-blocks' ) }
 					initialOpen={ false }
 					colorSettings={ [
@@ -268,14 +274,13 @@ export function BackgroundPanel( {
 							value: attributes.styleBackgroundColor,
 							onChange: ( next ) =>
 								setAttributes( { styleBackgroundColor: next } ),
-						},
-						{
-							label: __( 'Hintergrund (Hover)', 'cf65-blocks' ),
-							value: attributes.styleBackgroundColorHover,
-							onChange: ( next ) =>
-								setAttributes( {
-									styleBackgroundColorHover: next,
-								} ),
+							hover: {
+								value: attributes.styleBackgroundColorHover,
+								onChange: ( next ) =>
+									setAttributes( {
+										styleBackgroundColorHover: next,
+									} ),
+							},
 						},
 					] }
 				/>
@@ -429,7 +434,7 @@ export function BackgroundPanel( {
  */
 export function OverlayPanel( { attributes, setAttributes } ) {
 	return (
-		<PanelColorSettings
+		<ColorPanel
 			title={ __( 'Farbschicht über dem Bild', 'cf65-blocks' ) }
 			initialOpen={ false }
 			colorSettings={ [
@@ -453,6 +458,6 @@ export function OverlayPanel( { attributes, setAttributes } ) {
 					setAttributes( { styleOverlayOpacity: next } )
 				}
 			/>
-		</PanelColorSettings>
+		</ColorPanel>
 	);
 }

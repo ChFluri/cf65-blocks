@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T12:29:23+00:00",
+    "translation-revision-date": "2026-12-31T13:21:05+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/icon-list-item\/index.js",
     "domain": "messages",
@@ -24,6 +24,9 @@
             ],
             "Eintrag": [
                 "Item"
+            ],
+            "Zur\u00fccksetzen": [
+                "Reset"
             ],
             "Solid": [
                 "Solid"
@@ -69,9 +72,6 @@
             ],
             "Icon w\u00e4hlen": [
                 "Choose icon"
-            ],
-            "Zur\u00fccksetzen": [
-                "Reset"
             ],
             "Icons suchen \u2026": [
                 "Search icons \u2026"
