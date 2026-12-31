@@ -14,6 +14,7 @@ import { __ } from '@wordpress/i18n';
 
 import BlockCssTab from './block-css-tab';
 import ColorsTab from './colors-tab';
+import ConvertTab from './convert-tab';
 import FontAwesomeSettings from './fontawesome-settings';
 import IconsTab from './icons-tab';
 import RolesTab from './roles-tab';
@@ -30,6 +31,7 @@ const TABS = [
 	{ name: 'blockCss', title: __( 'Block-CSS', 'cf65-blocks' ) },
 	{ name: 'roles', title: __( 'Rollen', 'cf65-blocks' ) },
 	{ name: 'general', title: __( 'Allgemein', 'cf65-blocks' ) },
+	{ name: 'convert', title: __( 'Umwandeln', 'cf65-blocks' ) },
 	{ name: 'transfer', title: __( 'Import/Export', 'cf65-blocks' ) },
 ];
 
@@ -221,6 +223,14 @@ function App() {
 			) }
 			{ name === 'general' && (
 				<GeneralTab data={ data } onChange={ change } />
+			) }
+			{ name === 'convert' && (
+				<ConvertTab
+					icons={ data.icons }
+					onIcons={ ( icons ) =>
+						setData( ( current ) => ( { ...current, icons } ) )
+					}
+				/>
 			) }
 			{ name === 'transfer' && (
 				<TransferTab

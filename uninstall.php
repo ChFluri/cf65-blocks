@@ -3,7 +3,8 @@
  * Aufräumen bei Deinstallation.
  *
  * Entfernt nur Plugin-Optionen und Transients mit dem Präfix `cf65_blocks_`
- * sowie den CSS-Cache (Post-Meta `_cf65_blocks_css`). Block-Inhalte in
+ * sowie den CSS-Cache und die Sicherungen der Umwandlung (Post-Meta
+ * `_cf65_blocks_css`, `_cf65_blocks_convert_backup`). Block-Inhalte in
  * Beiträgen bleiben erhalten (siehe Umsetzplan Kap. 2.2). In einem Netzwerk
  * (Multisite) gilt das für jede Seite.
  *
@@ -42,6 +43,9 @@ function cf65_blocks_uninstall_site(): void {
 
 	// CSS-Cache aller Beiträge (wird bei Bedarf neu berechnet).
 	delete_post_meta_by_key( '_cf65_blocks_css' );
+
+	// Sicherungen der Sammelumwandlung.
+	delete_post_meta_by_key( '_cf65_blocks_convert_backup' );
 }
 
 if ( is_multisite() ) {

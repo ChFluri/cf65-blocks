@@ -1,9 +1,19 @@
 /**
  * Umwandlung auf Markup-Ebene: Markup → Blöcke des Editors.
  */
-import { createBlock, parse, serialize } from '@wordpress/blocks';
+import {
+	createBlock,
+	getBlockType,
+	parse,
+	registerBlockType,
+	serialize,
+	setUnregisteredTypeHandlerName,
+} from '@wordpress/blocks';
 import { parse as parseRaw } from '@wordpress/block-serialization-default-parser';
 
+import { RawHTML } from '@wordpress/element';
+
+import { generateUniqueId } from '../extensions/unique-id';
 import { convertStackable, PREFIX } from './stackable';
 
 /** Icon-Name zu einem SVG: gleicher Inhalt, gleicher Name. */
@@ -132,3 +142,53 @@ export function analyse( markup ) {
  * @return {Object[]} Blöcke des Editors.
  */
 export const buildBlocks = ( nodes ) => nodes.flatMap( toBlocks );
+
+/** Trägt unveränderten Inhalt durch `serialize()`, ohne ihn zu lesen. */
+const RAW_BLOCK = 'cf65-convert/raw';
+
+function toMarkupBlock( node ) {
+	if ( node.name ) {
+		const hasId = 'uniqueId' in getBlockType( node.name ).attributes;
+		return createBlock(
+			node.name,
+			{
+				...node.attributes,
+				// Im Editor vergibt sie der Block beim ersten Anzeigen.
+				...( hasId && { uniqueId: generateUniqueId() } ),
+			},
+			node.inner.map( toMarkupBlock )
+		);
+	}
+	return createBlock( RAW_BLOCK, {
+		content: rawMarkup(
+			node.raw,
+			node.inner?.map( ( child ) => serialize( toMarkupBlock( child ) ) )
+		),
+	} );
+}
+
+/**
+ * Markup ohne Editor (Sammelumwandlung). Blöcke anderer Plugins sind dort
+ * nicht registriert; ihr Markup wird deshalb nur durchgereicht. Nicht im
+ * Editor verwenden: Die Seite braucht dafür einen eigenen Auffangblock.
+ *
+ * @param {Object[]} nodes Knoten aus `analyse()`.
+ * @return {string} Markup.
+ */
+export function buildMarkup( nodes ) {
+	if ( ! getBlockType( RAW_BLOCK ) ) {
+		registerBlockType( RAW_BLOCK, {
+			apiVersion: 3,
+			title: 'Raw',
+			category: 'text',
+			attributes: { content: { type: 'string' } },
+			supports: { className: false, customClassName: false },
+			edit: () => null,
+			save: ( { attributes } ) => (
+				<RawHTML>{ attributes.content }</RawHTML>
+			),
+		} );
+	}
+	setUnregisteredTypeHandlerName( RAW_BLOCK );
+	return serialize( nodes.map( toMarkupBlock ) );
+}

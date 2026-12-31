@@ -1263,7 +1263,18 @@ Ersetzt die Stackable-Blöcke eines Inhalts durch cf65-Blöcke, z. B. bei einer 
 3. **Optionen** (⋮ oben rechts) → **Stackable-Blöcke umwandeln** (ab WordPress 7.2 im Untermenü **Panels**, deutsch **Bedienfelder**). Der Dialog zeigt die Anzahl Blöcke und was danach zu prüfen ist.
 4. **Umwandeln**, Ergebnis kontrollieren, **speichern**. Bis zum Speichern stellt *Rückgängig* den alten Inhalt wieder her, danach die Revisionen.
 
-Umgewandelt wird immer nur der geöffnete Inhalt. Stackable erst entfernen, wenn alle Inhalte umgewandelt sind.
+So wird nur der geöffnete Inhalt umgewandelt. Stackable erst entfernen, wenn alle Inhalte umgewandelt sind.
+
+**Alle Inhalte auf einmal** (nur Administratoren): *Einstellungen → cf65 Blocks → Umwandeln*
+
+1. Die Liste zeigt jeden Inhalt mit Stackable-Blöcken, auch Entwürfe, Vorlagen und Content Blocks. *Danach prüfen* nennt, was sich nicht ganz übertragen lässt.
+2. Inhalte abwählen, die noch warten sollen. Empfohlen: zuerst eine oder zwei Seiten umwandeln und ansehen, dann den Rest.
+3. Sicherung der Website bestätigen und **… Inhalte umwandeln** klicken. Die Seite offen lassen, bis alle fertig sind.
+
+- Die Änderung ist **sofort auf der Website sichtbar**, anders als im Editor ohne Zwischenschritt zum Prüfen.
+- **Zurücksetzen** stellt den Stand vor der Umwandlung wieder her, einzeln pro Inhalt. Wurde der Inhalt seither bearbeitet, fragt das Plugin nach, weil diese Änderungen verloren gehen. Zusätzlich legt WordPress eine Revision an.
+- Inhalte, die gerade jemand bearbeitet, werden übersprungen und mit einer Meldung angezeigt.
+- **Widgets** gehören nicht zu den Inhalten; enthalten sie Stackable-Blöcke, weist die Seite darauf hin.
 
 | Stackable | cf65 |
 |---|---|

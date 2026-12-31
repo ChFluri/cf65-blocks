@@ -6,11 +6,17 @@
  */
 import * as blocksApi from '@wordpress/blocks';
 import { createElement, RawHTML } from '@wordpress/element';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { convertCss } from '../../advanced/custom-css';
 import { registerDefinitions } from '../../blocks/definitions';
-import { analyse, buildBlocks, hash, hasStackable } from '../build';
+import {
+	analyse,
+	buildBlocks,
+	buildMarkup,
+	hash,
+	hasStackable,
+} from '../build';
 import { add, color, length } from '../values';
 
 const { getBlockType, parse, registerBlockType, serialize } = blocksApi;
@@ -519,5 +525,50 @@ describe( 'Was nicht umgewandelt wird', () => {
 		);
 		expect( first.attributes.textColor ).toBeUndefined();
 		expect( first.attributes.fontSize ).toBeUndefined();
+	} );
+} );
+
+describe( 'Sammelumwandlung ohne Editor', () => {
+	afterAll( () =>
+		blocksApi.setUnregisteredTypeHandlerName( 'core/missing' )
+	);
+
+	it( 'gültige Blöcke mit eigener ID, Fremdes bleibt Zeichen für Zeichen', () => {
+		const foreign = [
+			'<!-- wp:paragraph {"className":"a\\u002d\\u002db"} -->\n<p class="a--b">Davor &amp; <br>danach</p>\n<!-- /wp:paragraph -->',
+			'<!-- wp:fremd/block {"x":{"y":[1,"\\u003cb\\u003e"]}} -->\n<div onclick="x">\n\n<!-- wp:fremd/leer /-->\n\n</div>\n<!-- /wp:fremd/block -->',
+			'<p>Klassischer Text</p>',
+		];
+		const inside =
+			'<!-- wp:shortcode -->\n[gerichte]\n<!-- /wp:shortcode -->';
+		const markup = buildMarkup(
+			analyse(
+				[
+					foreign[ 0 ],
+					columns( {}, column( {}, text() + inside + text() ) ),
+					foreign[ 1 ],
+					foreign[ 2 ],
+				].join( '\n\n' )
+			).nodes
+		);
+		blocksApi.setUnregisteredTypeHandlerName( 'core/missing' );
+
+		for ( const part of [ ...foreign, inside ] ) {
+			expect( markup ).toContain( part );
+		}
+		expect( hasStackable( markup ) ).toBe( false );
+		expect( markup ).not.toContain( 'cf65-convert' );
+		const ids = [ ...markup.matchAll( /"uniqueId":"([a-z0-9]{8})"/g ) ].map(
+			( match ) => match[ 1 ]
+		);
+		expect( new Set( ids ).size ).toBe( 4 );
+		const [ result ] = parse( markup ).filter(
+			( { name } ) => name === 'cf65/columns'
+		);
+		expect( result.isValid ).toBe( true );
+		expect( result.innerBlocks[ 0 ].isValid ).toBe( true );
+		expect(
+			result.innerBlocks[ 0 ].innerBlocks.map( ( { name } ) => name )
+		).toEqual( [ 'cf65/text', 'core/missing', 'cf65/text' ] );
 	} );
 } );

@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: English (United States)\n"
 "Last-Translator: cf65\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-30T18:38:46+00:00\n"
+"PO-Revision-Date: 2026-12-31T11:57:00+00:00\n"
 "POT-Creation-Date: 2026-12-10T10:18:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: cf65 Blocks 1.3.0\n"
@@ -229,6 +229,33 @@ msgstr "Default template"
 msgid "Nein"
 msgstr "No"
 
+#: includes/Convert/RestController.php:200
+msgid "Der Inhalt wurde inzwischen geändert. Bitte neu suchen."
+msgstr "The content has changed in the meantime. Please search again."
+
+#: includes/Convert/RestController.php:205
+msgid "Die Sicherung konnte nicht gespeichert werden, der Inhalt ist unverändert."
+msgstr "The backup could not be saved; the content is unchanged."
+
+#: includes/Convert/RestController.php:233
+msgid "Zu diesem Inhalt gibt es keine Sicherung."
+msgstr "There is no backup for this content."
+
+#: includes/Convert/RestController.php:236
+msgid "Der Inhalt wurde nach der Umwandlung bearbeitet. Diese Änderungen gehen beim Zurücksetzen verloren."
+msgstr "The content was edited after the conversion. Restoring it discards those changes."
+
+#: includes/Convert/RestController.php:256
+#: includes/Convert/RestController.php:310
+msgid "Der Inhalt wurde nicht gefunden."
+msgstr "The content was not found."
+
+#. translators: %s: Name der Person.
+#: includes/Convert/RestController.php:292
+#, php-format
+msgid "%s bearbeitet diesen Inhalt gerade."
+msgstr "%s is currently editing this content."
+
 #. translators: %s: milliseconds
 #: includes/Debug/DebugMode.php:183
 #, php-format
@@ -423,7 +450,7 @@ msgid "Die Suche bei Font Awesome ist fehlgeschlagen."
 msgstr "The Font Awesome search failed."
 
 #: includes/Icons/SvgImporter.php:81
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Die Datei ist zu gross (höchstens 100 KB)."
 msgstr "The file is too large (100 KB at most)."
 
@@ -518,7 +545,7 @@ msgstr "Contact"
 #: includes/Patterns/Patterns.php:68
 #: build/blocks/expand/index.js:1
 #: build/blocks/posts/index.js:1
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Button"
 msgstr "Button"
 
@@ -727,12 +754,12 @@ msgid "Bitte mindestens einen Bereich wählen."
 msgstr "Please choose at least one area."
 
 #: includes/Settings/SettingsTransfer.php:86
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Die Datei ist kein Export von cf65 Blocks."
 msgstr "The file is not a cf65 Blocks export."
 
 #: includes/Settings/SettingsTransfer.php:89
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Die Datei stammt aus einer neueren Version von cf65 Blocks. Bitte zuerst das Plugin aktualisieren."
 msgstr "The file comes from a newer version of cf65 Blocks. Please update the plugin first."
 
@@ -964,7 +991,7 @@ msgstr "Title …"
 #: build/blocks/video-popup/index.js:1
 #: build/editor/index.js:1
 #: build/editor/index.js:4
-#: build/settings/index.js:4
+#: build/settings/index.js:15
 msgid "Wert"
 msgstr "Value"
 
@@ -1013,7 +1040,7 @@ msgstr "Value"
 #: build/blocks/timeline/index.js:1
 #: build/blocks/video-popup/index.js:1
 #: build/editor/index.js:1
-#: build/settings/index.js:4
+#: build/settings/index.js:15
 msgid "Einheit"
 msgstr "Unit"
 
@@ -1222,6 +1249,7 @@ msgstr "Heading level of the titles"
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
 #: build/editor/index.js:7
+#: build/settings/index.js:9
 msgid "Solid"
 msgstr "Solid"
 
@@ -1233,6 +1261,7 @@ msgstr "Solid"
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
 #: build/editor/index.js:7
+#: build/settings/index.js:9
 msgid "Regular"
 msgstr "Regular"
 
@@ -1244,6 +1273,7 @@ msgstr "Regular"
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
 #: build/editor/index.js:7
+#: build/settings/index.js:9
 msgid "Light"
 msgstr "Light"
 
@@ -1255,6 +1285,7 @@ msgstr "Light"
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
 #: build/editor/index.js:7
+#: build/settings/index.js:9
 msgid "Thin"
 msgstr "Thin"
 
@@ -1266,6 +1297,7 @@ msgstr "Thin"
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
 #: build/editor/index.js:7
+#: build/settings/index.js:9
 msgid "Duotone"
 msgstr "Duotone"
 
@@ -1277,6 +1309,7 @@ msgstr "Duotone"
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
 #: build/editor/index.js:7
+#: build/settings/index.js:9
 msgid "Sharp Solid"
 msgstr "Sharp Solid"
 
@@ -1288,6 +1321,7 @@ msgstr "Sharp Solid"
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
 #: build/editor/index.js:7
+#: build/settings/index.js:9
 msgid "Sharp Regular"
 msgstr "Sharp Regular"
 
@@ -1299,6 +1333,7 @@ msgstr "Sharp Regular"
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
 #: build/editor/index.js:7
+#: build/settings/index.js:9
 msgid "Sharp Light"
 msgstr "Sharp Light"
 
@@ -1310,6 +1345,7 @@ msgstr "Sharp Light"
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
 #: build/editor/index.js:7
+#: build/settings/index.js:9
 msgid "Sharp Thin"
 msgstr "Sharp Thin"
 
@@ -1321,6 +1357,7 @@ msgstr "Sharp Thin"
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
 #: build/editor/index.js:7
+#: build/settings/index.js:9
 msgid "Sharp Duotone"
 msgstr "Sharp Duotone"
 
@@ -1332,6 +1369,7 @@ msgstr "Sharp Duotone"
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
 #: build/editor/index.js:7
+#: build/settings/index.js:9
 msgid "Marken"
 msgstr "Brands"
 
@@ -1385,6 +1423,7 @@ msgstr "Choose icon"
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
+#: build/settings/index.js:10
 msgid "Zurücksetzen"
 msgstr "Reset"
 
@@ -1405,8 +1444,8 @@ msgstr "Search icons …"
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
-#: build/settings/index.js:3
-#: build/settings/index.js:5
+#: build/settings/index.js:14
+#: build/settings/index.js:16
 msgid "Allgemein"
 msgstr "General"
 
@@ -1427,7 +1466,7 @@ msgstr "Custom"
 #: build/blocks/icon-list/index.js:1
 #: build/blocks/icon/index.js:3
 #: build/blocks/notification/index.js:1
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Font Awesome"
 msgstr "Font Awesome"
 
@@ -1531,7 +1570,7 @@ msgstr "Icon size"
 #: build/blocks/timeline-item/index.js:1
 #: build/blocks/timeline/index.js:1
 #: build/blocks/video-popup/index.js:1
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Farben"
 msgstr "Colors"
 
@@ -1576,7 +1615,7 @@ msgstr "Divider line"
 #: build/blocks/testimonial/index.js:1
 #: build/blocks/text/index.js:1
 #: build/blocks/timeline/index.js:1
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Text"
 msgstr "Text"
 
@@ -1609,7 +1648,7 @@ msgstr "Text"
 #: build/blocks/testimonial/index.js:1
 #: build/blocks/text/index.js:1
 #: build/editor/index.js:17
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Standard"
 msgstr "Default"
 
@@ -1839,7 +1878,7 @@ msgstr "900 – Black"
 #: build/blocks/heading/index.js:1
 #: build/blocks/subtitle/index.js:1
 #: build/blocks/text/index.js:1
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Typografie"
 msgstr "Typography"
 
@@ -2157,7 +2196,7 @@ msgstr "Describes the target, e.g. “To the contact form”. Required for acces
 #: build/blocks/heading/index.js:1
 #: build/blocks/subtitle/index.js:1
 #: build/blocks/text/index.js:1
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Schriftstärke"
 msgstr "Font weight"
 
@@ -2526,7 +2565,7 @@ msgstr "Swaps the columns on desktop and tablet. On mobile devices the image is 
 
 #. translators: %d: heading level
 #: build/blocks/heading/index.js:2
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 #, js-format
 msgid "Überschrift %d"
 msgstr "Heading %d"
@@ -3519,22 +3558,22 @@ msgid "Normal"
 msgstr "Normal"
 
 #: build/blocks/subtitle/index.js:1
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "GROSSBUCHSTABEN"
 msgstr "UPPERCASE"
 
 #: build/blocks/subtitle/index.js:1
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "kleinbuchstaben"
 msgstr "lowercase"
 
 #: build/blocks/subtitle/index.js:1
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Wortanfänge Gross"
 msgstr "Capitalize Words"
 
 #: build/blocks/subtitle/index.js:1
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Schreibweise"
 msgstr "Letter case"
 
@@ -3790,7 +3829,7 @@ msgid "YouTube- oder Vimeo-Adresse einfügen oder ein Video aus der Mediathek w�
 msgstr "Insert a YouTube or Vimeo address or choose a video from the media library."
 
 #: build/editor/index.js:1
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Keine"
 msgstr "None"
 
@@ -3861,7 +3900,7 @@ msgid "Lage %d"
 msgstr "Layer %d"
 
 #: build/editor/index.js:4
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Farbe"
 msgstr "Color"
 
@@ -3921,7 +3960,7 @@ msgid "Ganzer Block"
 msgstr "Whole block"
 
 #: build/editor/index.js:4
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Eigenes CSS"
 msgstr "Custom CSS"
 
@@ -3976,7 +4015,7 @@ msgid "Unten rechts"
 msgstr "Bottom right"
 
 #: build/editor/index.js:4
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Transformieren"
 msgstr "Transform"
 
@@ -4101,7 +4140,7 @@ msgid "Beides"
 msgstr "Both"
 
 #: build/editor/index.js:4
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Bewegungseffekte"
 msgstr "Motion effects"
 
@@ -4131,6 +4170,7 @@ msgid "Abhängig vom Weg des Blocks durch das Fenster."
 msgstr "Depends on the block’s path through the window."
 
 #: build/editor/index.js:4
+#: build/settings/index.js:13
 msgid "Art"
 msgstr "Kind"
 
@@ -4514,7 +4554,7 @@ msgid "Regel entfernen"
 msgstr "Remove rule"
 
 #: build/editor/index.js:7
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Bedingte Anzeige"
 msgstr "Conditional display"
 
@@ -4560,36 +4600,42 @@ msgstr "Only checked on the website. In the editor the block stays visible (dash
 
 #. translators: %s: Blockname.
 #: build/editor/index.js:8
+#: build/settings/index.js:4
 #, js-format
 msgid "%s: noch nicht unterstützt, bleibt unverändert."
 msgstr "%s: not supported yet, stays unchanged."
 
 #. translators: 1: Blockname, 2: Adresse.
 #: build/editor/index.js:9
+#: build/settings/index.js:5
 #, js-format
 msgid "%1$s: Link auf %2$s bitte neu setzen."
 msgstr "%1$s: please set the link to %2$s again."
 
 #. translators: %s: Blockname.
 #: build/editor/index.js:10
+#: build/settings/index.js:6
 #, js-format
 msgid "%s: Das Icon im Button wird nicht übernommen."
 msgstr "%s: the icon in the button is not carried over."
 
 #. translators: %s: Blockname.
 #: build/editor/index.js:11
+#: build/settings/index.js:7
 #, js-format
 msgid "%s: Die Folien gleiten, statt zu überblenden."
 msgstr "%s: slides move instead of fading."
 
 #. translators: 1: Blockname, 2: Anzahl Folien.
 #: build/editor/index.js:12
+#: build/settings/index.js:8
 #, js-format
 msgid "%1$s: zeigt eine Folie statt %2$s gleichzeitig."
 msgstr "%1$s: shows one slide at a time instead of %2$s."
 
 #. translators: 1: Blockname, 2: Name der Einstellung.
 #: build/editor/index.js:13
+#: build/settings/index.js:9
 #, js-format
 msgid "%1$s: Einstellung „%2$s“ wird nicht übernommen."
 msgstr "%1$s: the setting “%2$s” is not carried over."
@@ -4638,6 +4684,7 @@ msgstr[0] "%d Stackable block converted. Please check and save."
 msgstr[1] "%d Stackable blocks converted. Please check and save."
 
 #: build/editor/index.js:16
+#: build/settings/index.js:16
 msgid "Umwandeln"
 msgstr "Convert"
 
@@ -4805,247 +4852,339 @@ msgstr "e.g. Primary"
 msgid "Farbe hinzufügen"
 msgstr "Add color"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:9
+msgid "Umgewandelt"
+msgstr "Converted"
+
+#. translators: %d: Anzahl Blöcke.
+#: build/settings/index.js:10
+#, js-format
+msgid "%d Stackable-Block"
+msgid_plural "%d Stackable-Blöcke"
+msgstr[0] "%d Stackable block"
+msgstr[1] "%d Stackable blocks"
+
+#: build/settings/index.js:10
+msgid "Nur Blöcke, die noch nicht unterstützt sind."
+msgstr "Only blocks that are not supported yet."
+
+#: build/settings/index.js:10
+msgid "Danach prüfen"
+msgstr "Check afterwards"
+
+#: build/settings/index.js:10
+msgid "Trotzdem zurücksetzen"
+msgstr "Restore anyway"
+
+#: build/settings/index.js:10
+msgid "Ersetzt die Stackable-Blöcke in allen gewählten Inhalten durch cf65-Blöcke. Die Änderung ist sofort auf der Website sichtbar. Zu jedem Inhalt bleibt eine Sicherung, mit der er sich einzeln zurücksetzen lässt."
+msgstr "Replaces the Stackable blocks in all selected content with cf65 blocks. The change is visible on the website immediately. A backup of each item is kept so that you can restore it individually."
+
+#: build/settings/index.js:10
+msgid "Dein Konto darf kein ungefiltertes HTML speichern. Die Umwandlung muss ein Konto mit dieser Berechtigung ausführen."
+msgstr "Your account is not allowed to save unfiltered HTML. The conversion must be run by an account with this capability."
+
+#: build/settings/index.js:10
+msgid "Auch Widgets enthalten Stackable-Blöcke. Diese bitte unter Design → Widgets von Hand ersetzen."
+msgstr "Widgets also contain Stackable blocks. Please replace them manually under Appearance → Widgets."
+
+#: build/settings/index.js:10
+msgid "Kein Inhalt enthält Stackable-Blöcke."
+msgstr "No content contains Stackable blocks."
+
+#: build/settings/index.js:10
+msgid "Ich habe eine Sicherung der Website angelegt."
+msgstr "I have made a backup of the website."
+
+#. translators: %d: Anzahl Inhalte.
+#: build/settings/index.js:11
+#, js-format
+msgid "%d Inhalt umwandeln"
+msgid_plural "%d Inhalte umwandeln"
+msgstr[0] "Convert %d item"
+msgstr[1] "Convert %d items"
+
+#: build/settings/index.js:11
+msgid "Neu suchen"
+msgstr "Search again"
+
+#. translators: 1: aktueller Inhalt, 2: Anzahl Inhalte.
+#: build/settings/index.js:12
+#, js-format
+msgid "Inhalt %1$d von %2$d – bitte die Seite offen lassen."
+msgstr "Item %1$d of %2$d – please keep this page open."
+
+#. translators: %d: Anzahl Inhalte.
+#: build/settings/index.js:13
+#, js-format
+msgid "%d Inhalt ist umgewandelt."
+msgid_plural "%d Inhalte sind umgewandelt."
+msgstr[0] "%d item has been converted."
+msgstr[1] "%d items have been converted."
+
+#: build/settings/index.js:13
+msgid "Alle wählen"
+msgstr "Select all"
+
+#: build/settings/index.js:13
+msgid "Inhalt"
+msgstr "Content"
+
+#: build/settings/index.js:13
+msgid "Stand"
+msgstr "Status"
+
+#. translators: %d: ID des Inhalts.
+#: build/settings/index.js:14
+#, js-format
+msgid "Ohne Titel (%d)"
+msgstr "Untitled (%d)"
+
+#: build/settings/index.js:14
+msgid "Ansehen"
+msgstr "View"
+
+#: build/settings/index.js:14
 msgid "Mit einem API-Token Ihres Font-Awesome-Kontos lassen sich Icons im Editor suchen. Gewählte Icons werden als eigene Icons gespeichert; auf der Website wird nichts von Font Awesome geladen. Pro-Icons erfordern den Scope „svg_icons_pro“, den Font Awesome auf Anfrage freischaltet."
 msgstr "With an API token from your Font Awesome account, you can search for icons in the editor. Chosen icons are saved as custom icons; nothing from Font Awesome is loaded on the website. Pro icons require the “svg_icons_pro” scope, which Font Awesome enables on request."
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "API-Tokens im Konto"
 msgstr "API tokens in your account"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Verbunden: Free- und Pro-Icons verfügbar."
 msgstr "Connected: free and pro icons available."
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Verbunden: nur Free-Icons verfügbar (Scope „svg_icons_pro“ fehlt)."
 msgstr "Connected: only free icons available (scope “svg_icons_pro” missing)."
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Verbindung trennen"
 msgstr "Disconnect"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "API-Token"
 msgstr "API token"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Verbinden"
 msgstr "Connect"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Eigene SVG-Icons erscheinen in der Icon-Auswahl der Blöcke im Reiter „Eigene“. Sie sind einfarbig und übernehmen die Farbe des Blocks. Hochladen und Löschen wirken sofort."
 msgstr "Custom SVG icons appear in the blocks’ icon picker in the “Custom” tab. They are single-colored and take on the color of the block. Uploading and deleting take effect immediately."
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Das Icon ist mehrfarbig und wird einfarbig dargestellt. Bitte die Vorschau prüfen."
 msgstr "The icon is multicolored and is shown in a single color. Please check the preview."
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "SVG-Dateien hochladen"
 msgstr "Upload SVG files"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Löschen:"
 msgstr "Delete:"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Icon löschen? Blöcke, die es verwenden, zeigen danach kein Icon mehr."
 msgstr "Delete icon? Blocks that use it will no longer show an icon."
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Löschen"
 msgstr "Delete"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Dynamische Werte"
 msgstr "Dynamic values"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Block-Stile, Stile kopieren/einfügen"
 msgstr "Block styles, copy/paste styles"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Formen (Trenner, Bildform)"
 msgstr "Shapes (dividers, image shape)"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Legt fest, was Personen mit dieser Rolle im Editor sehen. Gesperrte Blöcke fehlen beim Einfügen, vorhandene bleiben bearbeitbar. Ausgeblendete Einstellungen wirken weiter, wenn sie schon gesetzt sind. Hat jemand mehrere Rollen, gilt die grosszügigste."
 msgstr "Defines what people with this role see in the editor. Locked blocks are missing from the inserter; existing ones stay editable. Hidden settings keep working if they are already set. If someone has several roles, the most generous one applies."
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Rolle"
 msgstr "Role"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Gilt auch für Administratoren, auch für Sie selbst."
 msgstr "Also applies to administrators, including yourself."
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Einstellungen im Editor"
 msgstr "Settings in the editor"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Blöcke"
 msgstr "Blocks"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Alle erlauben"
 msgstr "Allow all"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Alle sperren"
 msgstr "Lock all"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Farben und Typografie"
 msgstr "Colors and typography"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Block-Stile"
 msgstr "Block styles"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Eigene Icons"
 msgstr "Custom icons"
 
-#: build/settings/index.js:3
-#: build/settings/index.js:5
+#: build/settings/index.js:14
+#: build/settings/index.js:16
 msgid "Rollen"
 msgstr "Roles"
 
-#: build/settings/index.js:3
-#: build/settings/index.js:5
+#: build/settings/index.js:14
+#: build/settings/index.js:16
 msgid "Block-CSS"
 msgstr "Block CSS"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Die Datei ist kein gültiges JSON."
 msgstr "The file is not valid JSON."
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Die Datei enthält keine Einstellungen."
 msgstr "The file contains no settings."
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Exportieren"
 msgstr "Export"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Speichert die gewählten Einstellungen in einer JSON-Datei, z. B. für eine andere Website. Gespeichert wird der zuletzt gesicherte Stand."
 msgstr "Saves the chosen settings in a JSON file, e.g. for another website. The last saved state is exported."
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Datei herunterladen"
 msgstr "Download file"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Importieren"
 msgstr "Import"
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Jeder gewählte Bereich wird vollständig durch den Inhalt der Datei ersetzt. Alle Werte werden dabei neu geprüft; Ungültiges entfällt."
 msgstr "Each chosen area is completely replaced by the content of the file. All values are checked again; anything invalid is dropped."
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Bitte zuerst die Änderungen speichern."
 msgstr "Please save your changes first."
 
-#: build/settings/index.js:3
+#: build/settings/index.js:14
 msgid "Datei wählen …"
 msgstr "Choose file …"
 
 #. translators: %s: Dateiname.
-#: build/settings/index.js:4
+#: build/settings/index.js:15
 #, js-format
 msgid "Bereiche aus „%s“:"
 msgstr "Areas from “%s”:"
 
-#: build/settings/index.js:4
+#: build/settings/index.js:15
 msgid "Block-CSS kann nur mit der Berechtigung „unfiltered_html“ importiert werden."
 msgstr "Block CSS can only be imported with the “unfiltered_html” capability."
 
-#: build/settings/index.js:4
+#: build/settings/index.js:15
 msgid "Importieren und ersetzen"
 msgstr "Import and replace"
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Untertitel"
 msgstr "Subtitle"
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Schriftgrösse Desktop"
 msgstr "Font size desktop"
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Schriftgrösse Tablet"
 msgstr "Font size tablet"
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Schriftgrösse Mobil"
 msgstr "Font size mobile"
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Schriftart"
 msgstr "Font family"
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Zeilenhöhe"
 msgstr "Line height"
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Zeichenabstand"
 msgstr "Letter spacing"
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Gilt für die Blöcke Überschrift, Untertitel, Text und Button von cf65. Einstellungen am einzelnen Block haben Vorrang. Weitere Schriften lassen sich in der WordPress-Schriftbibliothek installieren."
 msgstr "Applies to the cf65 Heading, Subtitle, Text and Button blocks. Settings on the individual block take precedence. More fonts can be installed in the WordPress font library."
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Icons"
 msgstr "Icons"
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Import/Export"
 msgstr "Import/Export"
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Ungültige cf65-Blöcke automatisch reparieren"
 msgstr "Automatically repair invalid cf65 blocks"
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Beim Öffnen im Editor, ohne Datenverlust."
 msgstr "When opening in the editor, without data loss."
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Bedingte Anzeige auch für andere Blöcke"
 msgstr "Conditional display for other blocks too"
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Ausgeschaltet werden Bedingungen an WordPress-Blöcken ignoriert: Dort ausgeblendete Inhalte sind dann für alle sichtbar."
 msgstr "When turned off, conditions on WordPress blocks are ignored: content hidden there is then visible to everyone."
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Debug-Modus"
 msgstr "Debug mode"
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "In wp-config.php eingeschaltet (CF65_BLOCKS_DEBUG)."
 msgstr "Turned on in wp-config.php (CF65_BLOCKS_DEBUG)."
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Misst die Ausgabezeit der Blöcke; nur für Administratoren sichtbar."
 msgstr "Measures the output time of the blocks; only visible to administrators."
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Einstellungen importiert."
 msgstr "Settings imported."
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Einstellungen gespeichert."
 msgstr "Settings saved."
 
-#: build/settings/index.js:5
+#: build/settings/index.js:16
 msgid "Speichern"
 msgstr "Save"
 

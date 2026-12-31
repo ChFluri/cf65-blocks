@@ -27,6 +27,7 @@ use Cf65\Blocks\Cli\SettingsCommand;
 use Cf65\Blocks\Conditions\ConditionalDisplay;
 use Cf65\Blocks\Conditions\ConditionRegistry;
 use Cf65\Blocks\Conditions\Evaluator;
+use Cf65\Blocks\Convert\RestController as ConvertRestController;
 use Cf65\Blocks\Debug\DebugMode;
 use Cf65\Blocks\Dynamic\DynamicRegistry;
 use Cf65\Blocks\Dynamic\DynamicRenderer;
@@ -104,6 +105,7 @@ final class Plugin {
 		( new BlockCss() )->register_hooks();
 		( new Patterns( PLUGIN_DIR . '/patterns' ) )->register_hooks();
 		( new SettingsPage( PLUGIN_FILE ) )->register_hooks();
+		( new ConvertRestController() )->register_hooks();
 		( new StyleRenderer( new CssGenerator(), null, new CssCache() ) )->register_hooks();
 		( new DynamicRenderer( $resolver ) )->register_hooks();
 		( new RestController( $resolver ) )->register_hooks();
