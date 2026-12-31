@@ -1268,7 +1268,7 @@ So wird nur der geöffnete Inhalt umgewandelt. Stackable erst entfernen, wenn al
 **Alle Inhalte auf einmal** (nur Administratoren): *Einstellungen → cf65 Blocks → Umwandeln*
 
 1. Die Liste zeigt jeden Inhalt mit Stackable-Blöcken, auch Entwürfe, Vorlagen und Content Blocks. *Danach prüfen* nennt, was sich nicht ganz übertragen lässt.
-2. Inhalte abwählen, die noch warten sollen. Empfohlen: zuerst eine oder zwei Seiten umwandeln und ansehen, dann den Rest.
+2. Inhalte abwählen, die noch warten sollen, einzeln oder eine ganze Art (z. B. alle Seiten) über das Kästchen der Gruppe. *Nur leere Blöcke* kennzeichnet Überreste ohne sichtbaren Inhalt, etwa in Post-Typen, die nur aus Feldern bestehen; sie sind nicht vorausgewählt. Empfohlen: zuerst eine oder zwei Seiten umwandeln und ansehen, dann den Rest.
 3. Sicherung der Website bestätigen und **… Inhalte umwandeln** klicken. Die Seite offen lassen, bis alle fertig sind.
 
 - Die Änderung ist **sofort auf der Website sichtbar**, anders als im Editor ohne Zwischenschritt zum Prüfen.

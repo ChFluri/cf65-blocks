@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T11:57:00+00:00",
+    "translation-revision-date": "2026-12-31T12:22:08+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/settings\/index.js",
     "domain": "messages",
@@ -136,9 +136,6 @@
             "Bewegungseffekte": [
                 "Motion effects"
             ],
-            "Art": [
-                "Kind"
-            ],
             "Bedingte Anzeige": [
                 "Conditional display"
             ],
@@ -205,6 +202,9 @@
             ],
             "Nur Bl\u00f6cke, die noch nicht unterst\u00fctzt sind.": [
                 "Only blocks that are not supported yet."
+            ],
+            "nur leere Bl\u00f6cke": [
+                "only empty blocks"
             ],
             "Danach pr\u00fcfen": [
                 "Check afterwards"

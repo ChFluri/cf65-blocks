@@ -528,6 +528,19 @@ describe( 'Was nicht umgewandelt wird', () => {
 	} );
 } );
 
+describe( 'Leere Überreste', () => {
+	it( 'nur Textblöcke ohne Text gelten als leer', () => {
+		const empty = text( {}, '<style>.a{color:red}</style>&nbsp;<br>' );
+		const spacer = block( 'spacer', {}, '<div></div>' );
+		expect( analyse( empty + empty ).empty ).toBe( true );
+		expect( analyse( empty + text() ).empty ).toBe( false );
+		expect( analyse( empty + spacer ).empty ).toBe( false );
+		expect( analyse( columns( {}, column( {}, empty ) ) ).empty ).toBe(
+			false
+		);
+	} );
+} );
+
 describe( 'Sammelumwandlung ohne Editor', () => {
 	afterAll( () =>
 		blocksApi.setUnregisteredTypeHandlerName( 'core/missing' )

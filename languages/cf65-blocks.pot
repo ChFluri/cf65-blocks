@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-31T11:56:49+00:00\n"
+"POT-Creation-Date: 2026-12-31T12:21:56+00:00\n"
 "Project-Id-Version: cf65 Blocks 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ChFluri/cf65-blocks/issues\n"
 "X-Domain: cf65-blocks\n"
@@ -4170,7 +4170,6 @@ msgid "Abhängig vom Weg des Blocks durch das Fenster."
 msgstr ""
 
 #: build/editor/index.js:4
-#: build/settings/index.js:13
 msgid "Art"
 msgstr ""
 
@@ -4866,6 +4865,10 @@ msgstr[1] ""
 
 #: build/settings/index.js:10
 msgid "Nur Blöcke, die noch nicht unterstützt sind."
+msgstr ""
+
+#: build/settings/index.js:10
+msgid "nur leere Blöcke"
 msgstr ""
 
 #: build/settings/index.js:10

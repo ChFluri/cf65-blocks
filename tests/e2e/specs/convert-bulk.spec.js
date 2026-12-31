@@ -116,6 +116,43 @@ test.describe( 'Stackable-Blöcke gesammelt umwandeln', () => {
 		] );
 	} );
 
+	test( 'Gruppen nach Art, leere Überreste nicht vorausgewählt', async ( {
+		admin,
+		page,
+		requestUtils,
+	} ) => {
+		const rest =
+			'<!-- wp:stackable/text --><div class="stk-block"><p class="stk-block-text__text"></p></div><!-- /wp:stackable/text -->';
+		for ( const [ type, title, content ] of [
+			[ 'posts', 'Gruppe Leer', rest ],
+			[ 'pages', 'Gruppe Voll', stackable( 'Voll' ) ],
+		] ) {
+			const { id } = await requestUtils.rest( {
+				path: `/wp/v2/${ type }`,
+				method: 'POST',
+				data: { title, status: 'publish', content },
+			} );
+			created.push( [ type, id ] );
+		}
+		await admin.visitAdminPage( 'options-general.php', 'page=cf65-blocks' );
+		await page.getByRole( 'tab', { name: 'Umwandeln' } ).click();
+		const empty = page.getByRole( 'row' ).filter( {
+			hasText: 'Gruppe Leer',
+		} );
+		const full = page.getByRole( 'row' ).filter( {
+			hasText: 'Gruppe Voll',
+		} );
+		await expect( empty ).toContainText( 'nur leere Blöcke', SLOW );
+		await expect( full ).toContainText( '3 Stackable', SLOW );
+		await expect( full.getByRole( 'checkbox' ) ).toBeChecked( SLOW );
+		await expect( empty.getByRole( 'checkbox' ) ).not.toBeChecked();
+
+		await page.getByRole( 'checkbox', { name: /^Posts \(/ } ).check();
+		await expect( empty.getByRole( 'checkbox' ) ).toBeChecked();
+		await page.getByRole( 'checkbox', { name: /^Pages \(/ } ).uncheck();
+		await expect( full.getByRole( 'checkbox' ) ).not.toBeChecked();
+	} );
+
 	test( 'Server: veralteter Stand, spätere Änderung, Rechte', async ( {
 		page,
 		admin,

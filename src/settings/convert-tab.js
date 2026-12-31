@@ -43,7 +43,8 @@ async function load( id ) {
 export default function ConvertTab( { icons, onIcons } ) {
 	const [ list, setList ] = useState( null );
 	const [ info, setInfo ] = useState( {} );
-	const [ excluded, setExcluded ] = useState( [] );
+	// Auswahl von Hand (ID → gewählt); sonst alles mit sichtbarem Inhalt.
+	const [ choice, setChoice ] = useState( {} );
 	const [ progress, setProgress ] = useState( null );
 	const [ error, setError ] = useState( null );
 	const [ confirmed, setConfirmed ] = useState( false );
@@ -61,9 +62,10 @@ export default function ConvertTab( { icons, onIcons } ) {
 
 	const inspect = async ( { id } ) => {
 		try {
-			const { count, notes } = await load( id );
+			const { count, notes, empty } = await load( id );
 			patchInfo( id, {
 				count,
+				empty,
 				notes: [ ...new Set( notes.map( noteText ) ) ],
 			} );
 		} catch ( { message } ) {
@@ -191,14 +193,51 @@ export default function ConvertTab( { icons, onIcons } ) {
 	const open = list.items.filter( ( { stackable } ) => stackable );
 	const pending = open.some( ( { id } ) => ! info[ id ] );
 	const ready = open.filter( ( { id } ) => info[ id ]?.count > 0 );
-	const chosen = ready.filter( ( { id } ) => ! excluded.includes( id ) );
+	const chosen = ready.filter(
+		( { id } ) => choice[ id ] ?? ! info[ id ].empty
+	);
+	const groups = [ ...new Set( list.items.map( ( { type } ) => type ) ) ].map(
+		( type ) => ( {
+			type,
+			items: list.items.filter( ( item ) => item.type === type ),
+		} )
+	);
 	const done = list.items.filter(
 		( { converted, stackable } ) => converted && ! stackable
 	);
-	const toggle = ( id, on ) =>
-		setExcluded( ( current ) =>
-			on ? current.filter( ( old ) => old !== id ) : [ ...current, id ]
+	/**
+	 * Kontrollkästchen für einen oder mehrere Inhalte.
+	 *
+	 * @param {string}   label Beschriftung.
+	 * @param {Object[]} items Inhalte.
+	 * @param {boolean}  show  Ob die Beschriftung sichtbar ist.
+	 * @return {Element} Kästchen.
+	 */
+	const select = ( label, items, show = false ) => {
+		const possible = items.filter( ( item ) => ready.includes( item ) );
+		const picked = possible.filter( ( item ) => chosen.includes( item ) );
+		return (
+			<CheckboxControl
+				__nextHasNoMarginBottom
+				{ ...( show ? { label } : { 'aria-label': label } ) }
+				checked={
+					picked.length > 0 && picked.length === possible.length
+				}
+				indeterminate={
+					picked.length > 0 && picked.length < possible.length
+				}
+				disabled={ busy || ! possible.length }
+				onChange={ ( on ) =>
+					setChoice( ( current ) => ( {
+						...current,
+						...Object.fromEntries(
+							possible.map( ( { id } ) => [ id, on ] )
+						),
+					} ) )
+				}
+			/>
 		);
+	};
 
 	const status = ( item ) => {
 		const state = info[ item.id ];
@@ -227,6 +266,12 @@ export default function ConvertTab( { icons, onIcons } ) {
 								'Nur Blöcke, die noch nicht unterstützt sind.',
 								'cf65-blocks'
 							) ) }
+				{ item.stackable && state.count > 0 && state.empty && (
+					<>
+						{ ' – ' }
+						{ __( 'nur leere Blöcke', 'cf65-blocks' ) }
+					</>
+				) }
 				{ state?.error && (
 					<Notice status="error" isDismissible={ false }>
 						{ state.error }
@@ -376,93 +421,69 @@ export default function ConvertTab( { icons, onIcons } ) {
 					<thead>
 						<tr>
 							<th>
-								<CheckboxControl
-									__nextHasNoMarginBottom
-									aria-label={ __(
-										'Alle wählen',
-										'cf65-blocks'
-									) }
-									checked={
-										chosen.length > 0 &&
-										chosen.length === ready.length
-									}
-									indeterminate={
-										chosen.length > 0 &&
-										chosen.length < ready.length
-									}
-									disabled={ busy || ! ready.length }
-									onChange={ ( on ) =>
-										setExcluded(
-											on
-												? []
-												: ready.map( ( { id } ) => id )
-										)
-									}
-								/>
+								{ select(
+									__( 'Alle wählen', 'cf65-blocks' ),
+									list.items
+								) }
 							</th>
 							<th>{ __( 'Inhalt', 'cf65-blocks' ) }</th>
-							<th>{ __( 'Art', 'cf65-blocks' ) }</th>
 							<th>{ __( 'Stand', 'cf65-blocks' ) }</th>
 						</tr>
 					</thead>
-					<tbody>
-						{ list.items.map( ( item ) => {
-							const title =
-								item.title ||
-								sprintf(
-									/* translators: %d: ID des Inhalts. */
-									__( 'Ohne Titel (%d)', 'cf65-blocks' ),
-									item.id
+					{ groups.map( ( { type, items } ) => (
+						<tbody key={ type }>
+							<tr className="cf65-settings__convert-group">
+								<th colSpan={ 3 } scope="rowgroup">
+									{ select(
+										`${ type } (${ items.length })`,
+										items,
+										true
+									) }
+								</th>
+							</tr>
+							{ items.map( ( item ) => {
+								const title =
+									item.title ||
+									sprintf(
+										/* translators: %d: ID des Inhalts. */
+										__( 'Ohne Titel (%d)', 'cf65-blocks' ),
+										item.id
+									);
+								return (
+									<tr key={ item.id }>
+										<td>{ select( title, [ item ] ) }</td>
+										<td>
+											<a
+												href={ item.edit }
+												target="_blank"
+												rel="noopener noreferrer"
+											>
+												{ title }
+											</a>
+											{ item.status &&
+												` (${ item.status })` }
+											{ item.view && (
+												<>
+													{ ' · ' }
+													<a
+														href={ item.view }
+														target="_blank"
+														rel="noopener noreferrer"
+													>
+														{ __(
+															'Ansehen',
+															'cf65-blocks'
+														) }
+													</a>
+												</>
+											) }
+										</td>
+										<td>{ status( item ) }</td>
+									</tr>
 								);
-							return (
-								<tr key={ item.id }>
-									<td>
-										<CheckboxControl
-											__nextHasNoMarginBottom
-											aria-label={ title }
-											checked={ chosen.includes( item ) }
-											disabled={
-												busy || ! ready.includes( item )
-											}
-											onChange={ ( on ) =>
-												toggle( item.id, on )
-											}
-										/>
-									</td>
-									<td>
-										<a
-											href={ item.edit }
-											target="_blank"
-											rel="noopener noreferrer"
-										>
-											{ title }
-										</a>
-										{ item.view && (
-											<>
-												{ ' · ' }
-												<a
-													href={ item.view }
-													target="_blank"
-													rel="noopener noreferrer"
-												>
-													{ __(
-														'Ansehen',
-														'cf65-blocks'
-													) }
-												</a>
-											</>
-										) }
-									</td>
-									<td>
-										{ [ item.type, item.status ]
-											.filter( Boolean )
-											.join( ', ' ) }
-									</td>
-									<td>{ status( item ) }</td>
-								</tr>
-							);
-						} ) }
-					</tbody>
+							} ) }
+						</tbody>
+					) ) }
 				</table>
 			) }
 		</div>

@@ -101,11 +101,34 @@ function toBlocks( node ) {
 	return parse( rawMarkup( node.raw, inner ) );
 }
 
+/** Textblöcke, die ohne Text nichts anzeigen. */
+const TEXT_BLOCKS = [ 'text', 'heading', 'subtitle' ].map(
+	( name ) => PREFIX + name
+);
+
+/**
+ * Ob alle Stackable-Blöcke leere Textblöcke sind, z. B. Überreste in einem
+ * Post-Typ, dessen Editor-Inhalt nie angezeigt wird.
+ *
+ * @param {Object[]} blocks Geparste Blöcke.
+ * @return {boolean} true ohne sichtbaren Inhalt.
+ */
+const isEmptyContent = ( blocks ) =>
+	blocks.every( ( { blockName, innerBlocks = [], innerHTML } ) =>
+		blockName?.startsWith( PREFIX )
+			? TEXT_BLOCKS.includes( blockName ) &&
+				! innerHTML
+					.replace( /<style[^]*?<\/style>/gi, '' )
+					.replace( /<[^>]*>|&nbsp;/g, '' )
+					.trim()
+			: isEmptyContent( innerBlocks )
+	);
+
 /**
  * @param {string} markup Gespeichertes Markup.
- * @return {{nodes: Object[], notes: Object[], icons: Object<string, string>, count: number}}
- * Knoten, Hinweise, benötigte Icons (Name → SVG) und Anzahl
- * Stackable-Blöcke, die ersetzt werden.
+ * @return {{nodes: Object[], notes: Object[], icons: Object<string, string>, count: number, empty: boolean}}
+ * Knoten, Hinweise, benötigte Icons (Name → SVG), Anzahl Stackable-Blöcke,
+ * die ersetzt werden, und ob sie alle ohne sichtbaren Inhalt sind.
  */
 export function analyse( markup ) {
 	const icons = {};
@@ -134,7 +157,13 @@ export function analyse( markup ) {
 					: left( node.inner ?? [] ) ),
 			0
 		);
-	return { nodes, notes, icons, count: total( raw ) - left( nodes ) };
+	return {
+		nodes,
+		notes,
+		icons,
+		count: total( raw ) - left( nodes ),
+		empty: isEmptyContent( raw ),
+	};
 }
 
 /**

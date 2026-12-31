@@ -322,7 +322,7 @@ final class RestController {
 		return array(
 			'id'        => $post->ID,
 			'title'     => $post->post_title,
-			'type'      => null !== $type ? (string) $type->labels->singular_name : $post->post_type,
+			'type'      => null !== $type ? (string) $type->labels->name : $post->post_type,
 			'status'    => 'publish' !== $post->post_status && null !== $status && \is_string( $status->label ) ? $status->label : '',
 			'edit'      => (string) \get_edit_post_link( $post->ID, 'raw' ),
 			'view'      => \is_post_type_viewable( $post->post_type ) ? (string) \get_permalink( $post ) : '',
