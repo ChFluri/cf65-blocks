@@ -177,7 +177,9 @@ function common( block, context ) {
 	const offset = block.sides( 'positionNum' ) ?? {};
 	Object.assign(
 		attributes,
-		sideValues( block, offset, 'styleOffset', SIDES, '' )
+		sideValues( block, offset, 'styleOffset', {
+			property: ( side ) => side,
+		} )
 	);
 	const position = block.get( 'position' );
 	if ( [ 'relative', 'absolute', 'sticky', 'fixed' ].includes( position ) ) {
@@ -396,6 +398,19 @@ function radius( block, prefix ) {
 }
 
 /**
+ * @param {{corners?: Object<string, string>}} result Ergebnis von `radius()`.
+ * @param {string}                             prefix Anfang der Attributnamen.
+ * @return {Object} Radius pro Ecke; leer, wenn alle gleich sind.
+ */
+const cornerValues = ( result, prefix ) =>
+	Object.fromEntries(
+		Object.entries( result.corners ?? {} ).map( ( [ corner, value ] ) => [
+			prefix + corner,
+			value,
+		] )
+	);
+
+/**
  * Innenabstand über die Panels: oben/unten und links/rechts gemeinsam oder,
  * wenn sie verschieden sind, pro Seite.
  *
@@ -403,11 +418,23 @@ function radius( block, prefix ) {
  * @param {Object|undefined} padding Seiten pro Gerät.
  * @return {Object} Attribute.
  */
-function paddingPanels( block, padding ) {
+const paddingPanels = ( block, padding ) =>
+	axisValues( block, padding, 'stylePadding' );
+
+/**
+ * Innenabstand: gemeinsam pro Achse, sonst pro Seite.
+ *
+ * @param {Reader} block   Block.
+ * @param {Object} padding Seiten pro Gerät.
+ * @param {string} prefix  Anfang der Attributnamen.
+ * @param {string} target  Selektor für eigenes CSS.
+ * @return {Object} Attribute.
+ */
+function axisValues( block, padding, prefix, target = '&' ) {
 	const attributes = {};
 	for ( const [ key, sides ] of [
-		[ 'stylePaddingBlock', [ 'top', 'bottom' ] ],
-		[ 'stylePaddingInline', [ 'left', 'right' ] ],
+		[ `${ prefix }Block`, [ 'top', 'bottom' ] ],
+		[ `${ prefix }Inline`, [ 'left', 'right' ] ],
 	] ) {
 		const same = uniform( padding, sides );
 		if ( same ) {
@@ -415,7 +442,10 @@ function paddingPanels( block, padding ) {
 		} else if ( same === null ) {
 			Object.assign(
 				attributes,
-				sideValues( block, padding, 'stylePadding', sides )
+				sideValues( block, padding, prefix, {
+					sides,
+					target,
+				} )
 			);
 		}
 	}
@@ -426,19 +456,24 @@ function paddingPanels( block, padding ) {
  * Innenabstand oder Versatz pro Seite. Werte, die das Attribut nicht fasst (`calc()`),
  * bleiben eigenes CSS.
  *
- * @param {Reader}   block    Block.
- * @param {Object}   padding  Seiten pro Gerät.
- * @param {string}   prefix   Anfang der Attributnamen.
- * @param {string[]} sides    Seiten.
- * @param {string}   property Anfang der CSS-Eigenschaft.
+ * @param {Reader}                   block              Block.
+ * @param {Object}                   padding            Seiten pro Gerät.
+ * @param {string}                   prefix             Anfang der Attributnamen.
+ * @param {Object}                   [options]
+ * @param {string[]}                 [options.sides]    Seiten.
+ * @param {(side: string) => string} [options.property] CSS-Eigenschaft einer Seite.
+ * @param {string}                   [options.target]   Selektor für eigenes CSS.
  * @return {Object} Attribute.
  */
 function sideValues(
 	block,
 	padding,
 	prefix,
-	sides = SIDES,
-	property = 'padding-'
+	{
+		sides = SIDES,
+		property = ( side ) => `padding-${ side }`,
+		target = '&',
+	} = {}
 ) {
 	const attributes = {};
 	for ( const side of sides ) {
@@ -460,7 +495,7 @@ function sideValues(
 		) {
 			attributes[ prefix + capital( side ) ] = values;
 		} else {
-			block.cssEach( '&', property + side, values );
+			block.cssEach( target, property( side ), values );
 		}
 	}
 	return attributes;
@@ -853,76 +888,63 @@ function convertButton( block, context ) {
 	const link = block.find( 'a.stk-button, a.stk-link, button.stk-button' );
 	const text = block.find( '.stk-button__inner-text' );
 	const ghost = /\bis-style-ghost\b/.test( block.attrs.className ?? '' );
-	const LINK = '.cf65-button__link';
 
+	const LINK = '.cf65-button__link';
 	const background = block.color( 'buttonBackgroundColor' );
+	const gradient = block.get( 'buttonBackgroundColorType' ) === 'gradient';
+	const second = block.color( 'buttonBackgroundColor2' );
+	const angle = Number( block.get( 'buttonBackgroundGradientDirection' ) );
 	const type =
 		block.get( 'buttonBorderType' ) ?? ( ghost ? 'solid' : undefined );
-	const border = block.sides( 'buttonBorderWidth', {
+	const width = block.sides( 'buttonBorderWidth', {
 		desktop: ghost ? '2px' : '1px',
 	} );
 	const borderColor = block.color( 'buttonBorderColor' );
-	if ( type && type !== 'none' ) {
-		block.css( LINK, 'border-style', type );
-		block.css(
-			LINK,
-			'border-width',
-			SIDES.map( ( side ) => border.desktop[ side ] ).join( ' ' )
-		);
-		block.css(
-			LINK,
-			'border-color',
-			borderColor ?? ( ghost ? background : undefined ) ?? 'currentcolor'
-		);
-	}
-	block.css(
-		`${ LINK }:hover`,
-		'border-color',
-		block.color( 'buttonBorderColorHover' )
-	);
-
+	const border =
+		type && type !== 'none'
+			? {
+					borderStyle: type,
+					borderColor:
+						borderColor ??
+						( ghost ? background : undefined ) ??
+						'currentcolor',
+					...( uniform( width )
+						? { borderWidth: uniform( width ) }
+						: sideValues( block, width, 'borderWidth', {
+								property: ( side ) => `border-${ side }-width`,
+								target: LINK,
+							} ) ),
+				}
+			: {};
 	const corners = radius( block, 'button' );
-	block.css( LINK, 'border-radius', corners.css );
 
 	const effect = block.get( 'buttonHoverEffect' );
-	const lift = { lift: '-4px', 'lift-more': '-8px' }[ effect ];
-	if ( lift ) {
-		block.css( LINK, 'transition', 'all 0.12s' );
-		block.css( `${ LINK }:hover`, 'translate', `0 ${ lift }` );
-	} else if ( effect !== 'darken' ) {
+	const lift = {
+		lift: 'translateY(-4px)',
+		'lift-more': 'translateY(-8px)',
+	}[ effect ];
+	if ( ! lift && effect !== 'darken' ) {
 		block.clean( 'buttonHoverEffect', undefined );
 	}
 
 	const padding = block.sides( 'buttonPadding' ) ?? {
 		desktop: { top: '12px', right: '16px', bottom: '12px', left: '16px' },
 	};
-	const paddingBlock = uniform( padding, [ 'top', 'bottom' ] );
-	const paddingInline = uniform( padding, [ 'left', 'right' ] );
-	for ( const [ same, sides ] of [
-		[ paddingBlock, [ 'top', 'bottom' ] ],
-		[ paddingInline, [ 'left', 'right' ] ],
-	] ) {
-		if ( same === null ) {
-			sides.forEach( ( side ) =>
-				DEVICES.forEach( ( device ) =>
-					block.css(
-						LINK,
-						`padding-${ side }`,
-						padding[ device ]?.[ side ],
-						device
-					)
-				)
-			);
-		}
-	}
 	block.get( 'blockPadding' );
 	// Farben des Icons im Button: ohne Icon wirkungslos.
-	const icon = block.get( 'icon' );
-	block.get( 'iconColor1' );
-	block.get( 'iconColor1Hover' );
-	if ( icon ) {
+	const iconColor = block.color( 'iconColor1' );
+	const iconColorHover = block.color( 'iconColor1Hover' );
+	const icon = block.get( 'icon' ) ? iconName( block, context ) : undefined;
+	if ( block.get( 'icon' ) && ! icon ) {
 		context.notes.push( { block: block.name, type: 'buttonIcon' } );
 	}
+	const iconRight = block.get( 'iconPosition' ) === 'right';
+	const iconSize = block.lengths( 'iconSize' );
+	const iconGap = length( block.get( 'iconGap' ) );
+	const fullWidth =
+		! context.inGroup && block.get( 'buttonFullWidth' ) === true;
+	const shadowOf = ( key ) =>
+		block.clean( key, sanitizeShadow( block.get( key ) ) ?? undefined );
 	[ 'url', 'text', 'newTab', 'linkUrl' ].forEach( ( key ) =>
 		block.get( key )
 	);
@@ -938,9 +960,28 @@ function convertButton( block, context ) {
 			: ( block.choice( 'contentAlign', TEXT_ALIGN ) ?? context.align ),
 		fontSize: block.lengths( 'fontSize' ),
 		fontWeight: fontWeight( block ),
-		paddingBlock: paddingBlock ?? undefined,
-		paddingInline: paddingInline ?? undefined,
+		...axisValues( block, padding, 'padding', LINK ),
 		borderRadius: corners.value ?? ( corners.css ? undefined : '0' ),
+		...cornerValues( corners, 'borderRadius' ),
+		...border,
+		borderColorHover: block.color( 'buttonBorderColorHover' ),
+		shadow: shadowOf( 'buttonShadow' ),
+		shadowHover: shadowOf( 'buttonShadowHover' ),
+		hoverEffect: lift,
+		width: fullWidth ? { desktop: '100%' } : undefined,
+		backgroundColor2: gradient && ! ghost ? second : undefined,
+		backgroundAngle:
+			gradient && ! ghost && Number.isFinite( angle )
+				? `${ angle }deg`
+				: undefined,
+		...( icon && {
+			icon,
+			iconPosition: iconRight ? 'row-reverse' : undefined,
+			iconSize,
+			iconGap,
+			iconColor,
+			iconColorHover,
+		} ),
 		textColor:
 			block.color( 'textColor1' ) ?? ( ghost ? background : undefined ),
 		textColorHover: block.color( 'textColor1Hover' ),
@@ -1081,14 +1122,7 @@ function convertImage( block, context ) {
 			zoom: number( 'imageZoom' ),
 			zoomHover: number( 'imageZoomHover' ),
 			borderRadius: corners.value,
-			...Object.fromEntries(
-				Object.entries( corners.corners ?? {} ).map(
-					( [ corner, value ] ) => [
-						`borderRadius${ corner }`,
-						value,
-					]
-				)
-			),
+			...cornerValues( corners, 'borderRadius' ),
 			imageShadow: checked( 'imageShadow', sanitizeShadow ),
 			imageShadowHover: checked( 'imageShadowHover', sanitizeShadow ),
 			imageFilter: checked( 'imageFilter', sanitizeFilter ),

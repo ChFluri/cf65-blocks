@@ -458,7 +458,63 @@ describe( 'Weitere Blöcke', () => {
 			backgroundColor: 'transparent',
 			className: 'eigene-klasse',
 		} );
-		expect( attributes.customCss ).toContain( 'border-color: #ffffff;' );
+		expect( attributes ).toMatchObject( {
+			borderStyle: 'solid',
+			borderWidth: { desktop: '2px' },
+			borderColor: '#ffffff',
+		} );
+		expect( attributes.customCss ).toBeUndefined();
+	} );
+
+	it( 'Button: Icon, Rahmen, Ecken, Abstände und Hover-Effekt ohne eigenes CSS', () => {
+		const { first, notes } = convert(
+			block(
+				'button',
+				{
+					icon: '<svg viewBox="0 0 10 10"><path d="M0 0h10v10z"/></svg>',
+					iconPosition: 'right',
+					iconSize: 18,
+					iconGap: 6,
+					iconColor1: '#0f0e17',
+					iconColor1Hover: '#ffffff',
+					buttonBorderType: 'dashed',
+					buttonBorderWidth: { top: 1, right: 2, bottom: 3, left: 4 },
+					buttonBorderColor: '#111111',
+					buttonBorderColorHover: '#222222',
+					buttonBorderRadius2: {
+						top: 1,
+						right: 2,
+						bottom: 3,
+						left: 4,
+					},
+					buttonPadding: { top: 1, right: 2, bottom: 3, left: 4 },
+					buttonHoverEffect: 'lift',
+				},
+				'<div><a class="stk-link stk-button" href="/a/"><span class="stk-button__inner-text">Los</span></a></div>'
+			)
+		);
+		expect( notes ).toEqual( [] );
+		expect( first.attributes ).toMatchObject( {
+			iconPosition: 'row-reverse',
+			iconSize: { desktop: '18px' },
+			iconGap: '6px',
+			iconColor: '#0f0e17',
+			iconColorHover: '#ffffff',
+			borderStyle: 'dashed',
+			borderWidthTop: { desktop: '1px' },
+			borderWidthLeft: { desktop: '4px' },
+			borderColor: '#111111',
+			borderColorHover: '#222222',
+			borderRadiusTopLeft: '1px',
+			borderRadiusTopRight: '2px',
+			borderRadiusBottomLeft: '3px',
+			borderRadiusBottomRight: '4px',
+			paddingTop: { desktop: '1px' },
+			paddingLeft: { desktop: '4px' },
+			hoverEffect: 'translateY(-4px)',
+		} );
+		expect( first.attributes.icon ).toBeTruthy();
+		expect( first.attributes.customCss ).toBeUndefined();
 	} );
 
 	it( 'Bild', () => {

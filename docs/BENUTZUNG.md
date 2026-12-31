@@ -199,12 +199,18 @@ Link-Button. Der Text wird direkt im Button bearbeitet; erlaubt sind **fett** un
 | Layout → Link | Dynamischer Wert | *Link zum Beitrag* des aktuellen Beitrags, siehe [3.20](#320-dynamische-werte) |
 | Werkzeugleiste | Dynamischer Wert | Platzhalter in der Beschriftung, z. B. Beitragstitel |
 | Layout → Link | In neuem Tab öffnen | setzt `target="_blank"` und `rel="noopener"` |
+| Layout → Icon | Icon | vor oder nach dem Text; Grösse (responsiv), Abstand zum Text, Farbe normal und bei Hover (ohne Angabe wie der Text) |
 | Layout → Ausrichtung | Textausrichtung | responsiv; Links, Zentriert, Rechts (Position des Buttons) |
 | Style → Typografie | Schriftgrösse | responsiv |
 | Style → Typografie | Schriftstärke | 100–900; wirkt nur, soweit die Schrift diese Stärke enthält |
-| Style → Farben | Text, Text (Hover), Hintergrund, Hintergrund (Hover) | |
-| Style → Abstände & Form | Innenabstand vertikal, Innenabstand horizontal | responsiv |
-| Style → Abstände & Form | Eckenradius | |
+| Style → Farben | Text, Hintergrund | normal und bei Hover |
+| Style → Farben | Zweite Hintergrundfarbe (Verlauf), Winkel | Verlauf von der Hintergrundfarbe zur zweiten Farbe; bei Hover wechselt er ohne Übergang |
+| Style → Abstände & Form | Innenabstand | responsiv; vertikal und horizontal oder pro Seite |
+| Style → Abstände & Form | Eckenradius | gemeinsam oder pro Ecke |
+| Style → Abstände & Form | Breite | responsiv; `100%` = ganze Breite. In einer Button-Gruppe einen festen Wert (z. B. `200px`) nehmen |
+| Style → Abstände & Form | Hover-Effekt | Anheben, Stark anheben, Absenken, Vergrössern, Verkleinern |
+| Style → Rahmen & Schatten | Rahmen, Rahmenbreite, Rahmenfarbe | Breite responsiv, gemeinsam oder pro Seite; Farbe auch bei Hover |
+| Style → Rahmen & Schatten | Schatten | normal und bei Hover |
 
 Ohne Einstellungen erscheint der Button dunkel (`#1e1e1e`) mit weisser Schrift, Innenabstand `0.75em 1.5em` und Radius `4px`. Farbwechsel beim Hover sind animiert, ausser im Betriebssystem ist „Bewegung reduzieren“ aktiv.
 

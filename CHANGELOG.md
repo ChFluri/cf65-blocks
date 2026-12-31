@@ -10,6 +10,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Spalten:** Abstand der Zeilen, maximale Inhaltsbreite (frei oder wie im Theme), waagrechte Ausrichtung.
 - **Spalte:** Anordnung der Blöcke untereinander oder nebeneinander, Ausrichtung und Abstand der Blöcke, maximale Inhaltsbreite, letzter Block nach unten, Textausrichtung, Lage der Spalte, Innenabstand pro Seite und Aussenabstand.
 - **Bild:** Höhe, Seitenverhältnis, Einpassung, Fokuspunkt, Zoom, Schatten, Filter, Farbschicht (Verlauf, Deckkraft, Mischmodus), Eckenradius pro Ecke, Bildgrösse und Lightbox; vieles pro Gerät oder bei Hover. Dazu Innenabstand, Rahmen und Hintergrundfarbe des Blocks.
+- **Button:** Icon mit Seite, Grösse, Abstand und Farbe, Rahmen (auch pro Seite), Schatten, Verlauf, Breite, Hover-Effekte, Innenabstand pro Seite und Eckenradius pro Ecke; Farben, Rahmenfarbe und Schatten auch bei Hover.
 - **Schatten frei einstellbar** bei allen Blöcken mit Schatten: Farbe, Versatz, Weichheit, Ausdehnung, nach innen; normal und bei Hover. **Filter** beim Bild ebenso: Helligkeit, Kontrast, Sättigung, Graustufen, Sepia, Farbton, Unschärfe.
 - **Position** (Tab Erweitert) für jeden Block: relativ, absolut, haftend oder fest, Versatz pro Seite und Ebene pro Gerät, Überlauf.
 - **Alle Blöcke mit diesen Panels:** Innenabstand pro Seite, Aussenabstand links und rechts, Eckenradius pro Ecke.

@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T15:37:21+00:00",
+    "translation-revision-date": "2026-12-31T16:46:56+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/image\/index.js",
     "domain": "messages",
@@ -160,33 +160,6 @@
             "Beschreibt das Ziel, z. B. \u201eZum Kontaktformular\u201c. Pflicht f\u00fcr Barrierefreiheit.": [
                 "Describes the target, e.g. \u201cTo the contact form\u201d. Required for accessibility."
             ],
-            "Eckenradius": [
-                "Border radius"
-            ],
-            "Ecken einzeln einstellen": [
-                "Set corners individually"
-            ],
-            "Seiten einzeln einstellen": [
-                "Set sides individually"
-            ],
-            "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
-                "Set together (removes the individual values)"
-            ],
-            "Gr\u00f6sse & Form": [
-                "Size & shape"
-            ],
-            "Winkel (Grad)": [
-                "Angle (degrees)"
-            ],
-            "Bildgr\u00f6sse": [
-                "Image size"
-            ],
-            "Datei, die geladen wird. Der Browser w\u00e4hlt bei Bildern aus der Mediathek selbst eine passende kleinere.": [
-                "File to load. For images from the media library, the browser picks a suitable smaller one by itself."
-            ],
-            "Wie eingef\u00fcgt": [
-                "As inserted"
-            ],
             "Keiner": [
                 "None"
             ],
@@ -265,6 +238,45 @@
             "Schatten nach innen": [
                 "Inner shadow"
             ],
+            "Ecken einzeln einstellen": [
+                "Set corners individually"
+            ],
+            "Seiten einzeln einstellen": [
+                "Set sides individually"
+            ],
+            "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
+                "Set together (removes the individual values)"
+            ],
+            "oben links": [
+                "top left"
+            ],
+            "oben rechts": [
+                "top right"
+            ],
+            "unten rechts": [
+                "bottom right"
+            ],
+            "unten links": [
+                "bottom left"
+            ],
+            "Winkel (Grad)": [
+                "Angle (degrees)"
+            ],
+            "Eckenradius": [
+                "Border radius"
+            ],
+            "Gr\u00f6sse & Form": [
+                "Size & shape"
+            ],
+            "Bildgr\u00f6sse": [
+                "Image size"
+            ],
+            "Datei, die geladen wird. Der Browser w\u00e4hlt bei Bildern aus der Mediathek selbst eine passende kleinere.": [
+                "File to load. For images from the media library, the browser picks a suitable smaller one by itself."
+            ],
+            "Wie eingef\u00fcgt": [
+                "As inserted"
+            ],
             "Original": [
                 "Original"
             ],
@@ -321,18 +333,6 @@
             ],
             "Luminanz": [
                 "Luminosity"
-            ],
-            "oben links": [
-                "top left"
-            ],
-            "oben rechts": [
-                "top right"
-            ],
-            "unten rechts": [
-                "bottom right"
-            ],
-            "unten links": [
-                "bottom left"
             ],
             "Fokuspunkt": [
                 "Focal point"

@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T15:37:21+00:00",
+    "translation-revision-date": "2026-12-31T16:46:56+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/posts\/index.js",
     "domain": "messages",
@@ -88,11 +88,17 @@
             "Abstand": [
                 "Gap"
             ],
-            "Eckenradius": [
-                "Border radius"
+            "Mittel": [
+                "Medium"
+            ],
+            "Gross": [
+                "Large"
             ],
             "Innenabstand": [
                 "Padding"
+            ],
+            "Eckenradius": [
+                "Border radius"
             ],
             "Spalten": [
                 "Columns"
@@ -105,12 +111,6 @@
             ],
             "Bildgr\u00f6sse": [
                 "Image size"
-            ],
-            "Mittel": [
-                "Medium"
-            ],
-            "Gross": [
-                "Large"
             ],
             "Original": [
                 "Original"

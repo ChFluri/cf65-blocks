@@ -3,22 +3,21 @@ import {
 	RichText,
 	useBlockProps,
 } from '@wordpress/block-editor';
-import { PanelBody } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 import InspectorTabs from '../../components/inspector-tabs';
-import LengthControl from '../../components/length-control';
 import LinkPanel from '../../components/link-panel';
-import ResponsiveLength from '../../components/responsive-length';
 import {
 	AlignmentPanel,
 	TypographyColorPanels,
 } from '../../components/text-style-panels';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
+import { IconSlot } from '../../icons/library';
 import useBlockCss from '../../styles/use-block-css';
 import { withPanels } from '../../extensions/panels/definitions';
 import metadata from './block.json';
-import { LINK_CLASS } from './save';
+import { LINK_CLASS, TEXT_CLASS } from './save';
+import ButtonStylePanels, { GradientFields, IconPanel } from './style-panels';
 
 const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
 
@@ -28,7 +27,7 @@ export default function Edit( {
 	clientId,
 	context,
 } ) {
-	const { uniqueId, content } = attributes;
+	const { uniqueId, icon, content } = attributes;
 
 	useUniqueId( clientId, uniqueId, setAttributes );
 
@@ -38,6 +37,15 @@ export default function Edit( {
 		className: blockClassName( 'button', uniqueId ),
 	} );
 	const props = { attributes, setAttributes };
+	const text = {
+		identifier: 'content',
+		tagName: 'div',
+		value: content,
+		onChange: ( next ) => setAttributes( { content: next } ),
+		allowedFormats: [ 'core/bold', 'core/italic', 'cf65/dynamic' ],
+		withoutInteractiveFormatting: true,
+		placeholder: __( 'Button-Text …', 'cf65-blocks' ),
+	};
 
 	return (
 		<>
@@ -51,6 +59,7 @@ export default function Edit( {
 								urlAttribute="url"
 								tabAttribute="opensInNewTab"
 							/>
+							<IconPanel { ...props } />
 							<AlignmentPanel { ...props } justify={ false } />
 						</>
 					}
@@ -78,34 +87,10 @@ export default function Edit( {
 										},
 									},
 								] }
-							/>
-							<PanelBody
-								title={ __( 'Abstände & Form', 'cf65-blocks' ) }
 							>
-								<ResponsiveLength
-									{ ...props }
-									attribute="paddingBlock"
-									label={ __(
-										'Innenabstand vertikal',
-										'cf65-blocks'
-									) }
-								/>
-								<ResponsiveLength
-									{ ...props }
-									attribute="paddingInline"
-									label={ __(
-										'Innenabstand horizontal',
-										'cf65-blocks'
-									) }
-								/>
-								<LengthControl
-									label={ __( 'Eckenradius', 'cf65-blocks' ) }
-									value={ attributes.borderRadius }
-									onChange={ ( next ) =>
-										setAttributes( { borderRadius: next } )
-									}
-								/>
-							</PanelBody>
+								<GradientFields { ...props } />
+							</TypographyColorPanels>
+							<ButtonStylePanels { ...props } />
 						</>
 					}
 				/>
@@ -113,20 +98,14 @@ export default function Edit( {
 
 			{ css && <style>{ css }</style> }
 			<div { ...blockProps }>
-				<RichText
-					identifier="content"
-					tagName="div"
-					className={ LINK_CLASS }
-					value={ content }
-					onChange={ ( next ) => setAttributes( { content: next } ) }
-					allowedFormats={ [
-						'core/bold',
-						'core/italic',
-						'cf65/dynamic',
-					] }
-					withoutInteractiveFormatting
-					placeholder={ __( 'Button-Text …', 'cf65-blocks' ) }
-				/>
+				{ icon ? (
+					<div className={ LINK_CLASS }>
+						<IconSlot name={ icon } edit />
+						<RichText { ...text } className={ TEXT_CLASS } />
+					</div>
+				) : (
+					<RichText { ...text } className={ LINK_CLASS } />
+				) }
 			</div>
 		</>
 	);

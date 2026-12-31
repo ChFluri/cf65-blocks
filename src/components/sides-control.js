@@ -21,6 +21,7 @@ import LengthControl from './length-control';
  * @param {import('./cascade').Side[]} props.sides         Seiten oder Ecken.
  * @param {boolean}                    [props.responsive]  Werte pro Gerät (Standard: ja).
  * @param {boolean}                    [props.corners]     Ecken statt Seiten.
+ * @param {number}                     [props.maxPx]       Ende des Reglers bei `px`.
  * @param {boolean}                    [props.negative]    Regler auch für negative Werte.
  * @param {Object}                     props.attributes    Attribute.
  * @param {(attrs: Object) => void}    props.setAttributes Setter.
@@ -33,6 +34,7 @@ export default function SidesControl( {
 	responsive = true,
 	corners = false,
 	negative,
+	maxPx,
 	attributes,
 	setAttributes,
 } ) {
@@ -117,6 +119,7 @@ export default function SidesControl( {
 						icon={ side.icon }
 						compact
 						negative={ negative }
+						maxPx={ maxPx }
 						value={ read( side.attribute ) }
 						inherited={ inheritedLength(
 							attributes,

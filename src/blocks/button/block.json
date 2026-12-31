@@ -6,7 +6,7 @@
 	"title": "Button (cf65)",
 	"category": "cf65-blocks",
 	"icon": "button",
-	"description": "Link-Button mit Farben und Hintergrund inkl. Hover, responsiver Grösse und Innenabstand.",
+	"description": "Link-Button mit Icon, Farben, Verlauf, Rahmen und Schatten inkl. Hover, responsiver Grösse und Innenabstand.",
 	"keywords": [ "button", "link", "schaltfläche" ],
 	"textdomain": "cf65-blocks",
 	"usesContext": [ "postId", "postType" ],
@@ -26,6 +26,35 @@
 		"textColorHover": { "type": "string" },
 		"backgroundColor": { "type": "string" },
 		"backgroundColorHover": { "type": "string" },
+		"icon": { "type": "string" },
+		"paddingTop": { "type": "object" },
+		"paddingRight": { "type": "object" },
+		"paddingBottom": { "type": "object" },
+		"paddingLeft": { "type": "object" },
+		"borderRadiusTopLeft": { "type": "string" },
+		"borderRadiusTopRight": { "type": "string" },
+		"borderRadiusBottomRight": { "type": "string" },
+		"borderRadiusBottomLeft": { "type": "string" },
+		"borderWidth": { "type": "object" },
+		"borderWidthTop": { "type": "object" },
+		"borderWidthRight": { "type": "object" },
+		"borderWidthBottom": { "type": "object" },
+		"borderWidthLeft": { "type": "object" },
+		"borderStyle": { "type": "string" },
+		"borderColor": { "type": "string" },
+		"borderColorHover": { "type": "string" },
+		"shadow": { "type": "string" },
+		"shadowHover": { "type": "string" },
+		"width": { "type": "object" },
+		"backgroundColor2": { "type": "string" },
+		"backgroundColor2Hover": { "type": "string" },
+		"backgroundAngle": { "type": "string" },
+		"hoverEffect": { "type": "string" },
+		"iconPosition": { "type": "string" },
+		"iconSize": { "type": "object" },
+		"iconGap": { "type": "string" },
+		"iconColor": { "type": "string" },
+		"iconColorHover": { "type": "string" },
 		"dynamic": { "type": "object" }
 	},
 	"supports": {
@@ -34,7 +63,8 @@
 		"className": true,
 		"cf65": {
 			"selectors": {
-				"Button": ".cf65-button__link"
+				"Button": ".cf65-button__link",
+				"Icon": ".cf65-icon-slot"
 			},
 			"panels": [ "margin" ],
 			"inlineDynamic": true,
@@ -116,6 +146,228 @@
 					"state": "hover",
 					"selector": " .cf65-button__link",
 					"hoverScope": "selector"
+				},
+				{
+					"attr": "paddingTop",
+					"property": "padding-top",
+					"type": "length",
+					"selector": " .cf65-button__link",
+					"responsive": true
+				},
+				{
+					"attr": "paddingRight",
+					"property": "padding-right",
+					"type": "length",
+					"selector": " .cf65-button__link",
+					"responsive": true
+				},
+				{
+					"attr": "paddingBottom",
+					"property": "padding-bottom",
+					"type": "length",
+					"selector": " .cf65-button__link",
+					"responsive": true
+				},
+				{
+					"attr": "paddingLeft",
+					"property": "padding-left",
+					"type": "length",
+					"selector": " .cf65-button__link",
+					"responsive": true
+				},
+				{
+					"attr": "borderRadiusTopLeft",
+					"property": "border-top-left-radius",
+					"type": "length",
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "borderRadiusTopRight",
+					"property": "border-top-right-radius",
+					"type": "length",
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "borderRadiusBottomRight",
+					"property": "border-bottom-right-radius",
+					"type": "length",
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "borderRadiusBottomLeft",
+					"property": "border-bottom-left-radius",
+					"type": "length",
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "borderWidth",
+					"property": "border-width",
+					"type": "length",
+					"selector": " .cf65-button__link",
+					"responsive": true,
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "borderWidthTop",
+					"property": "border-top-width",
+					"type": "length",
+					"selector": " .cf65-button__link",
+					"responsive": true,
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "borderWidthRight",
+					"property": "border-right-width",
+					"type": "length",
+					"selector": " .cf65-button__link",
+					"responsive": true,
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "borderWidthBottom",
+					"property": "border-bottom-width",
+					"type": "length",
+					"selector": " .cf65-button__link",
+					"responsive": true,
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "borderWidthLeft",
+					"property": "border-left-width",
+					"type": "length",
+					"selector": " .cf65-button__link",
+					"responsive": true,
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "borderStyle",
+					"property": "border-style",
+					"type": "enum",
+					"selector": " .cf65-button__link",
+					"values": [ "none", "solid", "dashed", "dotted", "double" ]
+				},
+				{
+					"attr": "borderColor",
+					"property": "border-color",
+					"type": "color",
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "borderColorHover",
+					"property": "border-color",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "shadow",
+					"property": "box-shadow",
+					"type": "shadow",
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "shadowHover",
+					"property": "box-shadow",
+					"type": "shadow",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "width",
+					"property": "width",
+					"type": "length",
+					"selector": " .cf65-button__link",
+					"responsive": true,
+					"with": {
+						"box-sizing": "border-box",
+						"text-align": "center"
+					}
+				},
+				{
+					"attr": "backgroundColor",
+					"property": "--cf65-button-bg",
+					"type": "color",
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "backgroundColorHover",
+					"property": "--cf65-button-bg",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "backgroundColor2",
+					"property": "background-image",
+					"type": "color",
+					"selector": " .cf65-button__link",
+					"template": "linear-gradient(var(--cf65-button-angle,90deg),var(--cf65-button-bg,#1e1e1e),%s)"
+				},
+				{
+					"attr": "backgroundColor2Hover",
+					"property": "background-image",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-button__link",
+					"template": "linear-gradient(var(--cf65-button-angle,90deg),var(--cf65-button-bg,#1e1e1e),%s)"
+				},
+				{
+					"attr": "backgroundAngle",
+					"property": "--cf65-button-angle",
+					"type": "angle",
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "hoverEffect",
+					"property": "transform",
+					"type": "enum",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-button__link",
+					"values": [
+						"translateY(-4px)",
+						"translateY(-8px)",
+						"translateY(4px)",
+						"scale(1.05)",
+						"scale(.95)"
+					]
+				},
+				{
+					"attr": "iconPosition",
+					"property": "flex-direction",
+					"type": "enum",
+					"selector": " .cf65-button__link",
+					"values": [ "row", "row-reverse" ]
+				},
+				{
+					"attr": "iconSize",
+					"property": "--cf65-icon-size",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "iconGap",
+					"property": "gap",
+					"type": "length",
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "iconColor",
+					"property": "--cf65-button-icon",
+					"type": "color",
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "iconColorHover",
+					"property": "--cf65-button-icon",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-button__link"
 				}
 			]
 		}

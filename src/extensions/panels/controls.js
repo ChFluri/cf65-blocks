@@ -11,9 +11,9 @@ import {
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
-import ChoiceControl from '../../components/choice-control';
+import BorderStyleControl from '../../components/border-style-control';
 import ColorPanel, { ColorField } from '../../components/color-panel';
-import { lineIcons, sideIcons } from '../../components/control-icons';
+import { sideIcons } from '../../components/control-icons';
 import { ShadowControl } from '../../components/effect-controls';
 import LengthControl from '../../components/length-control';
 import { opacityOptions } from '../../components/opacity-options';
@@ -169,19 +169,8 @@ export function BorderShadowPanel( { panels, attributes, setAttributes } ) {
 		<PanelBody title={ title } initialOpen={ false }>
 			{ border && (
 				<>
-					<ChoiceControl
-						label={ __( 'Rahmen', 'cf65-blocks' ) }
+					<BorderStyleControl
 						value={ attributes.styleBorderStyle }
-						options={ enumOptions( 'border', 'styleBorderStyle', [
-							__( 'Keiner', 'cf65-blocks' ),
-							__( 'Durchgezogen', 'cf65-blocks' ),
-							__( 'Gestrichelt', 'cf65-blocks' ),
-							__( 'Gepunktet', 'cf65-blocks' ),
-							__( 'Doppelt', 'cf65-blocks' ),
-						] ).map( ( option ) => ( {
-							...option,
-							icon: lineIcons[ option.value ],
-						} ) ) }
 						onChange={ ( next ) =>
 							setAttributes( { styleBorderStyle: next } )
 						}

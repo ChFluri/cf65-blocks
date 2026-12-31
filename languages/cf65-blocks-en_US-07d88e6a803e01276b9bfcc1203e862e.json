@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T15:37:21+00:00",
+    "translation-revision-date": "2026-12-31T16:46:56+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -142,38 +142,8 @@
             "Nicht verf\u00fcgbares Feld": [
                 "Unavailable field"
             ],
-            "Hintergrund": [
-                "Background"
-            ],
-            "Eckenradius": [
-                "Border radius"
-            ],
-            "Gleichm\u00e4ssig": [
-                "Linear"
-            ],
-            "oben": [
-                "top"
-            ],
-            "rechts": [
-                "right"
-            ],
-            "unten": [
-                "bottom"
-            ],
-            "links": [
-                "left"
-            ],
-            "Ecken einzeln einstellen": [
-                "Set corners individually"
-            ],
-            "Seiten einzeln einstellen": [
-                "Set sides individually"
-            ],
-            "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
-                "Set together (removes the individual values)"
-            ],
-            "Innenabstand": [
-                "Padding"
+            "Keiner": [
+                "None"
             ],
             "Durchgezogen": [
                 "Solid"
@@ -187,62 +157,8 @@
             "Doppelt": [
                 "Double"
             ],
-            "Standard (Mitte)": [
-                "Default (middle)"
-            ],
-            "Standard (50 %)": [
-                "Default (50 %)"
-            ],
-            "Deckkraft": [
-                "Opacity"
-            ],
-            "Welle": [
-                "Wave"
-            ],
-            "Kurve": [
-                "Curve"
-            ],
-            "Schr\u00e4ge": [
-                "Slant"
-            ],
-            "Dreieck": [
-                "Triangle"
-            ],
-            "Wellen": [
-                "Waves"
-            ],
-            "Berge": [
-                "Mountains"
-            ],
-            "Zickzack": [
-                "Zigzag"
-            ],
-            "Pfeil": [
-                "Arrow"
-            ],
-            "Wolken": [
-                "Clouds"
-            ],
-            "Schwung": [
-                "Swoosh"
-            ],
-            "Buch": [
-                "Book"
-            ],
-            "Pyramiden": [
-                "Pyramids"
-            ],
-            "Blob %d": [
-                "Blob %d"
-            ],
-            "Form": [
-                "Shape"
-            ],
-            "%d %%": [
-                "%d %%"
-            ],
-            "Keiner": [
-                "None"
+            "Rahmen": [
+                "Border"
             ],
             "Klein": [
                 "Small"
@@ -319,11 +235,26 @@
             "Schatten nach innen": [
                 "Inner shadow"
             ],
-            "Originalgr\u00f6sse": [
-                "Original size"
+            "oben": [
+                "top"
             ],
-            "Farbe": [
-                "Color"
+            "rechts": [
+                "right"
+            ],
+            "unten": [
+                "bottom"
+            ],
+            "links": [
+                "left"
+            ],
+            "Ecken einzeln einstellen": [
+                "Set corners individually"
+            ],
+            "Seiten einzeln einstellen": [
+                "Set sides individually"
+            ],
+            "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
+                "Set together (removes the individual values)"
             ],
             "oben links": [
                 "top left"
@@ -336,6 +267,96 @@
             ],
             "unten links": [
                 "bottom left"
+            ],
+            "Innenabstand": [
+                "Padding"
+            ],
+            "vertikal": [
+                "vertical"
+            ],
+            "horizontal": [
+                "horizontal"
+            ],
+            "Eckenradius": [
+                "Border radius"
+            ],
+            "Rahmen & Schatten": [
+                "Border & shadow"
+            ],
+            "Rahmenbreite": [
+                "Border width"
+            ],
+            "Rahmenfarbe": [
+                "Border color"
+            ],
+            "Schatten": [
+                "Shadow"
+            ],
+            "Hintergrund": [
+                "Background"
+            ],
+            "Gleichm\u00e4ssig": [
+                "Linear"
+            ],
+            "Standard (Mitte)": [
+                "Default (middle)"
+            ],
+            "Standard (50 %)": [
+                "Default (50 %)"
+            ],
+            "Deckkraft": [
+                "Opacity"
+            ],
+            "Welle": [
+                "Wave"
+            ],
+            "Kurve": [
+                "Curve"
+            ],
+            "Schr\u00e4ge": [
+                "Slant"
+            ],
+            "Dreieck": [
+                "Triangle"
+            ],
+            "Wellen": [
+                "Waves"
+            ],
+            "Berge": [
+                "Mountains"
+            ],
+            "Zickzack": [
+                "Zigzag"
+            ],
+            "Pfeil": [
+                "Arrow"
+            ],
+            "Wolken": [
+                "Clouds"
+            ],
+            "Schwung": [
+                "Swoosh"
+            ],
+            "Buch": [
+                "Book"
+            ],
+            "Pyramiden": [
+                "Pyramids"
+            ],
+            "Blob %d": [
+                "Blob %d"
+            ],
+            "Form": [
+                "Shape"
+            ],
+            "%d %%": [
+                "%d %%"
+            ],
+            "Originalgr\u00f6sse": [
+                "Original size"
+            ],
+            "Farbe": [
+                "Color"
             ],
             "H\u00f6he": [
                 "Height"
@@ -1028,27 +1049,6 @@
             ],
             "Aussenabstand": [
                 "Margin"
-            ],
-            "vertikal": [
-                "vertical"
-            ],
-            "horizontal": [
-                "horizontal"
-            ],
-            "Rahmen & Schatten": [
-                "Border & shadow"
-            ],
-            "Schatten": [
-                "Shadow"
-            ],
-            "Rahmen": [
-                "Border"
-            ],
-            "Rahmenbreite": [
-                "Border width"
-            ],
-            "Rahmenfarbe": [
-                "Border color"
             ],
             "Hintergrundfarbe": [
                 "Background color"
