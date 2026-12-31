@@ -116,6 +116,7 @@ Viele Blöcke haben dieselben Grundeinstellungen. Sie gelten für das **äussere
 | Panel | Tab | Einstellungen |
 |---|---|---|
 | Abstände | Layout | Innenabstand vertikal/horizontal oder pro Seite, Aussenabstand für alle vier Seiten (je responsiv). Ohne Innenabstand heisst das Panel *Aussenabstand* |
+| Blockbreite | Layout | Maximale Breite (responsiv) und Lage des Blocks (links, Mitte, rechts). Links und rechts richten sich nach dem umgebenden Element; direkt auf der Seite ist das der Seitenrand, darum den Block besser in eine Spalte setzen. Bei jedem cf65-Block ausser dem Icon-Listen-Eintrag; Blöcke mit eigener *Breite* zeigen es nur, wenn schon etwas gesetzt ist |
 | Rahmen & Schatten | Style | Rahmenstil (Keiner, Durchgezogen, Gestrichelt, Gepunktet, Doppelt), Rahmenbreite, Rahmenfarbe (auch Hover), Eckenradius (gemeinsam oder pro Ecke), Schatten (Keiner, Klein, Mittel, Gross oder *Eigener Wert* mit Farbe, Versatz, Weichheit, Ausdehnung und Schatten nach innen; auch Hover). Hat ein Block nur eines von beiden, heisst das Panel *Rahmen* oder *Schatten* |
 | Hintergrundfarbe | Style | Hintergrund, Hintergrund (Hover) |
 | Hintergrundbild | Style | Bild aus der Mediathek, *Dynamischer Wert* (z. B. Beitragsbild), Grösse (Füllen, Einpassen, Originalgrösse), Position, Wiederholen |
@@ -156,7 +157,7 @@ Spezifität: Die Grundstile der Blöcke stehen in `:where()` (Spezifität 0), da
 
 ### 3.1 Überschrift (`cf65/heading`)
 
-Überschrift H1–H6 mit responsiver Ausrichtung und Schriftgrösse.
+Überschrift H1–H6 mit eigener Typografie, Farben, Verlauf und Schatten.
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
@@ -165,10 +166,16 @@ Spezifität: Die Grundstile der Blöcke stehen in `:where()` (Spezifität 0), da
 | Layout → Ausrichtung | Textausrichtung | responsiv; Links, Zentriert, Rechts, Blocksatz |
 | Style → Typografie | Schriftgrösse | responsiv |
 | Style → Typografie | Schriftstärke | 100–900; wirkt nur, soweit die Schrift diese Stärke enthält |
+| Style → Typografie | Schriftart | Schriften des Themes und der Schriftbibliothek, dazu drei Systemschriften |
+| Style → Typografie | Zeilenhöhe | responsiv; Vielfaches der Schriftgrösse, z. B. `1.4` |
+| Style → Typografie | Buchstabenabstand | auch negativ, z. B. `-0.02em` |
+| Style → Typografie | Gross-/Kleinschreibung, Schriftstil, Linie | z. B. GROSSBUCHSTABEN, kursiv, unterstrichen |
 | Style → Farben | Text, Text (Hover) | |
+| Style → Farben | Zweite Textfarbe (Verlauf), Winkel | Verlauf von der Textfarbe zur zweiten Farbe, über die ganze Breite des Blocks (kürzer mit *Layout → Blockbreite*). Hintergrundfarbe und -bild desselben Blocks sind dann nur in den Buchstaben sichtbar; den Hintergrund besser der Spalte geben |
+| Style → Farben | Textschatten | Voreinstellung oder eigener Wert, auch Hover; nicht zusammen mit dem Verlauf verwenden |
 | Erweitert → HTML | HTML-Tag (`h1`–`h6`) | gleicher Wert wie die Überschriftenebene |
 
-Umwandeln: Überschrift ↔ Text (cf65). Ausrichtung, Schriftgrösse, Schriftstärke und Farben werden dabei übernommen.
+Umwandeln: Überschrift ↔ Text (cf65). Ausrichtung, Typografie, Farben und Textschatten werden dabei übernommen.
 
 ### 3.2 Text (`cf65/text`)
 
@@ -180,7 +187,13 @@ Textabsatz (`<p>`) mit denselben Einstellungen wie die Überschrift, ohne Ebene/
 | Layout → Ausrichtung | Textausrichtung | responsiv; inkl. Blocksatz |
 | Style → Typografie | Schriftgrösse | responsiv |
 | Style → Typografie | Schriftstärke | 100–900; wirkt nur, soweit die Schrift diese Stärke enthält |
+| Style → Typografie | Schriftart | Schriften des Themes und der Schriftbibliothek, dazu drei Systemschriften |
+| Style → Typografie | Zeilenhöhe | responsiv; Vielfaches der Schriftgrösse, z. B. `1.4` |
+| Style → Typografie | Buchstabenabstand | auch negativ, z. B. `-0.02em` |
+| Style → Typografie | Gross-/Kleinschreibung, Schriftstil, Linie | z. B. GROSSBUCHSTABEN, kursiv, unterstrichen |
 | Style → Farben | Text, Text (Hover) | |
+| Style → Farben | Zweite Textfarbe (Verlauf), Winkel | Verlauf von der Textfarbe zur zweiten Farbe, über die ganze Breite des Blocks (kürzer mit *Layout → Blockbreite*). Hintergrundfarbe und -bild desselben Blocks sind dann nur in den Buchstaben sichtbar; den Hintergrund besser der Spalte geben |
+| Style → Farben | Textschatten | Voreinstellung oder eigener Wert, auch Hover; nicht zusammen mit dem Verlauf verwenden |
 
 Bedienung wie beim WordPress-Absatz: **Enter** teilt den Absatz in zwei Text-Blöcke, **Rücktaste** am Anfang führt ihn mit dem vorherigen zusammen.
 
@@ -345,12 +358,10 @@ Kurzer Text über oder unter einer Überschrift (Dachzeile). Grundstil: kleiner,
 |---|---|---|
 | Werkzeugleiste | Dynamischer Wert | Platzhalter im Text, siehe [3.20](#320-dynamische-werte) |
 | Layout → Ausrichtung | Textausrichtung | responsiv |
-| Style → Typografie, Farben | Schriftgrösse, Schriftstärke, Text, Text (Hover) | wie beim Text-Block |
-| Style → Schreibweise | Gross-/Kleinschreibung | Normal, GROSSBUCHSTABEN, kleinbuchstaben, Wortanfänge Gross |
-| Style → Schreibweise | Buchstabenabstand | z. B. `0.1em` |
+| Style → Typografie, Farben | alle Einstellungen des Text-Blocks | siehe [3.2](#32-text-cf65text) |
 | Layout/Style | Panels | alle |
 
-Umwandeln: Untertitel ↔ Text (cf65) und Überschrift (cf65); Ausrichtung, Schriftgrösse, Schriftstärke und Farben bleiben.
+Umwandeln: Untertitel ↔ Text (cf65) und Überschrift (cf65); Ausrichtung, Typografie, Farben und Textschatten bleiben.
 
 ### 3.10 Zitat (`cf65/blockquote`)
 
@@ -1324,7 +1335,7 @@ So wird nur der geöffnete Inhalt umgewandelt. Stackable erst entfernen, wenn al
 - **Icons** werden als eigene Icons gespeichert (Name `custom-stackable-…`), gleiche Icons nur einmal. Neue Icons speichern dürfen nur Administratoren. Sie zählen zur Höchstzahl von 200.
 - **Farben des Themes** bleiben verknüpft. Design-Vorgaben von Stackable werden durch ihren Wert ersetzt.
 - **Links** von Spalten, Bildern und Icons stehen danach unter *Layout → Link*. Spalten erhalten als Beschriftung für Screenreader die erste Überschrift, sonst den ersten Text.
-- **Nicht übernommen** werden Icons in Buttons und das Überblenden im Carousel. Der Dialog meldet das.
+- **Nicht übernommen** wird das Überblenden im Carousel. Der Dialog meldet das.
 
 ## 4. Erlaubte Werte
 

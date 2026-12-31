@@ -17,6 +17,22 @@ use Cf65\Blocks\Tests\Unit\TestCase;
 
 final class RegistryTest extends TestCase {
 
+	/** Schrift des Themes und Systemschriften, alle als Variable. */
+	private const FONTS = array(
+		array( 'value' => 'var(--wp--preset--font-family--inter)', 'label' => 'Inter' ),
+		array( 'value' => 'var(--cf65-font-sans)', 'label' => 'System (serifenlos)' ),
+		array( 'value' => 'var(--cf65-font-serif)', 'label' => 'System (Serifen)' ),
+		array( 'value' => 'var(--cf65-font-mono)', 'label' => 'System (Schreibmaschine)' ),
+	);
+
+	private static function fonts(): void {
+		Functions\when( '__' )->returnArg();
+		Functions\when( '_wp_to_kebab_case' )->returnArg();
+		Functions\when( 'wp_get_global_settings' )->justReturn(
+			array( 'theme' => array( array( 'slug' => 'inter', 'name' => 'Inter' ) ) )
+		);
+	}
+
 	public function test_category_is_prepended(): void {
 		Functions\when( '__' )->returnArg();
 
@@ -32,6 +48,7 @@ final class RegistryTest extends TestCase {
 		Functions\when( 'get_option' )->justReturn( false );
 		Functions\when( 'current_user_can' )->justReturn( true );
 		self::guest();
+		self::fonts();
 
 		self::assertSame(
 			array(
@@ -40,6 +57,7 @@ final class RegistryTest extends TestCase {
 				'customCss'    => true,
 				'hiddenPanels' => array(),
 				'fontAwesome'  => false,
+				'fonts'        => self::FONTS,
 			),
 			( new Registry( __DIR__ ) )->editor_config()
 		);
@@ -49,6 +67,7 @@ final class RegistryTest extends TestCase {
 		Functions\when( 'get_option' )->justReturn( false );
 		Functions\when( 'current_user_can' )->justReturn( true );
 		self::guest();
+		self::fonts();
 		Filters\expectApplied( 'cf65_blocks/auto_recovery' )->once()->with( true )->andReturn( 0 );
 
 		self::assertSame(
@@ -58,6 +77,7 @@ final class RegistryTest extends TestCase {
 				'customCss'    => true,
 				'hiddenPanels' => array(),
 				'fontAwesome'  => false,
+				'fonts'        => self::FONTS,
 			),
 			( new Registry( __DIR__ ) )->editor_config()
 		);

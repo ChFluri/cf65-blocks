@@ -49,7 +49,16 @@ export function parseShadow( value ) {
  * @return {string} CSS-Wert.
  */
 export const formatShadow = ( { x, y, blur, spread, color, inset } ) =>
-	`${ inset ? 'inset ' : '' }${ x } ${ y } ${ blur } ${ spread } ${ color }`;
+	[ inset && 'inset', x, y, blur, spread, color ]
+		.filter( Boolean )
+		.join( ' ' );
+
+/**
+ * @param {Object} parts Teile wie `CUSTOM_SHADOW`.
+ * @return {string} CSS-Wert für `text-shadow` (kennt weder Ausdehnung noch `inset`).
+ */
+export const formatTextShadow = ( parts ) =>
+	formatShadow( { ...parts, spread: undefined, inset: false } );
 
 export const FILTER_PRESETS = [
 	'none',

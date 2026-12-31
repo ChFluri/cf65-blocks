@@ -6,7 +6,7 @@
 	"title": "Überschrift (cf65)",
 	"category": "cf65-blocks",
 	"icon": "heading",
-	"description": "Überschrift mit responsiver Schriftgrösse, Ausrichtung und Farben inkl. Hover.",
+	"description": "Überschrift mit Typografie, Ausrichtung, Farben, Verlauf und Schatten, teils pro Gerät und bei Hover.",
 	"keywords": [ "heading", "titel", "überschrift" ],
 	"textdomain": "cf65-blocks",
 	"usesContext": [ "postId", "postType" ],
@@ -19,7 +19,18 @@
 		"fontSize": { "type": "object" },
 		"fontWeight": { "type": "string" },
 		"textColor": { "type": "string" },
-		"textColorHover": { "type": "string" }
+		"textColorHover": { "type": "string" },
+		"lineHeight": { "type": "object" },
+		"letterSpacing": { "type": "string" },
+		"textTransform": { "type": "string" },
+		"fontStyle": { "type": "string" },
+		"textDecoration": { "type": "string" },
+		"fontFamily": { "type": "string" },
+		"textShadow": { "type": "string" },
+		"textShadowHover": { "type": "string" },
+		"textColor2": { "type": "string" },
+		"textColor2Hover": { "type": "string" },
+		"textGradientAngle": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -57,7 +68,18 @@
 					"property": "color",
 					"type": "color",
 					"state": "hover"
-				}
+				},
+				{"attr": "lineHeight", "property": "line-height", "type": "number", "responsive": true},
+				{"attr": "letterSpacing", "property": "letter-spacing", "type": "length"},
+				{"attr": "textTransform", "property": "text-transform", "type": "enum", "values": ["none", "uppercase", "lowercase", "capitalize"]},
+				{"attr": "fontStyle", "property": "font-style", "type": "enum", "values": ["normal", "italic"]},
+				{"attr": "textDecoration", "property": "text-decoration", "type": "enum", "values": ["none", "underline", "line-through", "overline"]},
+				{"attr": "fontFamily", "property": "font-family", "type": "font"},
+				{"attr": "textShadow", "property": "text-shadow", "type": "shadow"},
+				{"attr": "textShadowHover", "property": "text-shadow", "type": "shadow", "state": "hover"},
+				{"attr": "textColor2", "property": "background-image", "type": "color", "template": "linear-gradient(var(--cf65-text-angle,90deg),currentcolor,%s)", "with": {"-webkit-background-clip": "text", "background-clip": "text", "-webkit-text-fill-color": "transparent"}},
+				{"attr": "textColor2Hover", "property": "background-image", "type": "color", "state": "hover", "template": "linear-gradient(var(--cf65-text-angle,90deg),currentcolor,%s)", "with": {"-webkit-background-clip": "text", "background-clip": "text", "-webkit-text-fill-color": "transparent"}},
+				{"attr": "textGradientAngle", "property": "--cf65-text-angle", "type": "angle"}
 			]
 		}
 	},

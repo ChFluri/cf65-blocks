@@ -13,6 +13,8 @@ const HEX_COLOR =
 const FUNCTION_COLOR = /^(?:rgba?|hsla?)\([0-9., %/]+\)$/;
 const COLOR_KEYWORDS = [ 'transparent', 'currentcolor' ];
 const CSS_VARIABLE = /^var\(--[a-z0-9-]{1,72}\)$/;
+const FONT =
+	/^var\(--(?:wp--preset--font-family--[a-z0-9-]{1,60}|cf65-font-(?:sans|serif|mono))\)$/;
 const LENGTH = /^-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:px|em|rem|%|vw|vh)$/;
 const ANGLE = /^-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:deg|turn)$/;
 const NUMBER = /^-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/;
@@ -87,6 +89,14 @@ export function sanitizeNumber( value ) {
 		return null;
 	}
 	return NUMBER.test( value ) || CSS_VARIABLE.test( value ) ? value : null;
+}
+
+/**
+ * @param {unknown} value Schrift des Themes oder Systemschrift, als CSS-Variable.
+ * @return {string|null} Bereinigter Wert oder null.
+ */
+export function sanitizeFont( value ) {
+	return typeof value === 'string' && FONT.test( value ) ? value : null;
 }
 
 const SIZE = `(?:0|${ POSITIVE }(?:px|em|rem))`;

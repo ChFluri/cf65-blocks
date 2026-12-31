@@ -24,7 +24,7 @@ final class CssGenerator {
 	 * Version der Ausgabe. Erhöhen, wenn sich das erzeugte CSS für gleiche
 	 * Eingaben ändert (macht den CSS-Cache ungültig).
 	 */
-	public const VERSION = 6;
+	public const VERSION = 7;
 
 	/**
 	 * Geräte in Ausgabereihenfolge (Desktop-first) mit Media Query.
@@ -150,6 +150,7 @@ final class CssGenerator {
 			'angle'  => Sanitizer::angle( $value ),
 			'shadow' => Sanitizer::shadow( $value ),
 			'filter' => Sanitizer::filter( $value ),
+			'font'   => Sanitizer::font( $value ),
 			'number' => Sanitizer::number( $value ),
 			'enum'   => Sanitizer::enum( $value, \is_array( $entry['values'] ?? null ) ? $entry['values'] : array() ),
 			'image'  => Sanitizer::css_image( $value ),

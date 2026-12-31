@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T16:46:56+00:00",
+    "translation-revision-date": "2026-12-31T17:19:32+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/button\/index.js",
     "domain": "messages",
@@ -130,131 +130,8 @@
             "Text": [
                 "Text"
             ],
-            "Standard": [
-                "Default"
-            ],
-            "Links": [
-                "Left"
-            ],
-            "Zentriert": [
-                "Center"
-            ],
-            "Rechts": [
-                "Right"
-            ],
-            "Blocksatz": [
-                "Justify"
-            ],
-            "Ausrichtung": [
-                "Alignment"
-            ],
-            "Textausrichtung": [
-                "Text alignment"
-            ],
-            "100 \u2013 Haarfein": [
-                "100 \u2013 Thin"
-            ],
-            "200 \u2013 Extraleicht": [
-                "200 \u2013 Extra light"
-            ],
-            "300 \u2013 Leicht": [
-                "300 \u2013 Light"
-            ],
-            "400 \u2013 Normal": [
-                "400 \u2013 Normal"
-            ],
-            "500 \u2013 Medium": [
-                "500 \u2013 Medium"
-            ],
-            "600 \u2013 Halbfett": [
-                "600 \u2013 Semibold"
-            ],
-            "700 \u2013 Fett": [
-                "700 \u2013 Bold"
-            ],
-            "800 \u2013 Extrafett": [
-                "800 \u2013 Extra bold"
-            ],
-            "900 \u2013 Schwarz": [
-                "900 \u2013 Black"
-            ],
-            "Typografie": [
-                "Typography"
-            ],
-            "Schriftgr\u00f6sse": [
-                "Font size"
-            ],
-            "Breite": [
-                "Width"
-            ],
-            "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop.": [
-                "Optional: value from the current post, also in a Query Loop."
-            ],
-            "Felder konnten nicht geladen werden.": [
-                "Fields could not be loaded."
-            ],
-            "Wert aus dem Begriff der Archivseite (Kategorie, Schlagwort \u2026). Ausserhalb von Archiven und wenn er leer ist, gilt der statische Wert.": [
-                "Value from the term of the archive page (category, tag \u2026). Outside archives and when it is empty, the static value applies."
-            ],
-            "Wert aus dem aktuellen Beitrag. Ist er leer, gilt der statische Wert.": [
-                "Value from the current post. If it is empty, the static value applies."
-            ],
-            "Dynamischer Wert": [
-                "Dynamic value"
-            ],
-            "Wird geladen \u2026": [
-                "Loading \u2026"
-            ],
-            "Kein (statischer Wert)": [
-                "None (static value)"
-            ],
-            "Nicht verf\u00fcgbares Feld": [
-                "Unavailable field"
-            ],
-            "Link": [
-                "Link"
-            ],
-            "Fallback-URL": [
-                "Fallback URL"
-            ],
-            "URL": [
-                "URL"
-            ],
-            "Adresse einf\u00fcgen oder Seite suchen": [
-                "Paste URL or search for a page"
-            ],
-            "Ung\u00fcltige oder nicht erlaubte URL \u2013 der Link wird nicht ausgegeben.": [
-                "Invalid or disallowed URL \u2013 the link is not output."
-            ],
-            "In neuem Tab \u00f6ffnen": [
-                "Open in new tab"
-            ],
-            "Beschriftung f\u00fcr Screenreader": [
-                "Label for screen readers"
-            ],
-            "Beschreibt das Ziel, z. B. \u201eZum Kontaktformular\u201c. Pflicht f\u00fcr Barrierefreiheit.": [
-                "Describes the target, e.g. \u201cTo the contact form\u201d. Required for accessibility."
-            ],
-            "Schriftst\u00e4rke": [
-                "Font weight"
-            ],
             "Keiner": [
                 "None"
-            ],
-            "Durchgezogen": [
-                "Solid"
-            ],
-            "Gestrichelt": [
-                "Dashed"
-            ],
-            "Gepunktet": [
-                "Dotted"
-            ],
-            "Doppelt": [
-                "Double"
-            ],
-            "Rahmen": [
-                "Border"
             ],
             "Klein": [
                 "Small"
@@ -307,6 +184,141 @@
             "Unsch\u00e4rfe (px)": [
                 "Blur (px)"
             ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Zentriert": [
+                "Center"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Blocksatz": [
+                "Justify"
+            ],
+            "Ausrichtung": [
+                "Alignment"
+            ],
+            "Textausrichtung": [
+                "Text alignment"
+            ],
+            "100 \u2013 Haarfein": [
+                "100 \u2013 Thin"
+            ],
+            "200 \u2013 Extraleicht": [
+                "200 \u2013 Extra light"
+            ],
+            "300 \u2013 Leicht": [
+                "300 \u2013 Light"
+            ],
+            "400 \u2013 Normal": [
+                "400 \u2013 Normal"
+            ],
+            "500 \u2013 Medium": [
+                "500 \u2013 Medium"
+            ],
+            "600 \u2013 Halbfett": [
+                "600 \u2013 Semibold"
+            ],
+            "700 \u2013 Fett": [
+                "700 \u2013 Bold"
+            ],
+            "800 \u2013 Extrafett": [
+                "800 \u2013 Extra bold"
+            ],
+            "900 \u2013 Schwarz": [
+                "900 \u2013 Black"
+            ],
+            "Normal": [
+                "Normal"
+            ],
+            "GROSSBUCHSTABEN": [
+                "UPPERCASE"
+            ],
+            "kleinbuchstaben": [
+                "lowercase"
+            ],
+            "Wortanf\u00e4nge Gross": [
+                "Capitalize Words"
+            ],
+            "Kursiv": [
+                "Italic"
+            ],
+            "Keine": [
+                "None"
+            ],
+            "Unterstrichen": [
+                "Underline"
+            ],
+            "Durchgestrichen": [
+                "Strikethrough"
+            ],
+            "Linie oben": [
+                "Overline"
+            ],
+            "Typografie": [
+                "Typography"
+            ],
+            "Schriftgr\u00f6sse": [
+                "Font size"
+            ],
+            "Breite": [
+                "Width"
+            ],
+            "Winkel (Grad)": [
+                "Angle (degrees)"
+            ],
+            "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop.": [
+                "Optional: value from the current post, also in a Query Loop."
+            ],
+            "Felder konnten nicht geladen werden.": [
+                "Fields could not be loaded."
+            ],
+            "Wert aus dem Begriff der Archivseite (Kategorie, Schlagwort \u2026). Ausserhalb von Archiven und wenn er leer ist, gilt der statische Wert.": [
+                "Value from the term of the archive page (category, tag \u2026). Outside archives and when it is empty, the static value applies."
+            ],
+            "Wert aus dem aktuellen Beitrag. Ist er leer, gilt der statische Wert.": [
+                "Value from the current post. If it is empty, the static value applies."
+            ],
+            "Dynamischer Wert": [
+                "Dynamic value"
+            ],
+            "Wird geladen \u2026": [
+                "Loading \u2026"
+            ],
+            "Kein (statischer Wert)": [
+                "None (static value)"
+            ],
+            "Nicht verf\u00fcgbares Feld": [
+                "Unavailable field"
+            ],
+            "Link": [
+                "Link"
+            ],
+            "Fallback-URL": [
+                "Fallback URL"
+            ],
+            "URL": [
+                "URL"
+            ],
+            "Adresse einf\u00fcgen oder Seite suchen": [
+                "Paste URL or search for a page"
+            ],
+            "Ung\u00fcltige oder nicht erlaubte URL \u2013 der Link wird nicht ausgegeben.": [
+                "Invalid or disallowed URL \u2013 the link is not output."
+            ],
+            "In neuem Tab \u00f6ffnen": [
+                "Open in new tab"
+            ],
+            "Beschriftung f\u00fcr Screenreader": [
+                "Label for screen readers"
+            ],
+            "Beschreibt das Ziel, z. B. \u201eZum Kontaktformular\u201c. Pflicht f\u00fcr Barrierefreiheit.": [
+                "Describes the target, e.g. \u201cTo the contact form\u201d. Required for accessibility."
+            ],
             "Eigener Wert": [
                 "Custom value"
             ],
@@ -330,6 +342,24 @@
             ],
             "Schatten nach innen": [
                 "Inner shadow"
+            ],
+            "Schriftst\u00e4rke": [
+                "Font weight"
+            ],
+            "Durchgezogen": [
+                "Solid"
+            ],
+            "Gestrichelt": [
+                "Dashed"
+            ],
+            "Gepunktet": [
+                "Dotted"
+            ],
+            "Doppelt": [
+                "Double"
+            ],
+            "Rahmen": [
+                "Border"
             ],
             "oben": [
                 "top"
@@ -394,12 +424,6 @@
             "Icon-Farbe": [
                 "Icon color"
             ],
-            "Zweite Hintergrundfarbe (Verlauf)": [
-                "Second background color (gradient)"
-            ],
-            "Winkel (Grad)": [
-                "Angle (degrees)"
-            ],
             "Abst\u00e4nde & Form": [
                 "Spacing & shape"
             ],
@@ -435,6 +459,9 @@
             ],
             "Hintergrund": [
                 "Background"
+            ],
+            "Zweite Hintergrundfarbe (Verlauf)": [
+                "Second background color (gradient)"
             ]
         }
     }

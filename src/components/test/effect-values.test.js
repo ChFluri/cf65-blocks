@@ -6,6 +6,7 @@ import {
 	FILTER_PRESETS,
 	formatFilter,
 	formatShadow,
+	formatTextShadow,
 	parseFilter,
 	parseShadow,
 	SHADOW_PRESETS,
@@ -37,6 +38,13 @@ describe( 'Schatten und Filter', () => {
 		expect( parseShadow( '0 1px #000, 0 2px #000' ) ).toBeNull();
 		expect( parseShadow( 'none' ) ).toBeNull();
 		expect( parseShadow( undefined ) ).toBeNull();
+	} );
+
+	it( 'Textschatten ohne Ausdehnung und „nach innen“', () => {
+		const text = formatTextShadow( { ...CUSTOM_SHADOW, inset: true } );
+		expect( text ).toBe( '0px 6px 20px rgba(0,0,0,0.2)' );
+		expect( sanitizeShadow( text ) ).toBe( text );
+		expect( formatTextShadow( parseShadow( text ) ) ).toBe( text );
 	} );
 
 	it( 'Filter zerlegen und zusammensetzen', () => {

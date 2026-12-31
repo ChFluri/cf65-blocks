@@ -22,7 +22,9 @@
 		{"attr": "lastEnd", "property": "margin-top", "type": "enum", "values": ["auto"], "selector": " > :nth-last-child(1 of :not(.a))"},
 		{"attr": "items", "property": "align-items", "type": "enum", "values": ["center"], "responsive": true, "with": {"display": "flex"}},
 		{"attr": "limit", "property": "padding-left", "type": "length", "responsive": true, "boost": true, "template": "max(var(--p,0px),calc((100% - %s)/2))"},
-		{"attr": "marginLeft", "property": "margin-left", "type": "length", "responsive": true, "important": true}
+		{"attr": "marginLeft", "property": "margin-left", "type": "length", "responsive": true, "important": true},
+		{"attr": "font", "property": "font-family", "type": "font"},
+		{"attr": "textColor2", "property": "background-image", "type": "color", "template": "linear-gradient(var(--cf65-text-angle,90deg),currentcolor,%s)", "with": {"-webkit-background-clip": "text", "background-clip": "text"}}
 	],
 	"cases": [
 		{
@@ -285,6 +287,14 @@
 		{"name": "Filter abgelehnt grayscale(1)  sepia(1)", "uniqueId": "abc12345", "attributes": {"filter": "grayscale(1)  sepia(1)"}, "expected": ""},
 		{"name": "Filter abgelehnt drop-shadow(0 0 1px #000)", "uniqueId": "abc12345", "attributes": {"filter": "drop-shadow(0 0 1px #000)"}, "expected": ""},
 		{"name": "Filter abgelehnt Blur(1px)", "uniqueId": "abc12345", "attributes": {"filter": "Blur(1px)"}, "expected": ""},
-		{"name": "Filter abgelehnt  blur(1px)", "uniqueId": "abc12345", "attributes": {"filter": " blur(1px)"}, "expected": ""}
+		{"name": "Filter abgelehnt  blur(1px)", "uniqueId": "abc12345", "attributes": {"filter": " blur(1px)"}, "expected": ""},
+		{"name": "Schrift des Themes", "uniqueId": "abc12345", "attributes": {"font": "var(--wp--preset--font-family--inter)"}, "expected": ".cf65-abc12345{font-family:var(--wp--preset--font-family--inter)}"},
+		{"name": "Systemschrift", "uniqueId": "abc12345", "attributes": {"font": "var(--cf65-font-mono)"}, "expected": ".cf65-abc12345{font-family:var(--cf65-font-mono)}"},
+		{"name": "Schrift abgelehnt Arial", "uniqueId": "abc12345", "attributes": {"font": "Arial"}, "expected": ""},
+		{"name": "Schrift abgelehnt var(--x)", "uniqueId": "abc12345", "attributes": {"font": "var(--x)"}, "expected": ""},
+		{"name": "Schrift abgelehnt var(--cf65-font-comic)", "uniqueId": "abc12345", "attributes": {"font": "var(--cf65-font-comic)"}, "expected": ""},
+		{"name": "Schrift abgelehnt var(--wp--preset--font-family--a);x", "uniqueId": "abc12345", "attributes": {"font": "var(--wp--preset--font-family--a);x"}, "expected": ""},
+		{"name": "Schrift abgelehnt var(--cf65-font-sans)", "uniqueId": "abc12345", "attributes": {"font": "var(--cf65-font-sans)\n"}, "expected": ""},
+		{"name": "Textverlauf", "uniqueId": "abc12345", "attributes": {"textColor": "#111", "textColor2": "#222"}, "expected": ".cf65-abc12345{color:#111;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(var(--cf65-text-angle,90deg),currentcolor,#222)}"}
 	]
 }

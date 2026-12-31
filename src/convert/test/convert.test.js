@@ -428,6 +428,55 @@ describe( 'Spalten', () => {
 	} );
 } );
 
+describe( 'Typografie und Breite', () => {
+	it( 'werden Einstellungen statt eigenem CSS', () => {
+		const { first, notes } = convert(
+			text( {
+				lineHeight: 1.4,
+				lineHeightMobile: 1.2,
+				letterSpacing: -0.5,
+				textTransform: 'uppercase',
+				fontFamily: 'Serif',
+				textColor1: '#111111',
+				textColorType: 'gradient',
+				textColor2: '#222222',
+				textGradientDirection: 45,
+				blockWidth: 600,
+				blockWidthTablet: 400,
+				blockHorizontalAlign: 'center',
+			} )
+		);
+		expect( notes ).toEqual( [] );
+		expect( first.attributes ).toMatchObject( {
+			lineHeight: { desktop: '1.4', mobile: '1.2' },
+			letterSpacing: '-0.5px',
+			textTransform: 'uppercase',
+			fontFamily: 'var(--cf65-font-serif)',
+			textColor: '#111111',
+			textColor2: '#222222',
+			textGradientAngle: '45deg',
+			styleMaxWidth: { desktop: '600px', tablet: '400px' },
+			styleBlockAlign: 'auto',
+		} );
+		expect( first.attributes.customCss ).toBeUndefined();
+	} );
+
+	it( 'feste Zeilenhöhe und Abstand pro Gerät bleiben eigenes CSS', () => {
+		const { lineHeight, letterSpacing, customCss } = convert(
+			text( {
+				lineHeight: 30,
+				lineHeightUnit: 'px',
+				letterSpacing: 2,
+				letterSpacingMobile: 1,
+			} )
+		).first.attributes;
+		expect( lineHeight ).toBeUndefined();
+		expect( letterSpacing ).toBeUndefined();
+		expect( customCss ).toContain( 'line-height: 30px;' );
+		expect( customCss ).toContain( 'letter-spacing: 2px;' );
+	} );
+} );
+
 describe( 'Weitere Blöcke', () => {
 	it( 'Button-Gruppe mit Kontur-Button', () => {
 		const button = block(

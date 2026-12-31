@@ -6,15 +6,7 @@
  */
 import { createBlock } from '@wordpress/blocks';
 
-/**
- * @param {Object} attributes Quell-Attribute.
- * @return {Object} Übertragbare Stil-Attribute.
- */
-function styleAttributes( attributes ) {
-	const { textAlign, fontSize, fontWeight, textColor, textColorHover } =
-		attributes;
-	return { textAlign, fontSize, fontWeight, textColor, textColorHover };
-}
+import { textAttributes } from '../../components/text-attributes';
 
 const transforms = {
 	from: [
@@ -32,12 +24,7 @@ const transforms = {
 			type: 'block',
 			blocks: [ 'cf65/heading' ],
 			transform: ( attributes ) =>
-				createBlock( 'cf65/text', {
-					...styleAttributes( attributes ),
-					content: attributes.content,
-					anchor: attributes.anchor,
-					className: attributes.className,
-				} ),
+				createBlock( 'cf65/text', textAttributes( attributes ) ),
 		},
 	],
 	to: [
@@ -51,12 +38,7 @@ const transforms = {
 			type: 'block',
 			blocks: [ 'cf65/heading' ],
 			transform: ( attributes ) =>
-				createBlock( 'cf65/heading', {
-					...styleAttributes( attributes ),
-					content: attributes.content,
-					anchor: attributes.anchor,
-					className: attributes.className,
-				} ),
+				createBlock( 'cf65/heading', textAttributes( attributes ) ),
 		},
 	],
 };

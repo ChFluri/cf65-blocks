@@ -107,6 +107,60 @@ function fontWeight( block ) {
 			);
 }
 
+const FONTS = {
+	'Sans-Serif': 'var(--cf65-font-sans)',
+	Serif: 'var(--cf65-font-serif)',
+	Monospace: 'var(--cf65-font-mono)',
+};
+
+// * Ob jedes Gerät einen Wert hat, den ein Längen-Attribut fasst.
+const isLengths = ( values ) =>
+	Object.values( values ).every(
+		( value ) => sanitizeLength( value ) !== null
+	);
+
+/**
+ * Zeilenhöhe als Zahl; feste Höhen (`px`) gehen in eigenes CSS.
+ *
+ * @param {Reader} block Block.
+ * @return {Object|undefined} Werte pro Gerät.
+ */
+function lineHeight( block ) {
+	const values = block.lengths( 'lineHeight', 'em' );
+	const entries = Object.entries( values ?? {} );
+	if ( entries.every( ( [ , value ] ) => /^[0-9.]+em$/.test( value ) ) ) {
+		return entries.length
+			? Object.fromEntries(
+					entries.map( ( [ device, value ] ) => [
+						device,
+						value.slice( 0, -2 ),
+					] )
+				)
+			: undefined;
+	}
+	block.cssEach( '&', 'line-height', values );
+	return undefined;
+}
+
+/**
+ * Buchstabenabstand; Werte pro Gerät gehen in eigenes CSS.
+ *
+ * @param {Reader} block Block.
+ * @return {string|undefined} Länge.
+ */
+function letterSpacing( block ) {
+	const values = block.lengths( 'letterSpacing' );
+	if (
+		values &&
+		Object.keys( values ).join() === 'desktop' &&
+		isLengths( values )
+	) {
+		return values.desktop;
+	}
+	block.cssEach( '&', 'letter-spacing', values );
+	return undefined;
+}
+
 /**
  * Gemeinsame Einstellungen: Aussenabstand, Breite, Versatz, Sichtbarkeit,
  * Hover-Verschiebung, Klassen, Anker.
@@ -155,23 +209,20 @@ function common( block, context ) {
 	}
 
 	const width = block.lengths( 'blockWidth' );
-	if ( width ) {
+	if ( width && isLengths( width ) ) {
+		attributes.styleMaxWidth = width;
+	} else if ( width ) {
 		block.cssEach( '&', 'max-width', width );
 		block.css( '&', 'width', '100%' );
 	}
-	const horizontal = block.get( 'blockHorizontalAlign' );
-	if ( width || horizontal ) {
-		const [ left, right ] = {
-			center: [ 'auto', 'auto' ],
-			'flex-end': [ 'auto', '0' ],
-			'flex-start': [ '0', 'auto' ],
-		}[ horizontal ] ?? [ undefined, undefined ];
-		if ( left ) {
-			delete attributes.styleMarginLeft;
-			delete attributes.styleMarginRight;
-		}
-		block.css( '&', 'margin-left', left && `${ left } !important` );
-		block.css( '&', 'margin-right', right && `${ right } !important` );
+	attributes.styleBlockAlign = {
+		center: 'auto',
+		'flex-end': 'auto 0',
+		'flex-start': '0 auto',
+	}[ block.get( 'blockHorizontalAlign' ) ];
+	if ( attributes.styleBlockAlign ) {
+		delete attributes.styleMarginLeft;
+		delete attributes.styleMarginRight;
 	}
 
 	const offset = block.sides( 'positionNum' ) ?? {};
@@ -835,25 +886,9 @@ function convertText( block, context ) {
 	const level = /^h[1-6]$/.test( tag ) ? Number( tag[ 1 ] ) : undefined;
 	const name = isHeading && level ? 'cf65/heading' : 'cf65/text';
 
-	const selector = '&';
-	const lineHeight = block.lengths( 'lineHeight', 'em' );
-	block.cssEach( selector, 'line-height', lineHeight );
-	block.cssEach(
-		selector,
-		'letter-spacing',
-		block.lengths( 'letterSpacing' )
-	);
 	const transform = block.get( 'textTransform' );
-	block.css(
-		selector,
-		'text-transform',
-		block.clean(
-			'textTransform',
-			[ 'uppercase', 'lowercase', 'capitalize', 'none' ].find(
-				( value ) => value === transform
-			)
-		)
-	);
+	const gradient = block.get( 'textColorType' ) === 'gradient';
+	const angle = Number( block.get( 'textGradientDirection' ) );
 	// Bei einem einzelnen Text ohne Höhe wirkungslos.
 	block.get( 'blockVerticalAlign' );
 
@@ -875,6 +910,25 @@ function convertText( block, context ) {
 		fontWeight: fontWeight( block ),
 		textColor: block.color( 'textColor1' ),
 		textColorHover: block.color( 'textColor1Hover' ),
+		textColor2: gradient ? block.color( 'textColor2' ) : undefined,
+		textGradientAngle:
+			gradient && Number.isFinite( angle ) ? `${ angle }deg` : undefined,
+		textShadow: block.clean(
+			'textShadow',
+			sanitizeShadow( block.get( 'textShadow' ) ) ?? undefined
+		),
+		lineHeight: lineHeight( block ),
+		letterSpacing: letterSpacing( block ),
+		textTransform: block.clean(
+			'textTransform',
+			[ 'uppercase', 'lowercase', 'capitalize', 'none' ].find(
+				( value ) => value === transform
+			)
+		),
+		fontFamily: block.clean(
+			'fontFamily',
+			FONTS[ block.get( 'fontFamily' ) ]
+		),
 	};
 	return { name, attributes, inner: [] };
 }

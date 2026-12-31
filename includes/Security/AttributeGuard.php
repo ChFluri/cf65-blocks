@@ -370,6 +370,7 @@ final class AttributeGuard {
 			'angle'  => Sanitizer::angle( $value ),
 			'shadow' => Sanitizer::shadow( $value ),
 			'filter' => Sanitizer::filter( $value ),
+			'font'   => Sanitizer::font( $value ),
 			'number' => Sanitizer::number( $value ),
 			'enum'   => Sanitizer::enum( $value, \is_array( $entry['values'] ?? null ) ? $entry['values'] : array() ),
 			default  => null,
