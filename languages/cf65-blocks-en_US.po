@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: English (United States)\n"
 "Last-Translator: cf65\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-31T17:19:32+00:00\n"
+"PO-Revision-Date: 2026-12-31T18:12:09+00:00\n"
 "POT-Creation-Date: 2026-12-10T10:18:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: cf65 Blocks 1.4.0\n"
@@ -3315,6 +3315,14 @@ msgid "Ohne Beschriftung ist der Link für Screenreader nicht verständlich."
 msgstr "Without a label, the link is not understandable for screen readers."
 
 #: build/blocks/columns/index.js:2
+msgid "Nie umbrechen"
+msgstr "Never wrap"
+
+#: build/blocks/columns/index.js:2
+msgid "Wenn der Platz fehlt"
+msgstr "When space runs out"
+
+#: build/blocks/columns/index.js:2
 msgid "Theme normal"
 msgstr "Theme default"
 
@@ -3339,6 +3347,14 @@ msgstr "Number"
 #: build/blocks/columns/index.js:2
 msgid "Beim Verringern werden die letzten Spalten samt Inhalt entfernt."
 msgstr "Reducing removes the last columns including their content."
+
+#: build/blocks/columns/index.js:2
+msgid "Spalten pro Zeile"
+msgstr "Columns per row"
+
+#: build/blocks/columns/index.js:2
+msgid "Umbruch"
+msgstr "Wrapping"
 
 #: build/blocks/columns/index.js:2
 msgid "Abstand der Zeilen"

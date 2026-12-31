@@ -30,6 +30,7 @@
 		"lastToEnd": {"type": "string"},
 		"minHeight": { "type": "object" },
 		"backgroundColor": { "type": "string" },
+		"backgroundColorHover": { "type": "string" },
 		"linkUrl": { "type": "string" },
 		"linkNewTab": { "type": "boolean", "default": false },
 		"linkLabel": { "type": "string" },
@@ -84,6 +85,7 @@
 					"property": "background-color",
 					"type": "color"
 				},
+				{"attr": "backgroundColorHover", "property": "background-color", "type": "color", "state": "hover"},
 				{"attr": "paddingTop", "property": "padding-top", "type": "length", "responsive": true},
 				{"attr": "paddingRight", "property": "padding-right", "type": "length", "responsive": true},
 				{"attr": "paddingBottom", "property": "padding-bottom", "type": "length", "responsive": true},

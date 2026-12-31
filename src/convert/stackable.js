@@ -325,18 +325,19 @@ function box( block, prefix, active ) {
 		if ( simple ) {
 			put( 'styleBorderWidth', 'border-width', same.desktop );
 		} else {
-			for ( const device of DEVICES ) {
-				if ( width[ device ] ) {
-					block.css(
-						'&',
-						'border-width',
-						SIDES.map( ( s ) => width[ device ][ s ] ?? '0' ).join(
-							' '
-						),
-						device
-					);
-				}
-			}
+			// Seiten ohne eigenen Wert sind 0.
+			Object.assign(
+				attributes,
+				Object.fromEntries(
+					Object.entries(
+						sideValues( block, width, 'styleBorderWidth', {
+							property: ( side ) => `border-${ side }-width`,
+						} )
+					).filter( ( [ , values ] ) =>
+						Object.values( values ).some( ( v ) => v !== '0' )
+					)
+				)
+			);
 		}
 	}
 
@@ -383,10 +384,7 @@ function box( block, prefix, active ) {
 	const background = block.color( `${ prefix }BackgroundColor` );
 	put( 'styleBackgroundColor', 'background-color', background );
 	const hover = block.color( `${ prefix }BackgroundColorHover` );
-	if ( hover ) {
-		block.css( '&', 'transition', 'background-color 0.12s' );
-		block.css( '&:hover', 'background-color', hover );
-	}
+	put( 'styleBackgroundColorHover', 'background-color', hover );
 	const strength = block.get( `${ prefix }BackgroundTintStrength` );
 	if ( url ) {
 		const id = Number( block.attrs[ `${ prefix }BackgroundMediaId` ] );
@@ -574,54 +572,77 @@ const base = ( { notes, icons, align } ) => ( {
 /* ---------------------------------------------------------------- Spalten */
 
 /**
- * Breiten der Spalten. Ergeben sie mehr als 100 %, brechen die Spalten um;
- * dafür brauchen Zeile und Spalten eigenes CSS.
+ * Breiten der Spalten. Ergeben sie mehr als 100 %, brechen die Spalten um:
+ * gleiche Breiten werden „Spalten pro Zeile“, bei ungleichen braucht der
+ * Anteil am Abstand eigenes CSS.
  *
- * @param {Reader}   row     Zeile.
  * @param {Reader[]} columns Spalten.
  * @param {string}   gap     Abstand der Spalten.
- * @return {Object[]} Breite pro Spalte.
+ * @return {{widths: Object[], perRow?: Object, wrap?: Object}} Breite pro Spalte und Umbruch pro Gerät.
  */
-function columnWidths( row, columns, gap ) {
-	const widths = columns.map( ( column ) =>
+function columnWidths( columns, gap ) {
+	const own = columns.map( ( column ) =>
 		column.lengths( 'columnWidth', '%' )
 	);
-	const result = widths.map( ( width ) => ( { ...width } ) );
+	const widths = own.map( ( width ) => ( { ...width } ) );
+	const perRow = {};
+	const wrap = {};
 	const percent = ( value ) =>
 		value?.endsWith( '%' ) ? parseFloat( value ) : undefined;
 	let current = columns.map( () => undefined );
+	let state;
 	for ( const device of DEVICES ) {
-		current = widths.map( ( width, i ) =>
-			device === 'mobile'
-				? width?.mobile
-				: ( width?.[ device ] ?? current[ i ] )
+		const mobile = device === 'mobile';
+		current = own.map( ( width, i ) =>
+			mobile ? width?.mobile : ( width?.[ device ] ?? current[ i ] )
 		);
-		const total = current.reduce(
-			( sum, value ) =>
-				sum + ( percent( value ) ?? 100 / columns.length ),
-			0
+		const shares = current.map(
+			( value ) =>
+				percent( value ) ?? ( mobile ? 100 : 100 / columns.length )
 		);
-		const wraps =
-			device === 'mobile'
-				? current.some( ( value ) => percent( value ) < 100 )
-				: total > 101;
-		if ( ! wraps ) {
-			continue;
-		}
-		row.css( '&', 'flex-wrap', 'wrap', device );
-		current.forEach( ( value, i ) => {
-			const share = percent( value );
-			if ( share && share < 100 && gap !== '0' ) {
-				const part = Math.round( ( 1 - share / 100 ) * 1000 ) / 1000;
-				const basis = `calc(${ value } - ${ gap } * ${ part })`;
-				columns[ i ].css( '&', 'flex-basis', basis, device );
-				columns[ i ].css( '&', 'max-width', basis, device );
+		const wraps = mobile
+			? shares.some( ( share ) => share < 100 )
+			: shares.reduce( ( sum, share ) => sum + share, 0 ) > 101;
+		if ( wraps ) {
+			const count = Math.round( 100 / shares[ 0 ] );
+			const equal =
+				count >= 1 &&
+				count <= 6 &&
+				shares.every(
+					( share ) => Math.abs( share - 100 / count ) < 0.5
+				) &&
+				current.every( ( value ) => ! value || percent( value ) );
+			if ( equal ) {
+				perRow[ device ] = String( count );
+				widths.forEach( ( width ) => delete width[ device ] );
+				state = 'wrap';
+				continue;
 			}
-		} );
+			current.forEach( ( value, i ) => {
+				const share = percent( value );
+				if ( share && share < 100 && gap !== '0' ) {
+					const part =
+						Math.round( ( 1 - share / 100 ) * 1000 ) / 1000;
+					const basis = `calc(${ value } - ${ gap } * ${ part })`;
+					columns[ i ].css( '&', 'flex-basis', basis, device );
+					columns[ i ].css( '&', 'max-width', basis, device );
+				}
+			} );
+		}
+		// Ohne Angabe bricht nur die mobile Ansicht um.
+		const wanted = wraps || mobile ? 'wrap' : 'nowrap';
+		if ( ( state ?? ( mobile ? 'wrap' : 'nowrap' ) ) !== wanted ) {
+			wrap[ device ] = wanted;
+			state = wanted;
+		}
 	}
-	return result.map( ( width ) =>
-		Object.keys( width ).length ? width : undefined
-	);
+	const filled = ( values ) =>
+		Object.keys( values ).length ? values : undefined;
+	return {
+		widths: widths.map( filled ),
+		perRow: filled( perRow ),
+		wrap: filled( wrap ),
+	};
 }
 
 function convertColumns( block, context ) {
@@ -664,7 +685,7 @@ function convertColumns( block, context ) {
 		}
 	}
 	const ownRowGap = block.lengths( 'rowGap' );
-	const widths = columnWidths( block, columns, gap.desktop );
+	const { widths, perRow, wrap } = columnWidths( columns, gap.desktop );
 	const rowGap =
 		ownRowGap &&
 		Object.fromEntries(
@@ -690,9 +711,10 @@ function convertColumns( block, context ) {
 			? undefined
 			: CONTENT_WIDTHS[ inner === 'alignwide' ? 'wide' : 'content' ];
 
+	let overlaps = false;
 	// Überlappt der Abschnitt den vorherigen, muss er darüber liegen.
 	if ( /^-/.test( length( block.attrs.blockMargin?.top ) ?? '' ) ) {
-		block.css( '&', 'position', 'relative' );
+		overlaps = true;
 	}
 
 	const minHeight = block.lengths( 'blockHeight' );
@@ -715,7 +737,12 @@ function convertColumns( block, context ) {
 		minHeight,
 		verticalAlign: vertical,
 		justifyContent: block.choice( 'columnJustify', JUSTIFY_CONTENT ),
+		perRow,
+		wrap,
 	};
+	if ( overlaps ) {
+		attributes.stylePosition ??= { desktop: 'relative' };
+	}
 	const nodes = columns.map( ( column, i ) =>
 		convertColumn( column, childContext, {
 			width: widths[ i ],
@@ -747,7 +774,7 @@ function convertColumn( column, context, { width, spacing } = {} ) {
 		...( container ? box( column, 'container', true ) : {} ),
 		...box( column, 'block', outer ),
 	};
-	const { styleBackgroundColor, ...rest } = frame;
+	const { styleBackgroundColor, styleBackgroundColorHover, ...rest } = frame;
 
 	const vertical =
 		column.choice( 'innerBlockAlign', CONTENT_ALIGN ) ??
@@ -794,6 +821,7 @@ function convertColumn( column, context, { width, spacing } = {} ) {
 		...rest,
 		...layout,
 		backgroundColor: styleBackgroundColor,
+		backgroundColorHover: styleBackgroundColorHover,
 		width,
 		padding: same ?? undefined,
 		...( same === null ? sideValues( column, padding, 'padding' ) : {} ),

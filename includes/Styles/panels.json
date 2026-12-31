@@ -38,6 +38,10 @@
 		"tab": "style",
 		"attributes": {
 			"styleBorderWidth": { "type": "string" },
+			"styleBorderWidthTop": { "type": "object" },
+			"styleBorderWidthRight": { "type": "object" },
+			"styleBorderWidthBottom": { "type": "object" },
+			"styleBorderWidthLeft": { "type": "object" },
 			"styleBorderStyle": { "type": "string" },
 			"styleBorderColor": { "type": "string" },
 			"styleBorderColorHover": { "type": "string" },
@@ -48,7 +52,15 @@
 			"styleBorderRadiusBottomLeft": { "type": "string" }
 		},
 		"styles": [
+			{ "attr": "styleBorderWidthTop", "property": "--cf65-border-sides", "type": "length", "responsive": true, "template": "1", "with": { "border-width": "0" } },
+			{ "attr": "styleBorderWidthRight", "property": "--cf65-border-sides", "type": "length", "responsive": true, "template": "1", "with": { "border-width": "0" } },
+			{ "attr": "styleBorderWidthBottom", "property": "--cf65-border-sides", "type": "length", "responsive": true, "template": "1", "with": { "border-width": "0" } },
+			{ "attr": "styleBorderWidthLeft", "property": "--cf65-border-sides", "type": "length", "responsive": true, "template": "1", "with": { "border-width": "0" } },
 			{ "attr": "styleBorderWidth", "property": "border-width", "type": "length" },
+			{ "attr": "styleBorderWidthTop", "property": "border-top-width", "type": "length", "responsive": true },
+			{ "attr": "styleBorderWidthRight", "property": "border-right-width", "type": "length", "responsive": true },
+			{ "attr": "styleBorderWidthBottom", "property": "border-bottom-width", "type": "length", "responsive": true },
+			{ "attr": "styleBorderWidthLeft", "property": "border-left-width", "type": "length", "responsive": true },
 			{ "attr": "styleBorderStyle", "property": "border-style", "type": "enum", "values": [ "none", "solid", "dashed", "dotted", "double" ] },
 			{ "attr": "styleBorderColor", "property": "border-color", "type": "color" },
 			{ "attr": "styleBorderColorHover", "property": "border-color", "type": "color", "state": "hover" },

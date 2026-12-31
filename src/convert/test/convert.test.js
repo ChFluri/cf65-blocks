@@ -263,7 +263,7 @@ describe( 'Spalten', () => {
 	} );
 
 	it( 'verschiedene Seiten eines Rahmens', () => {
-		const { customCss } = convert(
+		const { attributes } = convert(
 			columns(
 				{},
 				column(
@@ -276,12 +276,24 @@ describe( 'Spalten', () => {
 							bottom: 0,
 							left: 0,
 						},
+						blockBorderWidthMobile: {
+							top: 0,
+							right: 0,
+							bottom: 2,
+							left: 0,
+						},
 					},
 					text()
 				)
 			)
-		).first.innerBlocks[ 0 ].attributes;
-		expect( customCss ).toContain( 'border-width: 0 1px 0 0;' );
+		).first.innerBlocks[ 0 ];
+		expect( attributes ).toMatchObject( {
+			styleBorderStyle: 'solid',
+			styleBorderWidthRight: { desktop: '1px', mobile: '0' },
+			styleBorderWidthBottom: { desktop: '0', mobile: '2px' },
+		} );
+		expect( attributes ).not.toHaveProperty( 'styleBorderWidthTop' );
+		expect( attributes.customCss ).toBeUndefined();
 	} );
 
 	it( 'Seiten, Ecken und Ausrichtung werden Einstellungen', () => {
@@ -353,13 +365,56 @@ describe( 'Spalten', () => {
 				column( { columnWidth: 60, columnWidthTablet: 100 }, text() )
 			)
 		);
-		expect( first.attributes.customCss ).toMatch(
-			/max-width: 1024px[^]*flex-wrap: wrap/
-		);
+		expect( first.attributes.perRow ).toEqual( { tablet: '1' } );
+		expect( first.attributes.customCss ).toBeUndefined();
 		expect( first.innerBlocks[ 0 ].attributes.width ).toEqual( {
 			desktop: '40%',
-			tablet: '100%',
 		} );
+	} );
+
+	it( 'zwei pro Zeile auf Tablet und Handy, Hintergrund bei Hover', () => {
+		const one = column(
+			{
+				columnWidth: 25,
+				columnWidthTablet: 50,
+				columnWidthMobile: 50,
+				hasBackground: true,
+				blockBackgroundColor: '#111111',
+				blockBackgroundColorHover: '#222222',
+			},
+			text()
+		);
+		const { first } = convert( columns( {}, one, one, one, one ) );
+		expect( first.attributes.perRow ).toEqual( {
+			tablet: '2',
+			mobile: '2',
+		} );
+		const { attributes } = first.innerBlocks[ 0 ];
+		expect( attributes ).toMatchObject( {
+			width: { desktop: '25%' },
+			backgroundColor: '#111111',
+			backgroundColorHover: '#222222',
+		} );
+		expect( attributes.customCss ).toBeUndefined();
+	} );
+
+	it( 'ungleiche Breiten brechen um, danach wieder nebeneinander', () => {
+		const { first } = convert(
+			columns(
+				{},
+				column( { columnWidth: 100, columnWidthTablet: 30 }, text() ),
+				column( { columnWidth: 60, columnWidthTablet: 70 }, text() )
+			)
+		);
+		expect( first.attributes.perRow ).toBeUndefined();
+		expect( first.attributes.wrap ).toEqual( {
+			desktop: 'wrap',
+			tablet: 'nowrap',
+			mobile: 'wrap',
+		} );
+		expect( first.innerBlocks[ 1 ].attributes.customCss ).toContain(
+			'flex-basis: calc(60% - '
+		);
 	} );
 
 	it( 'Link der Spalte wird übernommen, Beschriftung aus dem Text', () => {

@@ -17,7 +17,6 @@ import ChoiceControl from '../../components/choice-control';
 import ColorPanel, { ColorField } from '../../components/color-panel';
 import { horizontalIcons, sideIcons } from '../../components/control-icons';
 import { ShadowControl } from '../../components/effect-controls';
-import LengthControl from '../../components/length-control';
 import { opacityOptions } from '../../components/opacity-options';
 import SidesControl from '../../components/sides-control';
 import ResponsiveLength from '../../components/responsive-length';
@@ -193,6 +192,8 @@ export function WidthPanel( { name, panels, attributes, setAttributes } ) {
 	);
 }
 
+const BORDER_SIDES = sideList( 'styleBorderWidth', 'styleBorderWidth' );
+
 const RADIUS_CORNERS = [
 	[ 'TopLeft', __( 'oben links', 'cf65-blocks' ), sideIcons.topLeft ],
 	[ 'TopRight', __( 'oben rechts', 'cf65-blocks' ), sideIcons.topRight ],
@@ -240,15 +241,20 @@ export function BorderShadowPanel( { panels, attributes, setAttributes } ) {
 							setAttributes( { styleBorderStyle: next } )
 						}
 					/>
-					<LengthControl
+					<SidesControl
 						label={ __( 'Rahmenbreite', 'cf65-blocks' ) }
-						value={ attributes.styleBorderWidth }
+						shared={ [
+							{ attribute: 'styleBorderWidth', plain: true },
+						] }
+						sides={ BORDER_SIDES }
 						maxPx={ 20 }
-						onChange={ ( next ) =>
+						attributes={ attributes }
+						setAttributes={ ( next ) =>
 							setAttributes( {
-								styleBorderWidth: next,
+								...next,
 								// Ohne Stil wäre eine Breite unsichtbar.
-								...( next && ! attributes.styleBorderStyle
+								...( ! attributes.styleBorderStyle &&
+								Object.values( next ).some( Boolean )
 									? { styleBorderStyle: 'solid' }
 									: {} ),
 							} )
