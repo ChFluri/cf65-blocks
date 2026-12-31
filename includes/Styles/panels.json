@@ -4,22 +4,34 @@
 		"tab": "layout",
 		"attributes": {
 			"styleMarginTop": { "type": "object" },
-			"styleMarginBottom": { "type": "object" }
+			"styleMarginBottom": { "type": "object" },
+			"styleMarginLeft": { "type": "object" },
+			"styleMarginRight": { "type": "object" }
 		},
 		"styles": [
 			{ "attr": "styleMarginTop", "property": "margin-top", "type": "length", "responsive": true, "boost": true },
-			{ "attr": "styleMarginBottom", "property": "margin-bottom", "type": "length", "responsive": true, "boost": true }
+			{ "attr": "styleMarginBottom", "property": "margin-bottom", "type": "length", "responsive": true, "boost": true },
+			{ "attr": "styleMarginLeft", "property": "margin-left", "type": "length", "responsive": true, "boost": true, "important": true },
+			{ "attr": "styleMarginRight", "property": "margin-right", "type": "length", "responsive": true, "boost": true, "important": true }
 		]
 	},
 	"padding": {
 		"tab": "layout",
 		"attributes": {
 			"stylePaddingBlock": { "type": "object" },
-			"stylePaddingInline": { "type": "object" }
+			"stylePaddingInline": { "type": "object" },
+			"stylePaddingTop": { "type": "object" },
+			"stylePaddingRight": { "type": "object" },
+			"stylePaddingBottom": { "type": "object" },
+			"stylePaddingLeft": { "type": "object" }
 		},
 		"styles": [
 			{ "attr": "stylePaddingBlock", "property": "padding-block", "type": "length", "responsive": true },
-			{ "attr": "stylePaddingInline", "property": "padding-inline", "type": "length", "responsive": true }
+			{ "attr": "stylePaddingInline", "property": "padding-inline", "type": "length", "responsive": true },
+			{ "attr": "stylePaddingTop", "property": "padding-top", "type": "length", "responsive": true },
+			{ "attr": "stylePaddingRight", "property": "padding-right", "type": "length", "responsive": true },
+			{ "attr": "stylePaddingBottom", "property": "padding-bottom", "type": "length", "responsive": true },
+			{ "attr": "stylePaddingLeft", "property": "padding-left", "type": "length", "responsive": true }
 		]
 	},
 	"border": {
@@ -29,14 +41,22 @@
 			"styleBorderStyle": { "type": "string" },
 			"styleBorderColor": { "type": "string" },
 			"styleBorderColorHover": { "type": "string" },
-			"styleBorderRadius": { "type": "string" }
+			"styleBorderRadius": { "type": "string" },
+			"styleBorderRadiusTopLeft": { "type": "string" },
+			"styleBorderRadiusTopRight": { "type": "string" },
+			"styleBorderRadiusBottomRight": { "type": "string" },
+			"styleBorderRadiusBottomLeft": { "type": "string" }
 		},
 		"styles": [
 			{ "attr": "styleBorderWidth", "property": "border-width", "type": "length" },
 			{ "attr": "styleBorderStyle", "property": "border-style", "type": "enum", "values": [ "none", "solid", "dashed", "dotted", "double" ] },
 			{ "attr": "styleBorderColor", "property": "border-color", "type": "color" },
 			{ "attr": "styleBorderColorHover", "property": "border-color", "type": "color", "state": "hover" },
-			{ "attr": "styleBorderRadius", "property": "border-radius", "type": "length" }
+			{ "attr": "styleBorderRadius", "property": "border-radius", "type": "length" },
+			{ "attr": "styleBorderRadiusTopLeft", "property": "border-top-left-radius", "type": "length" },
+			{ "attr": "styleBorderRadiusTopRight", "property": "border-top-right-radius", "type": "length" },
+			{ "attr": "styleBorderRadiusBottomRight", "property": "border-bottom-right-radius", "type": "length" },
+			{ "attr": "styleBorderRadiusBottomLeft", "property": "border-bottom-left-radius", "type": "length" }
 		]
 	},
 	"shadow": {

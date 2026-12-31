@@ -5,6 +5,13 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ## [Unreleased]
 
+### Hinzugefügt
+
+- **Spalten:** Abstand der Zeilen, maximale Inhaltsbreite (frei oder wie im Theme), waagrechte Ausrichtung.
+- **Spalte:** Anordnung der Blöcke untereinander oder nebeneinander, Ausrichtung und Abstand der Blöcke, maximale Inhaltsbreite, letzter Block nach unten, Textausrichtung, Lage der Spalte, Innenabstand pro Seite und Aussenabstand.
+- **Alle Blöcke mit diesen Panels:** Innenabstand pro Seite, Aussenabstand links und rechts, Eckenradius pro Ecke.
+- **Stackable umwandeln:** nutzt diese Einstellungen statt eigenem CSS.
+
 ### Geändert
 
 - **Neue Seitenleiste** für alle cf65-Blöcke: Tabs mit Icons, immer nur ein offenes Panel, Längen mit Regler und Zurücksetzen, Farbfelder mit Vorschau, Ausrichtungen und Rahmenstile als Icon-Knöpfe. Gerät und Hover schaltet man direkt neben der Beschriftung um.

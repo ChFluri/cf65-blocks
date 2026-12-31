@@ -14,7 +14,13 @@
 		{ "attr": "gridColumns", "property": "--cf65-columns", "type": "enum", "values": [ "1", "2", "3", "4", "5", "6" ], "responsive": true, "deviceVar": true },
 		{ "attr": "rotate", "property": "--cf65-rotate", "type": "angle", "responsive": true },
 		{ "attr": "rotateHover", "property": "--cf65-rotate", "type": "angle", "state": "hover" },
-		{ "attr": "scale", "property": "--cf65-scale", "type": "number", "responsive": true }
+		{ "attr": "scale", "property": "--cf65-scale", "type": "number", "responsive": true },
+		{"attr": "childWidth", "property": "max-width", "type": "length", "responsive": true, "selector": " > :where(:not(.a,.b-c))", "with": {"margin-inline": "auto"}},
+		{"attr": "lastEnd", "property": "flex-direction", "type": "enum", "values": ["auto"], "template": "column", "with": {"display": "flex"}},
+		{"attr": "lastEnd", "property": "margin-top", "type": "enum", "values": ["auto"], "selector": " > :nth-last-child(1 of :not(.a))"},
+		{"attr": "items", "property": "align-items", "type": "enum", "values": ["center"], "responsive": true, "with": {"display": "flex"}},
+		{"attr": "limit", "property": "padding-left", "type": "length", "responsive": true, "boost": true, "template": "max(var(--p,0px),calc((100% - %s)/2))"},
+		{"attr": "marginLeft", "property": "margin-left", "type": "length", "responsive": true, "important": true}
 	],
 	"cases": [
 		{
@@ -202,6 +208,52 @@
 			"uniqueId": "abc12345",
 			"attributes": { "rotate": { "desktop": "15", "tablet": "15rad", "mobile": "1deg;color:red" }, "rotateHover": "10px", "scale": { "desktop": "1.1x", "tablet": "1e3", "mobile": "var(--scale)" } },
 			"expected": "@media (max-width:767px){.cf65-abc12345{--cf65-scale:var(--scale)}}"
+		},
+		{
+			"name": "Kinder: feste Deklarationen stehen in der Grundregel",
+			"uniqueId": "abc12345",
+			"attributes": {
+				"childWidth": {
+					"mobile": "300px"
+				},
+				"lastEnd": "auto",
+				"items": {
+					"desktop": "center",
+					"tablet": "center"
+				}
+			},
+			"expected": ".cf65-abc12345 > :where(:not(.a,.b-c)){margin-inline:auto}.cf65-abc12345{display:flex;flex-direction:column;align-items:center}.cf65-abc12345 > :nth-last-child(1 of :not(.a)){margin-top:auto}@media (max-width:1024px){.cf65-abc12345{align-items:center}}@media (max-width:767px){.cf65-abc12345 > :where(:not(.a,.b-c)){max-width:300px}}"
+		},
+		{
+			"name": "Vorlage und !important",
+			"uniqueId": "abc12345",
+			"attributes": {
+				"limit": {
+					"desktop": "var(--w)",
+					"mobile": "0"
+				},
+				"marginLeft": {
+					"desktop": "-20px"
+				}
+			},
+			"expected": ".cf65-abc12345.cf65-abc12345.cf65-abc12345{padding-left:max(var(--p,0px),calc((100% - var(--w))/2))}.cf65-abc12345{margin-left:-20px!important}@media (max-width:767px){.cf65-abc12345.cf65-abc12345.cf65-abc12345{padding-left:max(var(--p,0px),calc((100% - 0px)/2))}}"
+		},
+		{
+			"name": "ungültige Werte: auch keine festen Deklarationen",
+			"uniqueId": "abc12345",
+			"attributes": {
+				"childWidth": {
+					"desktop": "1px;x"
+				},
+				"lastEnd": "0",
+				"items": {
+					"desktop": "left"
+				},
+				"limit": {
+					"desktop": ")"
+				}
+			},
+			"expected": ""
 		}
 	]
 }

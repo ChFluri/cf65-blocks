@@ -10,15 +10,32 @@ import { useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
 import ColorPanel from '../../components/color-panel';
+import { verticalIcons } from '../../components/control-icons';
 import InspectorTabs from '../../components/inspector-tabs';
 import LinkPanel from '../../components/link-panel';
+import { TEXT_ALIGN_OPTIONS, VERTICAL_OPTIONS } from '../../components/options';
 import ResponsiveLength from '../../components/responsive-length';
+import ResponsiveSelect from '../../components/responsive-select';
+import { sideList } from '../../components/side-list';
+import SidesControl from '../../components/sides-control';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
 import useBlockCss from '../../styles/use-block-css';
 import { withPanels } from '../../extensions/panels/definitions';
 import metadata from './block.json';
+import InnerBlocksPanel from './inner-blocks-panel';
 
 const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
+const PADDING_SIDES = sideList( 'padding', 'padding' );
+
+/** Lage in der Zeile; ohne Angabe gilt die Ausrichtung der Spalten. */
+const SELF_OPTIONS = [
+	...VERTICAL_OPTIONS,
+	{
+		label: __( 'Gleich hoch', 'cf65-blocks' ),
+		value: 'stretch',
+		icon: verticalIcons.stretch,
+	},
+];
 
 export default function Edit( {
 	attributes,
@@ -53,26 +70,48 @@ export default function Edit( {
 				<InspectorTabs
 					layout={
 						<>
-							<PanelBody title={ __( 'Grösse', 'cf65-blocks' ) }>
+							<PanelBody
+								title={ __( 'Grösse & Lage', 'cf65-blocks' ) }
+							>
 								<ResponsiveLength
 									{ ...props }
 									attribute="width"
 									label={ __( 'Breite', 'cf65-blocks' ) }
 								/>
-								<ResponsiveLength
+								<SidesControl
 									{ ...props }
-									attribute="padding"
 									label={ __(
 										'Innenabstand',
 										'cf65-blocks'
 									) }
+									shared={ [ { attribute: 'padding' } ] }
+									sides={ PADDING_SIDES }
 								/>
 								<ResponsiveLength
 									{ ...props }
 									attribute="minHeight"
 									label={ __( 'Mindesthöhe', 'cf65-blocks' ) }
 								/>
+								<ResponsiveSelect
+									{ ...props }
+									attribute="textAlign"
+									label={ __(
+										'Textausrichtung',
+										'cf65-blocks'
+									) }
+									options={ TEXT_ALIGN_OPTIONS }
+								/>
+								<ResponsiveSelect
+									{ ...props }
+									attribute="alignSelf"
+									label={ __(
+										'Lage der Spalte',
+										'cf65-blocks'
+									) }
+									options={ SELF_OPTIONS }
+								/>
 							</PanelBody>
+							<InnerBlocksPanel { ...props } />
 							<LinkPanel
 								{ ...props }
 								postType={ context?.postType }

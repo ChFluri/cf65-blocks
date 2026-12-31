@@ -49,6 +49,12 @@
 		font-weight: 600;
 	}
 
+	p.components-base-control__help {
+		margin: 0 0 16px;
+		color: var(--cf65-ui-muted);
+		font-size: 12px;
+	}
+
 	// Beschriftungen einheitlich, auch bei WordPress-Feldern.
 	.components-base-control__label,
 	.components-input-control__label {
@@ -98,7 +104,14 @@
 }
 
 .cf65-control__end {
+	display: flex;
+	gap: 2px;
 	margin-left: auto;
+}
+
+.cf65-control__sides.components-button.is-pressed.has-icon {
+	color: var(--cf65-ui-accent);
+	background: var(--cf65-ui-accent-soft);
 }
 
 .cf65-control__tool.components-button.has-icon {
@@ -189,6 +202,11 @@
 	right: 0;
 	gap: 2px;
 	align-items: center;
+}
+
+// Einheit als kleines Feld ohne Rahmen.
+.cf65-length__tools,
+.cf65-length__side {
 
 	.components-select-control .components-input-control__container {
 		width: auto;
@@ -210,6 +228,30 @@
 	.components-input-control__suffix,
 	.components-input-control__backdrop {
 		display: none;
+	}
+}
+
+// Eine Seite oder Ecke: Icon, Regler, Zahl, Einheit in einer Zeile.
+.cf65-length__side {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 60px 36px;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 8px;
+
+	&:has(> svg) {
+		grid-template-columns: 20px minmax(0, 1fr) 60px 36px;
+	}
+
+	> svg {
+		width: 20px;
+		height: 20px;
+	}
+
+	.components-text-control__input.components-text-control__input {
+		height: 32px;
+		min-height: 32px;
+		padding: 4px 6px;
 	}
 }
 
@@ -250,6 +292,10 @@
 
 .cf65-segments {
 	margin-bottom: 20px;
+
+	&--below {
+		margin: 8px 0;
+	}
 }
 
 // Farbfeld.

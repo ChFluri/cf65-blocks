@@ -24,7 +24,9 @@ export const DEVICES = [
 
 const STATES = [ 'normal', 'hover' ];
 const PROPERTY = /^(?:[a-z-]+|--[a-z0-9-]+)$/;
-const SELECTOR_SUFFIX = /^(?: [a-z0-9_-]+| \.[a-z0-9_-]+)*$/;
+// Dazu zwei feste Formen für direkte Kinder (ohne eingefügte Ebenen).
+const SELECTOR_SUFFIX =
+	/^(?: [a-z0-9_-]+| \.[a-z0-9_-]+| > :where\(:not\([.,a-z0-9_-]+\)\)| > :nth-last-child\(1 of :not\([.,a-z0-9_-]+\)\))*$/;
 
 /**
  * @typedef {Object} StyleEntry
@@ -39,6 +41,10 @@ const SELECTOR_SUFFIX = /^(?: [a-z0-9_-]+| \.[a-z0-9_-]+)*$/;
  * @property {boolean}                                          [boost]      Klasse dreifach (Spezifität 0,3,0).
  * @property {boolean}                                          [deviceVar]  Nur für `--`-Variablen: Tablet/Mobil schreiben
  *                                                                           `<name>-tablet` / `<name>-mobile`.
+ * @property {string}                                           [template]   Ausdruck um den Wert (`%s`; `0` wird `0px`) oder fester Wert.
+ * @property {boolean}                                          [important]  `!important`, nur gegen `!important` von WordPress.
+ * @property {Object<string, string>}                           [with]       Feste Deklarationen, die der Wert voraussetzt
+ *                                                                           (Grundregel, auch wenn er nur für Mobil gesetzt ist).
  */
 
 /**
@@ -94,6 +100,14 @@ export function generateCss( uniqueId, map, attributes ) {
 	for ( const { key } of DEVICES ) {
 		buckets[ key ] = { normal: new Map(), hover: new Map() };
 	}
+
+	const declarations = ( device, state, target ) => {
+		const bucket = buckets[ device ][ state ];
+		if ( ! bucket.has( target ) ) {
+			bucket.set( target, [] );
+		}
+		return bucket.get( target );
+	};
 
 	for ( const entry of map ) {
 		if (
@@ -152,11 +166,25 @@ export function generateCss( uniqueId, map, attributes ) {
 				deviceVar && key !== 'desktop'
 					? `${ entry.property }-${ key }`
 					: entry.property;
-			const bucket = buckets[ key ][ state ];
-			if ( ! bucket.has( target ) ) {
-				bucket.set( target, [] );
+			for ( const [ name, fixed ] of Object.entries(
+				entry.with ?? {}
+			) ) {
+				const base = declarations( 'desktop', 'normal', selector );
+				if ( ! base.includes( `${ name }:${ fixed }` ) ) {
+					base.push( `${ name }:${ fixed }` );
+				}
 			}
-			bucket.get( target ).push( `${ property }:${ clean }` );
+			const text =
+				typeof entry.template === 'string'
+					? entry.template
+							.split( '%s' )
+							.join( clean === '0' ? '0px' : clean )
+					: clean;
+			declarations( key, state, target ).push(
+				`${ property }:${ text }${
+					entry.important === true ? '!important' : ''
+				}`
+			);
 		}
 	}
 
@@ -164,10 +192,8 @@ export function generateCss( uniqueId, map, attributes ) {
 	for ( const { key, media } of DEVICES ) {
 		let rules = '';
 		for ( const state of STATES ) {
-			for ( const [ target, declarations ] of buckets[ key ][ state ] ) {
-				rules += `.cf65-${ id }${ target }{${ declarations.join(
-					';'
-				) }}`;
+			for ( const [ target, list ] of buckets[ key ][ state ] ) {
+				rules += `.cf65-${ id }${ target }{${ list.join( ';' ) }}`;
 			}
 		}
 		if ( rules ) {

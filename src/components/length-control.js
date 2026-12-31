@@ -25,6 +25,9 @@ const PARSE = /^(-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+))(px|em|rem|%|vw|vh)$/;
  * @return {{ number: string, unit: string }} Zerlegt.
  */
 export function parseLength( value ) {
+	if ( value === '0' ) {
+		return { number: '0', unit: 'px' };
+	}
 	const match = typeof value === 'string' ? PARSE.exec( value ) : null;
 	return match
 		? { number: match[ 1 ], unit: match[ 2 ] }
@@ -43,6 +46,8 @@ const SLIDER_MAX = { px: 100, em: 10, rem: 10, '%': 100, vw: 100, vh: 100 };
  * @param {number}                           [props.maxPx]     Ende des Reglers bei `px`.
  * @param {boolean}                          [props.negative]  Regler auch für negative Werte.
  * @param {boolean}                          [props.slider]    Regler anzeigen (Standard: ja).
+ * @param {boolean}                          [props.compact]   Eine Zeile mit Icon, Einheit hinten, ohne Zurücksetzen.
+ * @param {Element}                          [props.icon]      Icon bei `compact`.
  * @param {Element}                          [props.tools]     Umschalter neben der Beschriftung.
  * @return {Element} Control.
  */
@@ -54,6 +59,8 @@ export default function LengthControl( {
 	maxPx = SLIDER_MAX.px,
 	negative = false,
 	slider = true,
+	compact = false,
+	icon,
 	tools,
 } ) {
 	const labelShown = useContext( LabelShown );
@@ -67,6 +74,13 @@ export default function LengthControl( {
 		onChange(
 			nextNumber === '' ? undefined : `${ nextNumber }${ nextUnit }`
 		);
+
+	// CSS-Variablen (z. B. Breite des Themes) sind keine Zahl.
+	const isVariable = Boolean( value ) && number === '';
+	let placeholder = fallback.unit === unit ? fallback.number : '';
+	if ( isVariable ) {
+		placeholder = __( 'Theme', 'cf65-blocks' );
+	}
 
 	const unitControl = (
 		<SelectControl
@@ -90,7 +104,7 @@ export default function LengthControl( {
 			hideLabelFromVision={ slider }
 			type="number"
 			step="any"
-			placeholder={ fallback.unit === unit ? fallback.number : '' }
+			placeholder={ placeholder }
 			value={ number }
 			onChange={ ( next ) => update( next, unit ) }
 		/>
@@ -107,37 +121,51 @@ export default function LengthControl( {
 
 	const max = unit === 'px' ? maxPx : SLIDER_MAX[ unit ];
 	const current = number === '' ? undefined : Number( number );
+	const range = (
+		<RangeControl
+			__nextHasNoMarginBottom
+			__next40pxDefaultSize
+			label={ sprintf(
+				/* translators: %s: Name der Einstellung, z. B. „Breite“. */
+				__( '%s, Regler', 'cf65-blocks' ),
+				label
+			) }
+			hideLabelFromVision
+			withInputField={ false }
+			value={ current }
+			initialPosition={
+				fallback.unit === unit ? Number( fallback.number ) : 0
+			}
+			min={ Math.min( negative ? -max : 0, current ?? 0 ) }
+			max={ Math.max( max, current ?? 0 ) }
+			step={ unit === 'em' || unit === 'rem' ? 0.1 : 1 }
+			onChange={ ( next ) => update( String( next ), unit ) }
+		/>
+	);
+
+	if ( compact ) {
+		return (
+			<div className="cf65-length__side">
+				{ icon }
+				{ range }
+				{ numberControl }
+				{ unitControl }
+			</div>
+		);
+	}
 	return (
 		<div className="cf65-control cf65-length">
 			{ ! labelShown && (
 				<ControlHeader label={ label }>{ tools }</ControlHeader>
 			) }
 			<div className="cf65-length__tools">
-				{ number !== '' && (
+				{ value && (
 					<ResetButton onClick={ () => onChange( undefined ) } />
 				) }
 				{ unitControl }
 			</div>
 			<div className="cf65-length__row">
-				<RangeControl
-					__nextHasNoMarginBottom
-					__next40pxDefaultSize
-					label={ sprintf(
-						/* translators: %s: Name der Einstellung, z. B. „Breite“. */
-						__( '%s, Regler', 'cf65-blocks' ),
-						label
-					) }
-					hideLabelFromVision
-					withInputField={ false }
-					value={ current }
-					initialPosition={
-						fallback.unit === unit ? Number( fallback.number ) : 0
-					}
-					min={ Math.min( negative ? -max : 0, current ?? 0 ) }
-					max={ Math.max( max, current ?? 0 ) }
-					step={ unit === 'em' || unit === 'rem' ? 0.1 : 1 }
-					onChange={ ( next ) => update( String( next ), unit ) }
-				/>
+				{ range }
 				{ numberControl }
 			</div>
 		</div>

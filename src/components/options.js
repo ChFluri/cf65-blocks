@@ -7,6 +7,7 @@ import {
 	horizontalIcons,
 	textAlignIcons,
 	verticalIcons,
+	spreadIcons,
 } from './control-icons';
 
 export const TEXT_ALIGN_OPTIONS = [
@@ -45,6 +46,28 @@ export const VERTICAL_OPTIONS = [
 		label: __( 'Unten', 'cf65-blocks' ),
 		value: 'flex-end',
 		icon: verticalIcons.end,
+	},
+];
+
+/**
+ * @param {'vertical'|'horizontal'} axis Hauptachse.
+ * @return {Array<Object>} Verteilungen des freien Raums.
+ */
+export const spreadOptions = ( axis ) => [
+	{
+		label: __( 'Aussen anliegend', 'cf65-blocks' ),
+		value: 'space-between',
+		icon: spreadIcons[ 'space-between' ][ axis ],
+	},
+	{
+		label: __( 'Mit halbem Rand', 'cf65-blocks' ),
+		value: 'space-around',
+		icon: spreadIcons[ 'space-around' ][ axis ],
+	},
+	{
+		label: __( 'Gleichmässig', 'cf65-blocks' ),
+		value: 'space-evenly',
+		icon: spreadIcons[ 'space-evenly' ][ axis ],
 	},
 ];
 

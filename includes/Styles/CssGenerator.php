@@ -24,7 +24,7 @@ final class CssGenerator {
 	 * Version der Ausgabe. Erhöhen, wenn sich das erzeugte CSS für gleiche
 	 * Eingaben ändert (macht den CSS-Cache ungültig).
 	 */
-	public const VERSION = 4;
+	public const VERSION = 5;
 
 	/**
 	 * Geräte in Ausgabereihenfolge (Desktop-first) mit Media Query.
@@ -37,7 +37,7 @@ final class CssGenerator {
 
 	private const STATES          = array( 'normal', 'hover' );
 	private const PROPERTY        = '/^(?:[a-z-]+|--[a-z0-9-]+)$/D';
-	private const SELECTOR_SUFFIX = '/^(?: [a-z0-9_-]+| \.[a-z0-9_-]+)*$/D';
+	private const SELECTOR_SUFFIX = '/^(?: [a-z0-9_-]+| \.[a-z0-9_-]+| > :where\(:not\([.,a-z0-9_-]+\)\)| > :nth-last-child\(1 of :not\([.,a-z0-9_-]+\)\))*$/D';
 
 	/**
 	 * Erzeugt CSS für eine Blockinstanz.
@@ -89,7 +89,12 @@ final class CssGenerator {
 			}
 			$device_var = true === ( $entry['deviceVar'] ?? null ) && \str_starts_with( $property, '--' );
 			$responsive = ! empty( $entry['responsive'] );
-			$raw        = \array_key_exists( $attr, $attributes ) ? $attributes[ $attr ] : null;
+			// Feste Deklarationen, die der Wert voraussetzt, z. B. `display:flex`.
+			/** @var array<string, string> $with */
+			$with      = \is_array( $entry['with'] ?? null ) ? $entry['with'] : array();
+			$template  = \is_string( $entry['template'] ?? null ) ? $entry['template'] : null;
+			$important = true === ( $entry['important'] ?? null ) ? '!important' : '';
+			$raw       = \array_key_exists( $attr, $attributes ) ? $attributes[ $attr ] : null;
 
 			foreach ( \array_keys( self::DEVICES ) as $device ) {
 				if ( $responsive ) {
@@ -104,7 +109,16 @@ final class CssGenerator {
 				}
 				$name = ( $device_var && 'desktop' !== $device ) ? $property . '-' . $device : $property;
 
-				$buckets[ $device ][ $state ][ $target ][] = $name . ':' . $clean;
+				foreach ( $with as $fixed_name => $fixed ) {
+					$declaration = $fixed_name . ':' . $fixed;
+					if ( ! \in_array( $declaration, $buckets['desktop']['normal'][ $selector ] ?? array(), true ) ) {
+						$buckets['desktop']['normal'][ $selector ][] = $declaration;
+					}
+				}
+				if ( null !== $template ) {
+					$clean = \str_replace( '%s', '0' === $clean ? '0px' : $clean, $template );
+				}
+				$buckets[ $device ][ $state ][ $target ][] = $name . ':' . $clean . $important;
 			}
 		}
 
