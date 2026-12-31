@@ -523,3 +523,8 @@
 	height: 0;
 	overflow: hidden;
 }
+
+// Position „Absolut“: Der umgebende cf65-Block ist der Bezugspunkt.
+:where(.cf65-block:has(> .cf65-is-absolute)) {
+	position: relative;
+}

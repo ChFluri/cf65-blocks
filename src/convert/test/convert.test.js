@@ -176,17 +176,23 @@ describe( 'Texte', () => {
 		expect( heading( 'p' ).name ).toBe( 'cf65/text' );
 	} );
 
-	it( 'Schatten wird Einstellung, Versatz eigenes CSS', () => {
-		const { customCss, styleShadow } = convert(
+	it( 'Schatten, Versatz und Ebene werden Einstellungen', () => {
+		const { attributes } = convert(
 			text( {
 				blockShadow: '0px 10px 30px #0000000d',
 				positionNum: { top: -30, right: '', bottom: '', left: '' },
+				positionNumMobile: { top: 0, right: '', bottom: '', left: '' },
+				zIndex: 2,
+				overflow: 'visible',
 			} )
-		).first.attributes;
-		expect( styleShadow ).toBe( '0px 10px 30px #0000000d' );
-		expect( customCss ).not.toContain( 'box-shadow' );
-		expect( customCss ).toContain( 'position: relative;' );
-		expect( customCss ).toContain( 'top: -30px;' );
+		).first;
+		expect( attributes ).toMatchObject( {
+			styleShadow: '0px 10px 30px #0000000d',
+			styleOffsetTop: { desktop: '-30px', mobile: '0' },
+			styleZIndex: { desktop: '2' },
+			styleOverflow: 'visible',
+		} );
+		expect( attributes.customCss ).toBeUndefined();
 	} );
 } );
 

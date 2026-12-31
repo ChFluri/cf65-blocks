@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: English (United States)\n"
 "Last-Translator: cf65\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-31T15:28:39+00:00\n"
+"PO-Revision-Date: 2026-12-31T15:37:21+00:00\n"
 "POT-Creation-Date: 2026-12-10T10:18:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: cf65 Blocks 1.4.0\n"
@@ -1935,6 +1935,7 @@ msgstr "Text"
 #: build/blocks/team-member/index.js:3
 #: build/blocks/testimonial/index.js:3
 #: build/blocks/text/index.js:3
+#: build/editor/index.js:6
 #: build/editor/index.js:18
 #: build/editor/index.js:19
 #: build/settings/index.js:17
@@ -2335,6 +2336,7 @@ msgid "Anordnung"
 msgstr "Arrangement"
 
 #: build/blocks/button-group/index.js:2
+#: build/editor/index.js:6
 #: build/editor/index.js:19
 msgid "Position"
 msgstr "Position"
@@ -2629,40 +2631,40 @@ msgid "Gleichmässig"
 msgstr "Linear"
 
 #: build/blocks/column/index.js:3
-#: build/editor/index.js:19
+#: build/editor/index.js:6
 msgid "oben"
 msgstr "top"
 
 #: build/blocks/column/index.js:3
-#: build/editor/index.js:19
+#: build/editor/index.js:6
 msgid "rechts"
 msgstr "right"
 
 #: build/blocks/column/index.js:3
-#: build/editor/index.js:19
+#: build/editor/index.js:6
 msgid "unten"
 msgstr "bottom"
 
 #: build/blocks/column/index.js:3
-#: build/editor/index.js:19
+#: build/editor/index.js:6
 msgid "links"
 msgstr "left"
 
 #: build/blocks/column/index.js:3
 #: build/blocks/image/index.js:3
-#: build/editor/index.js:19
+#: build/editor/index.js:6
 msgid "Ecken einzeln einstellen"
 msgstr "Set corners individually"
 
 #: build/blocks/column/index.js:3
 #: build/blocks/image/index.js:3
-#: build/editor/index.js:19
+#: build/editor/index.js:6
 msgid "Seiten einzeln einstellen"
 msgstr "Set sides individually"
 
 #: build/blocks/column/index.js:3
 #: build/blocks/image/index.js:3
-#: build/editor/index.js:19
+#: build/editor/index.js:6
 msgid "Gemeinsam einstellen (entfernt die einzelnen Werte)"
 msgstr "Set together (removes the individual values)"
 
@@ -4907,6 +4909,54 @@ msgstr "Play preview"
 #: build/editor/index.js:6
 msgid "Im Editor nur über die Vorschau sichtbar. Wer im System „Bewegung reduzieren“ eingestellt hat, sieht keine Bewegung."
 msgstr "In the editor only visible via the preview. Anyone who has set “Reduce motion” in their system sees no motion."
+
+#: build/editor/index.js:6
+msgid "Normal (statisch)"
+msgstr "Normal (static)"
+
+#: build/editor/index.js:6
+msgid "Relativ (verschieben)"
+msgstr "Relative (move)"
+
+#: build/editor/index.js:6
+msgid "Absolut (im umgebenden Block)"
+msgstr "Absolute (within the surrounding block)"
+
+#: build/editor/index.js:6
+msgid "Haftend (sticky)"
+msgstr "Sticky"
+
+#: build/editor/index.js:6
+msgid "Fest im Fenster"
+msgstr "Fixed in the window"
+
+#: build/editor/index.js:6
+msgid "Sichtbar"
+msgstr "Visible"
+
+#: build/editor/index.js:6
+msgid "Abschneiden"
+msgstr "Clip"
+
+#: build/editor/index.js:6
+msgid "Bei Bedarf scrollen"
+msgstr "Scroll if needed"
+
+#: build/editor/index.js:6
+msgid "Ebene (z-index)"
+msgstr "Layer (z-index)"
+
+#: build/editor/index.js:6
+msgid "Versatz"
+msgstr "Offset"
+
+#: build/editor/index.js:6
+msgid "Höhere Zahlen liegen weiter vorne."
+msgstr "Higher numbers are further in front."
+
+#: build/editor/index.js:6
+msgid "Überlauf"
+msgstr "Overflow"
 
 #: build/editor/index.js:6
 msgid "Sichtbarkeit"

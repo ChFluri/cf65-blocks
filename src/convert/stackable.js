@@ -174,24 +174,26 @@ function common( block, context ) {
 		block.css( '&', 'margin-right', right && `${ right } !important` );
 	}
 
-	const offset = block.sides( 'positionNum' );
+	const offset = block.sides( 'positionNum' ) ?? {};
+	Object.assign(
+		attributes,
+		sideValues( block, offset, 'styleOffset', SIDES, '' )
+	);
 	const position = block.get( 'position' );
-	if ( offset ) {
-		block.css( '&', 'position', position ?? 'relative' );
-		for ( const side of SIDES ) {
-			for ( const device of DEVICES ) {
-				block.css( '&', side, offset[ device ]?.[ side ], device );
-			}
-		}
+	if ( [ 'relative', 'absolute', 'sticky', 'fixed' ].includes( position ) ) {
+		attributes.stylePosition = { desktop: position };
 	}
-	const zIndex = block.get( 'zIndex' );
-	if ( Number.isInteger( Number( zIndex ) ) && zIndex !== undefined ) {
-		block.css( '&', 'position', 'relative' );
-		block.css( '&', 'z-index', String( zIndex ) );
+	const zIndex = block.each( 'zIndex', ( value ) =>
+		! isEmpty( value ) && Number.isInteger( Number( value ) )
+			? String( value )
+			: undefined
+	);
+	if ( zIndex ) {
+		attributes.styleZIndex = zIndex;
 	}
 	const overflow = block.get( 'overflow' );
 	if ( [ 'visible', 'hidden', 'auto' ].includes( overflow ) ) {
-		block.css( '&', 'overflow', overflow );
+		attributes.styleOverflow = overflow;
 	}
 
 	const opacity = block.get( 'opacity' );
@@ -234,10 +236,9 @@ function common( block, context ) {
  * @param {Reader}  block  Block.
  * @param {string}  prefix Präfix der Attribute.
  * @param {boolean} active Ob Stackable den Hintergrund ausgibt.
- * @param {boolean} [clip] Ob der Radius `overflow` als eigenes CSS braucht.
  * @return {Object} Attribute.
  */
-function box( block, prefix, active, clip = true ) {
+function box( block, prefix, active ) {
 	const attributes = {};
 	const put = ( key, property, value, simple = true ) => {
 		if ( value === undefined ) {
@@ -297,8 +298,8 @@ function box( block, prefix, active, clip = true ) {
 			size
 		)
 	);
-	if ( clip && ( value ?? corners ) ) {
-		block.css( '&', 'overflow', 'hidden' );
+	if ( ( value ?? corners ) && isEmpty( block.attrs.overflow ) ) {
+		attributes.styleOverflow = 'hidden';
 	}
 
 	const shadow = block.get( `${ prefix }Shadow` );
@@ -414,7 +415,7 @@ function paddingPanels( block, padding ) {
 		} else if ( same === null ) {
 			Object.assign(
 				attributes,
-				paddingSides( block, padding, 'stylePadding', sides )
+				sideValues( block, padding, 'stylePadding', sides )
 			);
 		}
 	}
@@ -422,16 +423,23 @@ function paddingPanels( block, padding ) {
 }
 
 /**
- * Innenabstand pro Seite. Werte, die das Attribut nicht fasst (`calc()`),
+ * Innenabstand oder Versatz pro Seite. Werte, die das Attribut nicht fasst (`calc()`),
  * bleiben eigenes CSS.
  *
- * @param {Reader}   block   Block.
- * @param {Object}   padding Seiten pro Gerät.
- * @param {string}   prefix  Anfang der Attributnamen.
- * @param {string[]} sides   Seiten.
+ * @param {Reader}   block    Block.
+ * @param {Object}   padding  Seiten pro Gerät.
+ * @param {string}   prefix   Anfang der Attributnamen.
+ * @param {string[]} sides    Seiten.
+ * @param {string}   property Anfang der CSS-Eigenschaft.
  * @return {Object} Attribute.
  */
-function paddingSides( block, padding, prefix, sides = SIDES ) {
+function sideValues(
+	block,
+	padding,
+	prefix,
+	sides = SIDES,
+	property = 'padding-'
+) {
 	const attributes = {};
 	for ( const side of sides ) {
 		const values = compact(
@@ -452,7 +460,7 @@ function paddingSides( block, padding, prefix, sides = SIDES ) {
 		) {
 			attributes[ prefix + capital( side ) ] = values;
 		} else {
-			block.cssEach( '&', `padding-${ side }`, values );
+			block.cssEach( '&', property + side, values );
 		}
 	}
 	return attributes;
@@ -702,7 +710,7 @@ function convertColumn( column, context, { width, spacing } = {} ) {
 		backgroundColor: styleBackgroundColor,
 		width,
 		padding: same ?? undefined,
-		...( same === null ? paddingSides( column, padding, 'padding' ) : {} ),
+		...( same === null ? sideValues( column, padding, 'padding' ) : {} ),
 		alignSelf: column.choice( 'columnAlign', FLEX_ALIGN ),
 		textAlign,
 		minHeight: nonEmpty(
@@ -989,12 +997,7 @@ function convertImage( block, context ) {
 
 	const height = block.lengths( 'imageHeight' );
 	const corners = radius( block, 'image' );
-	const { styleBackgroundImage, ...frame } = box(
-		block,
-		'block',
-		padded,
-		false
-	);
+	const { styleBackgroundImage, ...frame } = box( block, 'block', padded );
 	if ( styleBackgroundImage ) {
 		// Ein Bild hat kein Hintergrundbild.
 		block.clean( 'blockBackgroundMediaUrl', undefined );

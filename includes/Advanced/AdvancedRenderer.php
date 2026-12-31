@@ -117,6 +117,11 @@ final class AdvancedRenderer {
 			$classes[] = 'cf65-transform-hover';
 		}
 
+		if ( \in_array( 'absolute', (array) ( $attributes['stylePosition'] ?? array() ), true ) ) {
+			// Der umgebende cf65-Block wird Bezugspunkt (advanced.scss).
+			$classes[] = 'cf65-is-absolute';
+		}
+
 		$motion = Motion::output( $attributes[ Motion::ATTRIBUTE ] ?? null );
 		if ( null !== $motion ) {
 			$classes = \array_merge( $classes, $motion['classes'] );

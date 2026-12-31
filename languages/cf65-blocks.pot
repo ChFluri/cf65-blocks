@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-31T15:28:24+00:00\n"
+"POT-Creation-Date: 2026-12-31T15:37:07+00:00\n"
 "Project-Id-Version: cf65 Blocks 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ChFluri/cf65-blocks/issues\n"
 "X-Domain: cf65-blocks\n"
@@ -1935,6 +1935,7 @@ msgstr ""
 #: build/blocks/team-member/index.js:3
 #: build/blocks/testimonial/index.js:3
 #: build/blocks/text/index.js:3
+#: build/editor/index.js:6
 #: build/editor/index.js:18
 #: build/editor/index.js:19
 #: build/settings/index.js:17
@@ -2335,6 +2336,7 @@ msgid "Anordnung"
 msgstr ""
 
 #: build/blocks/button-group/index.js:2
+#: build/editor/index.js:6
 #: build/editor/index.js:19
 msgid "Position"
 msgstr ""
@@ -2629,40 +2631,40 @@ msgid "Gleichmässig"
 msgstr ""
 
 #: build/blocks/column/index.js:3
-#: build/editor/index.js:19
+#: build/editor/index.js:6
 msgid "oben"
 msgstr ""
 
 #: build/blocks/column/index.js:3
-#: build/editor/index.js:19
+#: build/editor/index.js:6
 msgid "rechts"
 msgstr ""
 
 #: build/blocks/column/index.js:3
-#: build/editor/index.js:19
+#: build/editor/index.js:6
 msgid "unten"
 msgstr ""
 
 #: build/blocks/column/index.js:3
-#: build/editor/index.js:19
+#: build/editor/index.js:6
 msgid "links"
 msgstr ""
 
 #: build/blocks/column/index.js:3
 #: build/blocks/image/index.js:3
-#: build/editor/index.js:19
+#: build/editor/index.js:6
 msgid "Ecken einzeln einstellen"
 msgstr ""
 
 #: build/blocks/column/index.js:3
 #: build/blocks/image/index.js:3
-#: build/editor/index.js:19
+#: build/editor/index.js:6
 msgid "Seiten einzeln einstellen"
 msgstr ""
 
 #: build/blocks/column/index.js:3
 #: build/blocks/image/index.js:3
-#: build/editor/index.js:19
+#: build/editor/index.js:6
 msgid "Gemeinsam einstellen (entfernt die einzelnen Werte)"
 msgstr ""
 
@@ -4906,6 +4908,54 @@ msgstr ""
 
 #: build/editor/index.js:6
 msgid "Im Editor nur über die Vorschau sichtbar. Wer im System „Bewegung reduzieren“ eingestellt hat, sieht keine Bewegung."
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Normal (statisch)"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Relativ (verschieben)"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Absolut (im umgebenden Block)"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Haftend (sticky)"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Fest im Fenster"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Sichtbar"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Abschneiden"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Bei Bedarf scrollen"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Ebene (z-index)"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Versatz"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Höhere Zahlen liegen weiter vorne."
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Überlauf"
 msgstr ""
 
 #: build/editor/index.js:6
