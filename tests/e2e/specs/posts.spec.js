@@ -323,6 +323,10 @@ test.describe( 'Posts-Block', () => {
 
 		// Wechsel zum Item-Template: Vorlagen zur Auswahl.
 		await page
+			.locator( '.cf65-inspector-tabs' )
+			.getByRole( 'button', { name: 'Darstellung', exact: true } )
+			.click();
+		await page
 			.getByRole( 'combobox', { name: 'Layout', exact: true } )
 			.selectOption( 'template' );
 		await canvas.getByRole( 'button', { name: 'Karte' } ).click();
