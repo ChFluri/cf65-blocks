@@ -116,7 +116,7 @@ Viele Blöcke haben dieselben Grundeinstellungen. Sie gelten für das **äussere
 | Panel | Tab | Einstellungen |
 |---|---|---|
 | Abstände | Layout | Innenabstand vertikal/horizontal oder pro Seite, Aussenabstand für alle vier Seiten (je responsiv). Ohne Innenabstand heisst das Panel *Aussenabstand* |
-| Rahmen & Schatten | Style | Rahmenstil (Keiner, Durchgezogen, Gestrichelt, Gepunktet, Doppelt), Rahmenbreite, Rahmenfarbe (auch Hover), Eckenradius (gemeinsam oder pro Ecke), Schatten (Keiner, Klein, Mittel, Gross; auch Hover). Hat ein Block nur eines von beiden, heisst das Panel *Rahmen* oder *Schatten* |
+| Rahmen & Schatten | Style | Rahmenstil (Keiner, Durchgezogen, Gestrichelt, Gepunktet, Doppelt), Rahmenbreite, Rahmenfarbe (auch Hover), Eckenradius (gemeinsam oder pro Ecke), Schatten (Keiner, Klein, Mittel, Gross oder *Eigener Wert* mit Farbe, Versatz, Weichheit, Ausdehnung und Schatten nach innen; auch Hover). Hat ein Block nur eines von beiden, heisst das Panel *Rahmen* oder *Schatten* |
 | Hintergrundfarbe | Style | Hintergrund, Hintergrund (Hover) |
 | Hintergrundbild | Style | Bild aus der Mediathek, *Dynamischer Wert* (z. B. Beitragsbild), Grösse (Füllen, Einpassen, Originalgrösse), Position, Wiederholen |
 | Farbschicht über dem Bild | Style | Farbe und Deckkraft (Standard 50 %) einer Schicht zwischen Hintergrund und Inhalt, damit Text auf Bildern lesbar bleibt. Für Spalten, Spalte, Karte, Call to Action, Feature, Feature-Raster, Icon-Box, Zahlen-Box, Preis-Box, Team-Mitglied und Testimonial; Hero und Bild-Box haben eine eigene |
@@ -239,7 +239,7 @@ Nach dem Einfügen erscheint ein Platzhalter mit *Hochladen*, *Mediathek* und *U
 | Style → Bildausschnitt & Zoom | Einpassung | Füllen (Standard), Einpassen, Strecken, Originalgrösse; wirkt mit Höhe oder Seitenverhältnis |
 | Style → Bildausschnitt & Zoom | Fokuspunkt | responsiv; diese Stelle bleibt beim Zuschneiden sichtbar und ist die Mitte des Zooms |
 | Style → Bildausschnitt & Zoom | Zoom | normal und bei Hover |
-| Style → Bildschatten & Filter | Bildschatten, Filter | normal und bei Hover, z. B. schwarzweiss und bei Hover farbig |
+| Style → Bildschatten & Filter | Bildschatten, Filter | normal und bei Hover, z. B. schwarzweiss und bei Hover farbig; Voreinstellung oder *Eigener Wert* mit Reglern |
 | Style → Farbschicht über dem Bild | Farbschicht, Zweite Farbe, Winkel, Deckkraft, Mischmodus | Farbe und Deckkraft auch bei Hover; Deckkraft standardmässig 50 % |
 | Style → Farben | Bildunterschrift | Textfarbe der Bildunterschrift |
 

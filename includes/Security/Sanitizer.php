@@ -30,6 +30,15 @@ final class Sanitizer {
 	private const NUMBER         = '/^-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/D';
 	private const UNIQUE_ID      = '/^[a-z0-9]{4,16}$/D';
 
+	private const POSITIVE        = '(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)';
+	private const SIZE            = '(?:0|' . self::POSITIVE . '(?:px|em|rem))';
+	private const SHADOW_COLOR    = '(?:#[0-9a-fA-F]{3,8}|(?:rgba?|hsla?)\([0-9., %\/]+\)|transparent|currentcolor|var\(--[a-z0-9-]{1,72}\))';
+	private const SHADOW_LAYER    = '(?:inset )?-?' . self::SIZE . ' -?' . self::SIZE . '(?: ' . self::SIZE . '(?: -?' . self::SIZE . ')?)? ' . self::SHADOW_COLOR;
+	private const SHADOW          = '/^' . self::SHADOW_LAYER . '(?:, ?' . self::SHADOW_LAYER . '){0,5}$/D';
+	private const FILTER_PART     = '(?:(?:brightness|contrast|saturate|grayscale|sepia|invert)\(' . self::POSITIVE . '%?\)|hue-rotate\(-?' . self::POSITIVE . '(?:deg|turn)\)|blur\(' . self::SIZE . '\))';
+	private const FILTER          = '/^' . self::FILTER_PART . '(?: ' . self::FILTER_PART . '){0,9}$/D';
+	private const LIST_MAX_LENGTH = 400;
+
 	/** Erlaubte Schemata für Links. */
 	public const LINK_SCHEMES = array( 'http', 'https', 'mailto', 'tel' );
 
@@ -106,6 +115,33 @@ final class Sanitizer {
 			return $value;
 		}
 		return null;
+	}
+
+	/**
+	 * Schatten wie `0 4px 12px 0 #0003`, bis sechs Lagen, oder `none`.
+	 *
+	 * @param mixed $value Rohwert.
+	 */
+	public static function shadow( mixed $value ): ?string {
+		return self::list_value( $value, self::SHADOW );
+	}
+
+	/**
+	 * Filter wie `grayscale(1) blur(2px)` oder `none`.
+	 *
+	 * @param mixed $value Rohwert.
+	 */
+	public static function filter( mixed $value ): ?string {
+		return self::list_value( $value, self::FILTER );
+	}
+
+	/**
+	 * @param mixed  $value   Rohwert.
+	 * @param string $pattern Muster.
+	 */
+	private static function list_value( mixed $value, string $pattern ): ?string {
+		return \is_string( $value ) && \strlen( $value ) <= self::LIST_MAX_LENGTH
+			&& ( 'none' === $value || self::matches( $pattern, $value ) ) ? $value : null;
 	}
 
 	/**

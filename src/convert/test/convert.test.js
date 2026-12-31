@@ -176,14 +176,15 @@ describe( 'Texte', () => {
 		expect( heading( 'p' ).name ).toBe( 'cf65/text' );
 	} );
 
-	it( 'Versatz und Schatten werden eigenes CSS', () => {
-		const { customCss } = convert(
+	it( 'Schatten wird Einstellung, Versatz eigenes CSS', () => {
+		const { customCss, styleShadow } = convert(
 			text( {
 				blockShadow: '0px 10px 30px #0000000d',
 				positionNum: { top: -30, right: '', bottom: '', left: '' },
 			} )
 		).first.attributes;
-		expect( customCss ).toContain( 'box-shadow: 0px 10px 30px #0000000d;' );
+		expect( styleShadow ).toBe( '0px 10px 30px #0000000d' );
+		expect( customCss ).not.toContain( 'box-shadow' );
 		expect( customCss ).toContain( 'position: relative;' );
 		expect( customCss ).toContain( 'top: -30px;' );
 	} );

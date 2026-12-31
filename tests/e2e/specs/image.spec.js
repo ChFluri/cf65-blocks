@@ -229,6 +229,65 @@ test.describe( 'Bild: Einstellungen', () => {
 		expect( ( await attributes() ).zoom ).toBeUndefined();
 	} );
 
+	test( 'Seitenleiste: eigener Schatten und Filter', async ( {
+		admin,
+		editor,
+		page,
+	} ) => {
+		await admin.createNewPost();
+		await editor.insertBlock( {
+			name: 'cf65/image',
+			attributes: { url: PHOTO, alt: 'Logo' },
+		} );
+		await editor.openDocumentSettingsSidebar();
+		const sidebar = page.locator( '.cf65-inspector-tabs' );
+		await sidebar.getByRole( 'tab', { name: 'Style' } ).click();
+		await sidebar
+			.getByRole( 'button', { name: 'Bildschatten & Filter' } )
+			.click();
+		await sidebar
+			.getByRole( 'combobox', { name: 'Bildschatten' } )
+			.selectOption( { label: 'Eigener Wert' } );
+		await sidebar
+			.getByRole( 'spinbutton', { name: 'Versatz waagrecht' } )
+			.fill( '-8' );
+		await sidebar
+			.getByRole( 'checkbox', { name: 'Schatten nach innen' } )
+			.check();
+
+		// Ausgehend von einer Voreinstellung; Treffer auf eine andere
+		// Voreinstellung schliesst die Regler nicht.
+		const filter = sidebar.getByRole( 'combobox', { name: 'Filter' } );
+		await filter.selectOption( { label: 'Schwarzweiss' } );
+		await filter.selectOption( { label: 'Eigener Wert' } );
+		await sidebar
+			.getByRole( 'spinbutton', { name: 'Unschärfe (px)' } )
+			.fill( '2' );
+		await sidebar
+			.getByRole( 'spinbutton', { name: 'Unschärfe (px)' } )
+			.fill( '0' );
+		await sidebar
+			.getByRole( 'spinbutton', { name: 'Kontrast' } )
+			.fill( '1.5' );
+		await expect
+			.poll( () =>
+				page.evaluate( () => {
+					const { imageShadow, imageFilter } = window.wp.data
+						.select( 'core/block-editor' )
+						.getSelectedBlock().attributes;
+					return { imageShadow, imageFilter };
+				} )
+			)
+			.toEqual( {
+				imageShadow: 'inset -8px 6px 20px 0px rgba(0,0,0,0.2)',
+				imageFilter: 'contrast(1.5) grayscale(1)',
+			} );
+		await expect( editor.canvas.locator( '.cf65-image img' ) ).toHaveCSS(
+			'filter',
+			'contrast(1.5) grayscale(1)'
+		);
+	} );
+
 	test( 'Bildgrösse und Lightbox mit einem Bild der Mediathek', async ( {
 		admin,
 		editor,

@@ -16,6 +16,7 @@ const CSS_VARIABLE = /^var\(--[a-z0-9-]{1,72}\)$/;
 const LENGTH = /^-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:px|em|rem|%|vw|vh)$/;
 const ANGLE = /^-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:deg|turn)$/;
 const NUMBER = /^-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/;
+const POSITIVE = '(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)';
 const UNIQUE_ID = /^[a-z0-9]{4,16}$/;
 
 /**
@@ -87,6 +88,39 @@ export function sanitizeNumber( value ) {
 	}
 	return NUMBER.test( value ) || CSS_VARIABLE.test( value ) ? value : null;
 }
+
+const SIZE = `(?:0|${ POSITIVE }(?:px|em|rem))`;
+const SHADOW_COLOR =
+	'(?:#[0-9a-fA-F]{3,8}|(?:rgba?|hsla?)\\([0-9., %/]+\\)|transparent|currentcolor|var\\(--[a-z0-9-]{1,72}\\))';
+const SHADOW_LAYER = `(?:inset )?-?${ SIZE } -?${ SIZE }(?: ${ SIZE }(?: -?${ SIZE })?)? ${ SHADOW_COLOR }`;
+const SHADOW = new RegExp( `^${ SHADOW_LAYER }(?:, ?${ SHADOW_LAYER }){0,5}$` );
+const FILTER_PART = `(?:(?:brightness|contrast|saturate|grayscale|sepia|invert)\\(${ POSITIVE }%?\\)|hue-rotate\\(-?${ POSITIVE }(?:deg|turn)\\)|blur\\(${ SIZE }\\))`;
+const FILTER = new RegExp( `^${ FILTER_PART }(?: ${ FILTER_PART }){0,9}$` );
+const LIST_MAX_LENGTH = 400;
+
+/**
+ * @param {unknown} value   Rohwert.
+ * @param {RegExp}  pattern Muster.
+ * @return {string|null} Wert, `none` oder null.
+ */
+const sanitizeList = ( value, pattern ) =>
+	typeof value === 'string' &&
+	value.length <= LIST_MAX_LENGTH &&
+	( value === 'none' || pattern.test( value ) )
+		? value
+		: null;
+
+/**
+ * @param {unknown} value Schatten wie `0 4px 12px 0 #0003`, bis sechs Lagen, oder `none`.
+ * @return {string|null} Wert oder null.
+ */
+export const sanitizeShadow = ( value ) => sanitizeList( value, SHADOW );
+
+/**
+ * @param {unknown} value Filter wie `grayscale(1) blur(2px)` oder `none`.
+ * @return {string|null} Wert oder null.
+ */
+export const sanitizeFilter = ( value ) => sanitizeList( value, FILTER );
 
 /**
  * @param {unknown}  value   Rohwert.

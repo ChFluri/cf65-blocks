@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-31T14:55:28+00:00\n"
+"POT-Creation-Date: 2026-12-31T15:28:24+00:00\n"
 "Project-Id-Version: cf65 Blocks 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ChFluri/cf65-blocks/issues\n"
 "X-Domain: cf65-blocks\n"
@@ -1935,6 +1935,7 @@ msgstr ""
 #: build/blocks/team-member/index.js:3
 #: build/blocks/testimonial/index.js:3
 #: build/blocks/text/index.js:3
+#: build/editor/index.js:18
 #: build/editor/index.js:19
 #: build/settings/index.js:17
 msgid "Standard"
@@ -3307,6 +3308,140 @@ msgid "Wie eingefügt"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/editor/index.js:6
+#: build/editor/index.js:18
+#: build/editor/index.js:19
+msgid "Keiner"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Klein"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:5
+#: build/editor/index.js:18
+msgid "Mittel"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:5
+#: build/editor/index.js:18
+msgid "Gross"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Schwarzweiss"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Sepia"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Heller"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Dunkler"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Mehr Kontrast"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Kräftige Farben"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Blasse Farben"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Unscharf"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Helligkeit"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Kontrast"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Sättigung"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Graustufen"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Farbton (Grad)"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Unschärfe (px)"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Eigener Wert"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Dieser Schatten hat mehrere Lagen (z. B. aus Stackable) und bleibt so. Für die Regler zuerst eine Voreinstellung wählen."
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Schattenfarbe"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Versatz waagrecht"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Versatz senkrecht"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Weichheit"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Ausdehnung"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Schatten nach innen"
+msgstr ""
+
+#: build/blocks/image/index.js:3
 #: build/blocks/posts/index.js:5
 #: build/blocks/posts/index.js:7
 msgid "Original"
@@ -3327,61 +3462,6 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/editor/index.js:19
 msgid "Originalgrösse"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:6
-#: build/editor/index.js:19
-msgid "Keiner"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:19
-msgid "Klein"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-#: build/blocks/posts/index.js:5
-#: build/editor/index.js:19
-msgid "Mittel"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-#: build/blocks/posts/index.js:5
-#: build/editor/index.js:19
-msgid "Gross"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-msgid "Schwarzweiss"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-msgid "Sepia"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-msgid "Heller"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-msgid "Dunkler"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-msgid "Mehr Kontrast"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-msgid "Kräftige Farben"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-msgid "Blasse Farben"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-msgid "Unscharf"
 msgstr ""
 
 #: build/blocks/image/index.js:3
@@ -3430,10 +3510,6 @@ msgstr ""
 
 #: build/blocks/image/index.js:3
 msgid "Farbton"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-msgid "Sättigung"
 msgstr ""
 
 #: build/blocks/image/index.js:3
@@ -5311,11 +5387,11 @@ msgid "horizontal"
 msgstr ""
 
 #: build/editor/index.js:19
-msgid "Schatten"
+msgid "Rahmen & Schatten"
 msgstr ""
 
 #: build/editor/index.js:19
-msgid "Rahmen & Schatten"
+msgid "Schatten"
 msgstr ""
 
 #: build/editor/index.js:19

@@ -7,6 +7,7 @@ import { HoverToggle } from './control-header';
 
 /**
  * @typedef {Object} HoverFieldState
+ * @property {string}                           name      Attribut im gewählten Zustand.
  * @property {string|undefined}                 value     Wert im gewählten Zustand.
  * @property {(next: string|undefined) => void} onChange  Setter.
  * @property {string|undefined}                 inherited Wert, der ohne eigenen Hover-Wert gilt.
@@ -31,6 +32,7 @@ export default function HoverField( {
 	const hover = `${ attribute }Hover`;
 	const name = isHover ? hover : attribute;
 	return children( {
+		name,
 		value: attributes[ name ],
 		onChange: ( next ) => setAttributes( { [ name ]: next } ),
 		inherited: isHover ? attributes[ attribute ] : undefined,

@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T14:55:42+00:00",
+    "translation-revision-date": "2026-12-31T15:28:39+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -241,9 +241,6 @@
             "%d %%": [
                 "%d %%"
             ],
-            "Originalgr\u00f6sse": [
-                "Original size"
-            ],
             "Keiner": [
                 "None"
             ],
@@ -255,6 +252,75 @@
             ],
             "Gross": [
                 "Large"
+            ],
+            "Schwarzweiss": [
+                "Black and white"
+            ],
+            "Sepia": [
+                "Sepia"
+            ],
+            "Heller": [
+                "Brighter"
+            ],
+            "Dunkler": [
+                "Darker"
+            ],
+            "Mehr Kontrast": [
+                "More contrast"
+            ],
+            "Kr\u00e4ftige Farben": [
+                "Vivid colors"
+            ],
+            "Blasse Farben": [
+                "Faded colors"
+            ],
+            "Unscharf": [
+                "Blurred"
+            ],
+            "Helligkeit": [
+                "Brightness"
+            ],
+            "Kontrast": [
+                "Contrast"
+            ],
+            "S\u00e4ttigung": [
+                "Saturation"
+            ],
+            "Graustufen": [
+                "Grayscale"
+            ],
+            "Farbton (Grad)": [
+                "Hue (degrees)"
+            ],
+            "Unsch\u00e4rfe (px)": [
+                "Blur (px)"
+            ],
+            "Eigener Wert": [
+                "Custom value"
+            ],
+            "Dieser Schatten hat mehrere Lagen (z. B. aus Stackable) und bleibt so. F\u00fcr die Regler zuerst eine Voreinstellung w\u00e4hlen.": [
+                "This shadow has several layers (e.g. from Stackable) and stays as it is. To use the sliders, choose a preset first."
+            ],
+            "Schattenfarbe": [
+                "Shadow color"
+            ],
+            "Versatz waagrecht": [
+                "Horizontal offset"
+            ],
+            "Versatz senkrecht": [
+                "Vertical offset"
+            ],
+            "Weichheit": [
+                "Softness"
+            ],
+            "Ausdehnung": [
+                "Spread"
+            ],
+            "Schatten nach innen": [
+                "Inner shadow"
+            ],
+            "Originalgr\u00f6sse": [
+                "Original size"
             ],
             "Farbe": [
                 "Color"
@@ -933,11 +999,11 @@
             "horizontal": [
                 "horizontal"
             ],
-            "Schatten": [
-                "Shadow"
-            ],
             "Rahmen & Schatten": [
                 "Border & shadow"
+            ],
+            "Schatten": [
+                "Shadow"
             ],
             "Rahmen": [
                 "Border"

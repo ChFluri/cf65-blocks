@@ -10,6 +10,7 @@ import ColorPanel, { ColorField } from '../../components/color-panel';
 import { ControlHeader, ResetButton } from '../../components/control-header';
 import { sideIcons } from '../../components/control-icons';
 import DeviceSwitch, { useDevice } from '../../components/device-switch';
+import { FilterControl, ShadowControl } from '../../components/effect-controls';
 import HoverField from '../../components/hover-field';
 import NumberSlider from '../../components/number-slider';
 import ResponsiveLength from '../../components/responsive-length';
@@ -46,25 +47,6 @@ const FITS = enumOptions( 'objectFit', [
 	__( 'Einpassen (ganz sichtbar)', 'cf65-blocks' ),
 	__( 'Strecken', 'cf65-blocks' ),
 	__( 'Originalgrösse', 'cf65-blocks' ),
-] );
-
-const SHADOWS = enumOptions( 'imageShadow', [
-	__( 'Keiner', 'cf65-blocks' ),
-	__( 'Klein', 'cf65-blocks' ),
-	__( 'Mittel', 'cf65-blocks' ),
-	__( 'Gross', 'cf65-blocks' ),
-] );
-
-const FILTERS = enumOptions( 'imageFilter', [
-	__( 'Keiner', 'cf65-blocks' ),
-	__( 'Schwarzweiss', 'cf65-blocks' ),
-	__( 'Sepia', 'cf65-blocks' ),
-	__( 'Heller', 'cf65-blocks' ),
-	__( 'Dunkler', 'cf65-blocks' ),
-	__( 'Mehr Kontrast', 'cf65-blocks' ),
-	__( 'Kräftige Farben', 'cf65-blocks' ),
-	__( 'Blasse Farben', 'cf65-blocks' ),
-	__( 'Unscharf', 'cf65-blocks' ),
 ] );
 
 const BLENDS = enumOptions( 'overlayBlend', [
@@ -223,28 +205,16 @@ export default function StylePanels( { src, attributes, setAttributes } ) {
 				title={ __( 'Bildschatten & Filter', 'cf65-blocks' ) }
 				initialOpen={ false }
 			>
-				<HoverField { ...props } attribute="imageShadow">
-					{ ( { value, onChange, tools } ) => (
-						<ChoiceControl
-							label={ __( 'Bildschatten', 'cf65-blocks' ) }
-							value={ value }
-							options={ SHADOWS }
-							onChange={ onChange }
-							tools={ tools }
-						/>
-					) }
-				</HoverField>
-				<HoverField { ...props } attribute="imageFilter">
-					{ ( { value, onChange, tools } ) => (
-						<ChoiceControl
-							label={ __( 'Filter', 'cf65-blocks' ) }
-							value={ value }
-							options={ FILTERS }
-							onChange={ onChange }
-							tools={ tools }
-						/>
-					) }
-				</HoverField>
+				<ShadowControl
+					{ ...props }
+					attribute="imageShadow"
+					label={ __( 'Bildschatten', 'cf65-blocks' ) }
+				/>
+				<FilterControl
+					{ ...props }
+					attribute="imageFilter"
+					label={ __( 'Filter', 'cf65-blocks' ) }
+				/>
 			</PanelBody>
 			<ColorPanel
 				title={ __( 'Farbschicht über dem Bild', 'cf65-blocks' ) }

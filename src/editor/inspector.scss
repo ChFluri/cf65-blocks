@@ -340,3 +340,10 @@
 	width: 240px;
 	padding: 8px;
 }
+
+// Regler zu „Eigener Wert“ bei Schatten und Filter.
+.cf65-effect {
+	margin-bottom: 16px;
+	padding-inline-start: 12px;
+	border-inline-start: 2px solid var(--cf65-ui-accent);
+}

@@ -49,6 +49,7 @@ const SLIDER_MAX = { px: 100, em: 10, rem: 10, '%': 100, vw: 100, vh: 100 };
  * @param {boolean}                          [props.compact]   Eine Zeile mit Icon, Einheit hinten, ohne Zurücksetzen.
  * @param {Element}                          [props.icon]      Icon bei `compact`.
  * @param {Element}                          [props.tools]     Umschalter neben der Beschriftung.
+ * @param {string[]}                         [props.units]     Einheiten zur Auswahl.
  * @return {Element} Control.
  */
 export default function LengthControl( {
@@ -62,6 +63,7 @@ export default function LengthControl( {
 	compact = false,
 	icon,
 	tools,
+	units = UNITS,
 } ) {
 	const labelShown = useContext( LabelShown );
 	// Einheit, die vor der Zahl gewählt wurde.
@@ -89,7 +91,7 @@ export default function LengthControl( {
 			label={ __( 'Einheit', 'cf65-blocks' ) }
 			hideLabelFromVision
 			value={ unit }
-			options={ UNITS.map( ( u ) => ( { label: u, value: u } ) ) }
+			options={ units.map( ( u ) => ( { label: u, value: u } ) ) }
 			onChange={ ( next ) => {
 				setPickedUnit( next );
 				update( number, next );

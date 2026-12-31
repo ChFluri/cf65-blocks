@@ -17,7 +17,12 @@
  * Hintergrund 24px, im Container 32px; unter 768px sind es 16, 8, 16 und 24px.
  */
 import imageMetadata from '../blocks/image/block.json';
-import { sanitizeLength, sanitizeUrl } from '../security/sanitize';
+import {
+	sanitizeFilter,
+	sanitizeLength,
+	sanitizeShadow,
+	sanitizeUrl,
+} from '../security/sanitize';
 import Reader, { addSides, uniform } from './reader';
 import { add, DEVICES, isEmpty, length, SIDES } from './values';
 
@@ -298,7 +303,18 @@ function box( block, prefix, active, clip = true ) {
 
 	const shadow = block.get( `${ prefix }Shadow` );
 	if ( shadow !== 'none' ) {
-		block.css( '&', 'box-shadow', shadow );
+		put(
+			'styleShadow',
+			'box-shadow',
+			shadow,
+			sanitizeShadow( shadow ) !== null
+		);
+	}
+	const shadowHover = sanitizeShadow( block.get( `${ prefix }ShadowHover` ) );
+	if ( shadowHover ) {
+		attributes.styleShadowHover = shadowHover;
+	} else {
+		block.clean( `${ prefix }ShadowHover`, undefined );
 	}
 
 	if ( ! active ) {
@@ -1014,6 +1030,8 @@ function convertImage( block, context ) {
 		block.clean( key, undefined );
 		return undefined;
 	};
+	const checked = ( key, sanitize ) =>
+		block.clean( key, sanitize( block.get( key ) ) ?? undefined );
 	const focal = ( axis ) => {
 		const values = Object.fromEntries(
 			DEVICES.map( ( device ) => {
@@ -1068,10 +1086,10 @@ function convertImage( block, context ) {
 					]
 				)
 			),
-			imageShadow: option( 'imageShadow', 'imageShadow' ),
-			imageShadowHover: option( 'imageShadow', 'imageShadowHover' ),
-			imageFilter: option( 'imageFilter', 'imageFilter' ),
-			imageFilterHover: option( 'imageFilter', 'imageFilterHover' ),
+			imageShadow: checked( 'imageShadow', sanitizeShadow ),
+			imageShadowHover: checked( 'imageShadowHover', sanitizeShadow ),
+			imageFilter: checked( 'imageFilter', sanitizeFilter ),
+			imageFilterHover: checked( 'imageFilterHover', sanitizeFilter ),
 			overlayColor: overlay,
 			overlayColorHover: block.color( 'imageOverlayColorHover' ),
 			overlayColor2: gradient ? second : undefined,
