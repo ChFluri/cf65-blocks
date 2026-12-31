@@ -169,6 +169,28 @@
 		},
 		"styles": []
 	},
+	"position": {
+		"tab": "advanced",
+		"auto": true,
+		"attributes": {
+			"styleOffsetTop": { "type": "object" },
+			"styleOffsetRight": { "type": "object" },
+			"styleOffsetBottom": { "type": "object" },
+			"styleOffsetLeft": { "type": "object" },
+			"styleZIndex": { "type": "object" },
+			"stylePosition": { "type": "object" },
+			"styleOverflow": { "type": "string" }
+		},
+		"styles": [
+			{ "attr": "styleOffsetTop", "property": "top", "type": "length", "responsive": true, "with": { "position": "relative" } },
+			{ "attr": "styleOffsetRight", "property": "right", "type": "length", "responsive": true, "with": { "position": "relative" } },
+			{ "attr": "styleOffsetBottom", "property": "bottom", "type": "length", "responsive": true, "with": { "position": "relative" } },
+			{ "attr": "styleOffsetLeft", "property": "left", "type": "length", "responsive": true, "with": { "position": "relative" } },
+			{ "attr": "styleZIndex", "property": "z-index", "type": "number", "responsive": true, "with": { "position": "relative" } },
+			{ "attr": "stylePosition", "property": "position", "type": "enum", "values": [ "static", "relative", "absolute", "sticky", "fixed" ], "responsive": true, "boost": true },
+			{ "attr": "styleOverflow", "property": "overflow", "type": "enum", "values": [ "visible", "hidden", "auto" ], "boost": true }
+		]
+	},
 	"visibility": {
 		"tab": "advanced",
 		"auto": true,

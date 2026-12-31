@@ -44,7 +44,7 @@ final class AdvancedTest extends TestCase {
 				'supports'   => array( 'cf65' => array( 'panels' => array( 'motion', 'margin' ) ) ),
 			)
 		);
-		self::assertSame( array( 'motion', 'margin', 'transform', 'visibility', 'customCss', 'blockStyle' ), $metadata['supports']['cf65']['panels'] );
+		self::assertSame( array( 'motion', 'margin', 'transform', 'position', 'visibility', 'customCss', 'blockStyle' ), $metadata['supports']['cf65']['panels'] );
 
 		$plain = array(
 			'name'       => 'cf65/plain',
@@ -78,6 +78,13 @@ final class AdvancedTest extends TestCase {
 			. '@media (max-width:767px){.cf65-abcd1234{--cf65-tf-y:0}}',
 			$css
 		);
+	}
+
+	public function test_absolute_position_marks_the_block(): void {
+		$absolute = AdvancedRenderer::decoration( 'cf65/text', array( 'stylePosition' => array( 'mobile' => 'absolute' ) ) );
+		self::assertSame( array( 'cf65-is-absolute' ), $absolute['classes'] ?? null );
+		self::assertNull( AdvancedRenderer::decoration( 'cf65/text', array( 'stylePosition' => array( 'desktop' => 'sticky' ) ) ) );
+		self::assertNull( AdvancedRenderer::decoration( 'cf65/text', array( 'stylePosition' => 'x' ) ) );
 	}
 
 	public function test_transform_state(): void {

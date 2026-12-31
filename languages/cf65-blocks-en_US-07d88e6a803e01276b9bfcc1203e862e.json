@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T15:28:39+00:00",
+    "translation-revision-date": "2026-12-31T15:37:21+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -666,6 +666,42 @@
             ],
             "Im Editor nur \u00fcber die Vorschau sichtbar. Wer im System \u201eBewegung reduzieren\u201c eingestellt hat, sieht keine Bewegung.": [
                 "In the editor only visible via the preview. Anyone who has set \u201cReduce motion\u201d in their system sees no motion."
+            ],
+            "Normal (statisch)": [
+                "Normal (static)"
+            ],
+            "Relativ (verschieben)": [
+                "Relative (move)"
+            ],
+            "Absolut (im umgebenden Block)": [
+                "Absolute (within the surrounding block)"
+            ],
+            "Haftend (sticky)": [
+                "Sticky"
+            ],
+            "Fest im Fenster": [
+                "Fixed in the window"
+            ],
+            "Sichtbar": [
+                "Visible"
+            ],
+            "Abschneiden": [
+                "Clip"
+            ],
+            "Bei Bedarf scrollen": [
+                "Scroll if needed"
+            ],
+            "Ebene (z-index)": [
+                "Layer (z-index)"
+            ],
+            "Versatz": [
+                "Offset"
+            ],
+            "H\u00f6here Zahlen liegen weiter vorne.": [
+                "Higher numbers are further in front."
+            ],
+            "\u00dcberlauf": [
+                "Overflow"
             ],
             "Sichtbarkeit": [
                 "Visibility"

@@ -44,6 +44,7 @@ import {
 } from './dividers';
 import { ATTRIBUTE as MOTION, previewOutput } from './motion';
 import { MotionPanel, TransformPanel } from './panels';
+import { PositionPanel } from './position-panel';
 import { usePreview } from './preview';
 import { blobUrl } from './shapes';
 import { transformClasses } from './transform';
@@ -53,6 +54,7 @@ const PANELS = [
 	'transform',
 	'motion',
 	'overlay',
+	'position',
 	'visibility',
 	'dividers',
 	'borderAnimation',
@@ -63,6 +65,7 @@ const PANELS = [
 /** Panel → Schlüssel im Role Manager (src/editor/roles.js). */
 const ROLE_KEYS = {
 	transform: 'transform',
+	position: 'transform',
 	motion: 'motion',
 	dividers: 'shapes',
 	borderAnimation: 'motion',
@@ -182,6 +185,9 @@ const withAdvancedPanels = createHigherOrderComponent(
 							{ edit.transform && (
 								<TransformPanel { ...panelProps } />
 							) }
+							{ edit.position && (
+								<PositionPanel { ...panelProps } />
+							) }
 							{ edit.visibility && (
 								<VisibilityPanel { ...panelProps } />
 							) }
@@ -224,6 +230,10 @@ function AdvancedBlock( { BlockListBlock, blockProps, support } ) {
 	const added = [
 		...( support.transform ? transformClasses( attributes ) : [] ),
 		...( preview?.classes ?? [] ),
+		...( support.position &&
+		Object.values( attributes.stylePosition ?? {} ).includes( 'absolute' )
+			? [ 'cf65-is-absolute' ]
+			: [] ),
 		...( support.overlay && sanitizeColor( attributes.styleOverlayColor )
 			? [ 'cf65-has-overlay' ]
 			: [] ),

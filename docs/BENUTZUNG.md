@@ -120,6 +120,7 @@ Viele Blöcke haben dieselben Grundeinstellungen. Sie gelten für das **äussere
 | Hintergrundfarbe | Style | Hintergrund, Hintergrund (Hover) |
 | Hintergrundbild | Style | Bild aus der Mediathek, *Dynamischer Wert* (z. B. Beitragsbild), Grösse (Füllen, Einpassen, Originalgrösse), Position, Wiederholen |
 | Farbschicht über dem Bild | Style | Farbe und Deckkraft (Standard 50 %) einer Schicht zwischen Hintergrund und Inhalt, damit Text auf Bildern lesbar bleibt. Für Spalten, Spalte, Karte, Call to Action, Feature, Feature-Raster, Icon-Box, Zahlen-Box, Preis-Box, Team-Mitglied und Testimonial; Hero und Bild-Box haben eine eigene |
+| Position | Erweitert | Position (relativ, absolut, haftend, fest), Versatz pro Seite, auch negativ, und Ebene (z-index), je responsiv; Überlauf. Versatz und Ebene wirken auch ohne gewählte Position. *Absolut* richtet sich nach dem umgebenden cf65-Block. Bei jedem cf65-Block ausser dem Icon-Listen-Eintrag |
 | Sichtbarkeit | Erweitert | Deckkraft des ganzen Blocks; Ausblenden auf Desktop, Tablet oder Mobil. Bei jedem cf65-Block ausser dem Icon-Listen-Eintrag |
 
 Welche Blöcke welche Panels haben:

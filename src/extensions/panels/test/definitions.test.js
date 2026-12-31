@@ -49,13 +49,14 @@ describe( 'withPanels', () => {
 	} );
 
 	it( 'kennt Tabs und gültige Panels', () => {
-		// Mit uniqueId: automatische Panels „transform“, „motion“, „visibility“, „customCss“ und „blockStyle“.
+		// Mit uniqueId: automatische Panels „transform“, „motion“, „position“, „visibility“, „customCss“ und „blockStyle“.
 		expect( blockPanels( METADATA ) ).toEqual( [
 			'margin',
 			'border',
 			'backgroundImage',
 			'transform',
 			'motion',
+			'position',
 			'visibility',
 			'customCss',
 			'blockStyle',
@@ -77,6 +78,7 @@ describe( 'withPanels', () => {
 			'motion',
 			'margin',
 			'transform',
+			'position',
 			'visibility',
 			'customCss',
 			'blockStyle',
