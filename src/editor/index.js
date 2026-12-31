@@ -15,6 +15,7 @@ import { NAMESPACE } from './constants';
 import { startAutoRecovery } from './recovery';
 import '../advanced/advanced.scss';
 import './editor.scss';
+import './inspector.scss';
 
 const config = window.cf65BlocksConfig ?? {};
 

@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T12:29:23+00:00",
+    "translation-revision-date": "2026-12-31T13:21:05+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/button\/index.js",
     "domain": "messages",
@@ -19,11 +19,26 @@
             "Erweitert": [
                 "Advanced"
             ],
+            "Hover (aktiv)": [
+                "Hover (active)"
+            ],
+            "Hover bearbeiten": [
+                "Edit hover"
+            ],
+            "Zur\u00fccksetzen": [
+                "Reset"
+            ],
+            "%s (Hover)": [
+                "%s (hover)"
+            ],
             "Wert": [
                 "Value"
             ],
             "Einheit": [
                 "Unit"
+            ],
+            "%s, Regler": [
+                "%s, slider"
             ],
             "Desktop": [
                 "Desktop"
@@ -97,9 +112,6 @@
             "Schriftgr\u00f6sse": [
                 "Font size"
             ],
-            "Gr\u00f6sse": [
-                "Size"
-            ],
             "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop.": [
                 "Optional: value from the current post, also in a Query Loop."
             ],
@@ -151,14 +163,8 @@
             "Schriftst\u00e4rke": [
                 "Font weight"
             ],
-            "Text (Hover)": [
-                "Text (hover)"
-            ],
             "Hintergrund": [
                 "Background"
-            ],
-            "Hintergrund (Hover)": [
-                "Background (hover)"
             ],
             "Abst\u00e4nde & Form": [
                 "Spacing & shape"

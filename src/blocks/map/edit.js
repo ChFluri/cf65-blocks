@@ -3,11 +3,7 @@
  * zu OpenStreetMap beim Bearbeiten). Koordinaten entstehen per Suche nach
  * der Adresse (Nominatim, nur auf Klick) oder per Eingabe.
  */
-import {
-	InspectorControls,
-	PanelColorSettings,
-	useBlockProps,
-} from '@wordpress/block-editor';
+import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import {
 	Button,
 	Notice,
@@ -21,6 +17,7 @@ import {
 import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 
+import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import ResponsiveLength from '../../components/responsive-length';
 import { withPanels } from '../../extensions/panels/definitions';
@@ -275,7 +272,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						</>
 					}
 					style={
-						<PanelColorSettings
+						<ColorPanel
 							title={ __( 'Farben', 'cf65-blocks' ) }
 							colorSettings={ [
 								color(

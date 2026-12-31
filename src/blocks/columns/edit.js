@@ -5,13 +5,14 @@ import {
 	useInnerBlocksProps,
 } from '@wordpress/block-editor';
 import { createBlock } from '@wordpress/blocks';
-import { PanelBody, RangeControl, SelectControl } from '@wordpress/components';
+import { PanelBody, RangeControl } from '@wordpress/components';
 import { useDispatch, useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
+import { verticalIcons } from '../../components/control-icons';
 import InspectorTabs from '../../components/inspector-tabs';
-import ResponsiveControl from '../../components/responsive-control';
 import ResponsiveLength from '../../components/responsive-length';
+import ResponsiveSelect from '../../components/responsive-select';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
 import useBlockCss from '../../styles/use-block-css';
 import { withPanels } from '../../extensions/panels/definitions';
@@ -24,10 +25,26 @@ const MAX_COLUMNS = 6;
 
 const ALIGN_OPTIONS = [
 	{ label: __( 'Standard', 'cf65-blocks' ), value: '' },
-	{ label: __( 'Oben', 'cf65-blocks' ), value: 'flex-start' },
-	{ label: __( 'Mitte', 'cf65-blocks' ), value: 'center' },
-	{ label: __( 'Unten', 'cf65-blocks' ), value: 'flex-end' },
-	{ label: __( 'Gleich hoch', 'cf65-blocks' ), value: 'stretch' },
+	{
+		label: __( 'Oben', 'cf65-blocks' ),
+		value: 'flex-start',
+		icon: verticalIcons.start,
+	},
+	{
+		label: __( 'Mitte', 'cf65-blocks' ),
+		value: 'center',
+		icon: verticalIcons.center,
+	},
+	{
+		label: __( 'Unten', 'cf65-blocks' ),
+		value: 'flex-end',
+		icon: verticalIcons.end,
+	},
+	{
+		label: __( 'Gleich hoch', 'cf65-blocks' ),
+		value: 'stretch',
+		icon: verticalIcons.stretch,
+	},
 ];
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
@@ -106,31 +123,15 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								attribute="minHeight"
 								label={ __( 'Mindesthöhe', 'cf65-blocks' ) }
 							/>
-							<ResponsiveControl
+							<ResponsiveSelect
+								{ ...props }
+								attribute="verticalAlign"
 								label={ __(
 									'Vertikale Ausrichtung',
 									'cf65-blocks'
 								) }
-								value={ attributes.verticalAlign }
-								onChange={ ( next ) =>
-									setAttributes( { verticalAlign: next } )
-								}
-							>
-								{ ( value, onChange ) => (
-									<SelectControl
-										__nextHasNoMarginBottom
-										__next40pxDefaultSize
-										label={ __(
-											'Ausrichtung',
-											'cf65-blocks'
-										) }
-										hideLabelFromVision
-										value={ value ?? '' }
-										options={ ALIGN_OPTIONS }
-										onChange={ onChange }
-									/>
-								) }
-							</ResponsiveControl>
+								options={ ALIGN_OPTIONS }
+							/>
 						</PanelBody>
 					}
 				/>

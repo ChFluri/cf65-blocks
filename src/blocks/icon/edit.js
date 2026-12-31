@@ -1,11 +1,8 @@
-import {
-	InspectorControls,
-	PanelColorSettings,
-	useBlockProps,
-} from '@wordpress/block-editor';
+import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import { PanelBody, SelectControl, TextControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
+import ColorPanel from '../../components/color-panel';
 import { GradientControl } from '../../advanced/controls';
 import { IconGradientDefs, iconStyleOutput } from '../../advanced/icon-style';
 import { BLOB_OPTIONS } from '../../advanced/shapes';
@@ -108,7 +105,7 @@ export default function Edit( {
 									label={ __( 'Grösse', 'cf65-blocks' ) }
 								/>
 							</PanelBody>
-							<PanelColorSettings
+							<ColorPanel
 								title={ __( 'Farben', 'cf65-blocks' ) }
 								colorSettings={ [
 									{
@@ -116,17 +113,13 @@ export default function Edit( {
 										value: attributes.color,
 										onChange: ( next ) =>
 											setAttributes( { color: next } ),
-									},
-									{
-										label: __(
-											'Icon (Hover)',
-											'cf65-blocks'
-										),
-										value: attributes.colorHover,
-										onChange: ( next ) =>
-											setAttributes( {
-												colorHover: next,
-											} ),
+										hover: {
+											value: attributes.colorHover,
+											onChange: ( next ) =>
+												setAttributes( {
+													colorHover: next,
+												} ),
+										},
 									},
 									{
 										label: __( 'Form', 'cf65-blocks' ),

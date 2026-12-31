@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T12:29:23+00:00",
+    "translation-revision-date": "2026-12-31T13:21:05+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/icon\/index.js",
     "domain": "messages",
@@ -22,11 +22,26 @@
             "Erweitert": [
                 "Advanced"
             ],
+            "Hover (aktiv)": [
+                "Hover (active)"
+            ],
+            "Hover bearbeiten": [
+                "Edit hover"
+            ],
+            "Zur\u00fccksetzen": [
+                "Reset"
+            ],
+            "%s (Hover)": [
+                "%s (hover)"
+            ],
             "Wert": [
                 "Value"
             ],
             "Einheit": [
                 "Unit"
+            ],
+            "%s, Regler": [
+                "%s, slider"
             ],
             "Desktop": [
                 "Desktop"
@@ -84,9 +99,6 @@
             ],
             "Icon w\u00e4hlen": [
                 "Choose icon"
-            ],
-            "Zur\u00fccksetzen": [
-                "Reset"
             ],
             "Icons suchen \u2026": [
                 "Search icons \u2026"
@@ -222,9 +234,6 @@
             ],
             "Ohne Beschriftung ist der Link f\u00fcr Screenreader nicht verst\u00e4ndlich.": [
                 "Without a label, the link is not understandable for screen readers."
-            ],
-            "Icon (Hover)": [
-                "Icon (hover)"
             ],
             "Welle": [
                 "Wave"

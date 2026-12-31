@@ -10,6 +10,9 @@ import { useDispatch, useSelect } from '@wordpress/data';
 import { store as editorStore } from '@wordpress/editor';
 import { __ } from '@wordpress/i18n';
 
+import { ControlHeader, LabelShown } from './control-header';
+import { deviceIcons } from './control-icons';
+
 export const DEVICE_KEYS = {
 	Desktop: 'desktop',
 	Tablet: 'tablet',
@@ -23,11 +26,11 @@ const DEVICE_LABELS = {
 };
 
 /**
- * @param {Object}                                                                   props
- * @param {string}                                                                   props.label    Beschriftung.
- * @param {Object|undefined}                                                         props.value    Werte pro Gerät, z. B. `{ desktop: '32px' }`.
- * @param {(next: Object|undefined) => void}                                         props.onChange Erhält das neue Objekt.
- * @param {(value: string|undefined, set: (v: string|undefined) => void) => Element} props.children Render-Funktion für den Wert des aktiven Geräts.
+ * @param {Object}                                                                                                props
+ * @param {string}                                                                                                props.label    Beschriftung.
+ * @param {Object|undefined}                                                                                      props.value    Werte pro Gerät, z. B. `{ desktop: '32px' }`.
+ * @param {(next: Object|undefined) => void}                                                                      props.onChange Erhält das neue Objekt.
+ * @param {(value: string|undefined, set: (v: string|undefined) => void, inherited: string|undefined) => Element} props.children Render-Funktion für den Wert des aktiven Geräts; `inherited` ist der Wert des nächstgrösseren.
  * @return {Element} Control.
  */
 export default function ResponsiveControl( {
@@ -54,32 +57,48 @@ export default function ResponsiveControl( {
 		onChange( Object.keys( updated ).length ? updated : undefined );
 	};
 
+	const hasOtherValue = [ 'tablet', 'mobile' ].some(
+		( key ) => values[ key ] !== undefined
+	);
+	const inherited = {
+		tablet: values.desktop,
+		mobile: values.tablet ?? values.desktop,
+	}[ device ];
+
 	return (
-		<fieldset className="cf65-responsive-control components-base-control">
-			<legend className="components-base-control__label">
-				{ label }
-			</legend>
-			<div
-				role="group"
-				className="cf65-responsive-control__devices"
-				aria-label={ __( 'Gerät', 'cf65-blocks' ) }
-			>
-				{ Object.entries( DEVICE_KEYS ).map( ( [ type, key ] ) => (
-					<Button
-						key={ type }
-						size="small"
-						variant={ type === deviceType ? 'primary' : 'tertiary' }
-						isPressed={ type === deviceType }
-						onClick={ () => setDeviceType?.( type ) }
-					>
-						{ DEVICE_LABELS[ type ] }
-						{ values[ key ] !== undefined && key !== 'desktop'
-							? ' •'
-							: '' }
-					</Button>
-				) ) }
-			</div>
-			{ children( values[ device ], setDeviceValue ) }
-		</fieldset>
+		<div
+			role="group"
+			aria-label={ label }
+			className="cf65-responsive-control cf65-control"
+		>
+			<ControlHeader label={ label }>
+				<div
+					role="group"
+					className={ `cf65-devices${
+						hasOtherValue ? ' has-value' : ''
+					}` }
+					aria-label={ __( 'Gerät', 'cf65-blocks' ) }
+				>
+					{ Object.entries( DEVICE_KEYS ).map( ( [ type, key ] ) => (
+						<Button
+							key={ type }
+							className={ `cf65-control__tool${
+								key !== 'desktop' && values[ key ] !== undefined
+									? ' has-value'
+									: ''
+							}` }
+							size="small"
+							icon={ deviceIcons[ type ] }
+							label={ DEVICE_LABELS[ type ] }
+							isPressed={ key === device }
+							onClick={ () => setDeviceType?.( type ) }
+						/>
+					) ) }
+				</div>
+			</ControlHeader>
+			<LabelShown.Provider value={ true }>
+				{ children( values[ device ], setDeviceValue, inherited ) }
+			</LabelShown.Provider>
+		</div>
 	);
 }

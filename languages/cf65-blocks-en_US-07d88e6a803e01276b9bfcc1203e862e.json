@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T12:29:23+00:00",
+    "translation-revision-date": "2026-12-31T13:21:05+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -22,11 +22,26 @@
             "Erweitert": [
                 "Advanced"
             ],
+            "Hover (aktiv)": [
+                "Hover (active)"
+            ],
+            "Hover bearbeiten": [
+                "Edit hover"
+            ],
+            "Zur\u00fccksetzen": [
+                "Reset"
+            ],
+            "%s (Hover)": [
+                "%s (hover)"
+            ],
             "Wert": [
                 "Value"
             ],
             "Einheit": [
                 "Unit"
+            ],
+            "%s, Regler": [
+                "%s, slider"
             ],
             "Desktop": [
                 "Desktop"
@@ -88,9 +103,6 @@
             "Gr\u00f6sse": [
                 "Size"
             ],
-            "Breite": [
-                "Width"
-            ],
             "Mitte": [
                 "Middle"
             ],
@@ -129,9 +141,6 @@
             ],
             "Hintergrund": [
                 "Background"
-            ],
-            "Hintergrund (Hover)": [
-                "Background (hover)"
             ],
             "Innenabstand vertikal": [
                 "Vertical padding"
@@ -873,23 +882,23 @@
             "Aussenabstand unten": [
                 "Margin bottom"
             ],
-            "Rahmen": [
-                "Border"
-            ],
-            "Rahmenfarbe": [
-                "Border color"
-            ],
-            "Rahmen (Hover)": [
-                "Border (hover)"
-            ],
             "Klein": [
                 "Small"
             ],
             "Schatten": [
                 "Shadow"
             ],
-            "Schatten (Hover)": [
-                "Shadow (hover)"
+            "Rahmen & Schatten": [
+                "Border & shadow"
+            ],
+            "Rahmen": [
+                "Border"
+            ],
+            "Rahmenbreite": [
+                "Border width"
+            ],
+            "Rahmenfarbe": [
+                "Border color"
             ],
             "Hintergrundfarbe": [
                 "Background color"

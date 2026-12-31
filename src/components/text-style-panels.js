@@ -5,19 +5,36 @@
  * Erwartet die Attribute `textAlign`, `fontSize`, `fontWeight`, `textColor`,
  * `textColorHover` (siehe `supports.cf65.styles` im jeweiligen block.json).
  */
-import { PanelColorSettings } from '@wordpress/block-editor';
 import { PanelBody, SelectControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
-import LengthControl from './length-control';
-import ResponsiveControl from './responsive-control';
+import ColorPanel from './color-panel';
+import { textAlignIcons } from './control-icons';
+import ResponsiveLength from './responsive-length';
+import ResponsiveSelect from './responsive-select';
 
 const ALIGN_OPTIONS = [
 	{ label: __( 'Standard', 'cf65-blocks' ), value: '' },
-	{ label: __( 'Links', 'cf65-blocks' ), value: 'left' },
-	{ label: __( 'Zentriert', 'cf65-blocks' ), value: 'center' },
-	{ label: __( 'Rechts', 'cf65-blocks' ), value: 'right' },
-	{ label: __( 'Blocksatz', 'cf65-blocks' ), value: 'justify' },
+	{
+		label: __( 'Links', 'cf65-blocks' ),
+		value: 'left',
+		icon: textAlignIcons.left,
+	},
+	{
+		label: __( 'Zentriert', 'cf65-blocks' ),
+		value: 'center',
+		icon: textAlignIcons.center,
+	},
+	{
+		label: __( 'Rechts', 'cf65-blocks' ),
+		value: 'right',
+		icon: textAlignIcons.right,
+	},
+	{
+		label: __( 'Blocksatz', 'cf65-blocks' ),
+		value: 'justify',
+		icon: textAlignIcons.justify,
+	},
 ];
 
 /**
@@ -37,23 +54,13 @@ export function AlignmentPanel( {
 		: ALIGN_OPTIONS.filter( ( option ) => option.value !== 'justify' );
 	return (
 		<PanelBody title={ __( 'Ausrichtung', 'cf65-blocks' ) }>
-			<ResponsiveControl
+			<ResponsiveSelect
+				attributes={ attributes }
+				setAttributes={ setAttributes }
+				attribute="textAlign"
 				label={ __( 'Textausrichtung', 'cf65-blocks' ) }
-				value={ attributes.textAlign }
-				onChange={ ( next ) => setAttributes( { textAlign: next } ) }
-			>
-				{ ( value, onChange ) => (
-					<SelectControl
-						__nextHasNoMarginBottom
-						__next40pxDefaultSize
-						label={ __( 'Ausrichtung', 'cf65-blocks' ) }
-						hideLabelFromVision
-						value={ value ?? '' }
-						options={ options }
-						onChange={ onChange }
-					/>
-				) }
-			</ResponsiveControl>
+				options={ options }
+			/>
 		</PanelBody>
 	);
 }
@@ -86,19 +93,12 @@ export function TypographyColorPanels( {
 	return (
 		<>
 			<PanelBody title={ __( 'Typografie', 'cf65-blocks' ) }>
-				<ResponsiveControl
+				<ResponsiveLength
+					attributes={ attributes }
+					setAttributes={ setAttributes }
+					attribute="fontSize"
 					label={ __( 'Schriftgrösse', 'cf65-blocks' ) }
-					value={ attributes.fontSize }
-					onChange={ ( next ) => setAttributes( { fontSize: next } ) }
-				>
-					{ ( value, onChange ) => (
-						<LengthControl
-							label={ __( 'Grösse', 'cf65-blocks' ) }
-							value={ value }
-							onChange={ onChange }
-						/>
-					) }
-				</ResponsiveControl>
+				/>
 				<SelectControl
 					__nextHasNoMarginBottom
 					__next40pxDefaultSize
@@ -110,7 +110,7 @@ export function TypographyColorPanels( {
 					}
 				/>
 			</PanelBody>
-			<PanelColorSettings
+			<ColorPanel
 				title={ __( 'Farben', 'cf65-blocks' ) }
 				colorSettings={ [
 					{
@@ -118,12 +118,11 @@ export function TypographyColorPanels( {
 						value: attributes.textColor,
 						onChange: ( next ) =>
 							setAttributes( { textColor: next } ),
-					},
-					{
-						label: __( 'Text (Hover)', 'cf65-blocks' ),
-						value: attributes.textColorHover,
-						onChange: ( next ) =>
-							setAttributes( { textColorHover: next } ),
+						hover: {
+							value: attributes.textColorHover,
+							onChange: ( next ) =>
+								setAttributes( { textColorHover: next } ),
+						},
 					},
 					...extraColors,
 				] }

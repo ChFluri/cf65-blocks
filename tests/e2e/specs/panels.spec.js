@@ -226,7 +226,7 @@ test.describe( 'Style-Panels', () => {
 		await sidebar.getByRole( 'tab', { name: 'Style' } ).click();
 		await expect(
 			sidebar.locator( '.components-panel__body-toggle', {
-				hasText: /^Rahmen$/,
+				hasText: /^Rahmen & Schatten$/,
 			} )
 		).toBeVisible();
 		await expect(

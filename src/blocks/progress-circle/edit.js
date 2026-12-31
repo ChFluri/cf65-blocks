@@ -4,13 +4,13 @@
  */
 import {
 	InspectorControls,
-	PanelColorSettings,
 	RichText,
 	useBlockProps,
 } from '@wordpress/block-editor';
 import { PanelBody, RangeControl, SelectControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
+import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import { clampProgress, ProgressControls } from '../../components/progress';
 import ResponsiveLength from '../../components/responsive-length';
@@ -121,7 +121,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									) }
 								/>
 							</PanelBody>
-							<PanelColorSettings
+							<ColorPanel
 								title={ __( 'Farben', 'cf65-blocks' ) }
 								colorSettings={ [
 									{

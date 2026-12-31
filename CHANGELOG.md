@@ -5,6 +5,16 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ## [Unreleased]
 
+### Geändert
+
+- **Neue Seitenleiste** für alle cf65-Blöcke: Tabs mit Icons, immer nur ein offenes Panel, Längen mit Regler und Zurücksetzen, Farbfelder mit Vorschau, Ausrichtungen und Rahmenstile als Icon-Knöpfe. Gerät und Hover schaltet man direkt neben der Beschriftung um.
+- Rahmen, Rahmenfarbe und Schatten stehen gemeinsam im Panel **Rahmen & Schatten**.
+- Farben lassen sich mit Transparenz wählen.
+
+### Behoben
+
+- Eine Einheit lässt sich auch vor der Zahl wählen; bisher sprang sie auf `px` zurück.
+
 ## [1.4.0] – 2026-12-31
 
 ### Hinzugefügt

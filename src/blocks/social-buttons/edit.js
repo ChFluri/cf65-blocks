@@ -1,8 +1,4 @@
-import {
-	InspectorControls,
-	PanelColorSettings,
-	useBlockProps,
-} from '@wordpress/block-editor';
+import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import {
 	Button,
 	Flex,
@@ -14,6 +10,7 @@ import {
 } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 
+import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import LengthControl from '../../components/length-control';
 import ResponsiveControl from '../../components/responsive-control';
@@ -297,7 +294,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								/>
 							</PanelBody>
 							{ brandColors !== true && (
-								<PanelColorSettings
+								<ColorPanel
 									title={ __(
 										'Eigene Farben',
 										'cf65-blocks'
@@ -310,17 +307,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 												setAttributes( {
 													color: next,
 												} ),
-										},
-										{
-											label: __(
-												'Icon (Hover)',
-												'cf65-blocks'
-											),
-											value: attributes.colorHover,
-											onChange: ( next ) =>
-												setAttributes( {
-													colorHover: next,
-												} ),
+											hover: {
+												value: attributes.colorHover,
+												onChange: ( next ) =>
+													setAttributes( {
+														colorHover: next,
+													} ),
+											},
 										},
 										{
 											label: __(
@@ -332,17 +325,14 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 												setAttributes( {
 													backgroundColor: next,
 												} ),
-										},
-										{
-											label: __(
-												'Hintergrund (Hover)',
-												'cf65-blocks'
-											),
-											value: attributes.backgroundColorHover,
-											onChange: ( next ) =>
-												setAttributes( {
-													backgroundColorHover: next,
-												} ),
+											hover: {
+												value: attributes.backgroundColorHover,
+												onChange: ( next ) =>
+													setAttributes( {
+														backgroundColorHover:
+															next,
+													} ),
+											},
 										},
 									] }
 								/>

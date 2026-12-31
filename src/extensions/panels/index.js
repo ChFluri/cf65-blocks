@@ -16,9 +16,8 @@ import { useDynamicPreview } from '../../dynamic/hooks';
 import { sanitizeCssImage, sanitizeUniqueId } from '../../security/sanitize';
 import {
 	BackgroundPanel,
-	BorderPanel,
+	BorderShadowPanel,
 	OverlayPanel,
-	ShadowPanel,
 	SpacingPanel,
 } from './controls';
 import { blockPanels } from './definitions';
@@ -76,12 +75,7 @@ const withPanels = createHigherOrderComponent(
 							<SpacingPanel { ...panelProps } />
 						</LayoutPanels.Fill>
 						<StylePanels.Fill>
-							{ panels.includes( 'border' ) && (
-								<BorderPanel { ...panelProps } />
-							) }
-							{ panels.includes( 'shadow' ) && (
-								<ShadowPanel { ...panelProps } />
-							) }
+							<BorderShadowPanel { ...panelProps } />
 							<BackgroundPanel { ...panelProps } />
 							{ panels.includes( 'overlay' ) && (
 								<OverlayPanel { ...panelProps } />

@@ -3,11 +3,7 @@
  * Nach Ablauf zeigt sie, was die Website zeigt; „ausblenden“ wird im
  * Editor nur als Hinweis dargestellt.
  */
-import {
-	InspectorControls,
-	PanelColorSettings,
-	useBlockProps,
-} from '@wordpress/block-editor';
+import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import {
 	DateTimePicker,
 	Notice,
@@ -22,6 +18,7 @@ import { getDate } from '@wordpress/date';
 import { useEffect, useState } from '@wordpress/element';
 import { __, _n } from '@wordpress/i18n';
 
+import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import LengthControl from '../../components/length-control';
 import ResponsiveLength from '../../components/responsive-length';
@@ -251,7 +248,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									) }
 								/>
 							</PanelBody>
-							<PanelColorSettings
+							<ColorPanel
 								title={ __( 'Farben', 'cf65-blocks' ) }
 								colorSettings={ [
 									{

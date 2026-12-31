@@ -112,6 +112,7 @@ function ElementPanel( { element, title, values, fonts, palette, set } ) {
 				/>
 				{ DEVICES.map( ( [ device, label ] ) => (
 					<LengthControl
+						slider={ false }
 						key={ device }
 						label={ label }
 						value={ values.fontSize?.[ device ] }
@@ -133,6 +134,7 @@ function ElementPanel( { element, title, values, fonts, palette, set } ) {
 					onChange={ ( next ) => set( 'lineHeight', next ) }
 				/>
 				<LengthControl
+					slider={ false }
 					label={ __( 'Zeichenabstand', 'cf65-blocks' ) }
 					value={ values.letterSpacing }
 					onChange={ ( next ) => set( 'letterSpacing', next ) }

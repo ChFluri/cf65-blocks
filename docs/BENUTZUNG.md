@@ -82,9 +82,10 @@ Die Einstellungen eines Blocks sind in der Seitenleiste auf Tabs verteilt:
 Einstellungen mit den Schaltern **Desktop · Tablet · Mobil** lassen sich pro Gerät setzen:
 
 - Ein Klick auf ein Gerät schaltet auch die Geräte-Vorschau des Editors um, und umgekehrt. Was in der Vorschau zu sehen ist, entspricht dem Frontend.
-- Ein Punkt hinter *Tablet •* oder *Mobil •* zeigt, dass für dieses Gerät ein eigener Wert gesetzt ist.
-- Ohne eigenen Wert übernimmt Tablet den Desktop-Wert und Mobil den Tablet-Wert (bzw. den Desktop-Wert).
-- Feld leeren entfernt den Wert für dieses Gerät.
+- Neben der Beschriftung steht das Symbol des aktiven Geräts. Mit der Maus darüber (oder mit der Tab-Taste) erscheinen alle drei.
+- Ein Punkt am Symbol zeigt, dass für Tablet oder Mobil ein eigener Wert gesetzt ist.
+- Ohne eigenen Wert übernimmt Tablet den Desktop-Wert und Mobil den Tablet-Wert (bzw. den Desktop-Wert). Bei Längen steht der übernommene Wert grau im Feld.
+- Das rote Symbol *Zurücksetzen* oder ein leeres Feld entfernt den Wert für dieses Gerät.
 
 Breakpoints:
 
@@ -96,11 +97,16 @@ Breakpoints:
 
 ### Längen eingeben
 
-Längenfelder bestehen aus einer Zahl und einer Einheit (`px`, `em`, `rem`, `%`, `vw`, `vh`). Ein leeres Zahlenfeld bedeutet „nicht gesetzt“, dann gilt das Standard-Aussehen.
+Längenfelder bestehen aus einem Regler, einer Zahl und rechts oben der Einheit (`px`, `em`, `rem`, `%`, `vw`, `vh`). Der Regler deckt den üblichen Bereich ab; ins Zahlenfeld lässt sich jeder Wert eingeben. Ein leeres Zahlenfeld bedeutet „nicht gesetzt“, dann gilt das Standard-Aussehen.
 
-### Hover-Farben
+### Hover-Werte
 
-Farben mit dem Zusatz *(Hover)* gelten, solange der Mauszeiger über dem Element steht. Bei Überschrift und Text ist das der ganze Block, beim Button der Button selbst.
+Bei Farben und Schatten schaltet das Zeiger-Symbol neben der Beschriftung auf den Hover-Wert um; gelb heisst, dass gerade der Hover-Wert bearbeitet wird. Ein Punkt zeigt, dass einer gesetzt ist. In den Tabellen dieser Anleitung haben diese Werte den Zusatz *(Hover)*. Sie gelten, solange der Mauszeiger über dem Element steht. Bei Überschrift und Text ist das der ganze Block, beim Button der Button selbst.
+
+### Panels und Icon-Knöpfe
+
+- In jedem Tab ist höchstens ein Panel offen; das nächste zu öffnen schliesst das vorherige.
+- Ausrichtungen und Rahmenstile wählt man über Icon-Knöpfe. Nochmals auf den gewählten Knopf klicken stellt den Standard wieder her.
 
 ### Gemeinsame Style-Panels
 
@@ -109,9 +115,7 @@ Viele Blöcke haben dieselben Grundeinstellungen. Sie gelten für das **äussere
 | Panel | Tab | Einstellungen |
 |---|---|---|
 | Abstände | Layout | Aussenabstand oben/unten, Innenabstand vertikal/horizontal (je responsiv) |
-| Rahmen | Style | Breite, Stil (Keiner, Durchgezogen, Gestrichelt, Gepunktet, Doppelt), Eckenradius |
-| Rahmenfarbe | Style | Rahmen, Rahmen (Hover) |
-| Schatten | Style | Keiner, Klein, Mittel, Gross – auch für Hover |
+| Rahmen & Schatten | Style | Rahmenstil (Keiner, Durchgezogen, Gestrichelt, Gepunktet, Doppelt), Rahmenbreite, Rahmenfarbe (auch Hover), Eckenradius, Schatten (Keiner, Klein, Mittel, Gross; auch Hover). Hat ein Block nur eines von beiden, heisst das Panel *Rahmen* oder *Schatten* |
 | Hintergrundfarbe | Style | Hintergrund, Hintergrund (Hover) |
 | Hintergrundbild | Style | Bild aus der Mediathek, *Dynamischer Wert* (z. B. Beitragsbild), Grösse (Füllen, Einpassen, Originalgrösse), Position, Wiederholen |
 | Farbschicht über dem Bild | Style | Farbe und Deckkraft (Standard 50 %) einer Schicht zwischen Hintergrund und Inhalt, damit Text auf Bildern lesbar bleibt. Für Spalten, Spalte, Karte, Call to Action, Feature, Feature-Raster, Icon-Box, Zahlen-Box, Preis-Box, Team-Mitglied und Testimonial; Hero und Bild-Box haben eine eigene |
@@ -129,7 +133,7 @@ Welche Blöcke welche Panels haben:
 | Icon mit Text, Icon-Liste | Abstände, Rahmen, Hintergrundfarbe |
 | Icon, Icon-Button, Social Buttons | Aussenabstand |
 | Button, Bild | Abstände (nur Aussenabstand) |
-| Spalte | Rahmen, Rahmenfarbe, Schatten, Hintergrundbild, Farbschicht (Innenabstand und Hintergrundfarbe hat die Spalte schon selbst) |
+| Spalte | Rahmen & Schatten, Hintergrundbild, Farbschicht (Innenabstand und Hintergrundfarbe hat die Spalte schon selbst) |
 
 Hinweise:
 

@@ -5,7 +5,6 @@
  */
 import {
 	InspectorControls,
-	PanelColorSettings,
 	store as blockEditorStore,
 	useBlockProps,
 } from '@wordpress/block-editor';
@@ -18,6 +17,7 @@ import {
 import { useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
+import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import ResponsiveLength from '../../components/responsive-length';
 import { withPanels } from '../../extensions/panels/definitions';
@@ -125,21 +125,20 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						</PanelBody>
 					}
 					style={
-						<PanelColorSettings
+						<ColorPanel
 							title={ __( 'Farben', 'cf65-blocks' ) }
 							colorSettings={ [
 								color(
 									'titleColor',
 									__( 'Titel', 'cf65-blocks' )
 								),
-								color(
-									'linkColor',
-									__( 'Links', 'cf65-blocks' )
-								),
-								color(
-									'linkHoverColor',
-									__( 'Links, Hover', 'cf65-blocks' )
-								),
+								{
+									...color(
+										'linkColor',
+										__( 'Links', 'cf65-blocks' )
+									),
+									hover: color( 'linkHoverColor' ),
+								},
 							] }
 						/>
 					}

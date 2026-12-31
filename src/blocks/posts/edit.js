@@ -10,7 +10,6 @@
 import apiFetch from '@wordpress/api-fetch';
 import {
 	InspectorControls,
-	PanelColorSettings,
 	store as blockEditorStore,
 	useBlockProps,
 } from '@wordpress/block-editor';
@@ -28,6 +27,7 @@ import { useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import * as serverSideRender from '@wordpress/server-side-render';
 
+import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import LengthControl from '../../components/length-control';
 import ResponsiveLength from '../../components/responsive-length';
@@ -239,7 +239,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									}
 								/>
 							</PanelBody>
-							<PanelColorSettings
+							<ColorPanel
 								title={ __( 'Farben', 'cf65-blocks' ) }
 								colorSettings={ [
 									color(

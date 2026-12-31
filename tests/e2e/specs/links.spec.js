@@ -42,6 +42,10 @@ test.describe( 'Links', () => {
 		} );
 		await editor.openDocumentSettingsSidebar();
 		const sidebar = page.getByRole( 'region', { name: 'Editor settings' } );
+		await sidebar
+			.locator( '.cf65-inspector-tabs' )
+			.getByRole( 'button', { name: 'Link', exact: true } )
+			.click();
 		await sidebar.getByLabel( 'URL', { exact: true } ).fill( 'Zielseite' );
 		await page
 			.getByRole( 'option', { name: /Zielseite Linkfeld/ } )

@@ -1,7 +1,6 @@
 /**
  * Panel „Rahmen-Animation“ (Tab „Style“).
  */
-import { PanelColorSettings } from '@wordpress/block-editor';
 import {
 	PanelBody,
 	RangeControl,
@@ -10,6 +9,7 @@ import {
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
+import ColorPanel from '../components/color-panel';
 import {
 	ATTRIBUTE,
 	NUMBERS,
@@ -117,7 +117,7 @@ export function BorderAnimationPanel( { attributes, setAttributes } ) {
 				) }
 			</PanelBody>
 			{ type && (
-				<PanelColorSettings
+				<ColorPanel
 					title={ __( 'Farben der Rahmen-Animation', 'cf65-blocks' ) }
 					initialOpen={ false }
 					colorSettings={ [
