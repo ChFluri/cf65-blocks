@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T14:20:47+00:00",
+    "translation-revision-date": "2026-12-31T15:28:39+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/map\/index.js",
     "domain": "messages",
@@ -76,6 +76,12 @@
             "Hintergrund": [
                 "Background"
             ],
+            "H\u00f6he": [
+                "Height"
+            ],
+            "Zoom": [
+                "Zoom"
+            ],
             "Standort": [
                 "Location"
             ],
@@ -103,14 +109,8 @@
             "z. B. 47.3769, 8.5417": [
                 "e.g. 47.3769, 8.5417"
             ],
-            "Zoom": [
-                "Zoom"
-            ],
             "1 = Welt, 15 = Quartier, 19 = Geb\u00e4ude": [
                 "1 = world, 15 = neighborhood, 19 = building"
-            ],
-            "H\u00f6he": [
-                "Height"
             ],
             "Zoomen mit dem Mausrad": [
                 "Zoom with the mouse wheel"

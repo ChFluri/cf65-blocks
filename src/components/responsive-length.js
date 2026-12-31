@@ -6,7 +6,7 @@ import ResponsiveControl from './responsive-control';
 
 /** Masse von Flächen: Der Regler reicht weiter als bei Abständen. */
 const LARGE =
-	/^(?:width|height|minHeight|imageWidth|contentWidth|itemWidth|collapsedHeight)$/;
+	/^(?:width|height|minHeight|imageWidth|imageHeight|contentWidth|itemWidth|collapsedHeight)$/;
 
 /**
  * @param {Object}                  props

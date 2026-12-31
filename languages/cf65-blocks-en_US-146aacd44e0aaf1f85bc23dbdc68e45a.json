@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T14:20:47+00:00",
+    "translation-revision-date": "2026-12-31T15:28:39+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/posts\/index.js",
     "domain": "messages",
@@ -103,6 +103,21 @@
             "%s Spalten": [
                 "%s columns"
             ],
+            "Bildgr\u00f6sse": [
+                "Image size"
+            ],
+            "Mittel": [
+                "Medium"
+            ],
+            "Gross": [
+                "Large"
+            ],
+            "Original": [
+                "Original"
+            ],
+            "Filter": [
+                "Filter"
+            ],
             "Autor": [
                 "Author"
             ],
@@ -118,17 +133,8 @@
             "Vorschaubild": [
                 "Thumbnail"
             ],
-            "Mittel": [
-                "Medium"
-            ],
             "Mittelgross": [
                 "Medium large"
-            ],
-            "Gross": [
-                "Large"
-            ],
-            "Original": [
-                "Original"
             ],
             "Elemente und Reihenfolge": [
                 "Elements and order"
@@ -147,9 +153,6 @@
             ],
             "L\u00e4nge des Auszugs (W\u00f6rter)": [
                 "Excerpt length (words)"
-            ],
-            "Bildgr\u00f6sse": [
-                "Image size"
             ],
             "Button-Text": [
                 "Button text"
@@ -243,9 +246,6 @@
             ],
             "Ohne": [
                 "None"
-            ],
-            "Filter": [
-                "Filter"
             ],
             "Autoren": [
                 "Authors"

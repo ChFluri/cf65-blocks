@@ -116,7 +116,7 @@ Viele Blöcke haben dieselben Grundeinstellungen. Sie gelten für das **äussere
 | Panel | Tab | Einstellungen |
 |---|---|---|
 | Abstände | Layout | Innenabstand vertikal/horizontal oder pro Seite, Aussenabstand für alle vier Seiten (je responsiv). Ohne Innenabstand heisst das Panel *Aussenabstand* |
-| Rahmen & Schatten | Style | Rahmenstil (Keiner, Durchgezogen, Gestrichelt, Gepunktet, Doppelt), Rahmenbreite, Rahmenfarbe (auch Hover), Eckenradius (gemeinsam oder pro Ecke), Schatten (Keiner, Klein, Mittel, Gross; auch Hover). Hat ein Block nur eines von beiden, heisst das Panel *Rahmen* oder *Schatten* |
+| Rahmen & Schatten | Style | Rahmenstil (Keiner, Durchgezogen, Gestrichelt, Gepunktet, Doppelt), Rahmenbreite, Rahmenfarbe (auch Hover), Eckenradius (gemeinsam oder pro Ecke), Schatten (Keiner, Klein, Mittel, Gross oder *Eigener Wert* mit Farbe, Versatz, Weichheit, Ausdehnung und Schatten nach innen; auch Hover). Hat ein Block nur eines von beiden, heisst das Panel *Rahmen* oder *Schatten* |
 | Hintergrundfarbe | Style | Hintergrund, Hintergrund (Hover) |
 | Hintergrundbild | Style | Bild aus der Mediathek, *Dynamischer Wert* (z. B. Beitragsbild), Grösse (Füllen, Einpassen, Originalgrösse), Position, Wiederholen |
 | Farbschicht über dem Bild | Style | Farbe und Deckkraft (Standard 50 %) einer Schicht zwischen Hintergrund und Inhalt, damit Text auf Bildern lesbar bleibt. Für Spalten, Spalte, Karte, Call to Action, Feature, Feature-Raster, Icon-Box, Zahlen-Box, Preis-Box, Team-Mitglied und Testimonial; Hero und Bild-Box haben eine eigene |
@@ -133,7 +133,8 @@ Welche Blöcke welche Panels haben:
 | Trennlinie | Aussenabstand |
 | Icon mit Text, Icon-Liste | Abstände, Rahmen, Hintergrundfarbe |
 | Icon, Icon-Button, Social Buttons | Aussenabstand |
-| Button, Bild | Aussenabstand |
+| Button | Aussenabstand |
+| Bild | Abstände, Rahmen, Hintergrundfarbe; sie gelten für den Block samt Bildunterschrift (Radius, Schatten und Farbschicht des Bildes selbst: siehe [3.4](#34-bild-cf65image)) |
 | Spalte | Aussenabstand, Rahmen & Schatten, Hintergrundbild, Farbschicht (Innenabstand und Hintergrundfarbe hat die Spalte schon selbst) |
 
 Hinweise:
@@ -228,10 +229,18 @@ Nach dem Einfügen erscheint ein Platzhalter mit *Hochladen*, *Mediathek* und *U
 |---|---|---|
 | Layout → Bild | Dynamischer Wert | *Beitragsbild* des aktuellen Beitrags, siehe [3.20](#320-dynamische-werte) |
 | Layout → Bild | Alternativtext | wird aus der Mediathek übernommen; leer lassen bei rein dekorativen Bildern |
+| Layout → Bild | Bildgrösse | Datei, die geladen wird (nur Bilder aus der Mediathek) |
+| Layout → Bild | In Lightbox öffnen | ein Klick zeigt das Bild gross über der Seite; hat das Bild einen Link, gilt der Link |
 | Layout → Link | URL, Dynamischer Wert, In neuem Tab öffnen | wie beim [Button](#33-button-cf65button); verlinkt das Bild, nicht die Bildunterschrift. Der Alternativtext beschreibt dann das Ziel |
 | Layout → Ausrichtung | Textausrichtung | responsiv; richtet Bild und Bildunterschrift aus |
-| Style → Grösse & Form | Breite | responsiv |
-| Style → Grösse & Form | Eckenradius | |
+| Style → Grösse & Form | Breite, Höhe | responsiv; mit fester Höhe füllt das Bild ohne eigene Breite den ganzen Platz |
+| Style → Grösse & Form | Seitenverhältnis | responsiv, z. B. 16:9; das Bild wird zugeschnitten |
+| Style → Grösse & Form | Eckenradius | gemeinsam oder pro Ecke |
+| Style → Bildausschnitt & Zoom | Einpassung | Füllen (Standard), Einpassen, Strecken, Originalgrösse; wirkt mit Höhe oder Seitenverhältnis |
+| Style → Bildausschnitt & Zoom | Fokuspunkt | responsiv; diese Stelle bleibt beim Zuschneiden sichtbar und ist die Mitte des Zooms |
+| Style → Bildausschnitt & Zoom | Zoom | normal und bei Hover |
+| Style → Bildschatten & Filter | Bildschatten, Filter | normal und bei Hover, z. B. schwarzweiss und bei Hover farbig; Voreinstellung oder *Eigener Wert* mit Reglern |
+| Style → Farbschicht über dem Bild | Farbschicht, Zweite Farbe, Winkel, Deckkraft, Mischmodus | Farbe und Deckkraft auch bei Hover; Deckkraft standardmässig 50 % |
 | Style → Farben | Bildunterschrift | Textfarbe der Bildunterschrift |
 
 Hinweise:
@@ -239,6 +248,8 @@ Hinweise:
 - Bildquellen müssen `http:`/`https:` oder relativ sein. Andere Quellen werden nicht ausgegeben, und der Editor zeigt wieder den Platzhalter.
 - Bei Bildern aus der Mediathek speichert der Block Breite und Höhe. Das verhindert Layout-Sprünge beim Laden. Bei Bildern per URL fehlen diese Angaben.
 - Das Bild wird nie breiter als der verfügbare Platz (`max-width: 100%`).
+- In einer ganz verlinkten Spalte wirken die Hover-Werte des Bildes, sobald die Maus über der Spalte ist.
+- Ohne JavaScript öffnet die Lightbox die Bilddatei. Ihr Skript lädt nur auf Seiten mit einem solchen Bild.
 
 ### 3.5 Spalten (`cf65/columns`) und Spalte (`cf65/column`)
 

@@ -6,14 +6,17 @@ import {
 	RichText,
 	useBlockProps,
 } from '@wordpress/block-editor';
-import { PanelBody, Placeholder, TextareaControl } from '@wordpress/components';
+import {
+	PanelBody,
+	Placeholder,
+	TextareaControl,
+	ToggleControl,
+} from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
-import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
-import LengthControl from '../../components/length-control';
+import { linkProps } from '../../components/link';
 import LinkPanel from '../../components/link-panel';
-import ResponsiveLength from '../../components/responsive-length';
 import { AlignmentPanel } from '../../components/text-style-panels';
 import { withBinding } from '../../dynamic/binding';
 import DynamicControl from '../../dynamic/dynamic-control';
@@ -23,7 +26,10 @@ import { IMAGE_SCHEMES, sanitizeUrl } from '../../security/sanitize';
 import useBlockCss from '../../styles/use-block-css';
 import { withPanels } from '../../extensions/panels/definitions';
 import metadata from './block.json';
+import { FRAME_CLASS, needsFrame } from './frame';
 import { CAPTION_CLASS, hasDynamicUrl, positiveInt } from './save';
+import SizeControl from './size-control';
+import StylePanels from './style-panels';
 
 const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
 const ALLOWED_TYPES = [ 'image' ];
@@ -93,6 +99,7 @@ export default function Edit( {
 	);
 	const image = displayedImage( attributes, preview );
 	const props = { attributes, setAttributes };
+	const hasLink = !! linkProps( attributes );
 
 	const onSelect = ( media ) => setAttributes( mediaAttributes( media ) );
 	const onSelectURL = ( next ) =>
@@ -142,6 +149,29 @@ export default function Edit( {
 									setAttributes( { alt: next } )
 								}
 							/>
+							{ ! isDynamic && <SizeControl { ...props } /> }
+							<ToggleControl
+								__nextHasNoMarginBottom
+								label={ __(
+									'In Lightbox öffnen',
+									'cf65-blocks'
+								) }
+								help={
+									hasLink
+										? __(
+												'Wirkt nicht, solange das Bild einen Link hat.',
+												'cf65-blocks'
+											)
+										: __(
+												'Ein Klick zeigt das Bild gross über der Seite.',
+												'cf65-blocks'
+											)
+								}
+								checked={ !! attributes.lightbox }
+								onChange={ ( next ) =>
+									setAttributes( { lightbox: next } )
+								}
+							/>
 						</PanelBody>
 						<LinkPanel
 							{ ...props }
@@ -158,42 +188,7 @@ export default function Edit( {
 						<AlignmentPanel { ...props } justify={ false } />
 					</>
 				}
-				style={
-					<>
-						<PanelBody
-							title={ __( 'Grösse & Form', 'cf65-blocks' ) }
-						>
-							<ResponsiveLength
-								{ ...props }
-								attribute="imageWidth"
-								label={ __( 'Breite', 'cf65-blocks' ) }
-							/>
-							<LengthControl
-								label={ __( 'Eckenradius', 'cf65-blocks' ) }
-								value={ attributes.borderRadius }
-								onChange={ ( next ) =>
-									setAttributes( { borderRadius: next } )
-								}
-							/>
-						</PanelBody>
-						<ColorPanel
-							title={ __( 'Farben', 'cf65-blocks' ) }
-							colorSettings={ [
-								{
-									label: __(
-										'Bildunterschrift',
-										'cf65-blocks'
-									),
-									value: attributes.captionColor,
-									onChange: ( next ) =>
-										setAttributes( {
-											captionColor: next,
-										} ),
-								},
-							] }
-						/>
-					</>
-				}
+				style={ <StylePanels { ...props } src={ image.src } /> }
 			/>
 		</InspectorControls>
 	);
@@ -222,6 +217,20 @@ export default function Edit( {
 		);
 	}
 
+	const img = (
+		<img
+			src={ image.src ?? undefined }
+			alt={ image.alt }
+			width={ image.width }
+			height={ image.height }
+		/>
+	);
+	const picture = needsFrame( attributes ) ? (
+		<span className={ FRAME_CLASS }>{ img }</span>
+	) : (
+		img
+	);
+
 	return (
 		<>
 			<BlockControls group="other">
@@ -245,12 +254,7 @@ export default function Edit( {
 			{ css && <style>{ css }</style> }
 			<figure { ...blockProps }>
 				{ image.src ? (
-					<img
-						src={ image.src }
-						alt={ image.alt }
-						width={ image.width }
-						height={ image.height }
-					/>
+					picture
 				) : (
 					<Placeholder
 						icon="database"

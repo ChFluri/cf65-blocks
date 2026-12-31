@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T14:20:47+00:00",
+    "translation-revision-date": "2026-12-31T15:28:39+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -241,17 +241,116 @@
             "%d %%": [
                 "%d %%"
             ],
-            "H\u00f6he": [
-                "Height"
+            "Keiner": [
+                "None"
             ],
-            "Autor": [
-                "Author"
+            "Klein": [
+                "Small"
             ],
             "Mittel": [
                 "Medium"
             ],
             "Gross": [
                 "Large"
+            ],
+            "Schwarzweiss": [
+                "Black and white"
+            ],
+            "Sepia": [
+                "Sepia"
+            ],
+            "Heller": [
+                "Brighter"
+            ],
+            "Dunkler": [
+                "Darker"
+            ],
+            "Mehr Kontrast": [
+                "More contrast"
+            ],
+            "Kr\u00e4ftige Farben": [
+                "Vivid colors"
+            ],
+            "Blasse Farben": [
+                "Faded colors"
+            ],
+            "Unscharf": [
+                "Blurred"
+            ],
+            "Helligkeit": [
+                "Brightness"
+            ],
+            "Kontrast": [
+                "Contrast"
+            ],
+            "S\u00e4ttigung": [
+                "Saturation"
+            ],
+            "Graustufen": [
+                "Grayscale"
+            ],
+            "Farbton (Grad)": [
+                "Hue (degrees)"
+            ],
+            "Unsch\u00e4rfe (px)": [
+                "Blur (px)"
+            ],
+            "Eigener Wert": [
+                "Custom value"
+            ],
+            "Dieser Schatten hat mehrere Lagen (z. B. aus Stackable) und bleibt so. F\u00fcr die Regler zuerst eine Voreinstellung w\u00e4hlen.": [
+                "This shadow has several layers (e.g. from Stackable) and stays as it is. To use the sliders, choose a preset first."
+            ],
+            "Schattenfarbe": [
+                "Shadow color"
+            ],
+            "Versatz waagrecht": [
+                "Horizontal offset"
+            ],
+            "Versatz senkrecht": [
+                "Vertical offset"
+            ],
+            "Weichheit": [
+                "Softness"
+            ],
+            "Ausdehnung": [
+                "Spread"
+            ],
+            "Schatten nach innen": [
+                "Inner shadow"
+            ],
+            "Originalgr\u00f6sse": [
+                "Original size"
+            ],
+            "Farbe": [
+                "Color"
+            ],
+            "oben links": [
+                "top left"
+            ],
+            "oben rechts": [
+                "top right"
+            ],
+            "unten rechts": [
+                "bottom right"
+            ],
+            "unten links": [
+                "bottom left"
+            ],
+            "H\u00f6he": [
+                "Height"
+            ],
+            "Farbschicht \u00fcber dem Bild": [
+                "Color overlay on the image"
+            ],
+            "Farbschicht": [
+                "Color overlay"
+            ],
+            "Deckkraft der Farbschicht": [
+                "Overlay opacity"
+            ],
+            "Autor": [
+                "Author"
             ],
             "Feld": [
                 "Field"
@@ -327,9 +426,6 @@
             ],
             "Lage %d": [
                 "Layer %d"
-            ],
-            "Farbe": [
-                "Color"
             ],
             "Waagrecht spiegeln": [
                 "Flip horizontally"
@@ -504,9 +600,6 @@
             ],
             "Effekt": [
                 "Effect"
-            ],
-            "Keiner": [
-                "None"
             ],
             "Beim Einblenden": [
                 "On appearance"
@@ -906,26 +999,11 @@
             "horizontal": [
                 "horizontal"
             ],
-            "oben links": [
-                "top left"
-            ],
-            "oben rechts": [
-                "top right"
-            ],
-            "unten rechts": [
-                "bottom right"
-            ],
-            "unten links": [
-                "bottom left"
-            ],
-            "Klein": [
-                "Small"
+            "Rahmen & Schatten": [
+                "Border & shadow"
             ],
             "Schatten": [
                 "Shadow"
-            ],
-            "Rahmen & Schatten": [
-                "Border & shadow"
             ],
             "Rahmen": [
                 "Border"
@@ -951,9 +1029,6 @@
             "Einpassen": [
                 "Contain"
             ],
-            "Originalgr\u00f6sse": [
-                "Original size"
-            ],
             "Wiederholen": [
                 "Repeat"
             ],
@@ -965,15 +1040,6 @@
             ],
             "Vertikal": [
                 "Vertical"
-            ],
-            "Farbschicht \u00fcber dem Bild": [
-                "Color overlay on the image"
-            ],
-            "Farbschicht": [
-                "Color overlay"
-            ],
-            "Deckkraft der Farbschicht": [
-                "Overlay opacity"
             ],
             "F\u00fcgt einen Platzhalter ein. Im Frontend steht dort der Wert des Beitrags.": [
                 "Inserts a placeholder. On the front end, it shows the value of the post."

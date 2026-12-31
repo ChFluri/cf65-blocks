@@ -16,7 +16,13 @@
  * Rand jeder Spalte 12px (0 bei einer einzelnen), Innenabstand mit
  * Hintergrund 24px, im Container 32px; unter 768px sind es 16, 8, 16 und 24px.
  */
-import { sanitizeLength, sanitizeUrl } from '../security/sanitize';
+import imageMetadata from '../blocks/image/block.json';
+import {
+	sanitizeFilter,
+	sanitizeLength,
+	sanitizeShadow,
+	sanitizeUrl,
+} from '../security/sanitize';
 import Reader, { addSides, uniform } from './reader';
 import { add, DEVICES, isEmpty, length, SIDES } from './values';
 
@@ -225,19 +231,19 @@ function common( block, context ) {
  * Rahmen, Radius, Schatten, Hintergrund und Farbschicht. Der Präfix ist
  * `block` (äusseres Element) oder `container`.
  *
- * @param {Reader}  block    Block.
- * @param {string}  prefix   Präfix der Attribute.
- * @param {boolean} active   Ob Stackable den Hintergrund ausgibt.
- * @param {boolean} [panels] Ob der cf65-Block diese Panels hat.
+ * @param {Reader}  block  Block.
+ * @param {string}  prefix Präfix der Attribute.
+ * @param {boolean} active Ob Stackable den Hintergrund ausgibt.
+ * @param {boolean} [clip] Ob der Radius `overflow` als eigenes CSS braucht.
  * @return {Object} Attribute.
  */
-function box( block, prefix, active, panels = true ) {
+function box( block, prefix, active, clip = true ) {
 	const attributes = {};
 	const put = ( key, property, value, simple = true ) => {
 		if ( value === undefined ) {
 			return;
 		}
-		if ( panels && simple ) {
+		if ( simple ) {
 			attributes[ key ] = value;
 		} else {
 			block.css( '&', property, value );
@@ -291,13 +297,24 @@ function box( block, prefix, active, panels = true ) {
 			size
 		)
 	);
-	if ( value ?? corners ) {
+	if ( clip && ( value ?? corners ) ) {
 		block.css( '&', 'overflow', 'hidden' );
 	}
 
 	const shadow = block.get( `${ prefix }Shadow` );
 	if ( shadow !== 'none' ) {
-		block.css( '&', 'box-shadow', shadow );
+		put(
+			'styleShadow',
+			'box-shadow',
+			shadow,
+			sanitizeShadow( shadow ) !== null
+		);
+	}
+	const shadowHover = sanitizeShadow( block.get( `${ prefix }ShadowHover` ) );
+	if ( shadowHover ) {
+		attributes.styleShadowHover = shadowHover;
+	} else {
+		block.clean( `${ prefix }ShadowHover`, undefined );
 	}
 
 	if ( ! active ) {
@@ -317,7 +334,7 @@ function box( block, prefix, active, panels = true ) {
 		block.css( '&:hover', 'background-color', hover );
 	}
 	const strength = block.get( `${ prefix }BackgroundTintStrength` );
-	if ( url && panels ) {
+	if ( url ) {
 		const id = Number( block.attrs[ `${ prefix }BackgroundMediaId` ] );
 		attributes.styleBackgroundImage = {
 			url,
@@ -341,8 +358,6 @@ function box( block, prefix, active, panels = true ) {
 			attributes.styleOverlayColor = background;
 			attributes.styleOverlayOpacity = String( Math.min( opacity, 1 ) );
 		}
-	} else if ( url ) {
-		block.clean( `${ prefix }BackgroundMediaUrl`, undefined );
 	}
 	return attributes;
 }
@@ -950,6 +965,14 @@ function convertButtonGroup( block, context ) {
 	};
 }
 
+/**
+ * @param {string} attr Attribut des Bildes.
+ * @return {string[]} Erlaubte Werte.
+ */
+const imageValues = ( attr ) =>
+	imageMetadata.supports.cf65.styles.find( ( entry ) => entry.attr === attr )
+		.values;
+
 function convertImage( block, context ) {
 	const image = block.find( 'img' );
 	const url = nonEmpty(
@@ -965,49 +988,73 @@ function convertImage( block, context ) {
 	const padded = attrs.hasBackground;
 
 	const height = block.lengths( 'imageHeight' );
-	block.cssEach( 'img', 'height', height );
-	const width = block.lengths( 'imageWidth', '%' );
-	if ( height ) {
-		block.css( 'img', 'object-fit', block.get( 'imageFit' ) ?? 'cover' );
-	}
-	const ownCorners = radius( block, 'image' );
-	block.css( 'img', 'border-radius', ownCorners.css );
-	const frame = box( block, 'block', padded, false );
-	const padding = block.sides(
-		'blockPadding',
-		padded ? BACKGROUND_PADDING : undefined
+	const corners = radius( block, 'image' );
+	const { styleBackgroundImage, ...frame } = box(
+		block,
+		'block',
+		padded,
+		false
 	);
-	if ( padding ) {
-		// Bilder haben kein Panel für den Innenabstand.
-		for ( const side of SIDES ) {
-			for ( const device of DEVICES ) {
-				block.css(
-					'&',
-					`padding-${ side }`,
-					padding[ device ]?.[ side ],
-					device
-				);
+	if ( styleBackgroundImage ) {
+		// Ein Bild hat kein Hintergrundbild.
+		block.clean( 'blockBackgroundMediaUrl', undefined );
+		for ( const key of Object.keys( frame ) ) {
+			if ( /^style(?:Background(?!Color)|Overlay)/.test( key ) ) {
+				delete frame[ key ];
 			}
 		}
 	}
-
-	const zoom = Number( block.get( 'imageZoomHover' ) );
-	if ( zoom > 0 && zoom !== 1 ) {
-		block.css( '&', 'overflow', 'hidden' );
-		block.css( 'img', 'transition', 'transform 0.3s' );
-		block.css( '&:hover img', 'transform', `scale(${ zoom })` );
-	}
+	Object.assign(
+		frame,
+		paddingPanels(
+			block,
+			block.sides(
+				'blockPadding',
+				padded ? BACKGROUND_PADDING : undefined
+			) ?? {}
+		)
+	);
+	const number = ( key ) => {
+		const value = block.get( key );
+		return value !== undefined && Number.isFinite( Number( value ) )
+			? String( value )
+			: undefined;
+	};
+	// Fester Wert aus der Auswahl; sonst bleibt er in der Liste der
+	// nicht übertragenen Einstellungen.
+	const option = ( attr, key ) => {
+		const value = block.get( key );
+		if ( value === undefined || imageValues( attr ).includes( value ) ) {
+			return value;
+		}
+		block.clean( key, undefined );
+		return undefined;
+	};
+	const checked = ( key, sanitize ) =>
+		block.clean( key, sanitize( block.get( key ) ) ?? undefined );
+	const focal = ( axis ) => {
+		const values = Object.fromEntries(
+			DEVICES.map( ( device ) => {
+				const point = block.get(
+					`imageFocalPoint${ device === 'desktop' ? '' : capital( device ) }`
+				);
+				return [
+					device,
+					Number.isFinite( point?.[ axis ] )
+						? `${ Math.round( point[ axis ] * 100 ) }%`
+						: undefined,
+				];
+			} )
+		);
+		const set = compact( values );
+		return Object.keys( set ).length ? set : undefined;
+	};
 	const overlay = block.color( 'imageOverlayColor' );
-	const overlayOpacity = Number( block.get( 'imageOverlayOpacity' ) ?? 0.3 );
-	if ( overlay ) {
-		block.css( '&', 'position', 'relative' );
-		block.css( '&::after', 'content', '""' );
-		block.css( '&::after', 'position', 'absolute' );
-		block.css( '&::after', 'inset', '0' );
-		block.css( '&::after', 'pointer-events', 'none' );
-		block.css( '&::after', 'background-color', overlay );
-		block.css( '&::after', 'opacity', String( overlayOpacity ) );
-	}
+	const gradient = block.get( 'imageOverlayColorType' ) === 'gradient';
+	const second = block.color( 'imageOverlayColor2' );
+	const angle = number( 'imageOverlayGradientDirection' );
+	const overlayOpacity = number( 'imageOverlayOpacity' );
+
 	block.get( 'imageAlt' );
 
 	return {
@@ -1023,8 +1070,34 @@ function convertImage( block, context ) {
 			height: size( 'imageHeightAttribute' ),
 			textAlign: block.choice( 'contentAlign', TEXT_ALIGN ) ??
 				context.align ?? { desktop: 'center' },
-			imageWidth: width,
-			borderRadius: ownCorners.value,
+			imageWidth: block.lengths( 'imageWidth', '%' ),
+			imageHeight: height,
+			objectFit: option( 'objectFit', 'imageFit' ),
+			focalX: focal( 'x' ),
+			focalY: focal( 'y' ),
+			zoom: number( 'imageZoom' ),
+			zoomHover: number( 'imageZoomHover' ),
+			borderRadius: corners.value,
+			...Object.fromEntries(
+				Object.entries( corners.corners ?? {} ).map(
+					( [ corner, value ] ) => [
+						`borderRadius${ corner }`,
+						value,
+					]
+				)
+			),
+			imageShadow: checked( 'imageShadow', sanitizeShadow ),
+			imageShadowHover: checked( 'imageShadowHover', sanitizeShadow ),
+			imageFilter: checked( 'imageFilter', sanitizeFilter ),
+			imageFilterHover: checked( 'imageFilterHover', sanitizeFilter ),
+			overlayColor: overlay,
+			overlayColorHover: block.color( 'imageOverlayColorHover' ),
+			overlayColor2: gradient ? second : undefined,
+			overlayAngle: gradient && angle ? `${ angle }deg` : undefined,
+			overlayOpacity: overlay ? ( overlayOpacity ?? '0.3' ) : undefined,
+			overlayOpacityHover: number( 'imageOverlayOpacityHover' ),
+			overlayBlend: option( 'overlayBlend', 'imageOverlayBlendMode' ),
+			lightbox: block.get( 'imageHasLightbox' ) === true || undefined,
 			...linkAttributes( block, block.find( 'a:has( img )' ), context ),
 		},
 		inner: [],

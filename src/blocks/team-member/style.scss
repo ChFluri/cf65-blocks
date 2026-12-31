@@ -21,7 +21,8 @@
 
 // Foto: quadratisch zugeschnitten; eigene Bildbreite/-radius des
 // Bild-Blocks gehen vor (Instanz-Stile).
-:where(.cf65-team-member > .cf65-image:first-of-type) img {
+:where(.cf65-team-member > .cf65-image:first-of-type) img,
+:where(.cf65-team-member > .cf65-image:first-of-type) .cf65-image__frame {
 	width: var(--cf65-photo-size);
 	aspect-ratio: 1;
 	object-fit: cover;

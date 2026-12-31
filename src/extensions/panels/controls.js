@@ -9,13 +9,12 @@ import {
 	PanelBody,
 	SelectControl,
 } from '@wordpress/components';
-import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 import ChoiceControl from '../../components/choice-control';
 import ColorPanel, { ColorField } from '../../components/color-panel';
-import { HoverToggle } from '../../components/control-header';
 import { lineIcons, sideIcons } from '../../components/control-icons';
+import { ShadowControl } from '../../components/effect-controls';
 import LengthControl from '../../components/length-control';
 import { opacityOptions } from '../../components/opacity-options';
 import SidesControl from '../../components/sides-control';
@@ -145,39 +144,6 @@ const RADIUS_CORNERS = [
 	shared: 'styleBorderRadius',
 } ) );
 
-const SHADOW_LABELS = [
-	__( 'Keiner', 'cf65-blocks' ),
-	__( 'Klein', 'cf65-blocks' ),
-	__( 'Mittel', 'cf65-blocks' ),
-	__( 'Gross', 'cf65-blocks' ),
-];
-
-/**
- * @param {Object}                  props
- * @param {Object}                  props.attributes    Attribute.
- * @param {(attrs: Object) => void} props.setAttributes Setter.
- * @return {Element} Schatten (Voreinstellungen), normal und bei Hover.
- */
-function ShadowControl( { attributes, setAttributes } ) {
-	const [ isHover, setIsHover ] = useState( false );
-	const attr = isHover ? 'styleShadowHover' : 'styleShadow';
-	return (
-		<ChoiceControl
-			label={ __( 'Schatten', 'cf65-blocks' ) }
-			value={ attributes[ attr ] }
-			options={ enumOptions( 'shadow', attr, SHADOW_LABELS ) }
-			onChange={ ( next ) => setAttributes( { [ attr ]: next } ) }
-			tools={
-				<HoverToggle
-					active={ isHover }
-					onChange={ setIsHover }
-					hasValue={ !! attributes.styleShadowHover }
-				/>
-			}
-		/>
-	);
-}
-
 /**
  * Rahmen, Eckenradius und Schatten.
  *
@@ -261,6 +227,8 @@ export function BorderShadowPanel( { panels, attributes, setAttributes } ) {
 			) }
 			{ shadow && (
 				<ShadowControl
+					label={ __( 'Schatten', 'cf65-blocks' ) }
+					attribute="styleShadow"
 					attributes={ attributes }
 					setAttributes={ setAttributes }
 				/>

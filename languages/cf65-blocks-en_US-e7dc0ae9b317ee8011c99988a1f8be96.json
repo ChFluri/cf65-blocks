@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T14:20:47+00:00",
+    "translation-revision-date": "2026-12-31T15:28:39+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/video-popup\/index.js",
     "domain": "messages",
@@ -55,6 +55,9 @@
             "Gr\u00f6sse & Form": [
                 "Size & shape"
             ],
+            "Seitenverh\u00e4ltnis": [
+                "Aspect ratio"
+            ],
             "Vorschaubild": [
                 "Thumbnail"
             ],
@@ -84,9 +87,6 @@
             ],
             "F\u00fcr Screenreader, z. B. \u201eVideo: Rundgang durch die Werkstatt\u201c.": [
                 "For screen readers, e.g. \u201cVideo: tour of the workshop\u201d."
-            ],
-            "Seitenverh\u00e4ltnis": [
-                "Aspect ratio"
             ],
             "Bild ersetzen": [
                 "Replace image"

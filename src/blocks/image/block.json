@@ -6,8 +6,8 @@
 	"title": "Bild (cf65)",
 	"category": "cf65-blocks",
 	"icon": "format-image",
-	"description": "Bild aus der Mediathek mit responsiver Breite, Ausrichtung, Eckenradius und Bildunterschrift.",
-	"keywords": [ "bild", "image", "foto" ],
+	"description": "Bild aus der Mediathek mit responsiver Grösse, Bildausschnitt, Zoom, Filter, Farbschicht, Lightbox und Bildunterschrift.",
+	"keywords": [ "bild", "image", "foto", "lightbox" ],
 	"textdomain": "cf65-blocks",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {
@@ -23,6 +23,29 @@
 		"imageWidth": { "type": "object" },
 		"borderRadius": { "type": "string" },
 		"captionColor": { "type": "string" },
+		"lightbox": { "type": "boolean", "default": false },
+		"imageHeight": { "type": "object" },
+		"aspectRatio": { "type": "object" },
+		"objectFit": { "type": "string" },
+		"focalX": { "type": "object" },
+		"focalY": { "type": "object" },
+		"zoom": { "type": "string" },
+		"zoomHover": { "type": "string" },
+		"borderRadiusTopLeft": { "type": "string" },
+		"borderRadiusTopRight": { "type": "string" },
+		"borderRadiusBottomRight": { "type": "string" },
+		"borderRadiusBottomLeft": { "type": "string" },
+		"imageShadow": { "type": "string" },
+		"imageShadowHover": { "type": "string" },
+		"imageFilter": { "type": "string" },
+		"imageFilterHover": { "type": "string" },
+		"overlayColor": { "type": "string" },
+		"overlayColorHover": { "type": "string" },
+		"overlayColor2": { "type": "string" },
+		"overlayAngle": { "type": "string" },
+		"overlayOpacity": { "type": "string" },
+		"overlayOpacityHover": { "type": "string" },
+		"overlayBlend": { "type": "string" },
 		"linkUrl": { "type": "string" },
 		"linkNewTab": { "type": "boolean", "default": false },
 		"dynamic": { "type": "object" }
@@ -34,9 +57,35 @@
 		"cf65": {
 			"selectors": {
 				"Bild": "img",
+				"Bildrahmen": ".cf65-image__frame",
 				"Bildunterschrift": ".cf65-image__caption"
 			},
-			"panels": [ "margin", "blob" ],
+			"panels": [
+				"margin",
+				"padding",
+				"border",
+				"backgroundColor",
+				"blob"
+			],
+			"frame": [
+				"imageHeight",
+				"aspectRatio",
+				"objectFit",
+				"focalX",
+				"focalY",
+				"zoom",
+				"zoomHover",
+				"borderRadiusTopLeft",
+				"borderRadiusTopRight",
+				"borderRadiusBottomRight",
+				"borderRadiusBottomLeft",
+				"imageShadow",
+				"imageShadowHover",
+				"imageFilter",
+				"imageFilterHover",
+				"overlayColor",
+				"overlayColorHover"
+			],
 			"urls": { "url": "image", "linkUrl": "link" },
 			"dynamic": {
 				"url": { "kind": "image", "tag": "img" },
@@ -73,10 +122,206 @@
 					"property": "color",
 					"type": "color",
 					"selector": " .cf65-image__caption"
+				},
+				{
+					"attr": "imageHeight",
+					"property": "height",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-image__frame",
+					"with": { "width": "100%" }
+				},
+				{
+					"attr": "imageWidth",
+					"property": "width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-image__frame"
+				},
+				{
+					"attr": "aspectRatio",
+					"property": "aspect-ratio",
+					"type": "enum",
+					"values": [
+						"auto",
+						"1/1",
+						"5/4",
+						"4/3",
+						"3/2",
+						"16/9",
+						"21/9",
+						"4/5",
+						"3/4",
+						"2/3",
+						"9/16"
+					],
+					"responsive": true,
+					"selector": " .cf65-image__frame"
+				},
+				{
+					"attr": "objectFit",
+					"property": "--cf65-image-fit",
+					"type": "enum",
+					"values": [ "cover", "contain", "fill", "none" ]
+				},
+				{
+					"attr": "focalX",
+					"property": "--cf65-image-x",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "focalY",
+					"property": "--cf65-image-y",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "zoom",
+					"property": "--cf65-image-zoom",
+					"type": "number"
+				},
+				{
+					"attr": "zoomHover",
+					"property": "--cf65-image-zoom-h",
+					"type": "number"
+				},
+				{
+					"attr": "borderRadius",
+					"property": "border-radius",
+					"type": "length",
+					"selector": " .cf65-image__frame"
+				},
+				{
+					"attr": "borderRadiusTopLeft",
+					"property": "border-top-left-radius",
+					"type": "length",
+					"selector": " .cf65-image__frame"
+				},
+				{
+					"attr": "borderRadiusTopRight",
+					"property": "border-top-right-radius",
+					"type": "length",
+					"selector": " .cf65-image__frame"
+				},
+				{
+					"attr": "borderRadiusBottomRight",
+					"property": "border-bottom-right-radius",
+					"type": "length",
+					"selector": " .cf65-image__frame"
+				},
+				{
+					"attr": "borderRadiusBottomLeft",
+					"property": "border-bottom-left-radius",
+					"type": "length",
+					"selector": " .cf65-image__frame"
+				},
+				{
+					"attr": "styleBorderRadius",
+					"property": "overflow",
+					"type": "length",
+					"template": "hidden"
+				},
+				{
+					"attr": "styleBorderRadiusTopLeft",
+					"property": "overflow",
+					"type": "length",
+					"template": "hidden"
+				},
+				{
+					"attr": "styleBorderRadiusTopRight",
+					"property": "overflow",
+					"type": "length",
+					"template": "hidden"
+				},
+				{
+					"attr": "styleBorderRadiusBottomRight",
+					"property": "overflow",
+					"type": "length",
+					"template": "hidden"
+				},
+				{
+					"attr": "styleBorderRadiusBottomLeft",
+					"property": "overflow",
+					"type": "length",
+					"template": "hidden"
+				},
+				{
+					"attr": "imageShadow",
+					"property": "--cf65-image-shadow",
+					"type": "shadow"
+				},
+				{
+					"attr": "imageShadowHover",
+					"property": "--cf65-image-shadow-h",
+					"type": "shadow"
+				},
+				{
+					"attr": "imageFilter",
+					"property": "--cf65-image-filter",
+					"type": "filter"
+				},
+				{
+					"attr": "imageFilterHover",
+					"property": "--cf65-image-filter-h",
+					"type": "filter"
+				},
+				{
+					"attr": "overlayColor",
+					"property": "--cf65-image-ov",
+					"type": "color"
+				},
+				{
+					"attr": "overlayColorHover",
+					"property": "--cf65-image-ov-h",
+					"type": "color"
+				},
+				{
+					"attr": "overlayColor2",
+					"property": "--cf65-image-ov2",
+					"type": "color"
+				},
+				{
+					"attr": "overlayAngle",
+					"property": "--cf65-image-ov-angle",
+					"type": "angle"
+				},
+				{
+					"attr": "overlayOpacity",
+					"property": "--cf65-image-ov-opacity",
+					"type": "number"
+				},
+				{
+					"attr": "overlayOpacityHover",
+					"property": "--cf65-image-ov-opacity-h",
+					"type": "number"
+				},
+				{
+					"attr": "overlayBlend",
+					"property": "--cf65-image-ov-blend",
+					"type": "enum",
+					"values": [
+						"multiply",
+						"screen",
+						"overlay",
+						"darken",
+						"lighten",
+						"color-dodge",
+						"color-burn",
+						"hard-light",
+						"soft-light",
+						"difference",
+						"exclusion",
+						"hue",
+						"saturation",
+						"color",
+						"luminosity"
+					]
 				}
 			]
 		}
 	},
 	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
 	"style": "file:./style-index.css"
 }

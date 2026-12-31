@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-31T14:20:33+00:00\n"
+"POT-Creation-Date: 2026-12-31T15:28:24+00:00\n"
 "Project-Id-Version: cf65 Blocks 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ChFluri/cf65-blocks/issues\n"
 "X-Domain: cf65-blocks\n"
@@ -152,6 +152,20 @@ msgstr ""
 msgid "Mehr anzeigen"
 msgstr ""
 
+#: includes/Blocks/ImageRenderer.php:92
+msgid "Bild vergrössern"
+msgstr ""
+
+#: includes/Blocks/ImageRenderer.php:108
+#: build/blocks/image/index.js:3
+msgid "Bild"
+msgstr ""
+
+#: includes/Blocks/ImageRenderer.php:110
+#: includes/Blocks/VideoPopupRenderer.php:189
+msgid "Schliessen"
+msgstr ""
+
 #: includes/Blocks/MapRenderer.php:91
 #: build/blocks/card/index.js:2
 #: build/blocks/map/index.js:4
@@ -213,10 +227,6 @@ msgstr ""
 
 #: includes/Blocks/VideoPopupRenderer.php:178
 msgid "Video abspielen"
-msgstr ""
-
-#: includes/Blocks/VideoPopupRenderer.php:189
-msgid "Schliessen"
 msgstr ""
 
 #: includes/Conditions/ConditionalDisplay.php:210
@@ -794,7 +804,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:2
 #: build/blocks/icon/index.js:5
 #: build/blocks/image-box/index.js:2
-#: build/blocks/image/index.js:2
+#: build/blocks/image/index.js:1
 #: build/blocks/map/index.js:2
 #: build/blocks/notification/index.js:2
 #: build/blocks/number-box/index.js:2
@@ -848,7 +858,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:2
 #: build/blocks/icon/index.js:5
 #: build/blocks/image-box/index.js:2
-#: build/blocks/image/index.js:2
+#: build/blocks/image/index.js:1
 #: build/blocks/map/index.js:2
 #: build/blocks/notification/index.js:2
 #: build/blocks/number-box/index.js:2
@@ -901,7 +911,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:2
 #: build/blocks/icon/index.js:5
 #: build/blocks/image-box/index.js:2
-#: build/blocks/image/index.js:2
+#: build/blocks/image/index.js:1
 #: build/blocks/map/index.js:2
 #: build/blocks/notification/index.js:2
 #: build/blocks/number-box/index.js:2
@@ -1925,6 +1935,7 @@ msgstr ""
 #: build/blocks/team-member/index.js:3
 #: build/blocks/testimonial/index.js:3
 #: build/blocks/text/index.js:3
+#: build/editor/index.js:18
 #: build/editor/index.js:19
 #: build/settings/index.js:17
 msgid "Standard"
@@ -2341,7 +2352,7 @@ msgstr ""
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/editor/index.js:6
 msgid "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop."
 msgstr ""
@@ -2350,7 +2361,7 @@ msgstr ""
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/editor/index.js:6
 msgid "Felder konnten nicht geladen werden."
 msgstr ""
@@ -2359,7 +2370,7 @@ msgstr ""
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/editor/index.js:6
 msgid "Wert aus dem Begriff der Archivseite (Kategorie, Schlagwort …). Ausserhalb von Archiven und wenn er leer ist, gilt der statische Wert."
 msgstr ""
@@ -2368,7 +2379,7 @@ msgstr ""
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/editor/index.js:6
 msgid "Wert aus dem aktuellen Beitrag. Ist er leer, gilt der statische Wert."
 msgstr ""
@@ -2377,7 +2388,7 @@ msgstr ""
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/editor/index.js:6
 #: build/editor/index.js:18
 msgid "Dynamischer Wert"
@@ -2387,7 +2398,7 @@ msgstr ""
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/editor/index.js:6
 #: build/editor/index.js:18
 msgid "Wird geladen …"
@@ -2397,7 +2408,7 @@ msgstr ""
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/editor/index.js:6
 msgid "Kein (statischer Wert)"
 msgstr ""
@@ -2406,7 +2417,7 @@ msgstr ""
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/editor/index.js:6
 msgid "Nicht verfügbares Feld"
 msgstr ""
@@ -2415,7 +2426,7 @@ msgstr ""
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 msgid "Link"
 msgstr ""
 
@@ -2423,7 +2434,7 @@ msgstr ""
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 msgid "Fallback-URL"
 msgstr ""
 
@@ -2431,7 +2442,7 @@ msgstr ""
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 msgid "URL"
 msgstr ""
 
@@ -2439,7 +2450,7 @@ msgstr ""
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 msgid "Adresse einfügen oder Seite suchen"
 msgstr ""
 
@@ -2447,7 +2458,7 @@ msgstr ""
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 msgid "Ungültige oder nicht erlaubte URL – der Link wird nicht ausgegeben."
 msgstr ""
 
@@ -2455,7 +2466,7 @@ msgstr ""
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/blocks/social-buttons/index.js:4
 msgid "In neuem Tab öffnen"
 msgstr ""
@@ -2464,7 +2475,7 @@ msgstr ""
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/blocks/notification/index.js:3
 msgid "Beschriftung für Screenreader"
 msgstr ""
@@ -2473,7 +2484,7 @@ msgstr ""
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 msgid "Beschreibt das Ziel, z. B. „Zum Kontaktformular“. Pflicht für Barrierefreiheit."
 msgstr ""
 
@@ -2638,16 +2649,19 @@ msgid "links"
 msgstr ""
 
 #: build/blocks/column/index.js:3
+#: build/blocks/image/index.js:3
 #: build/editor/index.js:19
 msgid "Ecken einzeln einstellen"
 msgstr ""
 
 #: build/blocks/column/index.js:3
+#: build/blocks/image/index.js:3
 #: build/editor/index.js:19
 msgid "Seiten einzeln einstellen"
 msgstr ""
 
 #: build/blocks/column/index.js:3
+#: build/blocks/image/index.js:3
 #: build/editor/index.js:19
 msgid "Gemeinsam einstellen (entfernt die einzelnen Werte)"
 msgstr ""
@@ -3209,6 +3223,7 @@ msgid "Endfarbe"
 msgstr ""
 
 #: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
 msgid "Winkel (Grad)"
 msgstr ""
 
@@ -3280,7 +3295,322 @@ msgid "Deckkraft (Hover)"
 msgstr ""
 
 #: build/blocks/image/index.js:3
-msgid "Bild"
+#: build/blocks/posts/index.js:7
+msgid "Bildgrösse"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Datei, die geladen wird. Der Browser wählt bei Bildern aus der Mediathek selbst eine passende kleinere."
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Wie eingefügt"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:6
+#: build/editor/index.js:18
+#: build/editor/index.js:19
+msgid "Keiner"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Klein"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:5
+#: build/editor/index.js:18
+msgid "Mittel"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:5
+#: build/editor/index.js:18
+msgid "Gross"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Schwarzweiss"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Sepia"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Heller"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Dunkler"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Mehr Kontrast"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Kräftige Farben"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Blasse Farben"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Unscharf"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Helligkeit"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Kontrast"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Sättigung"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Graustufen"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Farbton (Grad)"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Unschärfe (px)"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Eigener Wert"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Dieser Schatten hat mehrere Lagen (z. B. aus Stackable) und bleibt so. Für die Regler zuerst eine Voreinstellung wählen."
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Schattenfarbe"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Versatz waagrecht"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Versatz senkrecht"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Weichheit"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Ausdehnung"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Schatten nach innen"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:5
+#: build/blocks/posts/index.js:7
+msgid "Original"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Füllen (zuschneiden)"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Einpassen (ganz sichtbar)"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Strecken"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "Originalgrösse"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Multiplizieren"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Negativ multiplizieren"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Ineinanderkopieren"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Abdunkeln"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Aufhellen"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Farbig abwedeln"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Farbig nachbelichten"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Hartes Licht"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Weiches Licht"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Differenz"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Ausschluss"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Farbton"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:6
+#: build/settings/index.js:17
+msgid "Farbe"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Luminanz"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "oben links"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "oben rechts"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "unten rechts"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "unten links"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Fokuspunkt"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/blocks/map/index.js:4
+#: build/blocks/progress-bar/index.js:3
+#: build/blocks/separator/index.js:5
+#: build/blocks/spacer/index.js:2
+#: build/editor/index.js:6
+msgid "Höhe"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "Seitenverhältnis"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Bildausschnitt & Zoom"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Einpassung"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/blocks/map/index.js:4
+msgid "Zoom"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Bildschatten & Filter"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Bildschatten"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:7
+msgid "Filter"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "Farbschicht über dem Bild"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "Farbschicht"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Zweite Farbe (Verlauf)"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "Deckkraft der Farbschicht"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Mischmodus"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Bildunterschrift"
 msgstr ""
 
 #: build/blocks/image/index.js:3
@@ -3296,11 +3626,23 @@ msgid "Beschreibt das Bild für Screenreader. Leer lassen, wenn das Bild rein de
 msgstr ""
 
 #: build/blocks/image/index.js:3
+msgid "In Lightbox öffnen"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Wirkt nicht, solange das Bild einen Link hat."
+msgstr ""
+
+#: build/blocks/image/index.js:3
+msgid "Ein Klick zeigt das Bild gross über der Seite."
+msgstr ""
+
+#: build/blocks/image/index.js:3
 msgid "Ohne Alternativtext ist der Link für Screenreader nicht verständlich."
 msgstr ""
 
 #: build/blocks/image/index.js:3
-msgid "Bildunterschrift"
+msgid "Bild hochladen, aus der Mediathek wählen oder URL einfügen. Für ein Bild aus dem Beitrag: Seitenleiste → Dynamischer Wert."
 msgstr ""
 
 #: build/blocks/image/index.js:3
@@ -3325,10 +3667,6 @@ msgstr ""
 
 #: build/blocks/image/index.js:3
 msgid "Bildunterschrift hinzufügen …"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-msgid "Bild hochladen, aus der Mediathek wählen oder URL einfügen. Für ein Bild aus dem Beitrag: Seitenleiste → Dynamischer Wert."
 msgstr ""
 
 #: build/blocks/map/index.js:3
@@ -3370,19 +3708,7 @@ msgid "z. B. 47.3769, 8.5417"
 msgstr ""
 
 #: build/blocks/map/index.js:4
-msgid "Zoom"
-msgstr ""
-
-#: build/blocks/map/index.js:4
 msgid "1 = Welt, 15 = Quartier, 19 = Gebäude"
-msgstr ""
-
-#: build/blocks/map/index.js:4
-#: build/blocks/progress-bar/index.js:3
-#: build/blocks/separator/index.js:5
-#: build/blocks/spacer/index.js:2
-#: build/editor/index.js:6
-msgid "Höhe"
 msgstr ""
 
 #: build/blocks/map/index.js:4
@@ -3485,22 +3811,7 @@ msgid "Vorschaubild"
 msgstr ""
 
 #: build/blocks/posts/index.js:5
-#: build/editor/index.js:19
-msgid "Mittel"
-msgstr ""
-
-#: build/blocks/posts/index.js:5
 msgid "Mittelgross"
-msgstr ""
-
-#: build/blocks/posts/index.js:5
-#: build/editor/index.js:19
-msgid "Gross"
-msgstr ""
-
-#: build/blocks/posts/index.js:5
-#: build/blocks/posts/index.js:7
-msgid "Original"
 msgstr ""
 
 #: build/blocks/posts/index.js:5
@@ -3529,10 +3840,6 @@ msgstr ""
 
 #: build/blocks/posts/index.js:7
 msgid "Länge des Auszugs (Wörter)"
-msgstr ""
-
-#: build/blocks/posts/index.js:7
-msgid "Bildgrösse"
 msgstr ""
 
 #: build/blocks/posts/index.js:7
@@ -3659,10 +3966,6 @@ msgstr ""
 
 #: build/blocks/posts/index.js:7
 msgid "Ohne"
-msgstr ""
-
-#: build/blocks/posts/index.js:7
-msgid "Filter"
 msgstr ""
 
 #: build/blocks/posts/index.js:7
@@ -4169,10 +4472,6 @@ msgid "Für Screenreader, z. B. „Video: Rundgang durch die Werkstatt“."
 msgstr ""
 
 #: build/blocks/video-popup/index.js:3
-msgid "Seitenverhältnis"
-msgstr ""
-
-#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:19
 msgid "Bild ersetzen"
 msgstr ""
@@ -4279,11 +4578,6 @@ msgstr ""
 #: build/editor/index.js:6
 #, js-format
 msgid "Lage %d"
-msgstr ""
-
-#: build/editor/index.js:6
-#: build/settings/index.js:17
-msgid "Farbe"
 msgstr ""
 
 #: build/editor/index.js:6
@@ -4524,11 +4818,6 @@ msgstr ""
 
 #: build/editor/index.js:6
 msgid "Effekt"
-msgstr ""
-
-#: build/editor/index.js:6
-#: build/editor/index.js:19
-msgid "Keiner"
 msgstr ""
 
 #: build/editor/index.js:6
@@ -5098,31 +5387,11 @@ msgid "horizontal"
 msgstr ""
 
 #: build/editor/index.js:19
-msgid "oben links"
-msgstr ""
-
-#: build/editor/index.js:19
-msgid "oben rechts"
-msgstr ""
-
-#: build/editor/index.js:19
-msgid "unten rechts"
-msgstr ""
-
-#: build/editor/index.js:19
-msgid "unten links"
-msgstr ""
-
-#: build/editor/index.js:19
-msgid "Klein"
+msgid "Rahmen & Schatten"
 msgstr ""
 
 #: build/editor/index.js:19
 msgid "Schatten"
-msgstr ""
-
-#: build/editor/index.js:19
-msgid "Rahmen & Schatten"
 msgstr ""
 
 #: build/editor/index.js:19
@@ -5158,10 +5427,6 @@ msgid "Einpassen"
 msgstr ""
 
 #: build/editor/index.js:19
-msgid "Originalgrösse"
-msgstr ""
-
-#: build/editor/index.js:19
 msgid "Wiederholen"
 msgstr ""
 
@@ -5175,18 +5440,6 @@ msgstr ""
 
 #: build/editor/index.js:19
 msgid "Vertikal"
-msgstr ""
-
-#: build/editor/index.js:19
-msgid "Farbschicht über dem Bild"
-msgstr ""
-
-#: build/editor/index.js:19
-msgid "Farbschicht"
-msgstr ""
-
-#: build/editor/index.js:19
-msgid "Deckkraft der Farbschicht"
 msgstr ""
 
 #: build/editor/index.js:19
@@ -6307,7 +6560,7 @@ msgstr ""
 
 #: build/blocks/image/block.json
 msgctxt "block description"
-msgid "Bild aus der Mediathek mit responsiver Breite, Ausrichtung, Eckenradius und Bildunterschrift."
+msgid "Bild aus der Mediathek mit responsiver Grösse, Bildausschnitt, Zoom, Filter, Farbschicht, Lightbox und Bildunterschrift."
 msgstr ""
 
 #: build/blocks/image/block.json
@@ -6318,6 +6571,12 @@ msgstr ""
 #: build/blocks/image/block.json
 msgctxt "block keyword"
 msgid "foto"
+msgstr ""
+
+#: build/blocks/image/block.json
+#: build/blocks/video-popup/block.json
+msgctxt "block keyword"
+msgid "lightbox"
 msgstr ""
 
 #: build/blocks/map/block.json
@@ -6933,11 +7192,6 @@ msgstr ""
 #: build/blocks/video-popup/block.json
 msgctxt "block keyword"
 msgid "popup"
-msgstr ""
-
-#: build/blocks/video-popup/block.json
-msgctxt "block keyword"
-msgid "lightbox"
 msgstr ""
 
 #: build/blocks/video-popup/block.json
