@@ -2,11 +2,19 @@ import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import { Notice, PanelBody, TextControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
+import {
+	BorderShadowPanel,
+	CornersControl,
+	HoverEffectControl,
+} from '../../components/box-panels';
 import ColorPanel from '../../components/color-panel';
+import GradientFields from '../../components/gradient-fields';
+import IconEffects from '../../components/icon-effects';
 import InspectorTabs from '../../components/inspector-tabs';
-import LengthControl from '../../components/length-control';
 import LinkPanel from '../../components/link-panel';
 import ResponsiveLength from '../../components/responsive-length';
+import { sideList } from '../../components/side-list';
+import SidesControl from '../../components/sides-control';
 import { AlignmentPanel } from '../../components/text-style-panels';
 import { withPanels } from '../../extensions/panels/definitions';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
@@ -17,6 +25,10 @@ import metadata from './block.json';
 import { LINK_CLASS } from './save';
 
 const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
+
+// Der gemeinsame Wert ist älter und gilt für alle Geräte (Text statt Objekt).
+const PADDING = [ { attribute: 'padding', plain: true } ];
+const PADDING_SIDES = sideList( 'padding', 'padding' );
 
 export default function Edit( {
 	attributes,
@@ -95,23 +107,18 @@ export default function Edit( {
 									attribute="size"
 									label={ __( 'Icon-Grösse', 'cf65-blocks' ) }
 								/>
-								<LengthControl
+								<SidesControl
+									{ ...props }
 									label={ __(
 										'Innenabstand',
 										'cf65-blocks'
 									) }
-									value={ attributes.padding }
-									onChange={ ( next ) =>
-										setAttributes( { padding: next } )
-									}
+									shared={ PADDING }
+									sides={ PADDING_SIDES }
 								/>
-								<LengthControl
-									label={ __( 'Eckenradius', 'cf65-blocks' ) }
-									value={ attributes.borderRadius }
-									onChange={ ( next ) =>
-										setAttributes( { borderRadius: next } )
-									}
-								/>
+								<CornersControl { ...props } />
+								<IconEffects { ...props } />
+								<HoverEffectControl { ...props } />
 							</PanelBody>
 							<ColorPanel
 								title={ __( 'Farben', 'cf65-blocks' ) }
@@ -148,7 +155,18 @@ export default function Edit( {
 										},
 									},
 								] }
-							/>
+							>
+								<GradientFields
+									{ ...props }
+									label={ __(
+										'Zweite Hintergrundfarbe (Verlauf)',
+										'cf65-blocks'
+									) }
+									colorAttribute="backgroundColor2"
+									angleAttribute="backgroundAngle"
+								/>
+							</ColorPanel>
+							<BorderShadowPanel { ...props } />
 						</>
 					}
 				/>

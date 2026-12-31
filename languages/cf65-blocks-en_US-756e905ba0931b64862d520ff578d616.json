@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T18:12:09+00:00",
+    "translation-revision-date": "2026-12-31T18:32:55+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/countdown\/index.js",
     "domain": "messages",
@@ -107,11 +107,11 @@
             "Mitte": [
                 "Middle"
             ],
-            "Innenabstand": [
-                "Padding"
-            ],
             "Eckenradius": [
                 "Border radius"
+            ],
+            "Innenabstand": [
+                "Padding"
             ],
             "Bezeichnung": [
                 "Label"

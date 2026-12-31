@@ -393,9 +393,12 @@ Icons übernehmen die Textfarbe; die Grösse steuert jeweils *Icon-Grösse* bzw.
 | Layout → Icon | Icon, Beschriftung für Screenreader | ohne Beschriftung gilt das Icon als Dekoration (`aria-hidden`), mit Beschriftung als Bild (`role="img"`) |
 | Layout → Link | URL, Dynamischer Wert, In neuem Tab öffnen | wie beim [Button](#33-button-cf65button); mit Link braucht das Icon eine Beschriftung |
 | Layout → Ausrichtung | Textausrichtung | responsiv |
-| Style → Grösse | Grösse | responsiv |
-| Style → Farben | Icon, Icon (Hover), Form | *Form* = Hintergrund hinter dem Icon |
-| Style → Hintergrundform | Form, Innenabstand, Eckenradius | Form: Kreis, Quadrat, Abgerundet oder Blob ([3.23](#323-formen-am-rand-rahmen-animation-bildformen-und-icon-verläufe)); ohne Form z. B. `12px` und `50%` für einen Kreis |
+| Style → Grösse & Effekte | Grösse | responsiv |
+| Style → Grösse & Effekte | Drehung, Deckkraft des Icons | normal und bei Hover; z. B. bei Hover `90` Grad |
+| Style → Grösse & Effekte | Hover-Effekt | Anheben, Absenken, Vergrössern oder Verkleinern, mitsamt der Form |
+| Style → Farben | Icon, Form | normal und bei Hover; *Form* = Hintergrund hinter dem Icon |
+| Style → Hintergrundform | Form, Innenabstand, Eckenradius | Form: Kreis, Quadrat, Abgerundet oder Blob ([3.23](#323-formen-am-rand-rahmen-animation-bildformen-und-icon-verläufe)); ohne Form z. B. `12px` und `50%` für einen Kreis. Innenabstand auch pro Seite und Gerät, Eckenradius auch pro Ecke |
+| Style → Rahmen & Schatten | Rahmenstil, Breite, Farbe, Schatten der Form | Breite auch pro Seite und Gerät, Farbe und Schatten auch bei Hover; nicht bei der Form *Blob* |
 | Style → Verläufe | Icon, Form | Farbverläufe für Icon und Hintergrundform |
 
 #### Icon mit Text (`cf65/icon-label`)
@@ -431,8 +434,10 @@ Runder Link-Button nur mit Icon (Standard: dunkel, weisses Icon, Kreis).
 | Layout → Icon | Icon, **Beschriftung für Screenreader** | Pflicht; ohne Beschriftung zeigt der Editor eine Warnung |
 | Layout → Link | URL, Dynamischer Wert, In neuem Tab öffnen | wie beim Button; ungültige URL → kein Link |
 | Layout → Ausrichtung | Textausrichtung | responsiv |
-| Style → Grösse & Form | Icon-Grösse (responsiv), Innenabstand, Eckenradius | Eckenradius `4px` für ein abgerundetes Quadrat |
-| Style → Farben | Icon, Icon (Hover), Hintergrund, Hintergrund (Hover) | |
+| Style → Grösse & Form | Icon-Grösse (responsiv), Innenabstand, Eckenradius | Innenabstand auch pro Seite und Gerät, Eckenradius auch pro Ecke; `4px` für ein abgerundetes Quadrat |
+| Style → Grösse & Form | Drehung, Deckkraft des Icons, Hover-Effekt | Drehung und Deckkraft normal und bei Hover |
+| Style → Farben | Icon, Hintergrund, Zweite Hintergrundfarbe (Verlauf) | normal und bei Hover; mit zweiter Farbe zusätzlich der Winkel |
+| Style → Rahmen & Schatten | Rahmenstil, Breite, Farbe, Schatten | Breite auch pro Seite und Gerät, Farbe und Schatten auch bei Hover |
 
 #### Social Buttons (`cf65/social-buttons`)
 
@@ -1327,7 +1332,7 @@ So wird nur der geöffnete Inhalt umgewandelt. Stackable erst entfernen, wenn al
 |---|---|
 | Columns, Column | Spalten, Spalte |
 | Heading, Text, Subtitle | Überschrift, Text, Untertitel (Heading als `p` wird Text) |
-| Button, Button Group | Button, Button-Gruppe |
+| Button, Icon Button, Button Group | Button, Icon-Button, Button-Gruppe |
 | Image, Icon, Icon Label, Spacer | Bild, Icon, Icon mit Text, Abstandhalter |
 | Count Up, Video Popup | Count Up, Video Popup |
 | Carousel, Horizontal Scroller | Carousel, Horizontal Scroller |
