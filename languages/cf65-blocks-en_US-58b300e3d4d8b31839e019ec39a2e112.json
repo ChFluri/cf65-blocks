@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T15:37:21+00:00",
+    "translation-revision-date": "2026-12-31T16:46:56+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/column\/index.js",
     "domain": "messages",
@@ -139,18 +139,6 @@
             "Beschreibt das Ziel, z. B. \u201eZum Kontaktformular\u201c. Pflicht f\u00fcr Barrierefreiheit.": [
                 "Describes the target, e.g. \u201cTo the contact form\u201d. Required for accessibility."
             ],
-            "Hintergrund": [
-                "Background"
-            ],
-            "Aussen anliegend": [
-                "Space between"
-            ],
-            "Mit halbem Rand": [
-                "Space around"
-            ],
-            "Gleichm\u00e4ssig": [
-                "Linear"
-            ],
             "oben": [
                 "top"
             ],
@@ -171,6 +159,21 @@
             ],
             "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
                 "Set together (removes the individual values)"
+            ],
+            "Innenabstand": [
+                "Padding"
+            ],
+            "Hintergrund": [
+                "Background"
+            ],
+            "Aussen anliegend": [
+                "Space between"
+            ],
+            "Mit halbem Rand": [
+                "Space around"
+            ],
+            "Gleichm\u00e4ssig": [
+                "Linear"
             ],
             "Inhalt der Spalte": [
                 "Column content"
@@ -207,9 +210,6 @@
             ],
             "Gr\u00f6sse & Lage": [
                 "Size & position"
-            ],
-            "Innenabstand": [
-                "Padding"
             ],
             "Mindesth\u00f6he": [
                 "Minimum height"

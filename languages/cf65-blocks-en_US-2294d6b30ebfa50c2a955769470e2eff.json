@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T15:37:21+00:00",
+    "translation-revision-date": "2026-12-31T16:46:56+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/icon\/index.js",
     "domain": "messages",
@@ -229,11 +229,14 @@
             "Beschreibt das Ziel, z. B. \u201eZum Kontaktformular\u201c. Pflicht f\u00fcr Barrierefreiheit.": [
                 "Describes the target, e.g. \u201cTo the contact form\u201d. Required for accessibility."
             ],
-            "Eckenradius": [
-                "Border radius"
+            "Winkel (Grad)": [
+                "Angle (degrees)"
             ],
             "Innenabstand": [
                 "Padding"
+            ],
+            "Eckenradius": [
+                "Border radius"
             ],
             "Ohne Beschriftung ist der Link f\u00fcr Screenreader nicht verst\u00e4ndlich.": [
                 "Without a label, the link is not understandable for screen readers."
@@ -285,9 +288,6 @@
             ],
             "Endfarbe": [
                 "End color"
-            ],
-            "Winkel (Grad)": [
-                "Angle (degrees)"
             ],
             "Eigene (Eckenradius)": [
                 "Custom (border radius)"

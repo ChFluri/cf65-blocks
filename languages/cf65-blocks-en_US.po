@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: English (United States)\n"
 "Last-Translator: cf65\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-31T15:37:21+00:00\n"
+"PO-Revision-Date: 2026-12-31T16:46:56+00:00\n"
 "POT-Creation-Date: 2026-12-10T10:18:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: cf65 Blocks 1.4.0\n"
@@ -142,6 +142,7 @@ msgstr "Show less"
 
 #: includes/Blocks/ExpandRenderer.php:111
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/expand/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
@@ -1046,6 +1047,7 @@ msgstr "Edit hover"
 #: build/blocks/blockquote/index.js:1
 #: build/blocks/button-group/index.js:1
 #: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:3
 #: build/blocks/call-to-action/index.js:1
 #: build/blocks/card/index.js:1
 #: build/blocks/carousel/index.js:1
@@ -1102,7 +1104,7 @@ msgstr "Reset"
 #. translators: %s: Name der Farbe, z. B. „Text“.
 #: build/blocks/accordion/index.js:2
 #: build/blocks/blockquote/index.js:2
-#: build/blocks/button/index.js:3
+#: build/blocks/button/index.js:2
 #: build/blocks/call-to-action/index.js:2
 #: build/blocks/carousel/index.js:2
 #: build/blocks/column/index.js:2
@@ -1147,7 +1149,7 @@ msgstr "%s (hover)"
 #: build/blocks/accordion/index.js:2
 #: build/blocks/blockquote/index.js:2
 #: build/blocks/button-group/index.js:1
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/call-to-action/index.js:2
 #: build/blocks/card/index.js:1
 #: build/blocks/carousel/index.js:2
@@ -1197,7 +1199,7 @@ msgstr "Value"
 #: build/blocks/accordion/index.js:2
 #: build/blocks/blockquote/index.js:2
 #: build/blocks/button-group/index.js:1
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/call-to-action/index.js:2
 #: build/blocks/card/index.js:1
 #: build/blocks/carousel/index.js:2
@@ -1246,7 +1248,7 @@ msgstr "Theme"
 #: build/blocks/accordion/index.js:2
 #: build/blocks/blockquote/index.js:2
 #: build/blocks/button-group/index.js:1
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/call-to-action/index.js:2
 #: build/blocks/card/index.js:1
 #: build/blocks/carousel/index.js:2
@@ -1296,7 +1298,7 @@ msgstr "Unit"
 #: build/blocks/accordion/index.js:3
 #: build/blocks/blockquote/index.js:3
 #: build/blocks/button-group/index.js:2
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:3
 #: build/blocks/call-to-action/index.js:3
 #: build/blocks/card/index.js:2
 #: build/blocks/carousel/index.js:3
@@ -1346,7 +1348,7 @@ msgstr "%s, slider"
 #: build/blocks/accordion/index.js:3
 #: build/blocks/blockquote/index.js:3
 #: build/blocks/button-group/index.js:2
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:3
 #: build/blocks/call-to-action/index.js:3
 #: build/blocks/card/index.js:2
 #: build/blocks/carousel/index.js:3
@@ -1394,7 +1396,7 @@ msgstr "Desktop"
 #: build/blocks/accordion/index.js:3
 #: build/blocks/blockquote/index.js:3
 #: build/blocks/button-group/index.js:2
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:3
 #: build/blocks/call-to-action/index.js:3
 #: build/blocks/card/index.js:2
 #: build/blocks/carousel/index.js:3
@@ -1442,7 +1444,7 @@ msgstr "Tablet"
 #: build/blocks/accordion/index.js:3
 #: build/blocks/blockquote/index.js:3
 #: build/blocks/button-group/index.js:2
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:3
 #: build/blocks/call-to-action/index.js:3
 #: build/blocks/card/index.js:2
 #: build/blocks/carousel/index.js:3
@@ -1490,7 +1492,7 @@ msgstr "Mobile"
 #: build/blocks/accordion/index.js:3
 #: build/blocks/blockquote/index.js:3
 #: build/blocks/button-group/index.js:2
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:3
 #: build/blocks/call-to-action/index.js:3
 #: build/blocks/card/index.js:2
 #: build/blocks/carousel/index.js:3
@@ -1541,6 +1543,7 @@ msgid "Überschrift-Ebene der Titel"
 msgstr "Heading level of the titles"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1553,6 +1556,7 @@ msgid "Solid"
 msgstr "Solid"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1565,6 +1569,7 @@ msgid "Regular"
 msgstr "Regular"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1577,6 +1582,7 @@ msgid "Light"
 msgstr "Light"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1589,6 +1595,7 @@ msgid "Thin"
 msgstr "Thin"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1601,6 +1608,7 @@ msgid "Duotone"
 msgstr "Duotone"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1613,6 +1621,7 @@ msgid "Sharp Solid"
 msgstr "Sharp Solid"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1625,6 +1634,7 @@ msgid "Sharp Regular"
 msgstr "Sharp Regular"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1637,6 +1647,7 @@ msgid "Sharp Light"
 msgstr "Sharp Light"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1649,6 +1660,7 @@ msgid "Sharp Thin"
 msgstr "Sharp Thin"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1661,6 +1673,7 @@ msgid "Sharp Duotone"
 msgstr "Sharp Duotone"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1673,6 +1686,7 @@ msgid "Marken"
 msgstr "Brands"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/divider/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
@@ -1685,6 +1699,7 @@ msgid "Stil"
 msgstr "Style"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1695,6 +1710,7 @@ msgid "Suchbegriff eingeben (englisch, z. B. „house“)."
 msgstr "Enter a search term (in English, e.g. “house”)."
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1705,6 +1721,7 @@ msgid "Keine Icons in diesem Stil gefunden. Pro-Stile erfordern den passenden Zu
 msgstr "No icons found in this style. Pro styles require the matching access."
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1715,6 +1732,7 @@ msgid "Icon wählen"
 msgstr "Choose icon"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1725,6 +1743,7 @@ msgid "Icons suchen …"
 msgstr "Search icons …"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1737,6 +1756,7 @@ msgid "Allgemein"
 msgstr "General"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1747,6 +1767,7 @@ msgid "Eigene"
 msgstr "Custom"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1758,6 +1779,7 @@ msgid "Font Awesome"
 msgstr "Font Awesome"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list-item/index.js:1
@@ -1780,6 +1802,7 @@ msgid "Öffnen eines Eintrags schliesst die anderen (auf der Website)."
 msgstr "Opening an item closes the others (on the website)."
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list/index.js:3
@@ -1810,6 +1833,7 @@ msgid "Innenabstand Inhalt"
 msgstr "Content padding"
 
 #: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list/index.js:3
@@ -2207,6 +2231,7 @@ msgid "Akzentlinie"
 msgstr "Accent line"
 
 #: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
 #: build/blocks/column/index.js:3
 #: build/blocks/divider/index.js:3
 #: build/blocks/image/index.js:3
@@ -2350,7 +2375,7 @@ msgstr "Position"
 msgid "Abstand"
 msgstr "Gap"
 
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:1
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2359,7 +2384,7 @@ msgstr "Gap"
 msgid "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop."
 msgstr "Optional: value from the current post, also in a Query Loop."
 
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:1
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2368,7 +2393,7 @@ msgstr "Optional: value from the current post, also in a Query Loop."
 msgid "Felder konnten nicht geladen werden."
 msgstr "Fields could not be loaded."
 
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:1
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2377,7 +2402,7 @@ msgstr "Fields could not be loaded."
 msgid "Wert aus dem Begriff der Archivseite (Kategorie, Schlagwort …). Ausserhalb von Archiven und wenn er leer ist, gilt der statische Wert."
 msgstr "Value from the term of the archive page (category, tag …). Outside archives and when it is empty, the static value applies."
 
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:1
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2386,7 +2411,7 @@ msgstr "Value from the term of the archive page (category, tag …). Outside arc
 msgid "Wert aus dem aktuellen Beitrag. Ist er leer, gilt der statische Wert."
 msgstr "Value from the current post. If it is empty, the static value applies."
 
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:1
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2396,7 +2421,7 @@ msgstr "Value from the current post. If it is empty, the static value applies."
 msgid "Dynamischer Wert"
 msgstr "Dynamic value"
 
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:1
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2406,7 +2431,7 @@ msgstr "Dynamic value"
 msgid "Wird geladen …"
 msgstr "Loading …"
 
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:1
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2415,7 +2440,7 @@ msgstr "Loading …"
 msgid "Kein (statischer Wert)"
 msgstr "None (static value)"
 
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:1
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2424,7 +2449,7 @@ msgstr "None (static value)"
 msgid "Nicht verfügbares Feld"
 msgstr "Unavailable field"
 
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:1
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2432,7 +2457,7 @@ msgstr "Unavailable field"
 msgid "Link"
 msgstr "Link"
 
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:1
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2440,7 +2465,7 @@ msgstr "Link"
 msgid "Fallback-URL"
 msgstr "Fallback URL"
 
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:1
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2448,7 +2473,7 @@ msgstr "Fallback URL"
 msgid "URL"
 msgstr "URL"
 
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:1
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2456,7 +2481,7 @@ msgstr "URL"
 msgid "Adresse einfügen oder Seite suchen"
 msgstr "Paste URL or search for a page"
 
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:1
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2464,7 +2489,7 @@ msgstr "Paste URL or search for a page"
 msgid "Ungültige oder nicht erlaubte URL – der Link wird nicht ausgegeben."
 msgstr "Invalid or disallowed URL – the link is not output."
 
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:1
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2473,7 +2498,7 @@ msgstr "Invalid or disallowed URL – the link is not output."
 msgid "In neuem Tab öffnen"
 msgstr "Open in new tab"
 
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:1
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2482,7 +2507,7 @@ msgstr "Open in new tab"
 msgid "Beschriftung für Screenreader"
 msgstr "Label for screen readers"
 
-#: build/blocks/button/index.js:2
+#: build/blocks/button/index.js:1
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2499,25 +2524,337 @@ msgid "Schriftstärke"
 msgstr "Font weight"
 
 #: build/blocks/button/index.js:3
-#: build/blocks/column/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/map/index.js:4
-#: build/blocks/social-buttons/index.js:4
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:6
+#: build/editor/index.js:18
+msgid "Keiner"
+msgstr "None"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/divider/index.js:3
+#: build/editor/index.js:18
+msgid "Durchgezogen"
+msgstr "Solid"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/divider/index.js:3
+#: build/editor/index.js:18
+msgid "Gestrichelt"
+msgstr "Dashed"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/divider/index.js:3
+#: build/editor/index.js:18
+msgid "Gepunktet"
+msgstr "Dotted"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/divider/index.js:3
+#: build/editor/index.js:18
+msgid "Doppelt"
+msgstr "Double"
+
+#: build/blocks/button/index.js:3
+#: build/editor/index.js:18
 #: build/editor/index.js:19
-msgid "Hintergrund"
-msgstr "Background"
+msgid "Rahmen"
+msgstr "Border"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Klein"
+msgstr "Small"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:5
+#: build/editor/index.js:18
+msgid "Mittel"
+msgstr "Medium"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:5
+#: build/editor/index.js:18
+msgid "Gross"
+msgstr "Large"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Schwarzweiss"
+msgstr "Black and white"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Sepia"
+msgstr "Sepia"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Heller"
+msgstr "Brighter"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Dunkler"
+msgstr "Darker"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Mehr Kontrast"
+msgstr "More contrast"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Kräftige Farben"
+msgstr "Vivid colors"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Blasse Farben"
+msgstr "Faded colors"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Unscharf"
+msgstr "Blurred"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Helligkeit"
+msgstr "Brightness"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Kontrast"
+msgstr "Contrast"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Sättigung"
+msgstr "Saturation"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Graustufen"
+msgstr "Grayscale"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Farbton (Grad)"
+msgstr "Hue (degrees)"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Unschärfe (px)"
+msgstr "Blur (px)"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Eigener Wert"
+msgstr "Custom value"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Dieser Schatten hat mehrere Lagen (z. B. aus Stackable) und bleibt so. Für die Regler zuerst eine Voreinstellung wählen."
+msgstr "This shadow has several layers (e.g. from Stackable) and stays as it is. To use the sliders, choose a preset first."
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Schattenfarbe"
+msgstr "Shadow color"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Versatz waagrecht"
+msgstr "Horizontal offset"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Versatz senkrecht"
+msgstr "Vertical offset"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Weichheit"
+msgstr "Softness"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Ausdehnung"
+msgstr "Spread"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:18
+msgid "Schatten nach innen"
+msgstr "Inner shadow"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/column/index.js:3
+#: build/editor/index.js:6
+msgid "oben"
+msgstr "top"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/column/index.js:3
+#: build/editor/index.js:6
+msgid "rechts"
+msgstr "right"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/column/index.js:3
+#: build/editor/index.js:6
+msgid "unten"
+msgstr "bottom"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/column/index.js:3
+#: build/editor/index.js:6
+msgid "links"
+msgstr "left"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/column/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:6
+msgid "Ecken einzeln einstellen"
+msgstr "Set corners individually"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/column/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:6
+msgid "Seiten einzeln einstellen"
+msgstr "Set sides individually"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/column/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:6
+msgid "Gemeinsam einstellen (entfernt die einzelnen Werte)"
+msgstr "Set together (removes the individual values)"
+
+#: build/blocks/button/index.js:3
+msgid "Vor dem Text"
+msgstr "Before the text"
+
+#: build/blocks/button/index.js:3
+msgid "Nach dem Text"
+msgstr "After the text"
+
+#: build/blocks/button/index.js:3
+msgid "Anheben"
+msgstr "Lift"
+
+#: build/blocks/button/index.js:3
+msgid "Stark anheben"
+msgstr "Lift more"
+
+#: build/blocks/button/index.js:3
+msgid "Absenken"
+msgstr "Lower"
+
+#: build/blocks/button/index.js:3
+msgid "Vergrössern"
+msgstr "Enlarge"
+
+#: build/blocks/button/index.js:3
+msgid "Verkleinern"
+msgstr "Shrink"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "oben links"
+msgstr "top left"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "oben rechts"
+msgstr "top right"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "unten rechts"
+msgstr "bottom right"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "unten links"
+msgstr "bottom left"
+
+#: build/blocks/button/index.js:3
+msgid "Icon-Position"
+msgstr "Icon position"
+
+#: build/blocks/button/index.js:3
+msgid "Abstand zum Text"
+msgstr "Spacing to the text"
+
+#: build/blocks/button/index.js:3
+msgid "Icon-Farbe"
+msgstr "Icon color"
+
+#: build/blocks/button/index.js:3
+msgid "Zweite Hintergrundfarbe (Verlauf)"
+msgstr "Second background color (gradient)"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+msgid "Winkel (Grad)"
+msgstr "Angle (degrees)"
 
 #: build/blocks/button/index.js:3
 msgid "Abstände & Form"
 msgstr "Spacing & shape"
 
 #: build/blocks/button/index.js:3
-msgid "Innenabstand vertikal"
-msgstr "Vertical padding"
+#: build/blocks/column/index.js:3
+#: build/blocks/countdown/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/posts/index.js:7
+#: build/blocks/social-buttons/index.js:4
+#: build/editor/index.js:19
+msgid "Innenabstand"
+msgstr "Padding"
 
 #: build/blocks/button/index.js:3
-msgid "Innenabstand horizontal"
-msgstr "Horizontal padding"
+#: build/editor/index.js:19
+msgid "vertikal"
+msgstr "vertical"
+
+#: build/blocks/button/index.js:3
+#: build/editor/index.js:19
+msgid "horizontal"
+msgstr "horizontal"
 
 #: build/blocks/button/index.js:3
 #: build/blocks/countdown/index.js:3
@@ -2533,8 +2870,41 @@ msgid "Eckenradius"
 msgstr "Border radius"
 
 #: build/blocks/button/index.js:3
+msgid "Hover-Effekt"
+msgstr "Hover effect"
+
+#: build/blocks/button/index.js:3
+#: build/editor/index.js:19
+msgid "Rahmen & Schatten"
+msgstr "Border & shadow"
+
+#: build/blocks/button/index.js:3
+#: build/editor/index.js:19
+msgid "Rahmenbreite"
+msgstr "Border width"
+
+#: build/blocks/button/index.js:3
+#: build/editor/index.js:19
+msgid "Rahmenfarbe"
+msgstr "Border color"
+
+#: build/blocks/button/index.js:3
+#: build/editor/index.js:19
+msgid "Schatten"
+msgstr "Shadow"
+
+#: build/blocks/button/index.js:3
 msgid "Button-Text …"
 msgstr "Button text …"
+
+#: build/blocks/button/index.js:3
+#: build/blocks/column/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/map/index.js:4
+#: build/blocks/social-buttons/index.js:4
+#: build/editor/index.js:19
+msgid "Hintergrund"
+msgstr "Background"
 
 #: build/blocks/call-to-action/index.js:3
 msgid "Button rechts daneben"
@@ -2631,44 +3001,6 @@ msgid "Gleichmässig"
 msgstr "Linear"
 
 #: build/blocks/column/index.js:3
-#: build/editor/index.js:6
-msgid "oben"
-msgstr "top"
-
-#: build/blocks/column/index.js:3
-#: build/editor/index.js:6
-msgid "rechts"
-msgstr "right"
-
-#: build/blocks/column/index.js:3
-#: build/editor/index.js:6
-msgid "unten"
-msgstr "bottom"
-
-#: build/blocks/column/index.js:3
-#: build/editor/index.js:6
-msgid "links"
-msgstr "left"
-
-#: build/blocks/column/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:6
-msgid "Ecken einzeln einstellen"
-msgstr "Set corners individually"
-
-#: build/blocks/column/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:6
-msgid "Seiten einzeln einstellen"
-msgstr "Set sides individually"
-
-#: build/blocks/column/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:6
-msgid "Gemeinsam einstellen (entfernt die einzelnen Werte)"
-msgstr "Set together (removes the individual values)"
-
-#: build/blocks/column/index.js:3
 msgid "Inhalt der Spalte"
 msgstr "Column content"
 
@@ -2720,16 +3052,6 @@ msgstr "For example, to line up buttons in columns of equal height."
 #: build/blocks/column/index.js:3
 msgid "Grösse & Lage"
 msgstr "Size & position"
-
-#: build/blocks/column/index.js:3
-#: build/blocks/countdown/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/posts/index.js:7
-#: build/blocks/social-buttons/index.js:4
-#: build/editor/index.js:19
-msgid "Innenabstand"
-msgstr "Padding"
 
 #: build/blocks/column/index.js:3
 #: build/blocks/columns/index.js:2
@@ -2879,26 +3201,6 @@ msgstr "Choose the target date in the settings. Without a date, the website show
 #: build/blocks/countdown/index.js:3
 msgid "Abgelaufen: Der Block ist auf der Website ausgeblendet."
 msgstr "Expired: the block is hidden on the website."
-
-#: build/blocks/divider/index.js:3
-#: build/editor/index.js:19
-msgid "Durchgezogen"
-msgstr "Solid"
-
-#: build/blocks/divider/index.js:3
-#: build/editor/index.js:19
-msgid "Gestrichelt"
-msgstr "Dashed"
-
-#: build/blocks/divider/index.js:3
-#: build/editor/index.js:19
-msgid "Gepunktet"
-msgstr "Dotted"
-
-#: build/blocks/divider/index.js:3
-#: build/editor/index.js:19
-msgid "Doppelt"
-msgstr "Double"
 
 #: build/blocks/divider/index.js:3
 #: build/blocks/tabs/index.js:5
@@ -3225,11 +3527,6 @@ msgid "Endfarbe"
 msgstr "End color"
 
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-msgid "Winkel (Grad)"
-msgstr "Angle (degrees)"
-
-#: build/blocks/icon/index.js:5
 msgid "Eigene (Eckenradius)"
 msgstr "Custom (border radius)"
 
@@ -3308,140 +3605,6 @@ msgstr "File to load. For images from the media library, the browser picks a sui
 #: build/blocks/image/index.js:3
 msgid "Wie eingefügt"
 msgstr "As inserted"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:6
-#: build/editor/index.js:18
-#: build/editor/index.js:19
-msgid "Keiner"
-msgstr "None"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Klein"
-msgstr "Small"
-
-#: build/blocks/image/index.js:3
-#: build/blocks/posts/index.js:5
-#: build/editor/index.js:18
-msgid "Mittel"
-msgstr "Medium"
-
-#: build/blocks/image/index.js:3
-#: build/blocks/posts/index.js:5
-#: build/editor/index.js:18
-msgid "Gross"
-msgstr "Large"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Schwarzweiss"
-msgstr "Black and white"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Sepia"
-msgstr "Sepia"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Heller"
-msgstr "Brighter"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Dunkler"
-msgstr "Darker"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Mehr Kontrast"
-msgstr "More contrast"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Kräftige Farben"
-msgstr "Vivid colors"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Blasse Farben"
-msgstr "Faded colors"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Unscharf"
-msgstr "Blurred"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Helligkeit"
-msgstr "Brightness"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Kontrast"
-msgstr "Contrast"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Sättigung"
-msgstr "Saturation"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Graustufen"
-msgstr "Grayscale"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Farbton (Grad)"
-msgstr "Hue (degrees)"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Unschärfe (px)"
-msgstr "Blur (px)"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Eigener Wert"
-msgstr "Custom value"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Dieser Schatten hat mehrere Lagen (z. B. aus Stackable) und bleibt so. Für die Regler zuerst eine Voreinstellung wählen."
-msgstr "This shadow has several layers (e.g. from Stackable) and stays as it is. To use the sliders, choose a preset first."
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Schattenfarbe"
-msgstr "Shadow color"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Versatz waagrecht"
-msgstr "Horizontal offset"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Versatz senkrecht"
-msgstr "Vertical offset"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Weichheit"
-msgstr "Softness"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Ausdehnung"
-msgstr "Spread"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Schatten nach innen"
-msgstr "Inner shadow"
 
 #: build/blocks/image/index.js:3
 #: build/blocks/posts/index.js:5
@@ -3523,26 +3686,6 @@ msgstr "Color"
 #: build/blocks/image/index.js:3
 msgid "Luminanz"
 msgstr "Luminosity"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:19
-msgid "oben links"
-msgstr "top left"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:19
-msgid "oben rechts"
-msgstr "top right"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:19
-msgid "unten rechts"
-msgstr "bottom right"
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:19
-msgid "unten links"
-msgstr "bottom left"
 
 #: build/blocks/image/index.js:3
 msgid "Fokuspunkt"
@@ -5429,34 +5572,6 @@ msgid "Aussenabstand"
 msgstr "Margin"
 
 #: build/editor/index.js:19
-msgid "vertikal"
-msgstr "vertical"
-
-#: build/editor/index.js:19
-msgid "horizontal"
-msgstr "horizontal"
-
-#: build/editor/index.js:19
-msgid "Rahmen & Schatten"
-msgstr "Border & shadow"
-
-#: build/editor/index.js:19
-msgid "Schatten"
-msgstr "Shadow"
-
-#: build/editor/index.js:19
-msgid "Rahmen"
-msgstr "Border"
-
-#: build/editor/index.js:19
-msgid "Rahmenbreite"
-msgstr "Border width"
-
-#: build/editor/index.js:19
-msgid "Rahmenfarbe"
-msgstr "Border color"
-
-#: build/editor/index.js:19
 msgid "Hintergrundfarbe"
 msgstr "Background color"
 
@@ -5996,8 +6111,8 @@ msgstr "Button (cf65)"
 
 #: build/blocks/button/block.json
 msgctxt "block description"
-msgid "Link-Button mit Farben und Hintergrund inkl. Hover, responsiver Grösse und Innenabstand."
-msgstr "Link button with colors and background incl. hover, responsive size and padding."
+msgid "Link-Button mit Icon, Farben, Verlauf, Rahmen und Schatten inkl. Hover, responsiver Grösse und Innenabstand."
+msgstr "Link button with icon, colors, gradient, border and shadow incl. hover, responsive size and padding."
 
 #: build/blocks/button/block.json
 #: build/blocks/icon-button/block.json

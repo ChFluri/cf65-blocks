@@ -83,12 +83,14 @@ const WEIGHT_OPTIONS = [
  * @param {Object}                  props.attributes    Block-Attribute.
  * @param {(attrs: Object) => void} props.setAttributes Setter.
  * @param {Array}                   [props.extraColors] Weitere Einträge für PanelColorSettings.
+ * @param {Element}                 [props.children]    Weitere Bedienelemente im Panel „Farben“.
  * @return {Element} Panels.
  */
 export function TypographyColorPanels( {
 	attributes,
 	setAttributes,
 	extraColors = [],
+	children,
 } ) {
 	return (
 		<>
@@ -126,7 +128,9 @@ export function TypographyColorPanels( {
 					},
 					...extraColors,
 				] }
-			/>
+			>
+				{ children }
+			</ColorPanel>
 		</>
 	);
 }
