@@ -107,6 +107,19 @@ const TEXT_BLOCKS = [ 'text', 'heading', 'subtitle' ].map(
 );
 
 /**
+ * @param {string} html Gespeichertes HTML eines Blocks.
+ * @return {string} Text ohne Styles und Leerraum am Rand.
+ */
+function visibleText( html ) {
+	const { body } = new globalThis.DOMParser().parseFromString(
+		`<body>${ html }`,
+		'text/html'
+	);
+	body.querySelectorAll( 'style' ).forEach( ( style ) => style.remove() );
+	return body.textContent.trim();
+}
+
+/**
  * Ob alle Stackable-Blöcke leere Textblöcke sind, z. B. Überreste in einem
  * Post-Typ, dessen Editor-Inhalt nie angezeigt wird.
  *
@@ -116,11 +129,7 @@ const TEXT_BLOCKS = [ 'text', 'heading', 'subtitle' ].map(
 const isEmptyContent = ( blocks ) =>
 	blocks.every( ( { blockName, innerBlocks = [], innerHTML } ) =>
 		blockName?.startsWith( PREFIX )
-			? TEXT_BLOCKS.includes( blockName ) &&
-				! innerHTML
-					.replace( /<style[^]*?<\/style>/gi, '' )
-					.replace( /<[^>]*>|&nbsp;/g, '' )
-					.trim()
+			? TEXT_BLOCKS.includes( blockName ) && ! visibleText( innerHTML )
 			: isEmptyContent( innerBlocks )
 	);
 
