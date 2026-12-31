@@ -139,6 +139,25 @@ final class IconRendererTest extends TestCase {
 		self::assertNull( ( new IconRenderer( static fn (): array => array() ) )->fallback( 'cf65/icon', $block, $instance ) );
 	}
 
+	public function test_fallback_is_off_for_numbered_lists(): void {
+		$renderer = new IconRenderer(
+			static fn (): array => array(
+				'iconFallback'    => 'icon',
+				'iconFallbackOff' => 'ordered',
+			)
+		);
+		$block    = static fn ( mixed $ordered ): array => array(
+			'attrs' => array(
+				'icon'    => 'check',
+				'ordered' => $ordered,
+			),
+		);
+
+		self::assertNull( $renderer->fallback( 'cf65/icon-list', $block( true ), null ) );
+		self::assertSame( 'check', $renderer->fallback( 'cf65/icon-list', $block( false ), null ) );
+		self::assertSame( 'check', $renderer->fallback( 'cf65/icon-list', $block( 'x' ), null ) );
+	}
+
 	public function test_render_ignores_foreign_blocks_and_blocks_without_slots(): void {
 		$renderer = new IconRenderer( static fn (): array => array() );
 

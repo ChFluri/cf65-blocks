@@ -3,14 +3,24 @@ import {
 	RichText,
 	useBlockProps,
 } from '@wordpress/block-editor';
-import { PanelBody, SelectControl } from '@wordpress/components';
+import { PanelBody } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
-import ColorPanel from '../../components/color-panel';
+import { BorderShadowPanel, CornersControl } from '../../components/box-panels';
+import {
+	horizontalIcons,
+	sideIcons,
+	verticalIcons,
+} from '../../components/control-icons';
+import IconEffects from '../../components/icon-effects';
 import InspectorTabs from '../../components/inspector-tabs';
-import LengthControl from '../../components/length-control';
-import ResponsiveControl from '../../components/responsive-control';
+import LinkPanel from '../../components/link-panel';
 import ResponsiveLength from '../../components/responsive-length';
+import ResponsiveSelect from '../../components/responsive-select';
+import { sideList } from '../../components/side-list';
+import SidesControl from '../../components/sides-control';
+import { TextStylePanels } from '../../components/text-style-panels';
+import UpgradedLength from '../../components/upgraded-length';
 import { withPanels } from '../../extensions/panels/definitions';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
 import IconPicker from '../../icons/icon-picker';
@@ -23,12 +33,66 @@ const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
 
 const JUSTIFY_OPTIONS = [
 	{ label: __( 'Standard', 'cf65-blocks' ), value: '' },
-	{ label: __( 'Links', 'cf65-blocks' ), value: 'flex-start' },
-	{ label: __( 'Mitte', 'cf65-blocks' ), value: 'center' },
-	{ label: __( 'Rechts', 'cf65-blocks' ), value: 'flex-end' },
+	{
+		label: __( 'Links', 'cf65-blocks' ),
+		value: 'flex-start',
+		icon: horizontalIcons.start,
+	},
+	{
+		label: __( 'Mitte', 'cf65-blocks' ),
+		value: 'center',
+		icon: horizontalIcons.center,
+	},
+	{
+		label: __( 'Rechts', 'cf65-blocks' ),
+		value: 'flex-end',
+		icon: horizontalIcons.end,
+	},
 ];
 
-export default function Edit( { attributes, setAttributes, clientId } ) {
+const ALIGN_OPTIONS = [
+	{ label: __( 'Standard', 'cf65-blocks' ), value: '' },
+	{
+		label: __( 'Oben', 'cf65-blocks' ),
+		value: 'flex-start',
+		icon: verticalIcons.start,
+	},
+	{
+		label: __( 'Mitte', 'cf65-blocks' ),
+		value: 'center',
+		icon: verticalIcons.center,
+	},
+	{
+		label: __( 'Unten', 'cf65-blocks' ),
+		value: 'flex-end',
+		icon: verticalIcons.end,
+	},
+];
+
+const POSITION_OPTIONS = [
+	{ label: __( 'Standard', 'cf65-blocks' ), value: '' },
+	{
+		label: __( 'Vor dem Text', 'cf65-blocks' ),
+		value: '0',
+		icon: sideIcons.left,
+	},
+	{
+		label: __( 'Nach dem Text', 'cf65-blocks' ),
+		value: '1',
+		icon: sideIcons.right,
+	},
+];
+
+// Der gemeinsame Wert ist beim Icon-Block Text statt Objekt; hier ebenso.
+const SHAPE_PADDING = [ { attribute: 'shapePadding', plain: true } ];
+const SHAPE_PADDING_SIDES = sideList( 'shapePadding', 'shapePadding' );
+
+export default function Edit( {
+	attributes,
+	setAttributes,
+	clientId,
+	context,
+} ) {
 	const { uniqueId, icon, content } = attributes;
 
 	useUniqueId( clientId, uniqueId, setAttributes );
@@ -44,68 +108,73 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 			<InspectorControls>
 				<InspectorTabs
 					layout={
-						<PanelBody title={ __( 'Icon', 'cf65-blocks' ) }>
-							<IconPicker
-								label={ __( 'Icon', 'cf65-blocks' ) }
-								value={ icon }
-								onChange={ ( next ) =>
-									setAttributes( { icon: next } )
-								}
-							/>
-							<ResponsiveControl
-								label={ __( 'Ausrichtung', 'cf65-blocks' ) }
-								value={ attributes.justify }
-								onChange={ ( next ) =>
-									setAttributes( { justify: next } )
-								}
-							>
-								{ ( value, onChange ) => (
-									<SelectControl
-										__nextHasNoMarginBottom
-										__next40pxDefaultSize
-										label={ __(
-											'Ausrichtung',
-											'cf65-blocks'
-										) }
-										hideLabelFromVision
-										value={ value ?? '' }
-										options={ JUSTIFY_OPTIONS }
-										onChange={ onChange }
-									/>
-								) }
-							</ResponsiveControl>
-							<LengthControl
-								label={ __(
-									'Abstand Icon – Text',
+						<>
+							<PanelBody title={ __( 'Icon', 'cf65-blocks' ) }>
+								<IconPicker
+									label={ __( 'Icon', 'cf65-blocks' ) }
+									value={ icon }
+									onChange={ ( next ) =>
+										setAttributes( { icon: next } )
+									}
+								/>
+								<ResponsiveSelect
+									{ ...props }
+									attribute="iconPosition"
+									label={ __(
+										'Icon-Position',
+										'cf65-blocks'
+									) }
+									options={ POSITION_OPTIONS }
+								/>
+								<ResponsiveSelect
+									{ ...props }
+									attribute="justify"
+									label={ __( 'Ausrichtung', 'cf65-blocks' ) }
+									options={ JUSTIFY_OPTIONS }
+								/>
+								<ResponsiveSelect
+									{ ...props }
+									attribute="alignItems"
+									label={ __(
+										'Ausrichtung senkrecht',
+										'cf65-blocks'
+									) }
+									options={ ALIGN_OPTIONS }
+								/>
+								<UpgradedLength
+									{ ...props }
+									attribute="gapResponsive"
+									legacy="gap"
+									label={ __(
+										'Abstand Icon – Text',
+										'cf65-blocks'
+									) }
+								/>
+							</PanelBody>
+							<LinkPanel
+								{ ...props }
+								postType={ context?.postType }
+								labelAttribute="linkLabel"
+								help={ __(
+									'Icon und Text werden zusammen anklickbar. Links im Text behalten ihr eigenes Ziel.',
 									'cf65-blocks'
 								) }
-								value={ attributes.gap }
-								onChange={ ( next ) =>
-									setAttributes( { gap: next } )
-								}
 							/>
-						</PanelBody>
+						</>
 					}
 					style={
 						<>
-							<PanelBody title={ __( 'Grösse', 'cf65-blocks' ) }>
+							<PanelBody title={ __( 'Icon', 'cf65-blocks' ) }>
 								<ResponsiveLength
 									{ ...props }
 									attribute="iconSize"
 									label={ __( 'Icon-Grösse', 'cf65-blocks' ) }
 								/>
-								<ResponsiveLength
-									{ ...props }
-									attribute="fontSize"
-									label={ __(
-										'Schriftgrösse',
-										'cf65-blocks'
-									) }
-								/>
+								<IconEffects { ...props } />
 							</PanelBody>
-							<ColorPanel
-								title={ __( 'Farben', 'cf65-blocks' ) }
-								colorSettings={ [
+							<TextStylePanels
+								{ ...props }
+								extraColors={ [
 									{
 										label: __( 'Icon', 'cf65-blocks' ),
 										value: attributes.iconColor,
@@ -113,16 +182,62 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 											setAttributes( {
 												iconColor: next,
 											} ),
+										hover: {
+											value: attributes.iconColorHover,
+											onChange: ( next ) =>
+												setAttributes( {
+													iconColorHover: next,
+												} ),
+										},
 									},
 									{
-										label: __( 'Text', 'cf65-blocks' ),
-										value: attributes.textColor,
+										label: __(
+											'Form hinter dem Icon',
+											'cf65-blocks'
+										),
+										value: attributes.shapeColor,
 										onChange: ( next ) =>
 											setAttributes( {
-												textColor: next,
+												shapeColor: next,
 											} ),
+										hover: {
+											value: attributes.shapeColorHover,
+											onChange: ( next ) =>
+												setAttributes( {
+													shapeColorHover: next,
+												} ),
+										},
 									},
 								] }
+							/>
+							<PanelBody
+								title={ __(
+									'Form hinter dem Icon',
+									'cf65-blocks'
+								) }
+								initialOpen={ false }
+							>
+								<SidesControl
+									{ ...props }
+									label={ __(
+										'Innenabstand',
+										'cf65-blocks'
+									) }
+									shared={ SHAPE_PADDING }
+									sides={ SHAPE_PADDING_SIDES }
+								/>
+								<CornersControl
+									{ ...props }
+									attribute="shapeRadius"
+								/>
+							</PanelBody>
+							<BorderShadowPanel
+								{ ...props }
+								prefix="shape"
+								title={ __(
+									'Rahmen & Schatten der Form',
+									'cf65-blocks'
+								) }
 							/>
 						</>
 					}

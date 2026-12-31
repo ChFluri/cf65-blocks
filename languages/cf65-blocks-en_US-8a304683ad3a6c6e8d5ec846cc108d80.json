@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T18:32:55+00:00",
+    "translation-revision-date": "2026-12-31T19:00:05+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/progress-circle\/index.js",
     "domain": "messages",
@@ -79,6 +79,9 @@
             "Bezeichnung": [
                 "Label"
             ],
+            "Linienst\u00e4rke": [
+                "Line width"
+            ],
             "Kreis": [
                 "Circle"
             ],
@@ -111,9 +114,6 @@
             ],
             "Abstand Kreis \u2013 Bezeichnung": [
                 "Space circle \u2013 label"
-            ],
-            "Linienst\u00e4rke": [
-                "Line width"
             ],
             "Linienende": [
                 "Line end"

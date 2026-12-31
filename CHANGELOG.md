@@ -13,12 +13,14 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Button:** Icon mit Seite, Grösse, Abstand und Farbe, Rahmen (auch pro Seite), Schatten, Verlauf, Breite, Hover-Effekte, Innenabstand pro Seite und Eckenradius pro Ecke; Farben, Rahmenfarbe und Schatten auch bei Hover.
 - **Icon:** Hover-Farbe der Form, Rahmen und Schatten der Form (auch bei Hover), Innenabstand pro Seite und Gerät, Eckenradius pro Ecke, Drehung, Deckkraft und Hover-Effekt.
 - **Icon-Button:** Rahmen, Schatten, Verlauf, Innenabstand pro Seite und Gerät, Eckenradius pro Ecke, Drehung, Deckkraft und Hover-Effekt.
+- **Icon mit Text:** Link für den ganzen Block, Icon vor oder nach dem Text, senkrechte Ausrichtung, volle Typografie, Form hinter dem Icon mit Rahmen und Schatten, Drehung und Deckkraft des Icons; Farben auch bei Hover, Abstand pro Gerät.
+- **Icon-Liste:** nummerierte Liste, Spalten pro Gerät, Trennlinien, Ausrichtung, volle Typografie, Drehung und Deckkraft des Icons; Hover pro Eintrag.
 - **Text, Überschrift und Untertitel:** Schriftart, Zeilenhöhe pro Gerät, Buchstabenabstand, Gross-/Kleinschreibung, kursiv, Linie, Textschatten und Farbverlauf (beide auch bei Hover). Beim Umwandeln untereinander bleiben alle Stile erhalten.
 - **Blockbreite** (Tab Layout) für jeden Block: maximale Breite pro Gerät und Lage.
 - **Schatten frei einstellbar** bei allen Blöcken mit Schatten: Farbe, Versatz, Weichheit, Ausdehnung, nach innen; normal und bei Hover. **Filter** beim Bild ebenso: Helligkeit, Kontrast, Sättigung, Graustufen, Sepia, Farbton, Unschärfe.
 - **Position** (Tab Erweitert) für jeden Block: relativ, absolut, haftend oder fest, Versatz pro Seite und Ebene pro Gerät, Überlauf.
 - **Alle Blöcke mit diesen Panels:** Innenabstand pro Seite, Rahmenbreite pro Seite (auch pro Gerät), Aussenabstand links und rechts, Eckenradius pro Ecke.
-- **Stackable umwandeln:** nutzt diese Einstellungen statt eigenem CSS und kennt neu den Block *Icon Button*.
+- **Stackable umwandeln:** nutzt diese Einstellungen statt eigenem CSS und kennt neu die Blöcke *Icon Button* und *Icon List*.
 
 ### Geändert
 
@@ -29,6 +31,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ### Behoben
 
+- Icon-Liste: Kleine Icons stehen jetzt wirklich auf der Mitte der ersten Textzeile.
 - Eine Einheit lässt sich auch vor der Zahl wählen; bisher sprang sie auf `px` zurück.
 
 ## [1.4.0] – 2026-12-31

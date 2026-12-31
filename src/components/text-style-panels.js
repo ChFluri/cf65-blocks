@@ -174,9 +174,10 @@ const DECORATION_OPTIONS = [
  * @param {Object}                  props
  * @param {Object}                  props.attributes    Block-Attribute.
  * @param {(attrs: Object) => void} props.setAttributes Setter.
+ * @param {Array}                   [props.extraColors] Weitere Farbfelder.
  * @return {Element} Panels.
  */
-export function TextStylePanels( { attributes, setAttributes } ) {
+export function TextStylePanels( { attributes, setAttributes, extraColors } ) {
 	const props = { attributes, setAttributes };
 	const set = ( attribute ) => ( next ) =>
 		setAttributes( { [ attribute ]: next || undefined } );
@@ -191,6 +192,7 @@ export function TextStylePanels( { attributes, setAttributes } ) {
 	return (
 		<TypographyColorPanels
 			{ ...props }
+			extraColors={ extraColors }
 			typography={
 				<>
 					{ choice( 'fontFamily', __( 'Schriftart', 'cf65-blocks' ), [
