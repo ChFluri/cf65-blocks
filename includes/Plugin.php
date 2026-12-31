@@ -14,6 +14,7 @@ use Cf65\Blocks\Blocks\AccordionRenderer;
 use Cf65\Blocks\Blocks\CarouselRenderer;
 use Cf65\Blocks\Blocks\CountdownRenderer;
 use Cf65\Blocks\Blocks\ExpandRenderer;
+use Cf65\Blocks\Blocks\ImageRenderer;
 use Cf65\Blocks\Blocks\MapRenderer;
 use Cf65\Blocks\Blocks\RevealRenderer;
 use Cf65\Blocks\Blocks\ScrollerRenderer;
@@ -91,6 +92,7 @@ final class Plugin {
 		( new CarouselRenderer() )->register_hooks();
 		( new ScrollerRenderer() )->register_hooks();
 		( new VideoPopupRenderer() )->register_hooks();
+		( new ImageRenderer() )->register_hooks();
 		( new MapRenderer( PLUGIN_FILE ) )->register_hooks();
 		( new TocRenderer() )->register_hooks();
 		( new PostsRenderer( $sort ) )->register_hooks();

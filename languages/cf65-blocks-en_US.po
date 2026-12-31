@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: English (United States)\n"
 "Last-Translator: cf65\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-31T14:20:47+00:00\n"
+"PO-Revision-Date: 2026-12-31T14:55:42+00:00\n"
 "POT-Creation-Date: 2026-12-10T10:18:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: cf65 Blocks 1.4.0\n"
@@ -152,6 +152,20 @@ msgstr "Show less"
 msgid "Mehr anzeigen"
 msgstr "Show more"
 
+#: includes/Blocks/ImageRenderer.php:92
+msgid "Bild vergrössern"
+msgstr "Enlarge image"
+
+#: includes/Blocks/ImageRenderer.php:108
+#: build/blocks/image/index.js:3
+msgid "Bild"
+msgstr "Image"
+
+#: includes/Blocks/ImageRenderer.php:110
+#: includes/Blocks/VideoPopupRenderer.php:189
+msgid "Schliessen"
+msgstr "Close"
+
 #: includes/Blocks/MapRenderer.php:91
 #: build/blocks/card/index.js:2
 #: build/blocks/map/index.js:4
@@ -214,10 +228,6 @@ msgstr "Table of contents"
 #: includes/Blocks/VideoPopupRenderer.php:178
 msgid "Video abspielen"
 msgstr "Play video"
-
-#: includes/Blocks/VideoPopupRenderer.php:189
-msgid "Schliessen"
-msgstr "Close"
 
 #: includes/Conditions/ConditionalDisplay.php:210
 msgid "Standard-Template"
@@ -794,7 +804,7 @@ msgstr "CSS per block type was not imported: this requires the “unfiltered_htm
 #: build/blocks/icon-list/index.js:2
 #: build/blocks/icon/index.js:5
 #: build/blocks/image-box/index.js:2
-#: build/blocks/image/index.js:2
+#: build/blocks/image/index.js:1
 #: build/blocks/map/index.js:2
 #: build/blocks/notification/index.js:2
 #: build/blocks/number-box/index.js:2
@@ -848,7 +858,7 @@ msgstr "Layout"
 #: build/blocks/icon-list/index.js:2
 #: build/blocks/icon/index.js:5
 #: build/blocks/image-box/index.js:2
-#: build/blocks/image/index.js:2
+#: build/blocks/image/index.js:1
 #: build/blocks/map/index.js:2
 #: build/blocks/notification/index.js:2
 #: build/blocks/number-box/index.js:2
@@ -901,7 +911,7 @@ msgstr "Style"
 #: build/blocks/icon-list/index.js:2
 #: build/blocks/icon/index.js:5
 #: build/blocks/image-box/index.js:2
-#: build/blocks/image/index.js:2
+#: build/blocks/image/index.js:1
 #: build/blocks/map/index.js:2
 #: build/blocks/notification/index.js:2
 #: build/blocks/number-box/index.js:2
@@ -2341,7 +2351,7 @@ msgstr "Gap"
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/editor/index.js:6
 msgid "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop."
 msgstr "Optional: value from the current post, also in a Query Loop."
@@ -2350,7 +2360,7 @@ msgstr "Optional: value from the current post, also in a Query Loop."
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/editor/index.js:6
 msgid "Felder konnten nicht geladen werden."
 msgstr "Fields could not be loaded."
@@ -2359,7 +2369,7 @@ msgstr "Fields could not be loaded."
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/editor/index.js:6
 msgid "Wert aus dem Begriff der Archivseite (Kategorie, Schlagwort …). Ausserhalb von Archiven und wenn er leer ist, gilt der statische Wert."
 msgstr "Value from the term of the archive page (category, tag …). Outside archives and when it is empty, the static value applies."
@@ -2368,7 +2378,7 @@ msgstr "Value from the term of the archive page (category, tag …). Outside arc
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/editor/index.js:6
 msgid "Wert aus dem aktuellen Beitrag. Ist er leer, gilt der statische Wert."
 msgstr "Value from the current post. If it is empty, the static value applies."
@@ -2377,7 +2387,7 @@ msgstr "Value from the current post. If it is empty, the static value applies."
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/editor/index.js:6
 #: build/editor/index.js:18
 msgid "Dynamischer Wert"
@@ -2387,7 +2397,7 @@ msgstr "Dynamic value"
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/editor/index.js:6
 #: build/editor/index.js:18
 msgid "Wird geladen …"
@@ -2397,7 +2407,7 @@ msgstr "Loading …"
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/editor/index.js:6
 msgid "Kein (statischer Wert)"
 msgstr "None (static value)"
@@ -2406,7 +2416,7 @@ msgstr "None (static value)"
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/editor/index.js:6
 msgid "Nicht verfügbares Feld"
 msgstr "Unavailable field"
@@ -2415,7 +2425,7 @@ msgstr "Unavailable field"
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 msgid "Link"
 msgstr "Link"
 
@@ -2423,7 +2433,7 @@ msgstr "Link"
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 msgid "Fallback-URL"
 msgstr "Fallback URL"
 
@@ -2431,7 +2441,7 @@ msgstr "Fallback URL"
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 msgid "URL"
 msgstr "URL"
 
@@ -2439,7 +2449,7 @@ msgstr "URL"
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 msgid "Adresse einfügen oder Seite suchen"
 msgstr "Paste URL or search for a page"
 
@@ -2447,7 +2457,7 @@ msgstr "Paste URL or search for a page"
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 msgid "Ungültige oder nicht erlaubte URL – der Link wird nicht ausgegeben."
 msgstr "Invalid or disallowed URL – the link is not output."
 
@@ -2455,7 +2465,7 @@ msgstr "Invalid or disallowed URL – the link is not output."
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/blocks/social-buttons/index.js:4
 msgid "In neuem Tab öffnen"
 msgstr "Open in new tab"
@@ -2464,7 +2474,7 @@ msgstr "Open in new tab"
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 #: build/blocks/notification/index.js:3
 msgid "Beschriftung für Screenreader"
 msgstr "Label for screen readers"
@@ -2473,7 +2483,7 @@ msgstr "Label for screen readers"
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
+#: build/blocks/image/index.js:1
 msgid "Beschreibt das Ziel, z. B. „Zum Kontaktformular“. Pflicht für Barrierefreiheit."
 msgstr "Describes the target, e.g. “To the contact form”. Required for accessibility."
 
@@ -2638,16 +2648,19 @@ msgid "links"
 msgstr "left"
 
 #: build/blocks/column/index.js:3
+#: build/blocks/image/index.js:3
 #: build/editor/index.js:19
 msgid "Ecken einzeln einstellen"
 msgstr "Set corners individually"
 
 #: build/blocks/column/index.js:3
+#: build/blocks/image/index.js:3
 #: build/editor/index.js:19
 msgid "Seiten einzeln einstellen"
 msgstr "Set sides individually"
 
 #: build/blocks/column/index.js:3
+#: build/blocks/image/index.js:3
 #: build/editor/index.js:19
 msgid "Gemeinsam einstellen (entfernt die einzelnen Werte)"
 msgstr "Set together (removes the individual values)"
@@ -3209,6 +3222,7 @@ msgid "Endfarbe"
 msgstr "End color"
 
 #: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
 msgid "Winkel (Grad)"
 msgstr "Angle (degrees)"
 
@@ -3280,8 +3294,248 @@ msgid "Deckkraft (Hover)"
 msgstr "Opacity (hover)"
 
 #: build/blocks/image/index.js:3
-msgid "Bild"
-msgstr "Image"
+#: build/blocks/posts/index.js:7
+msgid "Bildgrösse"
+msgstr "Image size"
+
+#: build/blocks/image/index.js:3
+msgid "Datei, die geladen wird. Der Browser wählt bei Bildern aus der Mediathek selbst eine passende kleinere."
+msgstr "File to load. For images from the media library, the browser picks a suitable smaller one by itself."
+
+#: build/blocks/image/index.js:3
+msgid "Wie eingefügt"
+msgstr "As inserted"
+
+#: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:5
+#: build/blocks/posts/index.js:7
+msgid "Original"
+msgstr "Original"
+
+#: build/blocks/image/index.js:3
+msgid "Füllen (zuschneiden)"
+msgstr "Fill (crop)"
+
+#: build/blocks/image/index.js:3
+msgid "Einpassen (ganz sichtbar)"
+msgstr "Fit (fully visible)"
+
+#: build/blocks/image/index.js:3
+msgid "Strecken"
+msgstr "Stretch"
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "Originalgrösse"
+msgstr "Original size"
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:6
+#: build/editor/index.js:19
+msgid "Keiner"
+msgstr "None"
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "Klein"
+msgstr "Small"
+
+#: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:5
+#: build/editor/index.js:19
+msgid "Mittel"
+msgstr "Medium"
+
+#: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:5
+#: build/editor/index.js:19
+msgid "Gross"
+msgstr "Large"
+
+#: build/blocks/image/index.js:3
+msgid "Schwarzweiss"
+msgstr "Black and white"
+
+#: build/blocks/image/index.js:3
+msgid "Sepia"
+msgstr "Sepia"
+
+#: build/blocks/image/index.js:3
+msgid "Heller"
+msgstr "Brighter"
+
+#: build/blocks/image/index.js:3
+msgid "Dunkler"
+msgstr "Darker"
+
+#: build/blocks/image/index.js:3
+msgid "Mehr Kontrast"
+msgstr "More contrast"
+
+#: build/blocks/image/index.js:3
+msgid "Kräftige Farben"
+msgstr "Vivid colors"
+
+#: build/blocks/image/index.js:3
+msgid "Blasse Farben"
+msgstr "Faded colors"
+
+#: build/blocks/image/index.js:3
+msgid "Unscharf"
+msgstr "Blurred"
+
+#: build/blocks/image/index.js:3
+msgid "Multiplizieren"
+msgstr "Multiply"
+
+#: build/blocks/image/index.js:3
+msgid "Negativ multiplizieren"
+msgstr "Screen"
+
+#: build/blocks/image/index.js:3
+msgid "Ineinanderkopieren"
+msgstr "Overlay"
+
+#: build/blocks/image/index.js:3
+msgid "Abdunkeln"
+msgstr "Darken"
+
+#: build/blocks/image/index.js:3
+msgid "Aufhellen"
+msgstr "Lighten"
+
+#: build/blocks/image/index.js:3
+msgid "Farbig abwedeln"
+msgstr "Color dodge"
+
+#: build/blocks/image/index.js:3
+msgid "Farbig nachbelichten"
+msgstr "Color burn"
+
+#: build/blocks/image/index.js:3
+msgid "Hartes Licht"
+msgstr "Hard light"
+
+#: build/blocks/image/index.js:3
+msgid "Weiches Licht"
+msgstr "Soft light"
+
+#: build/blocks/image/index.js:3
+msgid "Differenz"
+msgstr "Difference"
+
+#: build/blocks/image/index.js:3
+msgid "Ausschluss"
+msgstr "Exclusion"
+
+#: build/blocks/image/index.js:3
+msgid "Farbton"
+msgstr "Hue"
+
+#: build/blocks/image/index.js:3
+msgid "Sättigung"
+msgstr "Saturation"
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:6
+#: build/settings/index.js:17
+msgid "Farbe"
+msgstr "Color"
+
+#: build/blocks/image/index.js:3
+msgid "Luminanz"
+msgstr "Luminosity"
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "oben links"
+msgstr "top left"
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "oben rechts"
+msgstr "top right"
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "unten rechts"
+msgstr "bottom right"
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "unten links"
+msgstr "bottom left"
+
+#: build/blocks/image/index.js:3
+msgid "Fokuspunkt"
+msgstr "Focal point"
+
+#: build/blocks/image/index.js:3
+#: build/blocks/map/index.js:4
+#: build/blocks/progress-bar/index.js:3
+#: build/blocks/separator/index.js:5
+#: build/blocks/spacer/index.js:2
+#: build/editor/index.js:6
+msgid "Höhe"
+msgstr "Height"
+
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "Seitenverhältnis"
+msgstr "Aspect ratio"
+
+#: build/blocks/image/index.js:3
+msgid "Bildausschnitt & Zoom"
+msgstr "Crop & zoom"
+
+#: build/blocks/image/index.js:3
+msgid "Einpassung"
+msgstr "Image fit"
+
+#: build/blocks/image/index.js:3
+#: build/blocks/map/index.js:4
+msgid "Zoom"
+msgstr "Zoom"
+
+#: build/blocks/image/index.js:3
+msgid "Bildschatten & Filter"
+msgstr "Image shadow & filter"
+
+#: build/blocks/image/index.js:3
+msgid "Bildschatten"
+msgstr "Image shadow"
+
+#: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:7
+msgid "Filter"
+msgstr "Filter"
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "Farbschicht über dem Bild"
+msgstr "Color overlay on the image"
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "Farbschicht"
+msgstr "Color overlay"
+
+#: build/blocks/image/index.js:3
+msgid "Zweite Farbe (Verlauf)"
+msgstr "Second color (gradient)"
+
+#: build/blocks/image/index.js:3
+#: build/editor/index.js:19
+msgid "Deckkraft der Farbschicht"
+msgstr "Overlay opacity"
+
+#: build/blocks/image/index.js:3
+msgid "Mischmodus"
+msgstr "Blend mode"
+
+#: build/blocks/image/index.js:3
+msgid "Bildunterschrift"
+msgstr "Caption"
 
 #: build/blocks/image/index.js:3
 msgid "Alternativtext"
@@ -3296,12 +3550,24 @@ msgid "Beschreibt das Bild für Screenreader. Leer lassen, wenn das Bild rein de
 msgstr "Describes the image for screen readers. Leave empty if the image is purely decorative."
 
 #: build/blocks/image/index.js:3
+msgid "In Lightbox öffnen"
+msgstr "Open in lightbox"
+
+#: build/blocks/image/index.js:3
+msgid "Wirkt nicht, solange das Bild einen Link hat."
+msgstr "Has no effect while the image has a link."
+
+#: build/blocks/image/index.js:3
+msgid "Ein Klick zeigt das Bild gross über der Seite."
+msgstr "A click shows the image large on top of the page."
+
+#: build/blocks/image/index.js:3
 msgid "Ohne Alternativtext ist der Link für Screenreader nicht verständlich."
 msgstr "Without alternative text, screen readers cannot make sense of the link."
 
 #: build/blocks/image/index.js:3
-msgid "Bildunterschrift"
-msgstr "Caption"
+msgid "Bild hochladen, aus der Mediathek wählen oder URL einfügen. Für ein Bild aus dem Beitrag: Seitenleiste → Dynamischer Wert."
+msgstr "Upload an image, choose one from the media library or insert a URL. For an image from the post: sidebar → Dynamic value."
 
 #: build/blocks/image/index.js:3
 msgid "Fallback-Bild"
@@ -3326,10 +3592,6 @@ msgstr "No preview available, e.g. without a featured image or in a template. On
 #: build/blocks/image/index.js:3
 msgid "Bildunterschrift hinzufügen …"
 msgstr "Add caption …"
-
-#: build/blocks/image/index.js:3
-msgid "Bild hochladen, aus der Mediathek wählen oder URL einfügen. Für ein Bild aus dem Beitrag: Seitenleiste → Dynamischer Wert."
-msgstr "Upload an image, choose one from the media library or insert a URL. For an image from the post: sidebar → Dynamic value."
 
 #: build/blocks/map/index.js:3
 msgid "Standort"
@@ -3370,20 +3632,8 @@ msgid "z. B. 47.3769, 8.5417"
 msgstr "e.g. 47.3769, 8.5417"
 
 #: build/blocks/map/index.js:4
-msgid "Zoom"
-msgstr "Zoom"
-
-#: build/blocks/map/index.js:4
 msgid "1 = Welt, 15 = Quartier, 19 = Gebäude"
 msgstr "1 = world, 15 = neighborhood, 19 = building"
-
-#: build/blocks/map/index.js:4
-#: build/blocks/progress-bar/index.js:3
-#: build/blocks/separator/index.js:5
-#: build/blocks/spacer/index.js:2
-#: build/editor/index.js:6
-msgid "Höhe"
-msgstr "Height"
 
 #: build/blocks/map/index.js:4
 msgid "Zoomen mit dem Mausrad"
@@ -3485,23 +3735,8 @@ msgid "Vorschaubild"
 msgstr "Thumbnail"
 
 #: build/blocks/posts/index.js:5
-#: build/editor/index.js:19
-msgid "Mittel"
-msgstr "Medium"
-
-#: build/blocks/posts/index.js:5
 msgid "Mittelgross"
 msgstr "Medium large"
-
-#: build/blocks/posts/index.js:5
-#: build/editor/index.js:19
-msgid "Gross"
-msgstr "Large"
-
-#: build/blocks/posts/index.js:5
-#: build/blocks/posts/index.js:7
-msgid "Original"
-msgstr "Original"
 
 #: build/blocks/posts/index.js:5
 msgid "Elemente und Reihenfolge"
@@ -3530,10 +3765,6 @@ msgstr "The blocks in the first item apply to all posts. Values via “Dynamic c
 #: build/blocks/posts/index.js:7
 msgid "Länge des Auszugs (Wörter)"
 msgstr "Excerpt length (words)"
-
-#: build/blocks/posts/index.js:7
-msgid "Bildgrösse"
-msgstr "Image size"
 
 #: build/blocks/posts/index.js:7
 msgid "Button-Text"
@@ -3660,10 +3891,6 @@ msgstr "Links to further pages below the grid (own URL parameter per block)."
 #: build/blocks/posts/index.js:7
 msgid "Ohne"
 msgstr "None"
-
-#: build/blocks/posts/index.js:7
-msgid "Filter"
-msgstr "Filter"
 
 #: build/blocks/posts/index.js:7
 #: build/editor/index.js:6
@@ -4169,10 +4396,6 @@ msgid "Für Screenreader, z. B. „Video: Rundgang durch die Werkstatt“."
 msgstr "For screen readers, e.g. “Video: tour of the workshop”."
 
 #: build/blocks/video-popup/index.js:3
-msgid "Seitenverhältnis"
-msgstr "Aspect ratio"
-
-#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:19
 msgid "Bild ersetzen"
 msgstr "Replace image"
@@ -4280,11 +4503,6 @@ msgstr "Second color"
 #, js-format
 msgid "Lage %d"
 msgstr "Layer %d"
-
-#: build/editor/index.js:6
-#: build/settings/index.js:17
-msgid "Farbe"
-msgstr "Color"
 
 #: build/editor/index.js:6
 msgid "Waagrecht spiegeln"
@@ -4525,11 +4743,6 @@ msgstr "Motion effects"
 #: build/editor/index.js:6
 msgid "Effekt"
 msgstr "Effect"
-
-#: build/editor/index.js:6
-#: build/editor/index.js:19
-msgid "Keiner"
-msgstr "None"
 
 #: build/editor/index.js:6
 msgid "Beim Einblenden"
@@ -5098,26 +5311,6 @@ msgid "horizontal"
 msgstr "horizontal"
 
 #: build/editor/index.js:19
-msgid "oben links"
-msgstr "top left"
-
-#: build/editor/index.js:19
-msgid "oben rechts"
-msgstr "top right"
-
-#: build/editor/index.js:19
-msgid "unten rechts"
-msgstr "bottom right"
-
-#: build/editor/index.js:19
-msgid "unten links"
-msgstr "bottom left"
-
-#: build/editor/index.js:19
-msgid "Klein"
-msgstr "Small"
-
-#: build/editor/index.js:19
 msgid "Schatten"
 msgstr "Shadow"
 
@@ -5158,10 +5351,6 @@ msgid "Einpassen"
 msgstr "Contain"
 
 #: build/editor/index.js:19
-msgid "Originalgrösse"
-msgstr "Original size"
-
-#: build/editor/index.js:19
 msgid "Wiederholen"
 msgstr "Repeat"
 
@@ -5176,18 +5365,6 @@ msgstr "Horizontal"
 #: build/editor/index.js:19
 msgid "Vertikal"
 msgstr "Vertical"
-
-#: build/editor/index.js:19
-msgid "Farbschicht über dem Bild"
-msgstr "Color overlay on the image"
-
-#: build/editor/index.js:19
-msgid "Farbschicht"
-msgstr "Color overlay"
-
-#: build/editor/index.js:19
-msgid "Deckkraft der Farbschicht"
-msgstr "Overlay opacity"
 
 #: build/editor/index.js:19
 msgid "Fügt einen Platzhalter ein. Im Frontend steht dort der Wert des Beitrags."
@@ -6307,8 +6484,8 @@ msgstr "Image (cf65)"
 
 #: build/blocks/image/block.json
 msgctxt "block description"
-msgid "Bild aus der Mediathek mit responsiver Breite, Ausrichtung, Eckenradius und Bildunterschrift."
-msgstr "Image from the media library with responsive width, alignment, border radius and caption."
+msgid "Bild aus der Mediathek mit responsiver Grösse, Bildausschnitt, Zoom, Filter, Farbschicht, Lightbox und Bildunterschrift."
+msgstr "Image from the media library with responsive size, crop, zoom, filter, color overlay, lightbox and caption."
 
 #: build/blocks/image/block.json
 msgctxt "block keyword"
@@ -6319,6 +6496,12 @@ msgstr "image"
 msgctxt "block keyword"
 msgid "foto"
 msgstr "photo"
+
+#: build/blocks/image/block.json
+#: build/blocks/video-popup/block.json
+msgctxt "block keyword"
+msgid "lightbox"
+msgstr "lightbox"
 
 #: build/blocks/map/block.json
 msgctxt "block title"
@@ -6934,11 +7117,6 @@ msgstr "video"
 msgctxt "block keyword"
 msgid "popup"
 msgstr "popup"
-
-#: build/blocks/video-popup/block.json
-msgctxt "block keyword"
-msgid "lightbox"
-msgstr "lightbox"
 
 #: build/blocks/video-popup/block.json
 msgctxt "block keyword"

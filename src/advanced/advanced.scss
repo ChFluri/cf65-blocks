@@ -467,6 +467,7 @@
 
 // Blob-Maske (Bild, Bild-Box, Team-Mitglied).
 .cf65-image.cf65-blob img,
+.cf65-image.cf65-blob .cf65-image__frame,
 .cf65-team-member.cf65-blob .cf65-image img,
 .cf65-image-box.cf65-blob {
 	mask-image: var(--cf65-blob);

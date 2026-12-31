@@ -1,0 +1,10 @@
+[
+	{ "name": "ohne Einstellungen", "attributes": {}, "expected": false },
+	{ "name": "nur Breite und Radius", "attributes": { "imageWidth": { "desktop": "50%" }, "borderRadius": "8px" }, "expected": false },
+	{ "name": "nur Lightbox", "attributes": { "lightbox": true }, "expected": false },
+	{ "name": "leere Werte", "attributes": { "aspectRatio": {}, "zoomHover": "", "overlayColor": null }, "expected": false },
+	{ "name": "Seitenverhältnis", "attributes": { "aspectRatio": { "mobile": "1/1" } }, "expected": true },
+	{ "name": "Zoom", "attributes": { "zoomHover": "1.2" }, "expected": true },
+	{ "name": "Radius 0 an einer Ecke", "attributes": { "borderRadiusTopLeft": "0" }, "expected": true },
+	{ "name": "Farbschicht nur bei Hover", "attributes": { "overlayColorHover": "#000000" }, "expected": true }
+]

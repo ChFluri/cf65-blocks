@@ -481,6 +481,57 @@ describe( 'Weitere Blöcke', () => {
 		} );
 	} );
 
+	it( 'Bild: Zuschnitt, Zoom, Farbschicht, Lightbox und Hintergrund ohne eigenes CSS', () => {
+		const { first, notes } = convert(
+			block(
+				'image',
+				{
+					imageUrl: 'https://example.com/b.jpg',
+					imageHeight: 120,
+					imageFocalPoint: { x: 0.25, y: 0.8 },
+					imageZoomHover: 1.5,
+					imageOverlayColor: '#000000',
+					imageOverlayBlendMode: 'multiply',
+					imageHasLightbox: true,
+					imageBorderRadius2: {
+						top: 4,
+						right: 0,
+						bottom: 0,
+						left: 0,
+					},
+					blockBorderRadius2: {
+						top: 8,
+						right: 8,
+						bottom: 8,
+						left: 8,
+					},
+					hasBackground: true,
+					blockBackgroundColor: '#242a24',
+					blockPadding: { top: 30, right: 30, bottom: 0, left: 30 },
+				},
+				'<div><figure><img src="https://example.com/b.jpg" alt=""/></figure></div>'
+			)
+		);
+		expect( notes ).toEqual( [] );
+		expect( first.attributes ).toMatchObject( {
+			imageHeight: { desktop: '120px' },
+			focalX: { desktop: '25%' },
+			focalY: { desktop: '80%' },
+			zoomHover: '1.5',
+			overlayColor: '#000000',
+			overlayOpacity: '0.3',
+			overlayBlend: 'multiply',
+			lightbox: true,
+			borderRadiusTopLeft: '4px',
+			borderRadiusBottomLeft: '0',
+			styleBorderRadius: '8px',
+			styleBackgroundColor: '#242a24',
+			stylePaddingTop: { desktop: '30px' },
+			stylePaddingInline: { desktop: '30px' },
+		} );
+		expect( first.attributes.customCss ).toBeUndefined();
+	} );
+
 	it( 'Icons: gleiches SVG nur einmal', () => {
 		const icon = block(
 			'icon',

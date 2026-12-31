@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T14:20:47+00:00",
+    "translation-revision-date": "2026-12-31T14:55:42+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -241,17 +241,50 @@
             "%d %%": [
                 "%d %%"
             ],
-            "H\u00f6he": [
-                "Height"
+            "Originalgr\u00f6sse": [
+                "Original size"
             ],
-            "Autor": [
-                "Author"
+            "Keiner": [
+                "None"
+            ],
+            "Klein": [
+                "Small"
             ],
             "Mittel": [
                 "Medium"
             ],
             "Gross": [
                 "Large"
+            ],
+            "Farbe": [
+                "Color"
+            ],
+            "oben links": [
+                "top left"
+            ],
+            "oben rechts": [
+                "top right"
+            ],
+            "unten rechts": [
+                "bottom right"
+            ],
+            "unten links": [
+                "bottom left"
+            ],
+            "H\u00f6he": [
+                "Height"
+            ],
+            "Farbschicht \u00fcber dem Bild": [
+                "Color overlay on the image"
+            ],
+            "Farbschicht": [
+                "Color overlay"
+            ],
+            "Deckkraft der Farbschicht": [
+                "Overlay opacity"
+            ],
+            "Autor": [
+                "Author"
             ],
             "Feld": [
                 "Field"
@@ -327,9 +360,6 @@
             ],
             "Lage %d": [
                 "Layer %d"
-            ],
-            "Farbe": [
-                "Color"
             ],
             "Waagrecht spiegeln": [
                 "Flip horizontally"
@@ -504,9 +534,6 @@
             ],
             "Effekt": [
                 "Effect"
-            ],
-            "Keiner": [
-                "None"
             ],
             "Beim Einblenden": [
                 "On appearance"
@@ -906,21 +933,6 @@
             "horizontal": [
                 "horizontal"
             ],
-            "oben links": [
-                "top left"
-            ],
-            "oben rechts": [
-                "top right"
-            ],
-            "unten rechts": [
-                "bottom right"
-            ],
-            "unten links": [
-                "bottom left"
-            ],
-            "Klein": [
-                "Small"
-            ],
             "Schatten": [
                 "Shadow"
             ],
@@ -951,9 +963,6 @@
             "Einpassen": [
                 "Contain"
             ],
-            "Originalgr\u00f6sse": [
-                "Original size"
-            ],
             "Wiederholen": [
                 "Repeat"
             ],
@@ -965,15 +974,6 @@
             ],
             "Vertikal": [
                 "Vertical"
-            ],
-            "Farbschicht \u00fcber dem Bild": [
-                "Color overlay on the image"
-            ],
-            "Farbschicht": [
-                "Color overlay"
-            ],
-            "Deckkraft der Farbschicht": [
-                "Overlay opacity"
             ],
             "F\u00fcgt einen Platzhalter ein. Im Frontend steht dort der Wert des Beitrags.": [
                 "Inserts a placeholder. On the front end, it shows the value of the post."

@@ -18,3 +18,142 @@
 .cf65-image .cf65-image__link {
 	text-decoration: none;
 }
+
+// Rahmen um das Bild (Server und Editor, nur mit passenden Einstellungen;
+// Liste: supports.cf65.frame). Er trägt Grösse, Radius und Schatten und
+// schneidet Zoom und Farbschicht ab. Hover-Werte sind eigene Variablen,
+// damit sie auch in einer ganz verlinkten Spalte wirken.
+@property --cf65-image-ov-now {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: transparent;
+}
+
+@property --cf65-image-ov2-now {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: transparent;
+}
+
+:where(.cf65-image__frame) {
+	--cf65-image-zoom-now: var(--cf65-image-zoom, 1);
+	--cf65-image-filter-now: var(--cf65-image-filter, none);
+	--cf65-image-ov-now: var(--cf65-image-ov, transparent);
+	--cf65-image-ov2-now: var(--cf65-image-ov2, var(--cf65-image-ov, transparent));
+	--cf65-image-ov-opacity-now: var(--cf65-image-ov-opacity, 0.5);
+	display: inline-block;
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	max-width: 100%;
+	overflow: hidden;
+	box-shadow: var(--cf65-image-shadow, none);
+	vertical-align: bottom;
+	transition: box-shadow 0.3s, --cf65-image-ov-now 0.3s, --cf65-image-ov2-now 0.3s;
+}
+
+.cf65-image .cf65-image__frame > img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	aspect-ratio: auto;
+	border-radius: 0;
+	object-fit: var(--cf65-image-fit, cover);
+	object-position: var(--cf65-image-x, 50%) var(--cf65-image-y, 50%);
+	filter: var(--cf65-image-filter-now);
+	mask: none;
+	transform: scale(var(--cf65-image-zoom-now));
+	transform-origin: var(--cf65-image-x, 50%) var(--cf65-image-y, 50%);
+	transition: transform 0.3s, filter 0.3s;
+}
+
+.cf65-image__frame::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image: linear-gradient(var(--cf65-image-ov-angle, 180deg), var(--cf65-image-ov-now), var(--cf65-image-ov2-now));
+	mix-blend-mode: var(--cf65-image-ov-blend, normal);
+	opacity: var(--cf65-image-ov-opacity-now);
+	pointer-events: none;
+	transition: opacity 0.3s;
+}
+
+.cf65-image__frame:hover,
+.cf65-image__link:focus-visible > .cf65-image__frame,
+.cf65-column__link:is(:hover, :focus-visible) ~ .cf65-image .cf65-image__frame,
+.cf65-column__link:is(:hover, :focus-visible) ~ * .cf65-image__frame {
+	--cf65-image-zoom-now: var(--cf65-image-zoom-h, var(--cf65-image-zoom, 1));
+	--cf65-image-filter-now: var(--cf65-image-filter-h, var(--cf65-image-filter, none));
+	--cf65-image-ov-now: var(--cf65-image-ov-h, var(--cf65-image-ov, transparent));
+	--cf65-image-ov2-now: var(--cf65-image-ov2, var(--cf65-image-ov-h, var(--cf65-image-ov, transparent)));
+	--cf65-image-ov-opacity-now: var(--cf65-image-ov-opacity-h, var(--cf65-image-ov-opacity, 0.5));
+	box-shadow: var(--cf65-image-shadow-h, var(--cf65-image-shadow, none));
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.cf65-image .cf65-image__frame,
+	.cf65-image .cf65-image__frame > img,
+	.cf65-image .cf65-image__frame::after {
+		transition: none;
+	}
+}
+
+// Lightbox (<dialog> vom Server, Bild erst beim Klick).
+.cf65-image__open {
+	cursor: zoom-in;
+}
+
+:where(.cf65-lightbox) {
+	box-sizing: border-box;
+	max-width: none;
+	max-height: none;
+	padding: 0;
+	overflow: visible;
+	border: 0;
+	color: #fff;
+	background: none;
+	text-align: center;
+}
+
+:where(.cf65-lightbox)::backdrop {
+	background-color: rgba(0, 0, 0, 0.85);
+}
+
+.cf65-lightbox .cf65-lightbox__frame img {
+	display: block;
+	width: auto;
+	max-width: 92vw;
+	height: auto;
+	max-height: 82vh;
+}
+
+:where(.cf65-lightbox__frame) p {
+	margin: 0.75em 0 0;
+}
+
+:where(.cf65-lightbox__close) {
+	display: inline-flex;
+	position: absolute;
+	inset-block-end: 100%;
+	inset-inline-end: 0;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 0;
+	color: #fff;
+	background: none;
+	cursor: pointer;
+}
+
+:where(.cf65-lightbox__close) svg {
+	width: 1.75rem;
+	height: 1.75rem;
+}
+
+:where(.cf65-lightbox__close):focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: -2px;
+}

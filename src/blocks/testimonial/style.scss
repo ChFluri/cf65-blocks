@@ -37,7 +37,8 @@
 	align-self: center;
 }
 
-:where(.cf65-testimonial > .cf65-image:first-of-type) img {
+:where(.cf65-testimonial > .cf65-image:first-of-type) img,
+:where(.cf65-testimonial > .cf65-image:first-of-type) .cf65-image__frame {
 	width: var(--cf65-avatar-size);
 	aspect-ratio: 1;
 	object-fit: cover;

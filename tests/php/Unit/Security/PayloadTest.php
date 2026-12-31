@@ -60,10 +60,10 @@ final class PayloadTest extends TestCase {
 							'mobile'  => $payload,
 						)
 						: $payload;
-					yield \sprintf( '%s %s %s #%d', $name, $entry['attr'], $entry['property'], $i ) => array( $name, $entry, $value );
+					yield \sprintf( '%s %s %s%s #%d', $name, $entry['attr'], $entry['property'], $entry['selector'] ?? '', $i ) => array( $name, $entry, $value );
 				}
 				if ( ! empty( $entry['responsive'] ) ) {
-					yield \sprintf( '%s %s %s Liste', $name, $entry['attr'], $entry['property'] ) => array( $name, $entry, array( '10px' ) );
+					yield \sprintf( '%s %s %s%s Liste', $name, $entry['attr'], $entry['property'], $entry['selector'] ?? '' ) => array( $name, $entry, array( '10px' ) );
 				}
 			}
 		}
