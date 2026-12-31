@@ -33,6 +33,7 @@ export function withDeviceValue( values, device, next ) {
  * @property {string}  label     Name, z. B. „Oben“.
  * @property {Element} [icon]    Icon.
  * @property {string}  [shared]  Gemeinsames Attribut, das ohne eigenen Wert gilt.
+ * @property {boolean} [plain]   Ein Wert für alle Geräte, auch wenn die übrigen pro Gerät gelten.
  */
 
 /**
@@ -50,9 +51,11 @@ export function inheritedLength( attributes, side, device, responsive = true ) {
 	if ( ! responsive ) {
 		return shared;
 	}
-	let value = shared?.[ device ];
+	// Ein gemeinsamer Wert ohne Geräte steht im CSS bei Desktop.
+	const common = typeof shared === 'string' ? { desktop: shared } : shared;
+	let value = common?.[ device ];
 	for ( const larger of LARGER[ device ] ) {
-		value ??= own?.[ larger ] ?? shared?.[ larger ];
+		value ??= own?.[ larger ] ?? common?.[ larger ];
 	}
 	return value;
 }

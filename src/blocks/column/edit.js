@@ -142,6 +142,13 @@ export default function Edit( {
 										setAttributes( {
 											backgroundColor: next,
 										} ),
+									hover: {
+										value: attributes.backgroundColorHover,
+										onChange: ( next ) =>
+											setAttributes( {
+												backgroundColorHover: next,
+											} ),
+									},
 								},
 							] }
 						/>

@@ -50,6 +50,22 @@ const ALIGN_OPTIONS = [
 	},
 ];
 
+const STANDARD = { label: __( 'Standard', 'cf65-blocks' ), value: '' };
+
+const PER_ROW_OPTIONS = [
+	STANDARD,
+	...[ '1', '2', '3', '4', '5', '6' ].map( ( value ) => ( {
+		label: value,
+		value,
+	} ) ),
+];
+
+const WRAP_OPTIONS = [
+	STANDARD,
+	{ label: __( 'Nie umbrechen', 'cf65-blocks' ), value: 'nowrap' },
+	{ label: __( 'Wenn der Platz fehlt', 'cf65-blocks' ), value: 'wrap' },
+];
+
 const JUSTIFY_OPTIONS = [
 	...HORIZONTAL_OPTIONS,
 	...spreadOptions( 'horizontal' ),
@@ -178,6 +194,21 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									'Beim Verringern werden die letzten Spalten samt Inhalt entfernt.',
 									'cf65-blocks'
 								) }
+							/>
+							<ResponsiveSelect
+								{ ...props }
+								attribute="perRow"
+								label={ __(
+									'Spalten pro Zeile',
+									'cf65-blocks'
+								) }
+								options={ PER_ROW_OPTIONS }
+							/>
+							<ResponsiveSelect
+								{ ...props }
+								attribute="wrap"
+								label={ __( 'Umbruch', 'cf65-blocks' ) }
+								options={ WRAP_OPTIONS }
 							/>
 							<ResponsiveLength
 								{ ...props }

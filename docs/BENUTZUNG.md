@@ -117,7 +117,7 @@ Viele Blöcke haben dieselben Grundeinstellungen. Sie gelten für das **äussere
 |---|---|---|
 | Abstände | Layout | Innenabstand vertikal/horizontal oder pro Seite, Aussenabstand für alle vier Seiten (je responsiv). Ohne Innenabstand heisst das Panel *Aussenabstand* |
 | Blockbreite | Layout | Maximale Breite (responsiv) und Lage des Blocks (links, Mitte, rechts). Links und rechts richten sich nach dem umgebenden Element; direkt auf der Seite ist das der Seitenrand, darum den Block besser in eine Spalte setzen. Bei jedem cf65-Block ausser dem Icon-Listen-Eintrag; Blöcke mit eigener *Breite* zeigen es nur, wenn schon etwas gesetzt ist |
-| Rahmen & Schatten | Style | Rahmenstil (Keiner, Durchgezogen, Gestrichelt, Gepunktet, Doppelt), Rahmenbreite, Rahmenfarbe (auch Hover), Eckenradius (gemeinsam oder pro Ecke), Schatten (Keiner, Klein, Mittel, Gross oder *Eigener Wert* mit Farbe, Versatz, Weichheit, Ausdehnung und Schatten nach innen; auch Hover). Hat ein Block nur eines von beiden, heisst das Panel *Rahmen* oder *Schatten* |
+| Rahmen & Schatten | Style | Rahmenstil (Keiner, Durchgezogen, Gestrichelt, Gepunktet, Doppelt), Rahmenbreite (gemeinsam oder pro Seite; pro Seite responsiv, Seiten ohne Angabe bleiben ohne Rahmen, wenn kein gemeinsamer Wert gesetzt ist), Rahmenfarbe (auch Hover), Eckenradius (gemeinsam oder pro Ecke), Schatten (Keiner, Klein, Mittel, Gross oder *Eigener Wert* mit Farbe, Versatz, Weichheit, Ausdehnung und Schatten nach innen; auch Hover). Hat ein Block nur eines von beiden, heisst das Panel *Rahmen* oder *Schatten* |
 | Hintergrundfarbe | Style | Hintergrund, Hintergrund (Hover) |
 | Hintergrundbild | Style | Bild aus der Mediathek, *Dynamischer Wert* (z. B. Beitragsbild), Grösse (Füllen, Einpassen, Originalgrösse), Position, Wiederholen |
 | Farbschicht über dem Bild | Style | Farbe und Deckkraft (Standard 50 %) einer Schicht zwischen Hintergrund und Inhalt, damit Text auf Bildern lesbar bleibt. Für Spalten, Spalte, Karte, Call to Action, Feature, Feature-Raster, Icon-Box, Zahlen-Box, Preis-Box, Team-Mitglied und Testimonial; Hero und Bild-Box haben eine eigene |
@@ -282,6 +282,8 @@ Neu eingefügt enthält *Spalten* zwei leere Spalten.
 | Ort | Einstellung | Hinweis |
 |---|---|---|
 | Layout → Spalten | Anzahl | 1–6; beim Verringern werden die **letzten Spalten samt Inhalt entfernt** |
+| Layout → Spalten | Spalten pro Zeile | responsiv, 1–6; weitere Spalten rutschen in die nächste Zeile, der Abstand ist eingerechnet. Z. B. Tablet *2*, Mobil *1*. Eine Breite, die eine Spalte auf demselben Gerät hat, geht vor |
+| Layout → Spalten | Umbruch | responsiv; für Spalten mit eigener Breite: *Wenn der Platz fehlt* oder *Nie umbrechen* (auf dem Handy bleiben sie dann nebeneinander). Ohne Angabe brechen Spalten nur mobil um |
 | Layout → Spalten | Abstand | responsiv; Standard `2em` |
 | Layout → Spalten | Abstand der Zeilen | responsiv; zwischen umbrochenen oder gestapelten Spalten, ohne Angabe wie *Abstand* |
 | Layout → Spalten | Maximale Inhaltsbreite | responsiv; für Abschnitte in weiter oder voller Breite: Der Hintergrund bleibt breit, die Spalten sind zusammen höchstens so breit und stehen in der Mitte. *Theme normal* und *Theme weit* übernehmen die Breiten des Themes. Der Innenabstand links und rechts bleibt das Minimum |
@@ -306,14 +308,14 @@ Neu eingefügt enthält *Spalten* zwei leere Spalten.
 | Layout → Aussenabstand | alle vier Seiten | responsiv |
 | Layout → Link | URL, Dynamischer Wert, In neuem Tab öffnen | wie beim [Button](#33-button-cf65button); die **ganze Spalte** wird anklickbar. Buttons und Links darin behalten ihr eigenes Ziel |
 | Layout → Link | Beschriftung für Screenreader | erscheint, sobald ein Link gesetzt ist; Pflicht für Barrierefreiheit |
-| Style → Farben | Hintergrund | |
+| Style → Farben | Hintergrund | normal und bei Hover |
 
 Verhalten der Breiten:
 
 - Spalten ohne Breite teilen sich den restlichen Platz gleichmässig.
 - Tablet übernimmt die Desktop-Breite, solange keine Tablet-Breite gesetzt ist.
-- **Mobil werden die Spalten untereinander gestapelt** (je 100 % breit), solange keine mobile Breite gesetzt ist. Mobil dürfen die Spalten umbrechen, und der Abstand zählt mit: `50%` + `50%` + Abstand `2em` stapelt trotzdem. Für zwei Spalten auf dem Handy z. B. bei Mobil Breite `48%` und Abstand `4%` setzen.
-- Auf Desktop und Tablet brechen Spalten nie um; Breiten über 100 % werden proportional gestaucht.
+- **Mobil werden die Spalten untereinander gestapelt** (je 100 % breit), solange keine mobile Breite gesetzt ist. Mobil dürfen die Spalten umbrechen, und der Abstand zählt mit: `50%` + `50%` + Abstand `2em` stapelt trotzdem. Für zwei Spalten auf dem Handy im Container *Spalten pro Zeile* bei Mobil auf *2* stellen.
+- Auf Desktop und Tablet brechen Spalten nur um, wenn *Spalten pro Zeile* oder *Umbruch* gesetzt ist; sonst werden Breiten über 100 % proportional gestaucht.
 - Breiten verschachtelter Spalten wirken nur auf ihre eigene Ebene.
 
 ### 3.6 Abstandhalter (`cf65/spacer`)
@@ -1331,7 +1333,7 @@ So wird nur der geöffnete Inhalt umgewandelt. Stackable erst entfernen, wenn al
 | Carousel, Horizontal Scroller | Carousel, Horizontal Scroller |
 
 - **Übrige Blöcke** (andere Stackable-Blöcke, Shortcodes, Blöcke anderer Plugins) bleiben unverändert, auch innerhalb von Spalten.
-- **Werte ohne cf65-Einstellung**, z. B. ein Rahmen nur rechts oder ein Versatz, stehen danach unter *Erweitert → Eigenes CSS*. Das braucht beim Speichern die Berechtigung `unfiltered_html`; der Dialog warnt, wenn sie fehlt.
+- **Werte ohne cf65-Einstellung**, z. B. ungleiche Spaltenbreiten mit Umbruch, stehen danach unter *Erweitert → Eigenes CSS*. Das braucht beim Speichern die Berechtigung `unfiltered_html`; der Dialog warnt, wenn sie fehlt.
 - **Icons** werden als eigene Icons gespeichert (Name `custom-stackable-…`), gleiche Icons nur einmal. Neue Icons speichern dürfen nur Administratoren. Sie zählen zur Höchstzahl von 200.
 - **Farben des Themes** bleiben verknüpft. Design-Vorgaben von Stackable werden durch ihren Wert ersetzt.
 - **Links** von Spalten, Bildern und Icons stehen danach unter *Layout → Link*. Spalten erhalten als Beschriftung für Screenreader die erste Überschrift, sonst den ersten Text.

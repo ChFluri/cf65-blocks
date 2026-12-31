@@ -2,6 +2,9 @@
 
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 :where(.cf65-feature) {
+	--cf65-row: initial;
+	--cf65-row-tablet: initial;
+	--cf65-row-mobile: initial;
 	display: flex;
 	flex-wrap: nowrap;
 	gap: 2em;

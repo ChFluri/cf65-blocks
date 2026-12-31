@@ -48,15 +48,18 @@ export default function SidesControl( {
 	const fields = single ? sides : shared;
 	const all = [ ...shared, ...sides ];
 
-	const read = ( attribute, key = device ) =>
-		responsive ? attributes[ attribute ]?.[ key ] : attributes[ attribute ];
-	const write = ( attribute, next ) => ( {
-		[ attribute ]: responsive
-			? withDeviceValue( attributes[ attribute ], device, next )
+	const perDevice = ( side ) => responsive && ! side.plain;
+	const read = ( side, key = device ) =>
+		perDevice( side )
+			? attributes[ side.attribute ]?.[ key ]
+			: attributes[ side.attribute ];
+	const write = ( side, next ) => ( {
+		[ side.attribute ]: perDevice( side )
+			? withDeviceValue( attributes[ side.attribute ], device, next )
 			: next,
 	} );
 	const has = ( key ) =>
-		all.some( ( { attribute } ) => read( attribute, key ) !== undefined );
+		all.some( ( side ) => read( side, key ) !== undefined );
 
 	const toggle = () => {
 		setOpened( ! single );
@@ -81,7 +84,9 @@ export default function SidesControl( {
 	return (
 		<div role="group" aria-label={ label } className="cf65-control">
 			<ControlHeader label={ label }>
-				{ responsive && <DeviceSwitch device={ device } has={ has } /> }
+				{ fields.some( perDevice ) && (
+					<DeviceSwitch device={ device } has={ has } />
+				) }
 				<span className="cf65-control__end">
 					{ has( device ) && (
 						<ResetButton
@@ -89,8 +94,8 @@ export default function SidesControl( {
 								setAttributes(
 									Object.assign(
 										{},
-										...all.map( ( { attribute } ) =>
-											write( attribute, undefined )
+										...all.map( ( side ) =>
+											write( side, undefined )
 										)
 									)
 								)
@@ -120,7 +125,7 @@ export default function SidesControl( {
 						compact
 						negative={ negative }
 						maxPx={ maxPx }
-						value={ read( side.attribute ) }
+						value={ read( side ) }
 						inherited={ inheritedLength(
 							attributes,
 							side,
@@ -128,7 +133,7 @@ export default function SidesControl( {
 							responsive
 						) }
 						onChange={ ( next ) =>
-							setAttributes( write( side.attribute, next ) )
+							setAttributes( write( side, next ) )
 						}
 					/>
 				) ) }

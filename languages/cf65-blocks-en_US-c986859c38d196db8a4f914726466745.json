@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T17:19:32+00:00",
+    "translation-revision-date": "2026-12-31T18:12:09+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/columns\/index.js",
     "domain": "messages",
@@ -88,6 +88,12 @@
             "Mindesth\u00f6he": [
                 "Minimum height"
             ],
+            "Nie umbrechen": [
+                "Never wrap"
+            ],
+            "Wenn der Platz fehlt": [
+                "When space runs out"
+            ],
             "Theme normal": [
                 "Theme default"
             ],
@@ -105,6 +111,12 @@
             ],
             "Beim Verringern werden die letzten Spalten samt Inhalt entfernt.": [
                 "Reducing removes the last columns including their content."
+            ],
+            "Spalten pro Zeile": [
+                "Columns per row"
+            ],
+            "Umbruch": [
+                "Wrapping"
             ],
             "Abstand der Zeilen": [
                 "Row spacing"

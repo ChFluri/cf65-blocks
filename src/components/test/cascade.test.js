@@ -17,6 +17,16 @@ describe( 'inheritedLength', () => {
 		expect( inheritedLength( {}, side, 'mobile' ) ).toBeUndefined();
 	} );
 
+	it( 'gemeinsamer Wert ohne Geräte gilt ab Desktop', () => {
+		const attributes = {
+			padding: '3px',
+			paddingTop: { tablet: '1px' },
+		};
+		expect( inheritedLength( attributes, side, 'desktop' ) ).toBe( '3px' );
+		expect( inheritedLength( attributes, side, 'tablet' ) ).toBe( '3px' );
+		expect( inheritedLength( attributes, side, 'mobile' ) ).toBe( '1px' );
+	} );
+
 	it( 'ohne Geräte gilt der gemeinsame Wert', () => {
 		expect(
 			inheritedLength( { padding: '8px' }, side, 'desktop', false )
