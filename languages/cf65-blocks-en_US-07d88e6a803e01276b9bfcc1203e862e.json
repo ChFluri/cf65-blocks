@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-30T10:36:39+00:00",
+    "translation-revision-date": "2026-12-31T12:29:23+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -39,6 +39,39 @@
             ],
             "Ger\u00e4t": [
                 "Device"
+            ],
+            "Solid": [
+                "Solid"
+            ],
+            "Regular": [
+                "Regular"
+            ],
+            "Light": [
+                "Light"
+            ],
+            "Thin": [
+                "Thin"
+            ],
+            "Duotone": [
+                "Duotone"
+            ],
+            "Sharp Solid": [
+                "Sharp Solid"
+            ],
+            "Sharp Regular": [
+                "Sharp Regular"
+            ],
+            "Sharp Light": [
+                "Sharp Light"
+            ],
+            "Sharp Thin": [
+                "Sharp Thin"
+            ],
+            "Sharp Duotone": [
+                "Sharp Duotone"
+            ],
+            "Marken": [
+                "Brands"
             ],
             "Stil": [
                 "Style"
@@ -771,6 +804,53 @@
             ],
             "Wird nur auf der Website gepr\u00fcft. Im Editor bleibt der Block sichtbar (gestrichelter Rahmen).": [
                 "Only checked on the website. In the editor the block stays visible (dashed border)."
+            ],
+            "%s: noch nicht unterst\u00fctzt, bleibt unver\u00e4ndert.": [
+                "%s: not supported yet, stays unchanged."
+            ],
+            "%1$s: Link auf %2$s bitte neu setzen.": [
+                "%1$s: please set the link to %2$s again."
+            ],
+            "%s: Das Icon im Button wird nicht \u00fcbernommen.": [
+                "%s: the icon in the button is not carried over."
+            ],
+            "%s: Die Folien gleiten, statt zu \u00fcberblenden.": [
+                "%s: slides move instead of fading."
+            ],
+            "%1$s: zeigt eine Folie statt %2$s gleichzeitig.": [
+                "%1$s: shows one slide at a time instead of %2$s."
+            ],
+            "%1$s: Einstellung \u201e%2$s\u201c wird nicht \u00fcbernommen.": [
+                "%1$s: the setting \u201c%2$s\u201d is not carried over."
+            ],
+            "Stackable-Bl\u00f6cke umwandeln": [
+                "Convert Stackable blocks"
+            ],
+            "%d Stackable-Block wird durch cf65-Bl\u00f6cke ersetzt.": [
+                "%d Stackable block will be replaced with cf65 blocks.",
+                "%d Stackable blocks will be replaced with cf65 blocks."
+            ],
+            "Dieser Inhalt enth\u00e4lt keine Stackable-Bl\u00f6cke, die sich umwandeln lassen.": [
+                "This content has no Stackable blocks that can be converted."
+            ],
+            "Mit deinem Konto geht beim Speichern eigenes CSS verloren, das f\u00fcr einen Teil der Gestaltung n\u00f6tig ist. Am besten wandelt ein Administrator diesen Inhalt um.": [
+                "With your account, custom CSS that part of the design needs is lost when saving. It is best if an administrator converts this content."
+            ],
+            "Bitte danach pr\u00fcfen:": [
+                "Please check afterwards:"
+            ],
+            "Die Icons konnten nicht gespeichert werden, der Inhalt ist unver\u00e4ndert: %s": [
+                "The icons could not be saved, the content is unchanged: %s"
+            ],
+            "Abbrechen": [
+                "Cancel"
+            ],
+            "%d Stackable-Block umgewandelt. Bitte pr\u00fcfen und speichern.": [
+                "%d Stackable block converted. Please check and save.",
+                "%d Stackable blocks converted. Please check and save."
+            ],
+            "Umwandeln": [
+                "Convert"
             ],
             "Kein Wert im aktuellen Beitrag": [
                 "No value in the current post"

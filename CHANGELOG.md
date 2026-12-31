@@ -5,6 +5,15 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ## [Unreleased]
 
+## [1.4.0] – 2026-12-31
+
+### Hinzugefügt
+
+- **Link für Bild, Icon und ganze Spalte** (Layout → Link): Adresse, dynamischer Wert, neuer Tab. Buttons und Links in einer verlinkten Spalte behalten ihr eigenes Ziel.
+- **Seitensuche im Link-Feld**, auch bei Button und Icon-Button: Titel tippen und Seite auswählen.
+- **Stackable-Blöcke umwandeln** (Optionen-Menü des Editors): ersetzt die Stackable-Blöcke des geöffneten Inhalts durch cf65-Blöcke, auch wenn Stackable nicht mehr aktiv ist. Unterstützt Spalten, Überschrift, Text, Untertitel, Button, Button-Gruppe, Bild, Icon, Icon mit Text, Abstandhalter, Count Up, Video Popup, Carousel und Horizontal Scroller. Fremde und nicht unterstützte Blöcke bleiben unverändert; was sich nicht übertragen lässt, zeigt der Dialog vorher an.
+- **Alle Inhalte auf einmal umwandeln** (Einstellungen → cf65 Blocks → Umwandeln): Liste aller Inhalte mit Stackable-Blöcken nach Art, Auswahl einzeln oder pro Art (leere Überreste sind nicht vorausgewählt), Umwandlung in einem Durchgang und Zurücksetzen pro Inhalt.
+
 ## [1.3.0] – 2026-12-30
 
 ### Hinzugefügt
@@ -117,7 +126,8 @@ Erste stabile Version.
 
 - Debug-Modus: Die Blockmessung startet auf `pre_render_block` mit spätester statt frühester Priorität, damit kurzgeschlossene Blöcke (z. B. ausgeblendete) keinen offenen Timer hinterlassen.
 
-[Unreleased]: https://github.com/ChFluri/cf65-blocks/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/ChFluri/cf65-blocks/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.0.0...v1.1.0

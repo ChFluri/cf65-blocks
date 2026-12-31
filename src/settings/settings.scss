@@ -107,3 +107,32 @@
 		margin: 0 0 12px;
 	}
 }
+
+.cf65-settings__convert {
+
+	th,
+	td {
+		vertical-align: top;
+	}
+
+	.components-base-control__field {
+		margin: 0;
+	}
+
+	ul {
+		margin: 4px 0 0 1.5em;
+		list-style: disc;
+	}
+}
+
+.cf65-settings__convert-group .components-checkbox-control__label {
+	font-weight: 600;
+}
+
+.cf65-settings__convert-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin: 16px 0;
+}

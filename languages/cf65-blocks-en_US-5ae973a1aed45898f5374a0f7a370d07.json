@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-30T10:36:39+00:00",
+    "translation-revision-date": "2026-12-31T12:29:23+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/button\/index.js",
     "domain": "messages",
@@ -100,12 +100,6 @@
             "Gr\u00f6sse": [
                 "Size"
             ],
-            "Schriftst\u00e4rke": [
-                "Font weight"
-            ],
-            "Text (Hover)": [
-                "Text (hover)"
-            ],
             "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop.": [
                 "Optional: value from the current post, also in a Query Loop."
             ],
@@ -139,11 +133,26 @@
             "URL": [
                 "URL"
             ],
+            "Adresse einf\u00fcgen oder Seite suchen": [
+                "Paste URL or search for a page"
+            ],
             "Ung\u00fcltige oder nicht erlaubte URL \u2013 der Link wird nicht ausgegeben.": [
                 "Invalid or disallowed URL \u2013 the link is not output."
             ],
             "In neuem Tab \u00f6ffnen": [
                 "Open in new tab"
+            ],
+            "Beschriftung f\u00fcr Screenreader": [
+                "Label for screen readers"
+            ],
+            "Beschreibt das Ziel, z. B. \u201eZum Kontaktformular\u201c. Pflicht f\u00fcr Barrierefreiheit.": [
+                "Describes the target, e.g. \u201cTo the contact form\u201d. Required for accessibility."
+            ],
+            "Schriftst\u00e4rke": [
+                "Font weight"
+            ],
+            "Text (Hover)": [
+                "Text (hover)"
             ],
             "Hintergrund": [
                 "Background"

@@ -1,0 +1,587 @@
+// @vitest-environment jsdom
+
+/**
+ * Stackable → cf65: Zuordnung der Attribute, Inhalte aus dem HTML, fremde
+ * Blöcke, Hinweise. Alle Inhalte sind erfunden.
+ */
+import * as blocksApi from '@wordpress/blocks';
+import { createElement, RawHTML } from '@wordpress/element';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+
+import { convertCss } from '../../advanced/custom-css';
+import { registerDefinitions } from '../../blocks/definitions';
+import {
+	analyse,
+	buildBlocks,
+	buildMarkup,
+	hash,
+	hasStackable,
+} from '../build';
+import { add, color, length } from '../values';
+
+const { getBlockType, parse, registerBlockType, serialize } = blocksApi;
+
+beforeAll( () => {
+	registerDefinitions( blocksApi );
+	registerBlockType( 'core/missing', {
+		apiVersion: 3,
+		title: 'Missing',
+		category: 'text',
+		attributes: {
+			originalName: { type: 'string' },
+			originalUndelimitedContent: { type: 'string' },
+			originalContent: { type: 'string', source: 'raw' },
+		},
+		supports: { html: false, className: false, customClassName: false },
+		edit: () => null,
+		save: ( { attributes } ) =>
+			createElement( RawHTML, null, attributes.originalContent ),
+	} );
+	blocksApi.setUnregisteredTypeHandlerName( 'core/missing' );
+} );
+
+const block = ( name, attributes, html = '' ) =>
+	`<!-- wp:stackable/${ name } ${ JSON.stringify(
+		attributes
+	) } -->${ html }<!-- /wp:stackable/${ name } -->`;
+const text = ( attributes = {}, content = 'Text' ) =>
+	block(
+		'text',
+		attributes,
+		`<div class="stk-block"><p class="stk-block-text__text">${ content }</p></div>`
+	);
+const column = ( attributes, inner, after = '' ) =>
+	block(
+		'column',
+		attributes,
+		`<div class="stk-block"><div class="stk-column-wrapper">${ inner }</div>${ after }</div>`
+	);
+const columns = ( attributes, ...inner ) =>
+	block( 'columns', attributes, `<div>${ inner.join( '' ) }</div>` );
+
+/**
+ * Wandelt um und prüft, was immer gelten muss.
+ *
+ * @param {string} markup Markup.
+ * @return {{blocks: Object[], first: Object, notes: Object[], markup: string}} Ergebnis.
+ */
+function convert( markup ) {
+	const result = analyse( markup );
+	const blocks = buildBlocks( result.nodes );
+	const check = ( list ) =>
+		list.forEach( ( { name, attributes, innerBlocks } ) => {
+			if ( name.startsWith( 'cf65/' ) ) {
+				const known = getBlockType( name ).attributes;
+				for ( const key of Object.keys( attributes ) ) {
+					expect( known ).toHaveProperty( key );
+				}
+				const css = convertCss( 'abcd1234', attributes.customCss );
+				expect( css.ignored ).toEqual( [] );
+			}
+			check( innerBlocks );
+		} );
+	check( blocks );
+	const output = serialize( blocks );
+	const valid = ( list ) =>
+		list.forEach( ( item ) => {
+			expect( [ item.name, item.isValid ] ).toEqual( [
+				item.name,
+				true,
+			] );
+			valid( item.innerBlocks );
+		} );
+	valid( parse( output ) );
+	return { ...result, blocks, first: blocks[ 0 ], markup: output };
+}
+
+describe( 'Werte', () => {
+	it( 'Längen: Einheit, Variablen, Ungültiges', () => {
+		expect( length( 20 ) ).toBe( '20px' );
+		expect( length( '45.00000000000001', '%' ) ).toBe( '45%' );
+		expect( length( 0 ) ).toBe( '0' );
+		expect( length( '' ) ).toBeUndefined();
+		expect( length( 'var(--stk--preset--spacing--30, 0.67rem)' ) ).toBe(
+			'0.67rem'
+		);
+		expect( length( 'var(--theme-gap, 10px)' ) ).toBe( 'var(--theme-gap)' );
+		expect( length( 'expression(1)' ) ).toBeUndefined();
+	} );
+
+	it( 'Farben: Theme-Variablen bleiben, Stackable-Variablen nicht', () => {
+		expect( color( 'var(--theme-palette-color-1, #4E5544)' ) ).toBe(
+			'var(--theme-palette-color-1)'
+		);
+		expect( color( 'var(--stk-color, #fff)' ) ).toBe( '#fff' );
+		expect( color( '#ffffffc7' ) ).toBe( '#ffffffc7' );
+		expect( color( 'red;}' ) ).toBeUndefined();
+	} );
+
+	it( 'Summen', () => {
+		expect( add( '12px', '12px' ) ).toBe( '24px' );
+		expect( add( '0', '1rem' ) ).toBe( '1rem' );
+		expect( add( '1rem', '12px' ) ).toBe( 'calc(1rem + 12px)' );
+	} );
+
+	it( 'Kennung ist stabil', () => {
+		expect( hash( '<svg/>' ) ).toMatch( /^[0-9a-f]{16}$/ );
+		expect( hash( '<svg/>' ) ).toBe( hash( '<svg/>' ) );
+		expect( hash( '<svg/>' ) ).not.toBe( hash( '<svg />' ) );
+	} );
+} );
+
+describe( 'Texte', () => {
+	it( 'Text mit Einstellungen pro Gerät', () => {
+		const { first, notes } = convert(
+			text(
+				{
+					fontSize: '24',
+					fontSizeTablet: 20,
+					fontWeight: '600',
+					contentAlign: 'center',
+					textColor1: '#ff0000',
+					blockMargin: { top: '', bottom: 40 },
+					opacity: 0.5,
+					hideMobile: true,
+				},
+				'Hallo <strong>Welt</strong>'
+			)
+		);
+		expect( first.name ).toBe( 'cf65/text' );
+		expect( first.attributes ).toMatchObject( {
+			content: 'Hallo <strong>Welt</strong>',
+			fontSize: { desktop: '24px', tablet: '20px' },
+			fontWeight: '600',
+			textAlign: { desktop: 'center' },
+			textColor: '#ff0000',
+			styleMarginBottom: { desktop: '40px' },
+			styleOpacity: '0.5',
+			cf65Hide: [ 'mobile' ],
+		} );
+		expect( notes ).toEqual( [] );
+	} );
+
+	it( 'Überschrift: Ebene aus dem HTML, Anker, als <p> wird Text', () => {
+		const heading = ( tag ) =>
+			convert(
+				block(
+					'heading',
+					{ textTag: tag },
+					`<div class="stk-block" id="start"><${ tag } class="stk-block-heading__text">Titel</${ tag }></div>`
+				)
+			).first;
+		expect( heading( 'h5' ) ).toMatchObject( {
+			name: 'cf65/heading',
+			attributes: { level: 5, content: 'Titel', anchor: 'start' },
+		} );
+		expect( heading( 'p' ).name ).toBe( 'cf65/text' );
+	} );
+
+	it( 'Versatz und Schatten werden eigenes CSS', () => {
+		const { customCss } = convert(
+			text( {
+				blockShadow: '0px 10px 30px #0000000d',
+				positionNum: { top: -30, right: '', bottom: '', left: '' },
+			} )
+		).first.attributes;
+		expect( customCss ).toContain( 'box-shadow: 0px 10px 30px #0000000d;' );
+		expect( customCss ).toContain( 'position: relative;' );
+		expect( customCss ).toContain( 'top: -30px;' );
+	} );
+} );
+
+describe( 'Spalten', () => {
+	it( 'Standardabstand zwischen Spalten, 0 bei einer einzelnen', () => {
+		const two = convert(
+			columns( {}, column( {}, text() ), column( {}, text() ) )
+		).first;
+		expect( two.name ).toBe( 'cf65/columns' );
+		expect( two.innerBlocks ).toHaveLength( 2 );
+		expect( two.attributes.gap ).toEqual( {
+			desktop: '24px',
+			mobile: '16px',
+		} );
+		const one = convert( columns( {}, column( {}, text() ) ) ).first;
+		expect( one.attributes.gap ).toEqual( { desktop: '0' } );
+	} );
+
+	it( 'Spalten mit Hintergrund stossen aneinander', () => {
+		const { first } = convert(
+			columns(
+				{},
+				column(
+					{ hasBackground: true, blockBackgroundColor: '#111111' },
+					text()
+				),
+				column( {}, text() )
+			)
+		);
+		expect( first.attributes.gap ).toEqual( { desktop: '0' } );
+		expect( first.innerBlocks[ 0 ].attributes ).toMatchObject( {
+			backgroundColor: '#111111',
+			padding: { desktop: '36px', mobile: '24px' },
+		} );
+	} );
+
+	it( 'Hintergrundbild mit Farbschicht', () => {
+		const attributes = {
+			hasBackground: true,
+			blockBackgroundColor: '#000000',
+			blockBackgroundMediaUrl: 'https://example.com/a.jpg',
+			blockBackgroundMediaId: 7,
+			align: 'full',
+			blockHeight: '100',
+			blockHeightUnit: 'vh',
+		};
+		const { attributes: result } = convert(
+			columns( attributes, column( {}, text() ) )
+		).first;
+		expect( result ).toMatchObject( {
+			align: 'full',
+			minHeight: { desktop: '100vh' },
+			styleBackgroundImage: { url: 'https://example.com/a.jpg', id: 7 },
+			styleOverlayColor: '#000000',
+			styleOverlayOpacity: '0.5',
+		} );
+		expect( result.customCss ).toContain(
+			'var(--wp--style--global--content-size, 900px)'
+		);
+		const none = convert(
+			columns(
+				{ ...attributes, blockBackgroundTintStrength: 0 },
+				column( {}, text() )
+			)
+		).first.attributes;
+		expect( none.styleOverlayColor ).toBeUndefined();
+	} );
+
+	it( 'verschiedene Seiten eines Rahmens', () => {
+		const { customCss } = convert(
+			columns(
+				{},
+				column(
+					{
+						blockBorderType: 'solid',
+						blockBorderColor: '#333333',
+						blockBorderWidth: {
+							top: 0,
+							right: 1,
+							bottom: 0,
+							left: 0,
+						},
+					},
+					text()
+				)
+			)
+		).first.innerBlocks[ 0 ].attributes;
+		expect( customCss ).toContain( 'border-width: 0 1px 0 0;' );
+	} );
+
+	it( 'Umbruch auf dem Tablet', () => {
+		const { first } = convert(
+			columns(
+				{},
+				column( { columnWidth: 40, columnWidthTablet: 100 }, text() ),
+				column( { columnWidth: 60, columnWidthTablet: 100 }, text() )
+			)
+		);
+		expect( first.attributes.customCss ).toMatch(
+			/max-width: 1024px[^]*flex-wrap: wrap/
+		);
+		expect( first.innerBlocks[ 0 ].attributes.width ).toEqual( {
+			desktop: '40%',
+			tablet: '100%',
+		} );
+	} );
+
+	it( 'Link der Spalte wird übernommen, Beschriftung aus dem Text', () => {
+		const link = ( href, target = '' ) =>
+			`<a class="stk-link stk-block-link" href="${ href }"${ target } aria-hidden="true"></a>`;
+		const { first, notes } = convert(
+			columns(
+				{},
+				column(
+					{},
+					text( {}, 'Zur <strong>Karte</strong>' ),
+					link( '/karte/', ' target="_blank"' )
+				)
+			)
+		);
+		expect( first.innerBlocks[ 0 ].attributes ).toMatchObject( {
+			linkUrl: '/karte/',
+			linkNewTab: true,
+			linkLabel: 'Zur Karte',
+		} );
+		expect(
+			first.innerBlocks[ 0 ].innerBlocks[ 0 ].attributes.content
+		).toBe( 'Zur <strong>Karte</strong>' );
+		expect( notes ).toEqual( [] );
+
+		const bad = 'javascript:alert(1)';
+		const refused = convert(
+			columns( {}, column( {}, text(), link( bad ) ) )
+		);
+		expect( refused.first.innerBlocks[ 0 ].attributes ).not.toHaveProperty(
+			'linkUrl'
+		);
+		expect( refused.notes ).toEqual( [
+			{ block: 'stackable/column', type: 'link', value: bad },
+		] );
+	} );
+
+	it( 'Links von Bild und Icon werden übernommen', () => {
+		const { blocks, notes } = convert(
+			block(
+				'image',
+				{ imageUrl: 'https://example.com/b.jpg' },
+				'<div><a class="stk-link" href="/bild/"><figure><img src="https://example.com/b.jpg" alt="Ein Bild"/></figure></a></div>'
+			) +
+				block(
+					'icon',
+					{ icon: '<svg viewBox="0 0 1 1"><path d="M0 0h1"/></svg>' },
+					'<div><a class="stk-link" href="/icon/" target="_blank"></a></div>'
+				)
+		);
+		expect( blocks[ 0 ].attributes.linkUrl ).toBe( '/bild/' );
+		expect( blocks[ 1 ].attributes ).toMatchObject( {
+			linkUrl: '/icon/',
+			linkNewTab: true,
+		} );
+		expect( notes ).toEqual( [] );
+	} );
+
+	it( 'Ausrichtung gilt für die Kindblöcke', () => {
+		const { first } = convert(
+			columns( {}, column( { contentAlign: 'right' }, text() ) )
+		);
+		expect(
+			first.innerBlocks[ 0 ].innerBlocks[ 0 ].attributes.textAlign
+		).toEqual( { desktop: 'right' } );
+	} );
+} );
+
+describe( 'Weitere Blöcke', () => {
+	it( 'Button-Gruppe mit Kontur-Button', () => {
+		const button = block(
+			'button',
+			{
+				className: 'is-style-ghost eigene-klasse',
+				buttonBorderColor: '#ffffff',
+				textColor1: '#ffffff',
+			},
+			'<div><a class="stk-link stk-button" href="/kontakt/" target="_blank"><span class="stk-button__inner-text">Los</span></a></div>'
+		);
+		const { first } = convert(
+			block(
+				'button-group',
+				{ contentAlign: 'center' },
+				`<div>${ button }</div>`
+			)
+		);
+		expect( first ).toMatchObject( {
+			name: 'cf65/button-group',
+			attributes: { justify: { desktop: 'center' } },
+		} );
+		const { attributes } = first.innerBlocks[ 0 ];
+		expect( attributes ).toMatchObject( {
+			content: 'Los',
+			url: '/kontakt/',
+			opensInNewTab: true,
+			backgroundColor: 'transparent',
+			className: 'eigene-klasse',
+		} );
+		expect( attributes.customCss ).toContain( 'border-color: #ffffff;' );
+	} );
+
+	it( 'Bild', () => {
+		const { first } = convert(
+			block(
+				'image',
+				{
+					imageUrl: 'https://example.com/b.jpg',
+					imageId: 9,
+					imageWidthAttribute: 800,
+					imageHeightAttribute: 600,
+					imageWidth: 50,
+				},
+				'<div><figure><img src="https://example.com/b.jpg" alt="Ein Bild"/></figure></div>'
+			)
+		);
+		expect( first ).toMatchObject( {
+			name: 'cf65/image',
+			attributes: {
+				id: 9,
+				url: 'https://example.com/b.jpg',
+				alt: 'Ein Bild',
+				width: 800,
+				height: 600,
+				imageWidth: { desktop: '50%' },
+			},
+		} );
+	} );
+
+	it( 'Icons: gleiches SVG nur einmal', () => {
+		const icon = block(
+			'icon',
+			{
+				icon: '<svg viewBox="0 0 1 1"><path d="M0 0h1"/></svg>',
+				iconSize: 20,
+			},
+			'<div></div>'
+		);
+		const { icons, blocks } = convert( icon + icon );
+		const names = Object.keys( icons );
+		expect( names ).toHaveLength( 1 );
+		expect( names[ 0 ] ).toMatch( /^custom-stackable-[0-9a-f]{16}$/ );
+		expect( blocks[ 1 ].attributes ).toMatchObject( {
+			icon: names[ 0 ],
+			size: { desktop: '20px' },
+		} );
+	} );
+
+	it( 'Karussell: Folien statt Spalten', () => {
+		const { first, notes } = convert(
+			block(
+				'carousel',
+				{ carouselType: 'fade', slidesToShow: 2 },
+				`<div>${ column( {}, text() ) }${ column( {}, text() ) }</div>`
+			)
+		);
+		expect( first.name ).toBe( 'cf65/carousel' );
+		expect( first.innerBlocks.map( ( { name } ) => name ) ).toEqual( [
+			'cf65/carousel-slide',
+			'cf65/carousel-slide',
+		] );
+		expect( notes ).toEqual( [
+			{ block: 'stackable/carousel', type: 'fade' },
+		] );
+	} );
+
+	it( 'Horizontal Scroller: Spalten bleiben gültig verschachtelt', () => {
+		const { first } = convert(
+			block(
+				'horizontal-scroller',
+				{ horizontalScrollerColumnWidth: 170 },
+				`<div>${ column( {}, text() ) }</div>`
+			)
+		);
+		expect( first.attributes.itemWidth ).toEqual( { desktop: '170px' } );
+		expect( first.innerBlocks[ 0 ].name ).toBe( 'cf65/columns' );
+		expect( first.innerBlocks[ 0 ].innerBlocks[ 0 ].name ).toBe(
+			'cf65/column'
+		);
+	} );
+} );
+
+describe( 'Was nicht umgewandelt wird', () => {
+	const shortcode =
+		'<!-- wp:shortcode -->\n[formular id="1"]\n<!-- /wp:shortcode -->';
+
+	it( 'fremde Blöcke bleiben, auch in Spalten', () => {
+		const { markup, count } = convert(
+			columns( {}, column( {}, shortcode + text() ) )
+		);
+		expect( markup ).toContain( shortcode );
+		expect( hasStackable( markup ) ).toBe( false );
+		expect( count ).toBe( 3 );
+	} );
+
+	it( 'Stackable in einem fremden Block', () => {
+		const { markup } = convert(
+			`<!-- wp:group {"metadata":{"name":"A -- <b> & \\"c\\""}} --><div class="wp-block-group">${ text() }</div><!-- /wp:group -->`
+		);
+		expect( markup ).toContain( '<!-- wp:group {"metadata":{"name":"A ' );
+		expect( markup ).toContain( '\\u002d\\u002d \\u003cb\\u003e \\u0026' );
+		expect( markup ).toContain( '<div class="wp-block-group">' );
+		expect( markup ).toContain( '<!-- wp:cf65/text' );
+	} );
+
+	it( 'unbekannte Stackable-Blöcke bleiben samt Inhalt', () => {
+		const source = block( 'accordion', {}, `<div>${ text() }</div>` );
+		const { markup, notes, count } = convert( source );
+		expect( markup ).toContain( 'wp:stackable/accordion' );
+		expect( markup ).toContain( 'wp:stackable/text' );
+		expect( count ).toBe( 0 );
+		expect( notes ).toEqual( [
+			{ block: 'stackable/accordion', type: 'unsupported' },
+		] );
+	} );
+
+	it( 'unbekannte Einstellungen werden gemeldet', () => {
+		expect( convert( text( { neueOption: 'x' } ) ).notes ).toEqual( [
+			{
+				block: 'stackable/text',
+				type: 'attribute',
+				value: 'neueOption',
+			},
+		] );
+	} );
+
+	it( 'gefährliche Werte kommen nicht durch', () => {
+		const { first } = convert(
+			text( {
+				textColor1: 'red;}body{display:none',
+				fontSize: 'url(//example.com)',
+			} )
+		);
+		expect( first.attributes.textColor ).toBeUndefined();
+		expect( first.attributes.fontSize ).toBeUndefined();
+	} );
+} );
+
+describe( 'Leere Überreste', () => {
+	it( 'nur Textblöcke ohne Text gelten als leer', () => {
+		const empty = text( {}, '<style>.a{color:red}</style>&nbsp;<br>' );
+		const spacer = block( 'spacer', {}, '<div></div>' );
+		expect( analyse( empty + empty ).empty ).toBe( true );
+		expect( analyse( empty + text() ).empty ).toBe( false );
+		expect( analyse( empty + spacer ).empty ).toBe( false );
+		expect( analyse( columns( {}, column( {}, empty ) ) ).empty ).toBe(
+			false
+		);
+	} );
+} );
+
+describe( 'Sammelumwandlung ohne Editor', () => {
+	afterAll( () =>
+		blocksApi.setUnregisteredTypeHandlerName( 'core/missing' )
+	);
+
+	it( 'gültige Blöcke mit eigener ID, Fremdes bleibt Zeichen für Zeichen', () => {
+		const foreign = [
+			'<!-- wp:paragraph {"className":"a\\u002d\\u002db"} -->\n<p class="a--b">Davor &amp; <br>danach</p>\n<!-- /wp:paragraph -->',
+			'<!-- wp:fremd/block {"x":{"y":[1,"\\u003cb\\u003e"]}} -->\n<div onclick="x">\n\n<!-- wp:fremd/leer /-->\n\n</div>\n<!-- /wp:fremd/block -->',
+			'<p>Klassischer Text</p>',
+		];
+		const inside =
+			'<!-- wp:shortcode -->\n[gerichte]\n<!-- /wp:shortcode -->';
+		const markup = buildMarkup(
+			analyse(
+				[
+					foreign[ 0 ],
+					columns( {}, column( {}, text() + inside + text() ) ),
+					foreign[ 1 ],
+					foreign[ 2 ],
+				].join( '\n\n' )
+			).nodes
+		);
+		blocksApi.setUnregisteredTypeHandlerName( 'core/missing' );
+
+		for ( const part of [ ...foreign, inside ] ) {
+			expect( markup ).toContain( part );
+		}
+		expect( hasStackable( markup ) ).toBe( false );
+		expect( markup ).not.toContain( 'cf65-convert' );
+		const ids = [ ...markup.matchAll( /"uniqueId":"([a-z0-9]{8})"/g ) ].map(
+			( match ) => match[ 1 ]
+		);
+		expect( new Set( ids ).size ).toBe( 4 );
+		const [ result ] = parse( markup ).filter(
+			( { name } ) => name === 'cf65/columns'
+		);
+		expect( result.isValid ).toBe( true );
+		expect( result.innerBlocks[ 0 ].isValid ).toBe( true );
+		expect(
+			result.innerBlocks[ 0 ].innerBlocks.map( ( { name } ) => name )
+		).toEqual( [ 'cf65/text', 'core/missing', 'cf65/text' ] );
+	} );
+} );

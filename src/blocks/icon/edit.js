@@ -11,6 +11,7 @@ import { IconGradientDefs, iconStyleOutput } from '../../advanced/icon-style';
 import { BLOB_OPTIONS } from '../../advanced/shapes';
 import InspectorTabs from '../../components/inspector-tabs';
 import LengthControl from '../../components/length-control';
+import LinkPanel from '../../components/link-panel';
 import ResponsiveLength from '../../components/responsive-length';
 import { AlignmentPanel } from '../../components/text-style-panels';
 import { withPanels } from '../../extensions/panels/definitions';
@@ -30,7 +31,12 @@ const SHAPE_OPTIONS = [
 	{ value: 'blob', label: __( 'Blob', 'cf65-blocks' ) },
 ];
 
-export default function Edit( { attributes, setAttributes, clientId } ) {
+export default function Edit( {
+	attributes,
+	setAttributes,
+	clientId,
+	context,
+} ) {
 	const { uniqueId, icon, label } = attributes;
 
 	useUniqueId( clientId, uniqueId, setAttributes );
@@ -78,6 +84,18 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									}
 								/>
 							</PanelBody>
+							<LinkPanel
+								{ ...props }
+								postType={ context?.postType }
+								warning={
+									! label?.trim()
+										? __(
+												'Ohne Beschriftung ist der Link für Screenreader nicht verständlich.',
+												'cf65-blocks'
+											)
+										: undefined
+								}
+							/>
 							<AlignmentPanel { ...props } justify={ false } />
 						</>
 					}

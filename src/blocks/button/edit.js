@@ -3,20 +3,18 @@ import {
 	RichText,
 	useBlockProps,
 } from '@wordpress/block-editor';
-import { PanelBody, TextControl, ToggleControl } from '@wordpress/components';
+import { PanelBody } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 import InspectorTabs from '../../components/inspector-tabs';
 import LengthControl from '../../components/length-control';
+import LinkPanel from '../../components/link-panel';
 import ResponsiveLength from '../../components/responsive-length';
 import {
 	AlignmentPanel,
 	TypographyColorPanels,
 } from '../../components/text-style-panels';
-import { withBinding } from '../../dynamic/binding';
-import DynamicControl from '../../dynamic/dynamic-control';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
-import { sanitizeUrl } from '../../security/sanitize';
 import useBlockCss from '../../styles/use-block-css';
 import { withPanels } from '../../extensions/panels/definitions';
 import metadata from './block.json';
@@ -30,8 +28,7 @@ export default function Edit( {
 	clientId,
 	context,
 } ) {
-	const { uniqueId, content, url, opensInNewTab } = attributes;
-	const isDynamic = Boolean( attributes.dynamic?.url );
+	const { uniqueId, content } = attributes;
 
 	useUniqueId( clientId, uniqueId, setAttributes );
 
@@ -40,7 +37,6 @@ export default function Edit( {
 	const blockProps = useBlockProps( {
 		className: blockClassName( 'button', uniqueId ),
 	} );
-	const urlInvalid = Boolean( url ) && sanitizeUrl( url ) === null;
 	const props = { attributes, setAttributes };
 
 	return (
@@ -49,60 +45,12 @@ export default function Edit( {
 				<InspectorTabs
 					layout={
 						<>
-							<PanelBody title={ __( 'Link', 'cf65-blocks' ) }>
-								<TextControl
-									__nextHasNoMarginBottom
-									__next40pxDefaultSize
-									type="url"
-									label={
-										isDynamic
-											? __(
-													'Fallback-URL',
-													'cf65-blocks'
-												)
-											: __( 'URL', 'cf65-blocks' )
-									}
-									value={ url ?? '' }
-									onChange={ ( next ) =>
-										setAttributes( {
-											url: next === '' ? undefined : next,
-										} )
-									}
-									help={
-										urlInvalid
-											? __(
-													'Ungültige oder nicht erlaubte URL – der Link wird nicht ausgegeben.',
-													'cf65-blocks'
-												)
-											: undefined
-									}
-								/>
-								<DynamicControl
-									kind="link"
-									binding={ attributes.dynamic?.url }
-									postType={ context?.postType }
-									onChange={ ( next ) =>
-										setAttributes( {
-											dynamic: withBinding(
-												attributes.dynamic,
-												'url',
-												next
-											),
-										} )
-									}
-								/>
-								<ToggleControl
-									__nextHasNoMarginBottom
-									label={ __(
-										'In neuem Tab öffnen',
-										'cf65-blocks'
-									) }
-									checked={ Boolean( opensInNewTab ) }
-									onChange={ ( next ) =>
-										setAttributes( { opensInNewTab: next } )
-									}
-								/>
-							</PanelBody>
+							<LinkPanel
+								{ ...props }
+								postType={ context?.postType }
+								urlAttribute="url"
+								tabAttribute="opensInNewTab"
+							/>
 							<AlignmentPanel { ...props } justify={ false } />
 						</>
 					}

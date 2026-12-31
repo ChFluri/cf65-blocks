@@ -8,6 +8,7 @@
 import { registerAdvanced } from '../advanced';
 import { registerBlockStyles } from '../block-styles';
 import { registerConditions } from '../conditions';
+import { registerConverter } from '../convert';
 import { registerDynamicFormat } from '../dynamic/format';
 import { registerPanels } from '../extensions/panels';
 import { NAMESPACE } from './constants';
@@ -22,6 +23,7 @@ registerPanels();
 registerConditions();
 registerAdvanced();
 registerBlockStyles();
+registerConverter();
 
 if ( config.autoRecovery !== false ) {
 	startAutoRecovery();

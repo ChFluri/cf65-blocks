@@ -23,6 +23,8 @@
 		"imageWidth": { "type": "object" },
 		"borderRadius": { "type": "string" },
 		"captionColor": { "type": "string" },
+		"linkUrl": { "type": "string" },
+		"linkNewTab": { "type": "boolean", "default": false },
 		"dynamic": { "type": "object" }
 	},
 	"supports": {
@@ -35,8 +37,16 @@
 				"Bildunterschrift": ".cf65-image__caption"
 			},
 			"panels": [ "margin", "blob" ],
-			"urls": { "url": "image" },
-			"dynamic": { "url": { "kind": "image", "tag": "img" } },
+			"urls": { "url": "image", "linkUrl": "link" },
+			"dynamic": {
+				"url": { "kind": "image", "tag": "img" },
+				"linkUrl": {
+					"kind": "link",
+					"tag": "a",
+					"class": "cf65-image__link",
+					"newTab": "linkNewTab"
+				}
+			},
 			"styles": [
 				{
 					"attr": "textAlign",

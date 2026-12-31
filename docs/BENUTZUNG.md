@@ -1,6 +1,6 @@
 # cf65 Blocks – Benutzung
 
-Stand: Version 1.3.0. Beschrieben sind alle Funktionen des Plugins; was danach geplant ist, steht im [UMSETZPLAN.md](UMSETZPLAN.md).
+Stand: Version 1.4.0. Beschrieben sind alle Funktionen des Plugins; was danach geplant ist, steht im [UMSETZPLAN.md](UMSETZPLAN.md).
 
 ## Inhalt
 
@@ -40,6 +40,7 @@ Stand: Version 1.3.0. Beschrieben sind alle Funktionen des Plugins; was danach g
    - [Font Awesome](#331-font-awesome)
    - [Vorlagen (Patterns)](#332-vorlagen-patterns)
    - [Sprachen](#333-sprachen)
+   - [Stackable-Blöcke umwandeln](#334-stackable-blöcke-umwandeln)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -187,7 +188,7 @@ Link-Button. Der Text wird direkt im Button bearbeitet; erlaubt sind **fett** un
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Layout → Link | URL | siehe unten; bei dynamischem Link die Fallback-URL |
+| Layout → Link | URL | Adresse einfügen oder den Titel einer Seite tippen und auswählen; bei dynamischem Link die Fallback-URL |
 | Layout → Link | Dynamischer Wert | *Link zum Beitrag* des aktuellen Beitrags, siehe [3.20](#320-dynamische-werte) |
 | Werkzeugleiste | Dynamischer Wert | Platzhalter in der Beschriftung, z. B. Beitragstitel |
 | Layout → Link | In neuem Tab öffnen | setzt `target="_blank"` und `rel="noopener"` |
@@ -222,6 +223,7 @@ Nach dem Einfügen erscheint ein Platzhalter mit *Hochladen*, *Mediathek* und *U
 |---|---|---|
 | Layout → Bild | Dynamischer Wert | *Beitragsbild* des aktuellen Beitrags, siehe [3.20](#320-dynamische-werte) |
 | Layout → Bild | Alternativtext | wird aus der Mediathek übernommen; leer lassen bei rein dekorativen Bildern |
+| Layout → Link | URL, Dynamischer Wert, In neuem Tab öffnen | wie beim [Button](#33-button-cf65button); verlinkt das Bild, nicht die Bildunterschrift. Der Alternativtext beschreibt dann das Ziel |
 | Layout → Ausrichtung | Textausrichtung | responsiv; richtet Bild und Bildunterschrift aus |
 | Style → Grösse & Form | Breite | responsiv |
 | Style → Grösse & Form | Eckenradius | |
@@ -255,6 +257,8 @@ Neu eingefügt enthält *Spalten* zwei leere Spalten.
 | Layout → Grösse | Breite | responsiv; z. B. `33%` |
 | Layout → Grösse | Innenabstand | responsiv |
 | Layout → Grösse | Mindesthöhe | responsiv |
+| Layout → Link | URL, Dynamischer Wert, In neuem Tab öffnen | wie beim [Button](#33-button-cf65button); die **ganze Spalte** wird anklickbar. Buttons und Links darin behalten ihr eigenes Ziel |
+| Layout → Link | Beschriftung für Screenreader | erscheint, sobald ein Link gesetzt ist; Pflicht für Barrierefreiheit |
 | Style → Farben | Hintergrund | |
 
 Verhalten der Breiten:
@@ -340,6 +344,7 @@ Icons übernehmen die Textfarbe; die Grösse steuert jeweils *Icon-Grösse* bzw.
 | Ort | Einstellung | Hinweis |
 |---|---|---|
 | Layout → Icon | Icon, Beschriftung für Screenreader | ohne Beschriftung gilt das Icon als Dekoration (`aria-hidden`), mit Beschriftung als Bild (`role="img"`) |
+| Layout → Link | URL, Dynamischer Wert, In neuem Tab öffnen | wie beim [Button](#33-button-cf65button); mit Link braucht das Icon eine Beschriftung |
 | Layout → Ausrichtung | Textausrichtung | responsiv |
 | Style → Grösse | Grösse | responsiv |
 | Style → Farben | Icon, Icon (Hover), Form | *Form* = Hintergrund hinter dem Icon |
@@ -1248,6 +1253,44 @@ Die Oberfläche des Plugins ist auf Deutsch geschrieben (Schweizer Schreibweise 
 - Deutsche Websites (Deutschland, Schweiz, Österreich) zeigen die Originaltexte; eine eigene `de_DE`-Fassung mit „ß“ gibt es bewusst nicht.
 - Für andere Sprachen erscheinen die deutschen Texte.
 - Gespeicherte Texte ändern sich beim Sprachwechsel nicht. Einzige Ausnahme: Der Standard-Linktext der Landkarte („Auf OpenStreetMap öffnen“) wird bei der Ausgabe übersetzt, solange kein eigener Linktext gesetzt ist.
+
+### 3.34 Stackable-Blöcke umwandeln
+
+Ersetzt die Stackable-Blöcke eines Inhalts durch cf65-Blöcke, z. B. bei einer Blocksy-Starter-Site. Stackable darf dabei aktiv oder schon deaktiviert sein.
+
+1. **Vorher eine Sicherung** der Website anlegen.
+2. Seite, Beitrag oder Content Block im Editor öffnen.
+3. **Optionen** (⋮ oben rechts) → **Stackable-Blöcke umwandeln** (ab WordPress 7.2 im Untermenü **Panels**, deutsch **Bedienfelder**). Der Dialog zeigt die Anzahl Blöcke und was danach zu prüfen ist.
+4. **Umwandeln**, Ergebnis kontrollieren, **speichern**. Bis zum Speichern stellt *Rückgängig* den alten Inhalt wieder her, danach die Revisionen.
+
+So wird nur der geöffnete Inhalt umgewandelt. Stackable erst entfernen, wenn alle Inhalte umgewandelt sind.
+
+**Alle Inhalte auf einmal** (nur Administratoren): *Einstellungen → cf65 Blocks → Umwandeln*
+
+1. Die Liste zeigt jeden Inhalt mit Stackable-Blöcken, auch Entwürfe, Vorlagen und Content Blocks. *Danach prüfen* nennt, was sich nicht ganz übertragen lässt.
+2. Inhalte abwählen, die noch warten sollen, einzeln oder eine ganze Art (z. B. alle Seiten) über das Kästchen der Gruppe. *Nur leere Blöcke* kennzeichnet Überreste ohne sichtbaren Inhalt, etwa in Post-Typen, die nur aus Feldern bestehen; sie sind nicht vorausgewählt. Empfohlen: zuerst eine oder zwei Seiten umwandeln und ansehen, dann den Rest.
+3. Sicherung der Website bestätigen und **… Inhalte umwandeln** klicken. Die Seite offen lassen, bis alle fertig sind.
+
+- Die Änderung ist **sofort auf der Website sichtbar**, anders als im Editor ohne Zwischenschritt zum Prüfen.
+- **Zurücksetzen** stellt den Stand vor der Umwandlung wieder her, einzeln pro Inhalt. Wurde der Inhalt seither bearbeitet, fragt das Plugin nach, weil diese Änderungen verloren gehen. Zusätzlich legt WordPress eine Revision an.
+- Inhalte, die gerade jemand bearbeitet, werden übersprungen und mit einer Meldung angezeigt.
+- **Widgets** gehören nicht zu den Inhalten; enthalten sie Stackable-Blöcke, weist die Seite darauf hin.
+
+| Stackable | cf65 |
+|---|---|
+| Columns, Column | Spalten, Spalte |
+| Heading, Text, Subtitle | Überschrift, Text, Untertitel (Heading als `p` wird Text) |
+| Button, Button Group | Button, Button-Gruppe |
+| Image, Icon, Icon Label, Spacer | Bild, Icon, Icon mit Text, Abstandhalter |
+| Count Up, Video Popup | Count Up, Video Popup |
+| Carousel, Horizontal Scroller | Carousel, Horizontal Scroller |
+
+- **Übrige Blöcke** (andere Stackable-Blöcke, Shortcodes, Blöcke anderer Plugins) bleiben unverändert, auch innerhalb von Spalten.
+- **Werte ohne cf65-Einstellung**, z. B. ein Rahmen nur rechts oder ein Versatz, stehen danach unter *Erweitert → Eigenes CSS*. Das braucht beim Speichern die Berechtigung `unfiltered_html`; der Dialog warnt, wenn sie fehlt.
+- **Icons** werden als eigene Icons gespeichert (Name `custom-stackable-…`), gleiche Icons nur einmal. Neue Icons speichern dürfen nur Administratoren. Sie zählen zur Höchstzahl von 200.
+- **Farben des Themes** bleiben verknüpft. Design-Vorgaben von Stackable werden durch ihren Wert ersetzt.
+- **Links** von Spalten, Bildern und Icons stehen danach unter *Layout → Link*. Spalten erhalten als Beschriftung für Screenreader die erste Überschrift, sonst den ersten Text.
+- **Nicht übernommen** werden Icons in Buttons und das Überblenden im Carousel. Der Dialog meldet das.
 
 ## 4. Erlaubte Werte
 

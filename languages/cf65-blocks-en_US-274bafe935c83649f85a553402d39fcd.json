@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-30T10:36:39+00:00",
+    "translation-revision-date": "2026-12-31T12:29:23+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/image\/index.js",
     "domain": "messages",
@@ -115,6 +115,30 @@
             "Nicht verf\u00fcgbares Feld": [
                 "Unavailable field"
             ],
+            "Link": [
+                "Link"
+            ],
+            "Fallback-URL": [
+                "Fallback URL"
+            ],
+            "URL": [
+                "URL"
+            ],
+            "Adresse einf\u00fcgen oder Seite suchen": [
+                "Paste URL or search for a page"
+            ],
+            "Ung\u00fcltige oder nicht erlaubte URL \u2013 der Link wird nicht ausgegeben.": [
+                "Invalid or disallowed URL \u2013 the link is not output."
+            ],
+            "In neuem Tab \u00f6ffnen": [
+                "Open in new tab"
+            ],
+            "Beschriftung f\u00fcr Screenreader": [
+                "Label for screen readers"
+            ],
+            "Beschreibt das Ziel, z. B. \u201eZum Kontaktformular\u201c. Pflicht f\u00fcr Barrierefreiheit.": [
+                "Describes the target, e.g. \u201cTo the contact form\u201d. Required for accessibility."
+            ],
             "Eckenradius": [
                 "Border radius"
             ],
@@ -132,6 +156,9 @@
             ],
             "Beschreibt das Bild f\u00fcr Screenreader. Leer lassen, wenn das Bild rein dekorativ ist.": [
                 "Describes the image for screen readers. Leave empty if the image is purely decorative."
+            ],
+            "Ohne Alternativtext ist der Link f\u00fcr Screenreader nicht verst\u00e4ndlich.": [
+                "Without alternative text, screen readers cannot make sense of the link."
             ],
             "Bildunterschrift": [
                 "Caption"

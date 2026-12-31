@@ -1,16 +1,19 @@
 /**
  * Markup-Vertrag v1 (UMSETZPLAN Kap. 2.2, Schicht 1):
  * `<figure>` + `<img>` (Klasse `wp-image-<id>`, damit WordPress im Frontend
- * srcset/sizes/loading ergänzt) + optionale `<figcaption>`. Keine
+ * srcset/sizes/loading ergänzt), mit Link in `<a>`, + optionale
+ * `<figcaption>`. Ohne Link bleibt das Markup byte-identisch. Keine
  * Inline-Styles. Änderungen erfordern eine neue Fixture unter
  * tests/fixtures/blocks/image/ und eine `deprecated`-Definition.
  */
 import { RichText, useBlockProps } from '@wordpress/block-editor';
 
+import { linkProps } from '../../components/link';
 import { blockClassName } from '../../extensions/unique-id';
 import { IMAGE_SCHEMES, sanitizeUrl } from '../../security/sanitize';
 
 export const CAPTION_CLASS = 'cf65-image__caption';
+export const LINK_CLASS = 'cf65-image__link';
 
 /**
  * @param {unknown} value Zahl.
@@ -44,16 +47,26 @@ export default function save( { attributes } ) {
 	const blockProps = useBlockProps.save( {
 		className: blockClassName( 'image', uniqueId ),
 	} );
+	const link = linkProps( attributes );
+	const image = (
+		<img
+			src={ src }
+			alt={ typeof alt === 'string' ? alt : '' }
+			className={ mediaId ? `wp-image-${ mediaId }` : undefined }
+			width={ positiveInt( width ) }
+			height={ positiveInt( height ) }
+		/>
+	);
 
 	return (
 		<figure { ...blockProps }>
-			<img
-				src={ src }
-				alt={ typeof alt === 'string' ? alt : '' }
-				className={ mediaId ? `wp-image-${ mediaId }` : undefined }
-				width={ positiveInt( width ) }
-				height={ positiveInt( height ) }
-			/>
+			{ link ? (
+				<a className={ LINK_CLASS } { ...link }>
+					{ image }
+				</a>
+			) : (
+				image
+			) }
 			{ ! RichText.isEmpty( caption ) && (
 				<RichText.Content
 					tagName="figcaption"

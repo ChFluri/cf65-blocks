@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-30T10:36:39+00:00",
+    "translation-revision-date": "2026-12-31T12:29:23+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/settings\/index.js",
     "domain": "messages",
@@ -30,6 +30,42 @@
             ],
             "Einheit": [
                 "Unit"
+            ],
+            "Solid": [
+                "Solid"
+            ],
+            "Regular": [
+                "Regular"
+            ],
+            "Light": [
+                "Light"
+            ],
+            "Thin": [
+                "Thin"
+            ],
+            "Duotone": [
+                "Duotone"
+            ],
+            "Sharp Solid": [
+                "Sharp Solid"
+            ],
+            "Sharp Regular": [
+                "Sharp Regular"
+            ],
+            "Sharp Light": [
+                "Sharp Light"
+            ],
+            "Sharp Thin": [
+                "Sharp Thin"
+            ],
+            "Sharp Duotone": [
+                "Sharp Duotone"
+            ],
+            "Marken": [
+                "Brands"
+            ],
+            "Zur\u00fccksetzen": [
+                "Reset"
             ],
             "Allgemein": [
                 "General"
@@ -103,6 +139,27 @@
             "Bedingte Anzeige": [
                 "Conditional display"
             ],
+            "%s: noch nicht unterst\u00fctzt, bleibt unver\u00e4ndert.": [
+                "%s: not supported yet, stays unchanged."
+            ],
+            "%1$s: Link auf %2$s bitte neu setzen.": [
+                "%1$s: please set the link to %2$s again."
+            ],
+            "%s: Das Icon im Button wird nicht \u00fcbernommen.": [
+                "%s: the icon in the button is not carried over."
+            ],
+            "%s: Die Folien gleiten, statt zu \u00fcberblenden.": [
+                "%s: slides move instead of fading."
+            ],
+            "%1$s: zeigt eine Folie statt %2$s gleichzeitig.": [
+                "%1$s: shows one slide at a time instead of %2$s."
+            ],
+            "%1$s: Einstellung \u201e%2$s\u201c wird nicht \u00fcbernommen.": [
+                "%1$s: the setting \u201c%2$s\u201d is not carried over."
+            ],
+            "Umwandeln": [
+                "Convert"
+            ],
             "Gilt f\u00fcr alle Bl\u00f6cke dieses Typs auf der ganzen Website und wird nur auf Seiten geladen, auf denen der Block vorkommt. Einstellungen und eigenes CSS am einzelnen Block haben Vorrang. Erlaubt sind dieselben Regeln wie beim eigenen CSS am Block.": [
                 "Applies to all blocks of this type across the whole website and is only loaded on pages where the block appears. Settings and custom CSS on the individual block take precedence. The same rules as for custom CSS on the block are allowed."
             ],
@@ -135,6 +192,69 @@
             ],
             "Farbe hinzuf\u00fcgen": [
                 "Add color"
+            ],
+            "Umgewandelt": [
+                "Converted"
+            ],
+            "%d Stackable-Block": [
+                "%d Stackable block",
+                "%d Stackable blocks"
+            ],
+            "Nur Bl\u00f6cke, die noch nicht unterst\u00fctzt sind.": [
+                "Only blocks that are not supported yet."
+            ],
+            "nur leere Bl\u00f6cke": [
+                "only empty blocks"
+            ],
+            "Danach pr\u00fcfen": [
+                "Check afterwards"
+            ],
+            "Trotzdem zur\u00fccksetzen": [
+                "Restore anyway"
+            ],
+            "Ersetzt die Stackable-Bl\u00f6cke in allen gew\u00e4hlten Inhalten durch cf65-Bl\u00f6cke. Die \u00c4nderung ist sofort auf der Website sichtbar. Zu jedem Inhalt bleibt eine Sicherung, mit der er sich einzeln zur\u00fccksetzen l\u00e4sst.": [
+                "Replaces the Stackable blocks in all selected content with cf65 blocks. The change is visible on the website immediately. A backup of each item is kept so that you can restore it individually."
+            ],
+            "Dein Konto darf kein ungefiltertes HTML speichern. Die Umwandlung muss ein Konto mit dieser Berechtigung ausf\u00fchren.": [
+                "Your account is not allowed to save unfiltered HTML. The conversion must be run by an account with this capability."
+            ],
+            "Auch Widgets enthalten Stackable-Bl\u00f6cke. Diese bitte unter Design \u2192 Widgets von Hand ersetzen.": [
+                "Widgets also contain Stackable blocks. Please replace them manually under Appearance \u2192 Widgets."
+            ],
+            "Kein Inhalt enth\u00e4lt Stackable-Bl\u00f6cke.": [
+                "No content contains Stackable blocks."
+            ],
+            "Ich habe eine Sicherung der Website angelegt.": [
+                "I have made a backup of the website."
+            ],
+            "%d Inhalt umwandeln": [
+                "Convert %d item",
+                "Convert %d items"
+            ],
+            "Neu suchen": [
+                "Search again"
+            ],
+            "Inhalt %1$d von %2$d \u2013 bitte die Seite offen lassen.": [
+                "Item %1$d of %2$d \u2013 please keep this page open."
+            ],
+            "%d Inhalt ist umgewandelt.": [
+                "%d item has been converted.",
+                "%d items have been converted."
+            ],
+            "Alle w\u00e4hlen": [
+                "Select all"
+            ],
+            "Inhalt": [
+                "Content"
+            ],
+            "Stand": [
+                "Status"
+            ],
+            "Ohne Titel (%d)": [
+                "Untitled (%d)"
+            ],
+            "Ansehen": [
+                "View"
             ],
             "Mit einem API-Token Ihres Font-Awesome-Kontos lassen sich Icons im Editor suchen. Gew\u00e4hlte Icons werden als eigene Icons gespeichert; auf der Website wird nichts von Font Awesome geladen. Pro-Icons erfordern den Scope \u201esvg_icons_pro\u201c, den Font Awesome auf Anfrage freischaltet.": [
                 "With an API token from your Font Awesome account, you can search for icons in the editor. Chosen icons are saved as custom icons; nothing from Font Awesome is loaded on the website. Pro icons require the \u201csvg_icons_pro\u201d scope, which Font Awesome enables on request."

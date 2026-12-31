@@ -1,1 +1,7 @@
 @use "../../styles/icon-slot";
+
+// Die Icon-Farbe steht am Block; die Link-Farbe des Themes darf nicht gewinnen.
+.cf65-icon .cf65-icon__link.cf65-icon__link {
+	color: inherit;
+	text-decoration: none;
+}

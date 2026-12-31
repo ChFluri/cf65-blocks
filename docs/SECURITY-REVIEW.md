@@ -49,6 +49,9 @@ Namespace `cf65-blocks/v1`. Alle Routen verlangen ein angemeldetes Konto mit der
 | `/fontawesome/search` | GET | `edit_posts` | Suchbegriff gekürzt (100 Zeichen), als GraphQL-Variable übergeben, Familie/Stil per Enum ✅ |
 | `/fontawesome/icons` | POST | `edit_posts` | SVG aus der API läuft durch `SvgImporter` ✅ |
 | `/fontawesome/connect` | POST | `manage_options` | Token nur serverseitig gespeichert (`autoload` aus), nie an den Browser ✅ |
+| `/convert` | GET | `manage_options` | seit 1.4; nur Inhalte, die das Konto bearbeiten darf ✅ |
+| `/convert/{id}` | GET/POST | `manage_options` + `edit_post`, Speichern auch `unfiltered_html` | seit 1.4; Prüfsumme gegen veralteten Stand, Bearbeitungssperre, Sicherung vor dem Speichern; Attribute durch `AttributeGuard` ✅ |
+| `/convert/{id}/restore` | POST | wie oben | seit 1.4; schreibt nur die eigene Sicherung zurück ✅ |
 
 Dazu kommen die WP-CLI-Befehle `wp cf65 settings export|import` und `wp cf65 bench` (nur mit Shell-Zugang; Import nutzt dieselben Sanitizer wie die REST-Route).
 
