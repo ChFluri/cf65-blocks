@@ -106,6 +106,7 @@ Bei Farben und Schatten schaltet das Zeiger-Symbol neben der Beschriftung auf de
 ### Panels und Icon-Knöpfe
 
 - In jedem Tab ist höchstens ein Panel offen; das nächste zu öffnen schliesst das vorherige.
+- Innenabstand und Eckenradius gelten zuerst gemeinsam. Das Symbol rechts neben der Beschriftung schaltet auf einzelne Seiten oder Ecken um; nochmals klicken entfernt die einzelnen Werte.
 - Ausrichtungen und Rahmenstile wählt man über Icon-Knöpfe. Nochmals auf den gewählten Knopf klicken stellt den Standard wieder her.
 
 ### Gemeinsame Style-Panels
@@ -114,8 +115,8 @@ Viele Blöcke haben dieselben Grundeinstellungen. Sie gelten für das **äussere
 
 | Panel | Tab | Einstellungen |
 |---|---|---|
-| Abstände | Layout | Aussenabstand oben/unten, Innenabstand vertikal/horizontal (je responsiv) |
-| Rahmen & Schatten | Style | Rahmenstil (Keiner, Durchgezogen, Gestrichelt, Gepunktet, Doppelt), Rahmenbreite, Rahmenfarbe (auch Hover), Eckenradius, Schatten (Keiner, Klein, Mittel, Gross; auch Hover). Hat ein Block nur eines von beiden, heisst das Panel *Rahmen* oder *Schatten* |
+| Abstände | Layout | Innenabstand vertikal/horizontal oder pro Seite, Aussenabstand für alle vier Seiten (je responsiv). Ohne Innenabstand heisst das Panel *Aussenabstand* |
+| Rahmen & Schatten | Style | Rahmenstil (Keiner, Durchgezogen, Gestrichelt, Gepunktet, Doppelt), Rahmenbreite, Rahmenfarbe (auch Hover), Eckenradius (gemeinsam oder pro Ecke), Schatten (Keiner, Klein, Mittel, Gross; auch Hover). Hat ein Block nur eines von beiden, heisst das Panel *Rahmen* oder *Schatten* |
 | Hintergrundfarbe | Style | Hintergrund, Hintergrund (Hover) |
 | Hintergrundbild | Style | Bild aus der Mediathek, *Dynamischer Wert* (z. B. Beitragsbild), Grösse (Füllen, Einpassen, Originalgrösse), Position, Wiederholen |
 | Farbschicht über dem Bild | Style | Farbe und Deckkraft (Standard 50 %) einer Schicht zwischen Hintergrund und Inhalt, damit Text auf Bildern lesbar bleibt. Für Spalten, Spalte, Karte, Call to Action, Feature, Feature-Raster, Icon-Box, Zahlen-Box, Preis-Box, Team-Mitglied und Testimonial; Hero und Bild-Box haben eine eigene |
@@ -132,8 +133,8 @@ Welche Blöcke welche Panels haben:
 | Trennlinie | Aussenabstand |
 | Icon mit Text, Icon-Liste | Abstände, Rahmen, Hintergrundfarbe |
 | Icon, Icon-Button, Social Buttons | Aussenabstand |
-| Button, Bild | Abstände (nur Aussenabstand) |
-| Spalte | Rahmen & Schatten, Hintergrundbild, Farbschicht (Innenabstand und Hintergrundfarbe hat die Spalte schon selbst) |
+| Button, Bild | Aussenabstand |
+| Spalte | Aussenabstand, Rahmen & Schatten, Hintergrundbild, Farbschicht (Innenabstand und Hintergrundfarbe hat die Spalte schon selbst) |
 
 Hinweise:
 
@@ -251,16 +252,27 @@ Neu eingefügt enthält *Spalten* zwei leere Spalten.
 |---|---|---|
 | Layout → Spalten | Anzahl | 1–6; beim Verringern werden die **letzten Spalten samt Inhalt entfernt** |
 | Layout → Spalten | Abstand | responsiv; Standard `2em` |
+| Layout → Spalten | Abstand der Zeilen | responsiv; zwischen umbrochenen oder gestapelten Spalten, ohne Angabe wie *Abstand* |
+| Layout → Spalten | Maximale Inhaltsbreite | responsiv; für Abschnitte in weiter oder voller Breite: Der Hintergrund bleibt breit, die Spalten sind zusammen höchstens so breit und stehen in der Mitte. *Theme normal* und *Theme weit* übernehmen die Breiten des Themes. Der Innenabstand links und rechts bleibt das Minimum |
 | Layout → Spalten | Vertikale Ausrichtung | responsiv; Oben, Mitte, Unten, Gleich hoch |
+| Layout → Spalten | Waagrechte Ausrichtung | responsiv; wirkt nur, wenn die Spalten nicht die ganze Breite füllen |
 | Layout → Spalten | Mindesthöhe | responsiv; z. B. `60vh` für einen hohen Abschnitt mit Hintergrundbild |
 
 **Einzelne Spalte:**
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Layout → Grösse | Breite | responsiv; z. B. `33%` |
-| Layout → Grösse | Innenabstand | responsiv |
-| Layout → Grösse | Mindesthöhe | responsiv |
+| Layout → Grösse & Lage | Breite | responsiv; z. B. `33%` |
+| Layout → Grösse & Lage | Innenabstand | responsiv; gemeinsam oder pro Seite |
+| Layout → Grösse & Lage | Mindesthöhe | responsiv |
+| Layout → Grösse & Lage | Textausrichtung | responsiv; gilt für Blöcke ohne eigene Ausrichtung |
+| Layout → Grösse & Lage | Lage der Spalte | responsiv; Oben, Mitte, Unten, Gleich hoch, abweichend von den anderen Spalten |
+| Layout → Inhalt der Spalte | Anordnung | *Untereinander* (Standard) oder *Nebeneinander* (bricht um, wenn der Platz nicht reicht) |
+| Layout → Inhalt der Spalte | Blöcke waagrecht, Blöcke senkrecht | responsiv; dazu je nach Anordnung *Volle Breite*, *Gleich hoch* oder eine Verteilung des freien Raums. Senkrecht wirkt nur, wenn die Spalte höher ist als ihr Inhalt |
+| Layout → Inhalt der Spalte | Abstand der Blöcke | responsiv; kommt zu den Aussenabständen der Blöcke dazu |
+| Layout → Inhalt der Spalte | Maximale Inhaltsbreite, Lage des Inhalts | nur untereinander; Links, Mitte (Standard), Rechts |
+| Layout → Inhalt der Spalte | Letzten Block nach unten | nur untereinander; z. B. Buttons in gleich hohen Spalten auf einer Linie |
+| Layout → Aussenabstand | alle vier Seiten | responsiv |
 | Layout → Link | URL, Dynamischer Wert, In neuem Tab öffnen | wie beim [Button](#33-button-cf65button); die **ganze Spalte** wird anklickbar. Buttons und Links darin behalten ihr eigenes Ziel |
 | Layout → Link | Beschriftung für Screenreader | erscheint, sobald ein Link gesetzt ist; Pflicht für Barrierefreiheit |
 | Style → Farben | Hintergrund | |
@@ -1408,6 +1420,7 @@ Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `inc
 - **Editor:** Die Panels erscheinen per Slot/Fill am Ende der Tabs *Layout* und *Style* (`LayoutPanels`, `StylePanels` aus `src/components/inspector-tabs.js`).
 - **Automatische Panels:** Panels mit `"auto": true` (bisher `transform`, `motion` und `visibility`, Tab `advanced`) erhält jeder cf65-Block mit Attribut `uniqueId` ohne Eintrag in `block.json`; `Panels::apply()` hängt sie an `supports.cf65.panels` an.
 - **Style-Map-Einträge** (`supports.cf65.styles`): `attr`, `property`, `type` (`color`, `length`, `angle`, `number`, `enum`, `image`), optional `values` (enum), `responsive`, `state: "hover"`, `selector` (Nachfahre, z. B. `" .cf65-icon"`), `hoverScope`, `deviceVar` und neu `boost` (Blockklasse dreifach, Spezifität 0,3,0).
+- **Weitere Schlüssel der Style-Map:** `template` (Ausdruck um den Wert mit `%s`, z. B. `max(…, calc((100% - %s)/2))`, oder ein fester Wert), `with` (feste Deklarationen, die der Wert voraussetzt, z. B. `{ "display": "flex" }`; sie stehen in der Grundregel), `important` (nur gegen `!important` von WordPress). `selector` erlaubt zusätzlich direkte Kinder: ` > :where(:not(.klasse))` und ` > :nth-last-child(1 of :not(.klasse))`.
 - **Typ `image`:** Wert `{ url, id? }`; Ausgabe `url(…)` ohne Anführungszeichen. URL wie bei Bildern geprüft, zusätzlich ohne runde Klammern; der Guard normalisiert das Objekt.
 - **Dynamisches Hintergrundbild:** Bindung `dynamic.styleBackgroundImage` (`kind: image`, `style: background-image`). Der Renderer setzt `style="background-image:url(…)"` auf das erste Element des Blocks; ohne Wert bleibt das statische Bild aus dem CSS.
 

@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T13:21:05+00:00",
+    "translation-revision-date": "2026-12-31T14:20:47+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/column\/index.js",
     "domain": "messages",
@@ -34,6 +34,9 @@
             "Wert": [
                 "Value"
             ],
+            "Theme": [
+                "Theme"
+            ],
             "Einheit": [
                 "Unit"
             ],
@@ -55,11 +58,38 @@
             "Farben": [
                 "Colors"
             ],
-            "Gr\u00f6sse": [
-                "Size"
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Textausrichtung": [
+                "Text alignment"
             ],
             "Breite": [
                 "Width"
+            ],
+            "Mitte": [
+                "Middle"
+            ],
+            "Oben": [
+                "Top"
+            ],
+            "Unten": [
+                "Bottom"
+            ],
+            "Nebeneinander": [
+                "Side by side"
+            ],
+            "Untereinander": [
+                "Stacked"
+            ],
+            "Anordnung": [
+                "Arrangement"
             ],
             "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop.": [
                 "Optional: value from the current post, also in a Query Loop."
@@ -112,11 +142,80 @@
             "Hintergrund": [
                 "Background"
             ],
+            "Aussen anliegend": [
+                "Space between"
+            ],
+            "Mit halbem Rand": [
+                "Space around"
+            ],
+            "Gleichm\u00e4ssig": [
+                "Linear"
+            ],
+            "oben": [
+                "top"
+            ],
+            "rechts": [
+                "right"
+            ],
+            "unten": [
+                "bottom"
+            ],
+            "links": [
+                "left"
+            ],
+            "Ecken einzeln einstellen": [
+                "Set corners individually"
+            ],
+            "Seiten einzeln einstellen": [
+                "Set sides individually"
+            ],
+            "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
+                "Set together (removes the individual values)"
+            ],
+            "Inhalt der Spalte": [
+                "Column content"
+            ],
+            "Bl\u00f6cke waagrecht": [
+                "Blocks, horizontal"
+            ],
+            "Volle Breite": [
+                "Full width"
+            ],
+            "Bl\u00f6cke senkrecht": [
+                "Blocks, vertical"
+            ],
+            "Gleich hoch": [
+                "Equal height"
+            ],
+            "Senkrecht wirkt nur, wenn die Spalte h\u00f6her ist als ihr Inhalt, z. B. durch eine Mindesth\u00f6he.": [
+                "Vertical alignment only takes effect if the column is taller than its content, e.g. because of a minimum height."
+            ],
+            "Abstand der Bl\u00f6cke": [
+                "Block spacing"
+            ],
+            "Maximale Inhaltsbreite": [
+                "Maximum content width"
+            ],
+            "Lage des Inhalts": [
+                "Content position"
+            ],
+            "Letzten Block nach unten": [
+                "Move last block to the bottom"
+            ],
+            "Zum Beispiel Buttons in gleich hohen Spalten auf einer Linie.": [
+                "For example, to line up buttons in columns of equal height."
+            ],
+            "Gr\u00f6sse & Lage": [
+                "Size & position"
+            ],
             "Innenabstand": [
                 "Padding"
             ],
             "Mindesth\u00f6he": [
                 "Minimum height"
+            ],
+            "Lage der Spalte": [
+                "Column position"
             ],
             "Die ganze Spalte wird anklickbar. Buttons und Links darin behalten ihr eigenes Ziel.": [
                 "The whole column becomes clickable. Buttons and links inside keep their own destination."

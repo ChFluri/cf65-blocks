@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: English (United States)\n"
 "Last-Translator: cf65\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-31T13:21:05+00:00\n"
+"PO-Revision-Date: 2026-12-31T14:20:47+00:00\n"
 "POT-Creation-Date: 2026-12-10T10:18:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: cf65 Blocks 1.4.0\n"
@@ -1230,6 +1230,55 @@ msgstr "Value"
 #: build/blocks/video-popup/index.js:2
 #: build/editor/index.js:2
 #: build/settings/index.js:15
+msgid "Theme"
+msgstr "Theme"
+
+#: build/blocks/accordion/index.js:2
+#: build/blocks/blockquote/index.js:2
+#: build/blocks/button-group/index.js:1
+#: build/blocks/button/index.js:1
+#: build/blocks/call-to-action/index.js:2
+#: build/blocks/card/index.js:1
+#: build/blocks/carousel/index.js:2
+#: build/blocks/column/index.js:2
+#: build/blocks/columns/index.js:1
+#: build/blocks/count-up/index.js:2
+#: build/blocks/countdown/index.js:2
+#: build/blocks/divider/index.js:2
+#: build/blocks/expand/index.js:2
+#: build/blocks/feature-grid/index.js:1
+#: build/blocks/feature/index.js:1
+#: build/blocks/heading/index.js:2
+#: build/blocks/hero/index.js:2
+#: build/blocks/horizontal-scroller/index.js:2
+#: build/blocks/icon-box/index.js:2
+#: build/blocks/icon-button/index.js:2
+#: build/blocks/icon-label/index.js:2
+#: build/blocks/icon-list/index.js:2
+#: build/blocks/icon/index.js:2
+#: build/blocks/image-box/index.js:3
+#: build/blocks/image/index.js:2
+#: build/blocks/map/index.js:2
+#: build/blocks/notification/index.js:2
+#: build/blocks/number-box/index.js:2
+#: build/blocks/posts/index.js:2
+#: build/blocks/price/index.js:2
+#: build/blocks/pricing-box/index.js:2
+#: build/blocks/progress-bar/index.js:2
+#: build/blocks/progress-circle/index.js:2
+#: build/blocks/separator/index.js:4
+#: build/blocks/social-buttons/index.js:2
+#: build/blocks/spacer/index.js:1
+#: build/blocks/subtitle/index.js:1
+#: build/blocks/table-of-contents/index.js:2
+#: build/blocks/tabs/index.js:2
+#: build/blocks/team-member/index.js:2
+#: build/blocks/testimonial/index.js:2
+#: build/blocks/text/index.js:2
+#: build/blocks/timeline/index.js:2
+#: build/blocks/video-popup/index.js:2
+#: build/editor/index.js:2
+#: build/settings/index.js:15
 msgid "Einheit"
 msgstr "Unit"
 
@@ -1852,6 +1901,7 @@ msgstr "Text"
 #: build/blocks/button/index.js:3
 #: build/blocks/call-to-action/index.js:2
 #: build/blocks/card/index.js:1
+#: build/blocks/column/index.js:2
 #: build/blocks/columns/index.js:2
 #: build/blocks/count-up/index.js:2
 #: build/blocks/countdown/index.js:3
@@ -1885,6 +1935,9 @@ msgstr "Default"
 #: build/blocks/button/index.js:3
 #: build/blocks/call-to-action/index.js:2
 #: build/blocks/card/index.js:1
+#: build/blocks/column/index.js:2
+#: build/blocks/column/index.js:3
+#: build/blocks/columns/index.js:2
 #: build/blocks/count-up/index.js:2
 #: build/blocks/countdown/index.js:3
 #: build/blocks/divider/index.js:3
@@ -1927,6 +1980,9 @@ msgstr "Center"
 #: build/blocks/button/index.js:3
 #: build/blocks/call-to-action/index.js:2
 #: build/blocks/card/index.js:1
+#: build/blocks/column/index.js:2
+#: build/blocks/column/index.js:3
+#: build/blocks/columns/index.js:2
 #: build/blocks/count-up/index.js:2
 #: build/blocks/countdown/index.js:3
 #: build/blocks/divider/index.js:3
@@ -1984,6 +2040,7 @@ msgstr "Alignment"
 #: build/blocks/button/index.js:3
 #: build/blocks/call-to-action/index.js:3
 #: build/blocks/card/index.js:2
+#: build/blocks/column/index.js:3
 #: build/blocks/count-up/index.js:3
 #: build/blocks/heading/index.js:3
 #: build/blocks/hero/index.js:3
@@ -2122,7 +2179,6 @@ msgid "Schriftgrösse"
 msgstr "Font size"
 
 #: build/blocks/blockquote/index.js:3
-#: build/blocks/column/index.js:3
 #: build/blocks/divider/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list/index.js:3
@@ -2165,6 +2221,8 @@ msgstr "Add source …"
 #: build/blocks/call-to-action/index.js:2
 #: build/blocks/card/index.js:1
 #: build/blocks/carousel-slide/index.js:1
+#: build/blocks/column/index.js:2
+#: build/blocks/column/index.js:3
 #: build/blocks/columns/index.js:2
 #: build/blocks/count-up/index.js:2
 #: build/blocks/countdown/index.js:3
@@ -2193,6 +2251,7 @@ msgstr "Middle"
 #: build/blocks/call-to-action/index.js:2
 #: build/blocks/card/index.js:1
 #: build/blocks/carousel-slide/index.js:1
+#: build/blocks/column/index.js:2
 #: build/blocks/columns/index.js:2
 #: build/blocks/count-up/index.js:2
 #: build/blocks/feature-grid/index.js:4
@@ -2215,6 +2274,7 @@ msgstr "Top"
 #: build/blocks/call-to-action/index.js:2
 #: build/blocks/card/index.js:1
 #: build/blocks/carousel-slide/index.js:1
+#: build/blocks/column/index.js:2
 #: build/blocks/columns/index.js:2
 #: build/blocks/count-up/index.js:2
 #: build/blocks/feature-grid/index.js:4
@@ -2238,11 +2298,13 @@ msgid "Standard (nebeneinander)"
 msgstr "Default (side by side)"
 
 #: build/blocks/button-group/index.js:2
+#: build/blocks/column/index.js:3
 msgid "Nebeneinander"
 msgstr "Side by side"
 
 #: build/blocks/button-group/index.js:2
 #: build/blocks/call-to-action/index.js:3
+#: build/blocks/column/index.js:3
 msgid "Untereinander"
 msgstr "Stacked"
 
@@ -2252,6 +2314,7 @@ msgstr "Button group"
 
 #: build/blocks/button-group/index.js:2
 #: build/blocks/call-to-action/index.js:3
+#: build/blocks/column/index.js:3
 #: build/blocks/icon-box/index.js:3
 #: build/blocks/social-buttons/index.js:4
 #: build/blocks/tabs/index.js:4
@@ -2436,12 +2499,10 @@ msgid "Abstände & Form"
 msgstr "Spacing & shape"
 
 #: build/blocks/button/index.js:3
-#: build/editor/index.js:19
 msgid "Innenabstand vertikal"
 msgstr "Vertical padding"
 
 #: build/blocks/button/index.js:3
-#: build/editor/index.js:19
 msgid "Innenabstand horizontal"
 msgstr "Horizontal padding"
 
@@ -2540,12 +2601,117 @@ msgstr "Add slide"
 msgid "Folie auswählen"
 msgstr "Select slide"
 
+#: build/blocks/column/index.js:2
+#: build/blocks/columns/index.js:2
+msgid "Aussen anliegend"
+msgstr "Space between"
+
+#: build/blocks/column/index.js:2
+#: build/blocks/columns/index.js:2
+msgid "Mit halbem Rand"
+msgstr "Space around"
+
+#: build/blocks/column/index.js:2
+#: build/blocks/columns/index.js:2
+#: build/editor/index.js:6
+msgid "Gleichmässig"
+msgstr "Linear"
+
+#: build/blocks/column/index.js:3
+#: build/editor/index.js:19
+msgid "oben"
+msgstr "top"
+
+#: build/blocks/column/index.js:3
+#: build/editor/index.js:19
+msgid "rechts"
+msgstr "right"
+
+#: build/blocks/column/index.js:3
+#: build/editor/index.js:19
+msgid "unten"
+msgstr "bottom"
+
+#: build/blocks/column/index.js:3
+#: build/editor/index.js:19
+msgid "links"
+msgstr "left"
+
+#: build/blocks/column/index.js:3
+#: build/editor/index.js:19
+msgid "Ecken einzeln einstellen"
+msgstr "Set corners individually"
+
+#: build/blocks/column/index.js:3
+#: build/editor/index.js:19
+msgid "Seiten einzeln einstellen"
+msgstr "Set sides individually"
+
+#: build/blocks/column/index.js:3
+#: build/editor/index.js:19
+msgid "Gemeinsam einstellen (entfernt die einzelnen Werte)"
+msgstr "Set together (removes the individual values)"
+
+#: build/blocks/column/index.js:3
+msgid "Inhalt der Spalte"
+msgstr "Column content"
+
+#: build/blocks/column/index.js:3
+msgid "Blöcke waagrecht"
+msgstr "Blocks, horizontal"
+
+#: build/blocks/column/index.js:3
+msgid "Volle Breite"
+msgstr "Full width"
+
+#: build/blocks/column/index.js:3
+msgid "Blöcke senkrecht"
+msgstr "Blocks, vertical"
+
+#: build/blocks/column/index.js:3
+#: build/blocks/columns/index.js:2
+#: build/blocks/feature-grid/index.js:4
+#: build/blocks/feature/index.js:2
+msgid "Gleich hoch"
+msgstr "Equal height"
+
+#: build/blocks/column/index.js:3
+msgid "Senkrecht wirkt nur, wenn die Spalte höher ist als ihr Inhalt, z. B. durch eine Mindesthöhe."
+msgstr "Vertical alignment only takes effect if the column is taller than its content, e.g. because of a minimum height."
+
+#: build/blocks/column/index.js:3
+msgid "Abstand der Blöcke"
+msgstr "Block spacing"
+
+#: build/blocks/column/index.js:3
+#: build/blocks/columns/index.js:2
+#: build/blocks/hero/index.js:3
+msgid "Maximale Inhaltsbreite"
+msgstr "Maximum content width"
+
+#: build/blocks/column/index.js:3
+msgid "Lage des Inhalts"
+msgstr "Content position"
+
+#: build/blocks/column/index.js:3
+msgid "Letzten Block nach unten"
+msgstr "Move last block to the bottom"
+
+#: build/blocks/column/index.js:3
+msgid "Zum Beispiel Buttons in gleich hohen Spalten auf einer Linie."
+msgstr "For example, to line up buttons in columns of equal height."
+
+#: build/blocks/column/index.js:3
+msgid "Grösse & Lage"
+msgstr "Size & position"
+
 #: build/blocks/column/index.js:3
 #: build/blocks/countdown/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/posts/index.js:7
 #: build/blocks/social-buttons/index.js:4
+#: build/editor/index.js:19
 msgid "Innenabstand"
 msgstr "Padding"
 
@@ -2555,6 +2721,10 @@ msgstr "Padding"
 #: build/blocks/image-box/index.js:4
 msgid "Mindesthöhe"
 msgstr "Minimum height"
+
+#: build/blocks/column/index.js:3
+msgid "Lage der Spalte"
+msgstr "Column position"
 
 #: build/blocks/column/index.js:3
 msgid "Die ganze Spalte wird anklickbar. Buttons und Links darin behalten ihr eigenes Ziel."
@@ -2567,10 +2737,16 @@ msgid "Ohne Beschriftung ist der Link für Screenreader nicht verständlich."
 msgstr "Without a label, the link is not understandable for screen readers."
 
 #: build/blocks/columns/index.js:2
-#: build/blocks/feature-grid/index.js:4
-#: build/blocks/feature/index.js:2
-msgid "Gleich hoch"
-msgstr "Equal height"
+msgid "Theme normal"
+msgstr "Theme default"
+
+#: build/blocks/columns/index.js:2
+msgid "Theme weit"
+msgstr "Theme wide"
+
+#: build/blocks/columns/index.js:2
+msgid "Für Abschnitte in weiter oder voller Breite: Der Hintergrund bleibt breit, die Spalten werden schmaler."
+msgstr "For sections with wide or full width: the background stays wide, the columns become narrower."
 
 #: build/blocks/columns/index.js:2
 #: build/blocks/feature-grid/index.js:4
@@ -2585,6 +2761,18 @@ msgstr "Number"
 #: build/blocks/columns/index.js:2
 msgid "Beim Verringern werden die letzten Spalten samt Inhalt entfernt."
 msgstr "Reducing removes the last columns including their content."
+
+#: build/blocks/columns/index.js:2
+msgid "Abstand der Zeilen"
+msgstr "Row spacing"
+
+#: build/blocks/columns/index.js:2
+msgid "Waagrechte Ausrichtung"
+msgstr "Horizontal alignment"
+
+#: build/blocks/columns/index.js:2
+msgid "Waagrecht wirkt nur, wenn die Spalten nicht die ganze Breite füllen."
+msgstr "Horizontal alignment only takes effect if the columns do not fill the full width."
 
 #: build/blocks/count-up/index.js:3
 msgid "Count Up"
@@ -2802,10 +2990,6 @@ msgstr "Default (50 %)"
 #: build/blocks/hero/index.js:3
 msgid "Hero"
 msgstr "Hero"
-
-#: build/blocks/hero/index.js:3
-msgid "Maximale Inhaltsbreite"
-msgstr "Maximum content width"
 
 #: build/blocks/hero/index.js:3
 #: build/blocks/image-box/index.js:4
@@ -4314,10 +4498,6 @@ msgid "Beschleunigen und abbremsen"
 msgstr "Accelerate and decelerate"
 
 #: build/editor/index.js:6
-msgid "Gleichmässig"
-msgstr "Linear"
-
-#: build/editor/index.js:6
 msgid "Mit Überschwingen"
 msgstr "With overshoot"
 
@@ -4906,12 +5086,32 @@ msgid "Abstände"
 msgstr "Spacing"
 
 #: build/editor/index.js:19
-msgid "Aussenabstand oben"
-msgstr "Margin top"
+msgid "Aussenabstand"
+msgstr "Margin"
 
 #: build/editor/index.js:19
-msgid "Aussenabstand unten"
-msgstr "Margin bottom"
+msgid "vertikal"
+msgstr "vertical"
+
+#: build/editor/index.js:19
+msgid "horizontal"
+msgstr "horizontal"
+
+#: build/editor/index.js:19
+msgid "oben links"
+msgstr "top left"
+
+#: build/editor/index.js:19
+msgid "oben rechts"
+msgstr "top right"
+
+#: build/editor/index.js:19
+msgid "unten rechts"
+msgstr "bottom right"
+
+#: build/editor/index.js:19
+msgid "unten links"
+msgstr "bottom left"
 
 #: build/editor/index.js:19
 msgid "Klein"

@@ -242,9 +242,10 @@ describe( 'Spalten', () => {
 			styleOverlayColor: '#000000',
 			styleOverlayOpacity: '0.5',
 		} );
-		expect( result.customCss ).toContain(
-			'var(--wp--style--global--content-size, 900px)'
-		);
+		expect( result.contentWidth ).toEqual( {
+			desktop: 'var(--cf65-content-size)',
+		} );
+		expect( result.customCss ).toBeUndefined();
 		const none = convert(
 			columns(
 				{ ...attributes, blockBackgroundTintStrength: 0 },
@@ -274,6 +275,67 @@ describe( 'Spalten', () => {
 			)
 		).first.innerBlocks[ 0 ].attributes;
 		expect( customCss ).toContain( 'border-width: 0 1px 0 0;' );
+	} );
+
+	it( 'Seiten, Ecken und Ausrichtung werden Einstellungen', () => {
+		const attributes = convert(
+			columns(
+				{ rowGap: 10, columnJustify: 'center' },
+				column(
+					{
+						hasBackground: true,
+						blockPadding: {
+							top: 10,
+							right: 20,
+							bottom: 30,
+							left: 40,
+						},
+						blockBorderRadius2: {
+							top: 5,
+							right: 6,
+							bottom: 7,
+							left: 8,
+						},
+						columnAlign: 'center',
+						innerBlockAlign: 'flex-end',
+						innerBlockJustify: 'center',
+					},
+					text()
+				)
+			)
+		).first;
+		expect( attributes.attributes ).toMatchObject( {
+			rowGap: { desktop: '10px' },
+			justifyContent: { desktop: 'center' },
+		} );
+		expect( attributes.innerBlocks[ 0 ].attributes ).toMatchObject( {
+			paddingTop: { desktop: '10px' },
+			paddingRight: { desktop: '20px' },
+			paddingBottom: { desktop: '30px' },
+			paddingLeft: { desktop: '40px' },
+			styleBorderRadiusTopLeft: '5px',
+			styleBorderRadiusTopRight: '6px',
+			styleBorderRadiusBottomRight: '8px',
+			styleBorderRadiusBottomLeft: '7px',
+			alignSelf: { desktop: 'center' },
+			justifyContent: { desktop: 'flex-end' },
+			alignItems: { desktop: 'center' },
+		} );
+	} );
+
+	it( 'Blöcke nebeneinander', () => {
+		const { attributes } = convert(
+			columns(
+				{},
+				column( { innerBlockOrientation: 'horizontal' }, text() )
+			)
+		).first.innerBlocks[ 0 ];
+		expect( attributes ).toMatchObject( {
+			innerDirection: 'row',
+			innerGap: { desktop: '24px', mobile: '16px' },
+			justifyContent: { desktop: 'space-evenly' },
+		} );
+		expect( attributes.customCss ).toBeUndefined();
 	} );
 
 	it( 'Umbruch auf dem Tablet', () => {

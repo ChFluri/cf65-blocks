@@ -15,10 +15,11 @@ import { __ } from '@wordpress/i18n';
 import ChoiceControl from '../../components/choice-control';
 import ColorPanel, { ColorField } from '../../components/color-panel';
 import { HoverToggle } from '../../components/control-header';
-import { lineIcons } from '../../components/control-icons';
+import { lineIcons, sideIcons } from '../../components/control-icons';
 import LengthControl from '../../components/length-control';
 import { opacityOptions } from '../../components/opacity-options';
-import ResponsiveLength from '../../components/responsive-length';
+import SidesControl from '../../components/sides-control';
+import { sideList } from '../../components/side-list';
 import { withBinding } from '../../dynamic/binding';
 import DynamicControl from '../../dynamic/dynamic-control';
 import {
@@ -82,44 +83,67 @@ export function SpacingPanel( { panels, attributes, setAttributes } ) {
 	if ( ! panels.includes( 'margin' ) && ! panels.includes( 'padding' ) ) {
 		return null;
 	}
+	const padding = panels.includes( 'padding' );
 	return (
 		<PanelBody
-			title={ __( 'Abstände', 'cf65-blocks' ) }
+			title={
+				padding
+					? __( 'Abstände', 'cf65-blocks' )
+					: __( 'Aussenabstand', 'cf65-blocks' )
+			}
 			initialOpen={ false }
 		>
-			{ panels.includes( 'margin' ) && (
-				<>
-					<ResponsiveLength
-						{ ...props }
-						attribute="styleMarginTop"
-						negative
-						label={ __( 'Aussenabstand oben', 'cf65-blocks' ) }
-					/>
-					<ResponsiveLength
-						{ ...props }
-						attribute="styleMarginBottom"
-						negative
-						label={ __( 'Aussenabstand unten', 'cf65-blocks' ) }
-					/>
-				</>
+			{ padding && (
+				<SidesControl
+					{ ...props }
+					label={ __( 'Innenabstand', 'cf65-blocks' ) }
+					shared={ [
+						{
+							attribute: 'stylePaddingBlock',
+							label: __( 'vertikal', 'cf65-blocks' ),
+							icon: sideIcons.block,
+						},
+						{
+							attribute: 'stylePaddingInline',
+							label: __( 'horizontal', 'cf65-blocks' ),
+							icon: sideIcons.inline,
+						},
+					] }
+					sides={ sideList( 'stylePadding', {
+						Top: 'stylePaddingBlock',
+						Right: 'stylePaddingInline',
+						Bottom: 'stylePaddingBlock',
+						Left: 'stylePaddingInline',
+					} ) }
+				/>
 			) }
-			{ panels.includes( 'padding' ) && (
-				<>
-					<ResponsiveLength
-						{ ...props }
-						attribute="stylePaddingBlock"
-						label={ __( 'Innenabstand vertikal', 'cf65-blocks' ) }
-					/>
-					<ResponsiveLength
-						{ ...props }
-						attribute="stylePaddingInline"
-						label={ __( 'Innenabstand horizontal', 'cf65-blocks' ) }
-					/>
-				</>
+			{ panels.includes( 'margin' ) && (
+				<SidesControl
+					{ ...props }
+					label={ __( 'Aussenabstand', 'cf65-blocks' ) }
+					sides={ sideList( 'styleMargin' ) }
+					negative
+				/>
 			) }
 		</PanelBody>
 	);
 }
+
+const RADIUS_CORNERS = [
+	[ 'TopLeft', __( 'oben links', 'cf65-blocks' ), sideIcons.topLeft ],
+	[ 'TopRight', __( 'oben rechts', 'cf65-blocks' ), sideIcons.topRight ],
+	[
+		'BottomRight',
+		__( 'unten rechts', 'cf65-blocks' ),
+		sideIcons.bottomRight,
+	],
+	[ 'BottomLeft', __( 'unten links', 'cf65-blocks' ), sideIcons.bottomLeft ],
+].map( ( [ name, label, icon ] ) => ( {
+	attribute: `styleBorderRadius${ name }`,
+	label,
+	icon,
+	shared: 'styleBorderRadius',
+} ) );
 
 const SHADOW_LABELS = [
 	__( 'Keiner', 'cf65-blocks' ),
@@ -224,12 +248,14 @@ export function BorderShadowPanel( { panels, attributes, setAttributes } ) {
 								} ),
 						} }
 					/>
-					<LengthControl
+					<SidesControl
 						label={ __( 'Eckenradius', 'cf65-blocks' ) }
-						value={ attributes.styleBorderRadius }
-						onChange={ ( next ) =>
-							setAttributes( { styleBorderRadius: next } )
-						}
+						shared={ [ { attribute: 'styleBorderRadius' } ] }
+						sides={ RADIUS_CORNERS }
+						responsive={ false }
+						corners
+						attributes={ attributes }
+						setAttributes={ setAttributes }
 					/>
 				</>
 			) }

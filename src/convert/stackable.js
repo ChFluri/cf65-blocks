@@ -16,7 +16,7 @@
  * Rand jeder Spalte 12px (0 bei einer einzelnen), Innenabstand mit
  * Hintergrund 24px, im Container 32px; unter 768px sind es 16, 8, 16 und 24px.
  */
-import { sanitizeUrl } from '../security/sanitize';
+import { sanitizeLength, sanitizeUrl } from '../security/sanitize';
 import Reader, { addSides, uniform } from './reader';
 import { add, DEVICES, isEmpty, length, SIDES } from './values';
 
@@ -24,6 +24,7 @@ export const PREFIX = 'stackable/';
 
 const BLOCK_MARGIN = { desktop: '24px', mobile: '16px' };
 const COLUMN_MARGIN = { desktop: '12px', mobile: '8px' };
+const capital = ( text ) => text[ 0 ].toUpperCase() + text.slice( 1 );
 const BACKGROUND_PADDING = { desktop: '24px', mobile: '16px' };
 const CONTAINER_PADDING = { desktop: '32px', mobile: '24px' };
 
@@ -44,6 +45,10 @@ const CONTENT_ALIGN = Object.fromEntries(
 		'space-evenly',
 	].map( ( v ) => [ v, v ] )
 );
+// * Ohne `stretch`: wirkt auf der Hauptachse von Spalten nicht.
+const JUSTIFY_CONTENT = Object.fromEntries(
+	Object.entries( CONTENT_ALIGN ).filter( ( [ key ] ) => key !== 'stretch' )
+);
 const WEIGHTS = [ 100, 200, 300, 400, 500, 600, 700, 800, 900 ].map( String );
 const TRANSFORM_HOVER = /^translate([XY])\((-?[0-9.]+(?:px|em|rem|%))\)$/;
 const TRANSLATE = /translate([XY])\((-?[0-9.]+(?:px|em|rem|%))\)/g;
@@ -55,8 +60,8 @@ const BACKGROUND_POSITIONS = [
 	'center right',
 ];
 const CONTENT_WIDTHS = {
-	content: 'var(--wp--style--global--content-size, 900px)',
-	wide: 'var(--wp--style--global--wide-size, 1200px)',
+	content: 'var(--cf65-content-size)',
+	wide: 'var(--cf65-wide-size)',
 };
 
 /**
@@ -138,12 +143,8 @@ function common( block, context ) {
 		if ( ! Object.keys( set ).length ) {
 			continue;
 		}
-		if ( ( side === 'top' || side === 'bottom' ) && ! context.noMargin ) {
-			attributes[
-				side === 'top' ? 'styleMarginTop' : 'styleMarginBottom'
-			] = set;
-		} else if ( ! context.noMargin || block.attrs.blockMargin ) {
-			block.cssEach( '&', `margin-${ side }`, set );
+		if ( ! context.noMargin || block.attrs.blockMargin ) {
+			attributes[ `styleMargin${ capital( side ) }` ] = set;
 		}
 	}
 
@@ -159,6 +160,10 @@ function common( block, context ) {
 			'flex-end': [ 'auto', '0' ],
 			'flex-start': [ '0', 'auto' ],
 		}[ horizontal ] ?? [ undefined, undefined ];
+		if ( left ) {
+			delete attributes.styleMarginLeft;
+			delete attributes.styleMarginRight;
+		}
 		block.css( '&', 'margin-left', left && `${ left } !important` );
 		block.css( '&', 'margin-right', right && `${ right } !important` );
 	}
@@ -275,9 +280,18 @@ function box( block, prefix, active, panels = true ) {
 		}
 	}
 
-	const { css, value } = radius( block, prefix );
-	put( 'styleBorderRadius', 'border-radius', value ?? css, Boolean( value ) );
-	if ( value ?? css ) {
+	const { corners, value } = radius( block, prefix );
+	put( 'styleBorderRadius', 'border-radius', value );
+	Object.entries( corners ?? {} ).forEach( ( [ corner, size ] ) =>
+		put(
+			`styleBorderRadius${ corner }`,
+			`border-${ corner
+				.replace( /(?!^)([A-Z])/, '-$1' )
+				.toLowerCase() }-radius`,
+			size
+		)
+	);
+	if ( value ?? corners ) {
 		block.css( '&', 'overflow', 'hidden' );
 	}
 
@@ -338,7 +352,7 @@ function box( block, prefix, active, panels = true ) {
  *
  * @param {Reader} block  Block.
  * @param {string} prefix Präfix der Attribute.
- * @return {{value?: string, css?: string}} Ein Wert oder vier als CSS.
+ * @return {{value?: string, css?: string, corners?: Object<string, string>}} Ein Wert oder einer pro Ecke.
  */
 function radius( block, prefix ) {
 	// Reihenfolge wie bei `border-radius`: oben links im Uhrzeigersinn. In
@@ -355,12 +369,19 @@ function radius( block, prefix ) {
 	);
 	return list.every( ( item ) => item === list[ 0 ] )
 		? { value: list[ 0 ] }
-		: { css: list.join( ' ' ) };
+		: {
+				css: list.join( ' ' ),
+				corners: Object.fromEntries(
+					[ 'TopLeft', 'TopRight', 'BottomRight', 'BottomLeft' ].map(
+						( corner, i ) => [ corner, list[ i ] ]
+					)
+				),
+			};
 }
 
 /**
- * Innenabstand über die Panels (oben/unten und links/rechts gleich) oder,
- * wenn die Seiten verschieden sind, als eigenes CSS.
+ * Innenabstand über die Panels: oben/unten und links/rechts gemeinsam oder,
+ * wenn sie verschieden sind, pro Seite.
  *
  * @param {Reader}           block   Block.
  * @param {Object|undefined} padding Seiten pro Gerät.
@@ -376,23 +397,50 @@ function paddingPanels( block, padding ) {
 		if ( same ) {
 			attributes[ key ] = same;
 		} else if ( same === null ) {
-			paddingCss( block, padding, sides );
+			Object.assign(
+				attributes,
+				paddingSides( block, padding, 'stylePadding', sides )
+			);
 		}
 	}
 	return attributes;
 }
 
-function paddingCss( block, padding, sides = SIDES ) {
-	for ( const device of DEVICES ) {
-		for ( const side of sides ) {
-			block.css(
-				'&',
-				`padding-${ side }`,
-				padding[ device ]?.[ side ],
-				device
-			);
+/**
+ * Innenabstand pro Seite. Werte, die das Attribut nicht fasst (`calc()`),
+ * bleiben eigenes CSS.
+ *
+ * @param {Reader}   block   Block.
+ * @param {Object}   padding Seiten pro Gerät.
+ * @param {string}   prefix  Anfang der Attributnamen.
+ * @param {string[]} sides   Seiten.
+ * @return {Object} Attribute.
+ */
+function paddingSides( block, padding, prefix, sides = SIDES ) {
+	const attributes = {};
+	for ( const side of sides ) {
+		const values = compact(
+			Object.fromEntries(
+				DEVICES.map( ( device ) => [
+					device,
+					padding[ device ]?.[ side ],
+				] )
+			)
+		);
+		if ( ! Object.keys( values ).length ) {
+			continue;
+		}
+		if (
+			Object.values( values ).every(
+				( value ) => sanitizeLength( value ) !== null
+			)
+		) {
+			attributes[ prefix + capital( side ) ] = values;
+		} else {
+			block.cssEach( '&', `padding-${ side }`, values );
 		}
 	}
+	return attributes;
 }
 
 /**
@@ -506,49 +554,32 @@ function convertColumns( block, context ) {
 			gap[ device ] = add( extra, between[ device ] );
 		}
 	}
-	const rowGap = block.lengths( 'rowGap' );
+	const ownRowGap = block.lengths( 'rowGap' );
 	const widths = columnWidths( block, columns, gap.desktop );
-	for ( const device of DEVICES ) {
-		if ( rowGap?.[ device ] ) {
-			block.css(
-				'&',
-				'row-gap',
-				add( rowGap[ device ], between[ device ] ),
-				device
-			);
-		}
-	}
+	const rowGap =
+		ownRowGap &&
+		Object.fromEntries(
+			Object.entries( ownRowGap ).map( ( [ device, value ] ) => [
+				device,
+				add( value, between[ device ] ),
+			] )
+		);
 
 	const align = nonEmpty(
 		[ 'wide', 'full' ].find( ( value ) => block.attrs.align === value ),
 		/\balign(wide|full)\b/.exec( block.attrs.className ?? '' )?.[ 1 ]
 	);
 
-	let padding = block.sides(
+	const padding = block.sides(
 		'blockPadding',
 		block.attrs.hasBackground ? BACKGROUND_PADDING : undefined
 	);
-	// Breiter Abschnitt mit schmalerem Inhalt: über den Innenabstand.
+	// Breiter Abschnitt mit schmalerem Inhalt.
 	const inner = block.get( 'innerBlockContentAlign' );
 	const limit =
 		inner === 'alignfull' || ! align || ( align === 'wide' && inner )
 			? undefined
 			: CONTENT_WIDTHS[ inner === 'alignwide' ? 'wide' : 'content' ];
-	if ( limit ) {
-		const side = ( value ) =>
-			`max(${ ! value || value === '0' ? '0px' : value }, calc((100% - ${ limit }) / 2))`;
-		padding = padding ?? { desktop: {} };
-		padding = Object.fromEntries(
-			Object.entries( padding ).map( ( [ device, sides ] ) => [
-				device,
-				{
-					...sides,
-					left: side( sides.left ),
-					right: side( sides.right ),
-				},
-			] )
-		);
-	}
 
 	// Überlappt der Abschnitt den vorherigen, muss er darüber liegen.
 	if ( /^-/.test( length( block.attrs.blockMargin?.top ) ?? '' ) ) {
@@ -560,12 +591,6 @@ function convertColumns( block, context ) {
 		block.choice( 'rowAlign', FLEX_ALIGN ),
 		block.choice( 'blockVerticalAlign', FLEX_ALIGN )
 	);
-	block.cssEach(
-		'&',
-		'justify-content',
-		block.choice( 'columnJustify', CONTENT_ALIGN )
-	);
-
 	const childContext = {
 		...base( context ),
 		align: block.choice( 'contentAlign', TEXT_ALIGN ) ?? context.align,
@@ -576,8 +601,11 @@ function convertColumns( block, context ) {
 		...paddingPanels( block, padding ),
 		align,
 		gap,
+		rowGap,
+		contentWidth: limit && { desktop: limit },
 		minHeight,
 		verticalAlign: vertical,
+		justifyContent: block.choice( 'columnJustify', JUSTIFY_CONTENT ),
 	};
 	const nodes = columns.map( ( column, i ) =>
 		convertColumn( column, childContext, {
@@ -606,10 +634,6 @@ function convertColumn( column, context, { width, spacing } = {} ) {
 	}
 	padding = addSides( padding, spacing );
 	const same = uniform( padding );
-	if ( same === null ) {
-		paddingCss( column, padding );
-	}
-
 	const frame = {
 		...( container ? box( column, 'container', true ) : {} ),
 		...box( column, 'block', outer ),
@@ -619,28 +643,20 @@ function convertColumn( column, context, { width, spacing } = {} ) {
 	const vertical =
 		column.choice( 'innerBlockAlign', CONTENT_ALIGN ) ??
 		column.choice( 'innerBlockVerticalAlign', CONTENT_ALIGN );
-	column.cssEach(
-		'&',
-		'align-self',
-		column.choice( 'columnAlign', FLEX_ALIGN )
-	);
 	// Ausrichtung des Inhalts, wenn die Spalte höher ist als ihr Inhalt.
 	const block = column.choice( 'blockVerticalAlign', FLEX_ALIGN );
 	const horizontal = column.get( 'innerBlockOrientation' ) === 'horizontal';
 	const gap = column.lengths( 'innerBlockColumnGap' );
 	const justify = column.choice( 'innerBlockJustify', CONTENT_ALIGN );
+	const layout = {};
 	if ( horizontal ) {
-		column.css( '&', 'display', 'flex' );
-		column.css( '&', 'flex-flow', 'row wrap' );
-		column.cssEach( '&', 'column-gap', gap ?? BLOCK_MARGIN );
-		column.css( '&', 'justify-content', 'space-evenly' );
-		column.cssEach( '&', 'align-items', vertical );
-		column.cssEach( '&', 'justify-content', justify );
+		layout.innerDirection = 'row';
+		layout.innerGap = gap ?? BLOCK_MARGIN;
+		layout.alignItems = vertical;
+		layout.justifyContent = { desktop: 'space-evenly', ...justify };
 	} else if ( vertical || block ) {
-		column.css( '&', 'display', 'flex' );
-		column.css( '&', 'flex-direction', 'column' );
-		column.cssEach( '&', 'justify-content', vertical ?? block );
-		column.cssEach( '&', 'align-items', justify );
+		layout.justifyContent = vertical ?? block;
+		layout.alignItems = justify;
 	}
 
 	const align = column.choice( 'contentAlign', TEXT_ALIGN );
@@ -652,12 +668,12 @@ function convertColumn( column, context, { width, spacing } = {} ) {
 		align: align ? { ...context.align, ...align } : context.align,
 		flush: horizontal,
 	} );
-	if (
-		column.inner.some( ( raw ) => ! raw.blockName.startsWith( PREFIX ) )
-	) {
-		// Fremde Blöcke haben die Ausrichtung nur geerbt.
-		column.cssEach( '&', 'text-align', align ?? context.align );
-	}
+	// Fremde Blöcke haben die Ausrichtung nur geerbt.
+	const textAlign = column.inner.some(
+		( raw ) => ! raw.blockName.startsWith( PREFIX )
+	)
+		? ( align ?? context.align )
+		: undefined;
 
 	const linked = linkAttributes( column, link, context );
 	const attributes = {
@@ -667,9 +683,13 @@ function convertColumn( column, context, { width, spacing } = {} ) {
 			noMargin: true,
 		} ),
 		...rest,
+		...layout,
 		backgroundColor: styleBackgroundColor,
 		width,
 		padding: same ?? undefined,
+		...( same === null ? paddingSides( column, padding, 'padding' ) : {} ),
+		alignSelf: column.choice( 'columnAlign', FLEX_ALIGN ),
+		textAlign,
 		minHeight: nonEmpty(
 			column.lengths( 'containerHeight' ),
 			column.lengths( 'blockHeight' )
@@ -951,13 +971,24 @@ function convertImage( block, context ) {
 		block.css( 'img', 'object-fit', block.get( 'imageFit' ) ?? 'cover' );
 	}
 	const ownCorners = radius( block, 'image' );
+	block.css( 'img', 'border-radius', ownCorners.css );
 	const frame = box( block, 'block', padded, false );
 	const padding = block.sides(
 		'blockPadding',
 		padded ? BACKGROUND_PADDING : undefined
 	);
 	if ( padding ) {
-		paddingCss( block, padding );
+		// Bilder haben kein Panel für den Innenabstand.
+		for ( const side of SIDES ) {
+			for ( const device of DEVICES ) {
+				block.css(
+					'&',
+					`padding-${ side }`,
+					padding[ device ]?.[ side ],
+					device
+				);
+			}
+		}
 	}
 
 	const zoom = Number( block.get( 'imageZoomHover' ) );

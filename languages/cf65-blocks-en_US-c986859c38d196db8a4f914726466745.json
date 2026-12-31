@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T13:21:05+00:00",
+    "translation-revision-date": "2026-12-31T14:20:47+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/columns\/index.js",
     "domain": "messages",
@@ -25,6 +25,9 @@
             "Wert": [
                 "Value"
             ],
+            "Theme": [
+                "Theme"
+            ],
             "Einheit": [
                 "Unit"
             ],
@@ -46,6 +49,12 @@
             "Standard": [
                 "Default"
             ],
+            "Links": [
+                "Left"
+            ],
+            "Rechts": [
+                "Right"
+            ],
             "Mitte": [
                 "Middle"
             ],
@@ -61,11 +70,32 @@
             "Vertikale Ausrichtung": [
                 "Vertical alignment"
             ],
-            "Mindesth\u00f6he": [
-                "Minimum height"
+            "Aussen anliegend": [
+                "Space between"
+            ],
+            "Mit halbem Rand": [
+                "Space around"
+            ],
+            "Gleichm\u00e4ssig": [
+                "Linear"
             ],
             "Gleich hoch": [
                 "Equal height"
+            ],
+            "Maximale Inhaltsbreite": [
+                "Maximum content width"
+            ],
+            "Mindesth\u00f6he": [
+                "Minimum height"
+            ],
+            "Theme normal": [
+                "Theme default"
+            ],
+            "Theme weit": [
+                "Theme wide"
+            ],
+            "F\u00fcr Abschnitte in weiter oder voller Breite: Der Hintergrund bleibt breit, die Spalten werden schmaler.": [
+                "For sections with wide or full width: the background stays wide, the columns become narrower."
             ],
             "Spalten": [
                 "Columns"
@@ -75,6 +105,15 @@
             ],
             "Beim Verringern werden die letzten Spalten samt Inhalt entfernt.": [
                 "Reducing removes the last columns including their content."
+            ],
+            "Abstand der Zeilen": [
+                "Row spacing"
+            ],
+            "Waagrechte Ausrichtung": [
+                "Horizontal alignment"
+            ],
+            "Waagrecht wirkt nur, wenn die Spalten nicht die ganze Breite f\u00fcllen.": [
+                "Horizontal alignment only takes effect if the columns do not fill the full width."
             ]
         }
     }

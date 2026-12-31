@@ -5,12 +5,15 @@ import {
 	useInnerBlocksProps,
 } from '@wordpress/block-editor';
 import { createBlock } from '@wordpress/blocks';
-import { PanelBody, RangeControl } from '@wordpress/components';
+import { Button, PanelBody, RangeControl } from '@wordpress/components';
 import { useDispatch, useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
 import { verticalIcons } from '../../components/control-icons';
 import InspectorTabs from '../../components/inspector-tabs';
+import LengthControl from '../../components/length-control';
+import { HORIZONTAL_OPTIONS, spreadOptions } from '../../components/options';
+import ResponsiveControl from '../../components/responsive-control';
 import ResponsiveLength from '../../components/responsive-length';
 import ResponsiveSelect from '../../components/responsive-select';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
@@ -46,6 +49,69 @@ const ALIGN_OPTIONS = [
 		icon: verticalIcons.stretch,
 	},
 ];
+
+const JUSTIFY_OPTIONS = [
+	...HORIZONTAL_OPTIONS,
+	...spreadOptions( 'horizontal' ),
+];
+
+/** Breiten des Themes als Variablen (styles.scss). */
+const THEME_WIDTHS = [
+	[ 'var(--cf65-content-size)', __( 'Theme normal', 'cf65-blocks' ) ],
+	[ 'var(--cf65-wide-size)', __( 'Theme weit', 'cf65-blocks' ) ],
+];
+
+/**
+ * Maximale Breite des Inhalts, frei oder wie im Theme.
+ *
+ * @param {Object}                  props
+ * @param {Object}                  props.attributes    Attribute.
+ * @param {(attrs: Object) => void} props.setAttributes Setter.
+ * @return {Element} Control.
+ */
+function ContentWidth( { attributes, setAttributes } ) {
+	const label = __( 'Maximale Inhaltsbreite', 'cf65-blocks' );
+	return (
+		<ResponsiveControl
+			label={ label }
+			value={ attributes.contentWidth }
+			onChange={ ( next ) => setAttributes( { contentWidth: next } ) }
+		>
+			{ ( value, onChange, inherited ) => (
+				<>
+					<LengthControl
+						label={ label }
+						value={ value }
+						onChange={ onChange }
+						inherited={ inherited }
+						maxPx={ 1600 }
+					/>
+					<div className="cf65-segments cf65-segments--below">
+						{ THEME_WIDTHS.map( ( [ width, text ] ) => (
+							<Button
+								key={ width }
+								isPressed={ value === width }
+								onClick={ () =>
+									onChange(
+										value === width ? undefined : width
+									)
+								}
+							>
+								{ text }
+							</Button>
+						) ) }
+					</div>
+					<p className="components-base-control__help">
+						{ __(
+							'Für Abschnitte in weiter oder voller Breite: Der Hintergrund bleibt breit, die Spalten werden schmaler.',
+							'cf65-blocks'
+						) }
+					</p>
+				</>
+			) }
+		</ResponsiveControl>
+	);
+}
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
 	const { uniqueId } = attributes;
@@ -120,6 +186,15 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							/>
 							<ResponsiveLength
 								{ ...props }
+								attribute="rowGap"
+								label={ __(
+									'Abstand der Zeilen',
+									'cf65-blocks'
+								) }
+							/>
+							<ContentWidth { ...props } />
+							<ResponsiveLength
+								{ ...props }
 								attribute="minHeight"
 								label={ __( 'Mindesthöhe', 'cf65-blocks' ) }
 							/>
@@ -132,6 +207,21 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								) }
 								options={ ALIGN_OPTIONS }
 							/>
+							<ResponsiveSelect
+								{ ...props }
+								attribute="justifyContent"
+								label={ __(
+									'Waagrechte Ausrichtung',
+									'cf65-blocks'
+								) }
+								options={ JUSTIFY_OPTIONS }
+							/>
+							<p className="components-base-control__help">
+								{ __(
+									'Waagrecht wirkt nur, wenn die Spalten nicht die ganze Breite füllen.',
+									'cf65-blocks'
+								) }
+							</p>
 						</PanelBody>
 					}
 				/>

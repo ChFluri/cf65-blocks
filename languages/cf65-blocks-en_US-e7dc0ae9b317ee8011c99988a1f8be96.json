@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T13:21:05+00:00",
+    "translation-revision-date": "2026-12-31T14:20:47+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/video-popup\/index.js",
     "domain": "messages",
@@ -36,6 +36,9 @@
             ],
             "Wert": [
                 "Value"
+            ],
+            "Theme": [
+                "Theme"
             ],
             "Einheit": [
                 "Unit"
