@@ -19,6 +19,7 @@ import {
 	BorderShadowPanel,
 	OverlayPanel,
 	SpacingPanel,
+	WidthPanel,
 } from './controls';
 import { blockPanels } from './definitions';
 
@@ -54,6 +55,7 @@ const withPanels = createHigherOrderComponent(
 			return <BlockEdit { ...props } />;
 		}
 		const panelProps = {
+			name: props.name,
 			panels,
 			attributes: props.attributes,
 			setAttributes: props.setAttributes,
@@ -73,6 +75,7 @@ const withPanels = createHigherOrderComponent(
 					<>
 						<LayoutPanels.Fill>
 							<SpacingPanel { ...panelProps } />
+							<WidthPanel { ...panelProps } />
 						</LayoutPanels.Fill>
 						<StylePanels.Fill>
 							<BorderShadowPanel { ...panelProps } />

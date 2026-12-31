@@ -5,6 +5,7 @@ import {
 } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
 
+import GradientFields from '../../components/gradient-fields';
 import InspectorTabs from '../../components/inspector-tabs';
 import LinkPanel from '../../components/link-panel';
 import {
@@ -17,7 +18,7 @@ import useBlockCss from '../../styles/use-block-css';
 import { withPanels } from '../../extensions/panels/definitions';
 import metadata from './block.json';
 import { LINK_CLASS, TEXT_CLASS } from './save';
-import ButtonStylePanels, { GradientFields, IconPanel } from './style-panels';
+import ButtonStylePanels, { IconPanel } from './style-panels';
 
 const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
 
@@ -88,7 +89,15 @@ export default function Edit( {
 									},
 								] }
 							>
-								<GradientFields { ...props } />
+								<GradientFields
+									{ ...props }
+									label={ __(
+										'Zweite Hintergrundfarbe (Verlauf)',
+										'cf65-blocks'
+									) }
+									colorAttribute="backgroundColor2"
+									angleAttribute="backgroundAngle"
+								/>
 							</TypographyColorPanels>
 							<ButtonStylePanels { ...props } />
 						</>

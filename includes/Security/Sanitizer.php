@@ -25,6 +25,7 @@ final class Sanitizer {
 	private const FUNCTION_COLOR = '/^(?:rgba?|hsla?)\([0-9., %\/]+\)$/D';
 	private const COLOR_KEYWORDS = array( 'transparent', 'currentcolor' );
 	private const CSS_VARIABLE   = '/^var\(--[a-z0-9-]{1,72}\)$/D';
+	private const FONT           = '/^var\(--(?:wp--preset--font-family--[a-z0-9-]{1,60}|cf65-font-(?:sans|serif|mono))\)$/D';
 	private const LENGTH         = '/^-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:px|em|rem|%|vw|vh)$/D';
 	private const ANGLE          = '/^-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:deg|turn)$/D';
 	private const NUMBER         = '/^-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/D';
@@ -124,6 +125,15 @@ final class Sanitizer {
 	 */
 	public static function shadow( mixed $value ): ?string {
 		return self::list_value( $value, self::SHADOW );
+	}
+
+	/**
+	 * Schrift des Themes oder Systemschrift, als CSS-Variable.
+	 *
+	 * @param mixed $value Rohwert.
+	 */
+	public static function font( mixed $value ): ?string {
+		return \is_string( $value ) && self::matches( self::FONT, $value ) ? $value : null;
 	}
 
 	/**

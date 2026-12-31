@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-31T16:46:42+00:00\n"
+"POT-Creation-Date: 2026-12-31T17:19:17+00:00\n"
 "Project-Id-Version: cf65 Blocks 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ChFluri/cf65-blocks/issues\n"
 "X-Domain: cf65-blocks\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: cf65-blocks.php:3
-#: includes/Blocks/Registry.php:108
+#: includes/Blocks/Registry.php:109
 #: includes/Patterns/Patterns.php:138
 #: includes/Settings/SettingsPage.php:86
 #: includes/Settings/SettingsPage.php:87
@@ -744,15 +744,15 @@ msgstr ""
 msgid "Diesen Stil gibt es nicht mehr."
 msgstr ""
 
-#: includes/Settings/GlobalStyles.php:291
+#: includes/Settings/GlobalStyles.php:294
 msgid "System (serifenlos)"
 msgstr ""
 
-#: includes/Settings/GlobalStyles.php:295
+#: includes/Settings/GlobalStyles.php:298
 msgid "System (Serifen)"
 msgstr ""
 
-#: includes/Settings/GlobalStyles.php:299
+#: includes/Settings/GlobalStyles.php:302
 msgid "System (Schreibmaschine)"
 msgstr ""
 
@@ -782,7 +782,7 @@ msgstr ""
 #: build/blocks/accordion/index.js:2
 #: build/blocks/blockquote/index.js:2
 #: build/blocks/button-group/index.js:1
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/call-to-action/index.js:2
 #: build/blocks/card/index.js:1
 #: build/blocks/carousel-slide/index.js:1
@@ -836,7 +836,7 @@ msgstr ""
 #: build/blocks/accordion/index.js:2
 #: build/blocks/blockquote/index.js:2
 #: build/blocks/button-group/index.js:1
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/call-to-action/index.js:2
 #: build/blocks/card/index.js:1
 #: build/blocks/carousel-slide/index.js:1
@@ -889,7 +889,7 @@ msgstr ""
 #: build/blocks/accordion/index.js:2
 #: build/blocks/blockquote/index.js:2
 #: build/blocks/button-group/index.js:1
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/call-to-action/index.js:2
 #: build/blocks/card/index.js:1
 #: build/blocks/carousel-slide/index.js:1
@@ -1132,7 +1132,7 @@ msgstr ""
 #: build/blocks/progress-circle/index.js:2
 #: build/blocks/separator/index.js:2
 #: build/blocks/social-buttons/index.js:2
-#: build/blocks/subtitle/index.js:3
+#: build/blocks/subtitle/index.js:2
 #: build/blocks/table-of-contents/index.js:2
 #: build/blocks/tabs/index.js:2
 #: build/blocks/team-member/index.js:2
@@ -1182,7 +1182,7 @@ msgstr ""
 #: build/blocks/separator/index.js:4
 #: build/blocks/social-buttons/index.js:2
 #: build/blocks/spacer/index.js:1
-#: build/blocks/subtitle/index.js:1
+#: build/blocks/subtitle/index.js:2
 #: build/blocks/table-of-contents/index.js:2
 #: build/blocks/tabs/index.js:2
 #: build/blocks/team-member/index.js:2
@@ -1232,7 +1232,7 @@ msgstr ""
 #: build/blocks/separator/index.js:4
 #: build/blocks/social-buttons/index.js:2
 #: build/blocks/spacer/index.js:1
-#: build/blocks/subtitle/index.js:1
+#: build/blocks/subtitle/index.js:2
 #: build/blocks/table-of-contents/index.js:2
 #: build/blocks/tabs/index.js:2
 #: build/blocks/team-member/index.js:2
@@ -1281,7 +1281,7 @@ msgstr ""
 #: build/blocks/separator/index.js:4
 #: build/blocks/social-buttons/index.js:2
 #: build/blocks/spacer/index.js:1
-#: build/blocks/subtitle/index.js:1
+#: build/blocks/subtitle/index.js:2
 #: build/blocks/table-of-contents/index.js:2
 #: build/blocks/tabs/index.js:2
 #: build/blocks/team-member/index.js:2
@@ -1331,7 +1331,7 @@ msgstr ""
 #: build/blocks/separator/index.js:5
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/spacer/index.js:2
-#: build/blocks/subtitle/index.js:2
+#: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
 #: build/blocks/team-member/index.js:3
@@ -1931,6 +1931,225 @@ msgid "Text"
 msgstr ""
 
 #: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:6
+#: build/editor/index.js:18
+msgid "Keiner"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Klein"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:5
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Mittel"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:5
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Gross"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Schwarzweiss"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Sepia"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Heller"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Dunkler"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Mehr Kontrast"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Kräftige Farben"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Blasse Farben"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Unscharf"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Helligkeit"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Kontrast"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Sättigung"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Graustufen"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Farbton (Grad)"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Unschärfe (px)"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
 #: build/blocks/button-group/index.js:1
 #: build/blocks/button/index.js:3
 #: build/blocks/call-to-action/index.js:2
@@ -2196,6 +2415,111 @@ msgstr ""
 #: build/blocks/blockquote/index.js:3
 #: build/blocks/button/index.js:3
 #: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:6
+msgid "Normal"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/settings/index.js:17
+msgid "GROSSBUCHSTABEN"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/settings/index.js:17
+msgid "kleinbuchstaben"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/settings/index.js:17
+msgid "Wortanfänge Gross"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+msgid "Kursiv"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:2
+#: build/settings/index.js:17
+msgid "Keine"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+msgid "Unterstrichen"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+msgid "Durchgestrichen"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+msgid "Linie oben"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
 #: build/settings/index.js:17
@@ -2375,7 +2699,16 @@ msgstr ""
 msgid "Abstand"
 msgstr ""
 
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+msgid "Winkel (Grad)"
+msgstr ""
+
+#: build/blocks/button/index.js:2
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2384,7 +2717,7 @@ msgstr ""
 msgid "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop."
 msgstr ""
 
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2393,7 +2726,7 @@ msgstr ""
 msgid "Felder konnten nicht geladen werden."
 msgstr ""
 
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2402,7 +2735,7 @@ msgstr ""
 msgid "Wert aus dem Begriff der Archivseite (Kategorie, Schlagwort …). Ausserhalb von Archiven und wenn er leer ist, gilt der statische Wert."
 msgstr ""
 
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2411,7 +2744,7 @@ msgstr ""
 msgid "Wert aus dem aktuellen Beitrag. Ist er leer, gilt der statische Wert."
 msgstr ""
 
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2421,7 +2754,7 @@ msgstr ""
 msgid "Dynamischer Wert"
 msgstr ""
 
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2431,7 +2764,7 @@ msgstr ""
 msgid "Wird geladen …"
 msgstr ""
 
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2440,7 +2773,7 @@ msgstr ""
 msgid "Kein (statischer Wert)"
 msgstr ""
 
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2449,7 +2782,7 @@ msgstr ""
 msgid "Nicht verfügbares Feld"
 msgstr ""
 
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2457,7 +2790,7 @@ msgstr ""
 msgid "Link"
 msgstr ""
 
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2465,7 +2798,7 @@ msgstr ""
 msgid "Fallback-URL"
 msgstr ""
 
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2473,7 +2806,7 @@ msgstr ""
 msgid "URL"
 msgstr ""
 
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2481,7 +2814,7 @@ msgstr ""
 msgid "Adresse einfügen oder Seite suchen"
 msgstr ""
 
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2489,7 +2822,7 @@ msgstr ""
 msgid "Ungültige oder nicht erlaubte URL – der Link wird nicht ausgegeben."
 msgstr ""
 
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2498,7 +2831,7 @@ msgstr ""
 msgid "In neuem Tab öffnen"
 msgstr ""
 
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2507,7 +2840,7 @@ msgstr ""
 msgid "Beschriftung für Screenreader"
 msgstr ""
 
-#: build/blocks/button/index.js:1
+#: build/blocks/button/index.js:2
 #: build/blocks/column/index.js:2
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
@@ -2517,17 +2850,82 @@ msgstr ""
 
 #: build/blocks/button/index.js:3
 #: build/blocks/heading/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Eigener Wert"
+msgstr ""
+
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Dieser Schatten hat mehrere Lagen (z. B. aus Stackable) und bleibt so. Für die Regler zuerst eine Voreinstellung wählen."
+msgstr ""
+
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Schattenfarbe"
+msgstr ""
+
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Versatz waagrecht"
+msgstr ""
+
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Versatz senkrecht"
+msgstr ""
+
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Weichheit"
+msgstr ""
+
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Ausdehnung"
+msgstr ""
+
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/editor/index.js:18
+msgid "Schatten nach innen"
+msgstr ""
+
+#: build/blocks/button/index.js:3
+#: build/blocks/heading/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
 #: build/settings/index.js:17
 msgid "Schriftstärke"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:6
-#: build/editor/index.js:18
-msgid "Keiner"
 msgstr ""
 
 #: build/blocks/button/index.js:3
@@ -2558,158 +2956,6 @@ msgstr ""
 #: build/editor/index.js:18
 #: build/editor/index.js:19
 msgid "Rahmen"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Klein"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/posts/index.js:5
-#: build/editor/index.js:18
-msgid "Mittel"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/posts/index.js:5
-#: build/editor/index.js:18
-msgid "Gross"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Schwarzweiss"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Sepia"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Heller"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Dunkler"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Mehr Kontrast"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Kräftige Farben"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Blasse Farben"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Unscharf"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Helligkeit"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Kontrast"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Sättigung"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Graustufen"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Farbton (Grad)"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Unschärfe (px)"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Eigener Wert"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Dieser Schatten hat mehrere Lagen (z. B. aus Stackable) und bleibt so. Für die Regler zuerst eine Voreinstellung wählen."
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Schattenfarbe"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Versatz waagrecht"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Versatz senkrecht"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Weichheit"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Ausdehnung"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:18
-msgid "Schatten nach innen"
 msgstr ""
 
 #: build/blocks/button/index.js:3
@@ -2822,16 +3068,6 @@ msgid "Icon-Farbe"
 msgstr ""
 
 #: build/blocks/button/index.js:3
-msgid "Zweite Hintergrundfarbe (Verlauf)"
-msgstr ""
-
-#: build/blocks/button/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-msgid "Winkel (Grad)"
-msgstr ""
-
-#: build/blocks/button/index.js:3
 msgid "Abstände & Form"
 msgstr ""
 
@@ -2904,6 +3140,10 @@ msgstr ""
 #: build/blocks/social-buttons/index.js:4
 #: build/editor/index.js:19
 msgid "Hintergrund"
+msgstr ""
+
+#: build/blocks/button/index.js:3
+msgid "Zweite Hintergrundfarbe (Verlauf)"
 msgstr ""
 
 #: build/blocks/call-to-action/index.js:3
@@ -3203,7 +3443,10 @@ msgid "Abgelaufen: Der Block ist auf der Website ausgeblendet."
 msgstr ""
 
 #: build/blocks/divider/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/subtitle/index.js:3
 #: build/blocks/tabs/index.js:5
+#: build/blocks/text/index.js:3
 #: build/blocks/timeline/index.js:3
 msgid "Linie"
 msgstr ""
@@ -3275,6 +3518,50 @@ msgstr ""
 
 #: build/blocks/feature/index.js:2
 msgid "Tauscht die Spalten auf Desktop und Tablet. Auf Mobilgeräten steht das Bild immer oben."
+msgstr ""
+
+#: build/blocks/heading/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/settings/index.js:17
+msgid "Schriftart"
+msgstr ""
+
+#: build/blocks/heading/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/settings/index.js:17
+msgid "Zeilenhöhe"
+msgstr ""
+
+#: build/blocks/heading/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+msgid "Buchstabenabstand"
+msgstr ""
+
+#: build/blocks/heading/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+msgid "Gross-/Kleinschreibung"
+msgstr ""
+
+#: build/blocks/heading/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+msgid "Schriftstil"
+msgstr ""
+
+#: build/blocks/heading/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+msgid "Zweite Textfarbe (Verlauf)"
+msgstr ""
+
+#: build/blocks/heading/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+msgid "Textschatten"
 msgstr ""
 
 #. translators: %d: heading level
@@ -4387,39 +4674,6 @@ msgid "Eigene Farben"
 msgstr ""
 
 #: build/blocks/subtitle/index.js:3
-#: build/editor/index.js:6
-msgid "Normal"
-msgstr ""
-
-#: build/blocks/subtitle/index.js:3
-#: build/settings/index.js:17
-msgid "GROSSBUCHSTABEN"
-msgstr ""
-
-#: build/blocks/subtitle/index.js:3
-#: build/settings/index.js:17
-msgid "kleinbuchstaben"
-msgstr ""
-
-#: build/blocks/subtitle/index.js:3
-#: build/settings/index.js:17
-msgid "Wortanfänge Gross"
-msgstr ""
-
-#: build/blocks/subtitle/index.js:3
-#: build/settings/index.js:17
-msgid "Schreibweise"
-msgstr ""
-
-#: build/blocks/subtitle/index.js:3
-msgid "Gross-/Kleinschreibung"
-msgstr ""
-
-#: build/blocks/subtitle/index.js:3
-msgid "Buchstabenabstand"
-msgstr ""
-
-#: build/blocks/subtitle/index.js:3
 msgid "Untertitel eingeben …"
 msgstr ""
 
@@ -4652,11 +4906,6 @@ msgstr ""
 
 #: build/blocks/video-popup/index.js:3
 msgid "YouTube- oder Vimeo-Adresse einfügen oder ein Video aus der Mediathek wählen."
-msgstr ""
-
-#: build/editor/index.js:2
-#: build/settings/index.js:17
-msgid "Keine"
 msgstr ""
 
 #: build/editor/index.js:2
@@ -5572,6 +5821,18 @@ msgid "Aussenabstand"
 msgstr ""
 
 #: build/editor/index.js:19
+msgid "Blockbreite"
+msgstr ""
+
+#: build/editor/index.js:19
+msgid "Maximale Breite"
+msgstr ""
+
+#: build/editor/index.js:19
+msgid "Lage des Blocks"
+msgstr ""
+
+#: build/editor/index.js:19
 msgid "Hintergrundfarbe"
 msgstr ""
 
@@ -5944,11 +6205,7 @@ msgid "Schriftgrösse Mobil"
 msgstr ""
 
 #: build/settings/index.js:17
-msgid "Schriftart"
-msgstr ""
-
-#: build/settings/index.js:17
-msgid "Zeilenhöhe"
+msgid "Schreibweise"
 msgstr ""
 
 #: build/settings/index.js:17
@@ -6489,7 +6746,7 @@ msgstr ""
 
 #: build/blocks/heading/block.json
 msgctxt "block description"
-msgid "Überschrift mit responsiver Schriftgrösse, Ausrichtung und Farben inkl. Hover."
+msgid "Überschrift mit Typografie, Ausrichtung, Farben, Verlauf und Schatten, teils pro Gerät und bei Hover."
 msgstr ""
 
 #: build/blocks/heading/block.json
@@ -7281,7 +7538,7 @@ msgstr ""
 
 #: build/blocks/text/block.json
 msgctxt "block description"
-msgid "Textabsatz mit responsiver Schriftgrösse, Ausrichtung und Farben inkl. Hover."
+msgid "Textabsatz mit Typografie, Ausrichtung, Farben, Verlauf und Schatten, teils pro Gerät und bei Hover."
 msgstr ""
 
 #: build/blocks/text/block.json

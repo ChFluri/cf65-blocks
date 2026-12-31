@@ -11,6 +11,7 @@ import {
 	sanitizeCssImage,
 	sanitizeEnum,
 	sanitizeFilter,
+	sanitizeFont,
 	sanitizeLength,
 	sanitizeNumber,
 	sanitizeShadow,
@@ -32,21 +33,21 @@ const SELECTOR_SUFFIX =
 
 /**
  * @typedef {Object} StyleEntry
- * @property {string}                                                             attr         Attributname.
- * @property {string}                                                             property     CSS-Eigenschaft.
- * @property {'color'|'length'|'angle'|'number'|'enum'|'image'|'shadow'|'filter'} type         Werttyp.
- * @property {string[]}                                                           [values]     Erlaubte Werte bei `enum`.
- * @property {boolean}                                                            [responsive] Wert pro Gerät.
- * @property {'hover'}                                                            [state]      Zustand.
- * @property {string}                                                             [selector]   Unterselektor, z. B. " .cf65-icon".
- * @property {'block'|'selector'}                                                 [hoverScope] Hover auf dem Block (Standard) oder dem Unterselektor.
- * @property {boolean}                                                            [boost]      Klasse dreifach (Spezifität 0,3,0).
- * @property {boolean}                                                            [deviceVar]  Nur für `--`-Variablen: Tablet/Mobil schreiben
- *                                                                                             `<name>-tablet` / `<name>-mobile`.
- * @property {string}                                                             [template]   Ausdruck um den Wert (`%s`; `0` wird `0px`) oder fester Wert.
- * @property {boolean}                                                            [important]  `!important`, nur gegen `!important` von WordPress.
- * @property {Object<string, string>}                                             [with]       Feste Deklarationen, die der Wert voraussetzt
- *                                                                                             (Grundregel, auch wenn er nur für Mobil gesetzt ist).
+ * @property {string}                                                                    attr         Attributname.
+ * @property {string}                                                                    property     CSS-Eigenschaft.
+ * @property {'color'|'length'|'angle'|'number'|'enum'|'image'|'shadow'|'filter'|'font'} type         Werttyp.
+ * @property {string[]}                                                                  [values]     Erlaubte Werte bei `enum`.
+ * @property {boolean}                                                                   [responsive] Wert pro Gerät.
+ * @property {'hover'}                                                                   [state]      Zustand.
+ * @property {string}                                                                    [selector]   Unterselektor, z. B. " .cf65-icon".
+ * @property {'block'|'selector'}                                                        [hoverScope] Hover auf dem Block (Standard) oder dem Unterselektor.
+ * @property {boolean}                                                                   [boost]      Klasse dreifach (Spezifität 0,3,0).
+ * @property {boolean}                                                                   [deviceVar]  Nur für `--`-Variablen: Tablet/Mobil schreiben
+ *                                                                                                    `<name>-tablet` / `<name>-mobile`.
+ * @property {string}                                                                    [template]   Ausdruck um den Wert (`%s`; `0` wird `0px`) oder fester Wert.
+ * @property {boolean}                                                                   [important]  `!important`, nur gegen `!important` von WordPress.
+ * @property {Object<string, string>}                                                    [with]       Feste Deklarationen, die der Wert voraussetzt
+ *                                                                                                    (Grundregel, auch wenn er nur für Mobil gesetzt ist).
  */
 
 /**
@@ -64,6 +65,8 @@ function sanitizeValue( entry, value ) {
 			return sanitizeAngle( value );
 		case 'shadow':
 			return sanitizeShadow( value );
+		case 'font':
+			return sanitizeFont( value );
 		case 'filter':
 			return sanitizeFilter( value );
 		case 'number':

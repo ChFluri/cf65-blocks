@@ -14,7 +14,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import InspectorTabs from '../../components/inspector-tabs';
 import {
 	AlignmentPanel,
-	TypographyColorPanels,
+	TextStylePanels,
 } from '../../components/text-style-panels';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
 import useBlockCss from '../../styles/use-block-css';
@@ -66,7 +66,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						/>
 					}
 					style={
-						<TypographyColorPanels
+						<TextStylePanels
 							attributes={ attributes }
 							setAttributes={ setAttributes }
 						/>

@@ -13,6 +13,7 @@ import {
 	FILTERS,
 	formatFilter,
 	formatShadow,
+	formatTextShadow,
 	parseFilter,
 	parseShadow,
 	SHADOW_PRESETS,
@@ -143,16 +144,18 @@ function PresetOrCustom( {
  * @param {string}                  props.attribute     Attribut.
  * @param {Object}                  props.attributes    Attribute.
  * @param {(attrs: Object) => void} props.setAttributes Setter.
+ * @param {boolean}                 [props.text]        Textschatten: ohne Ausdehnung und „nach innen“.
  * @return {Element} Schatten, normal und bei Hover.
  */
-export function ShadowControl( props ) {
+export function ShadowControl( { text = false, ...props } ) {
+	const format = text ? formatTextShadow : formatShadow;
 	return (
 		<PresetOrCustom
 			{ ...props }
 			presets={ SHADOW_PRESETS }
 			labels={ SHADOW_LABELS }
 			start={ ( value ) =>
-				formatShadow( parseShadow( value ) ?? CUSTOM_SHADOW )
+				format( parseShadow( value ) ?? CUSTOM_SHADOW )
 			}
 		>
 			{ ( value, onChange ) => {
@@ -169,7 +172,7 @@ export function ShadowControl( props ) {
 				}
 				const set = ( key ) => ( next ) =>
 					onChange(
-						formatShadow( {
+						format( {
 							...parts,
 							[ key ]: next ?? CUSTOM_SHADOW[ key ],
 						} )
@@ -208,18 +211,25 @@ export function ShadowControl( props ) {
 							__( 'Weichheit', 'cf65-blocks' ),
 							100
 						) }
-						{ length(
-							'spread',
-							__( 'Ausdehnung', 'cf65-blocks' ),
-							50,
-							true
+						{ ! text && (
+							<>
+								{ length(
+									'spread',
+									__( 'Ausdehnung', 'cf65-blocks' ),
+									50,
+									true
+								) }
+								<ToggleControl
+									__nextHasNoMarginBottom
+									label={ __(
+										'Schatten nach innen',
+										'cf65-blocks'
+									) }
+									checked={ parts.inset }
+									onChange={ set( 'inset' ) }
+								/>
+							</>
 						) }
-						<ToggleControl
-							__nextHasNoMarginBottom
-							label={ __( 'Schatten nach innen', 'cf65-blocks' ) }
-							checked={ parts.inset }
-							onChange={ set( 'inset' ) }
-						/>
 					</>
 				);
 			} }

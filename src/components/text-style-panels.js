@@ -3,14 +3,20 @@
  * responsive Ausrichtung, responsive Schriftgrösse, Text- und Hover-Farbe.
  *
  * Erwartet die Attribute `textAlign`, `fontSize`, `fontWeight`, `textColor`,
- * `textColorHover` (siehe `supports.cf65.styles` im jeweiligen block.json).
+ * `textColorHover` (siehe `supports.cf65.styles` im jeweiligen block.json);
+ * `TextStylePanels` dazu alle aus `TEXT_STYLES`.
  */
 import { PanelBody, SelectControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 import ColorPanel from './color-panel';
 import { textAlignIcons } from './control-icons';
+import ChoiceControl from './choice-control';
+import { ShadowControl } from './effect-controls';
+import GradientFields from './gradient-fields';
+import LengthControl from './length-control';
 import ResponsiveLength from './responsive-length';
+import ResponsiveNumber from './responsive-number';
 import ResponsiveSelect from './responsive-select';
 
 const ALIGN_OPTIONS = [
@@ -83,6 +89,7 @@ const WEIGHT_OPTIONS = [
  * @param {Object}                  props.attributes    Block-Attribute.
  * @param {(attrs: Object) => void} props.setAttributes Setter.
  * @param {Array}                   [props.extraColors] Weitere Einträge für PanelColorSettings.
+ * @param {Element}                 [props.typography]  Weitere Bedienelemente im Panel „Typografie“.
  * @param {Element}                 [props.children]    Weitere Bedienelemente im Panel „Farben“.
  * @return {Element} Panels.
  */
@@ -90,6 +97,7 @@ export function TypographyColorPanels( {
 	attributes,
 	setAttributes,
 	extraColors = [],
+	typography,
 	children,
 } ) {
 	return (
@@ -111,6 +119,7 @@ export function TypographyColorPanels( {
 						setAttributes( { fontWeight: next || undefined } )
 					}
 				/>
+				{ typography }
 			</PanelBody>
 			<ColorPanel
 				title={ __( 'Farben', 'cf65-blocks' ) }
@@ -132,5 +141,109 @@ export function TypographyColorPanels( {
 				{ children }
 			</ColorPanel>
 		</>
+	);
+}
+
+const STANDARD = { label: __( 'Standard', 'cf65-blocks' ), value: '' };
+
+const TRANSFORM_OPTIONS = [
+	STANDARD,
+	{ label: __( 'Normal', 'cf65-blocks' ), value: 'none' },
+	{ label: __( 'GROSSBUCHSTABEN', 'cf65-blocks' ), value: 'uppercase' },
+	{ label: __( 'kleinbuchstaben', 'cf65-blocks' ), value: 'lowercase' },
+	{ label: __( 'Wortanfänge Gross', 'cf65-blocks' ), value: 'capitalize' },
+];
+
+const STYLE_OPTIONS = [
+	STANDARD,
+	{ label: __( 'Normal', 'cf65-blocks' ), value: 'normal' },
+	{ label: __( 'Kursiv', 'cf65-blocks' ), value: 'italic' },
+];
+
+const DECORATION_OPTIONS = [
+	STANDARD,
+	{ label: __( 'Keine', 'cf65-blocks' ), value: 'none' },
+	{ label: __( 'Unterstrichen', 'cf65-blocks' ), value: 'underline' },
+	{ label: __( 'Durchgestrichen', 'cf65-blocks' ), value: 'line-through' },
+	{ label: __( 'Linie oben', 'cf65-blocks' ), value: 'overline' },
+];
+
+/**
+ * Typografie und Farben für Text, Überschrift und Untertitel.
+ *
+ * @param {Object}                  props
+ * @param {Object}                  props.attributes    Block-Attribute.
+ * @param {(attrs: Object) => void} props.setAttributes Setter.
+ * @return {Element} Panels.
+ */
+export function TextStylePanels( { attributes, setAttributes } ) {
+	const props = { attributes, setAttributes };
+	const set = ( attribute ) => ( next ) =>
+		setAttributes( { [ attribute ]: next || undefined } );
+	const choice = ( attribute, label, options ) => (
+		<ChoiceControl
+			label={ label }
+			value={ attributes[ attribute ] }
+			options={ options }
+			onChange={ set( attribute ) }
+		/>
+	);
+	return (
+		<TypographyColorPanels
+			{ ...props }
+			typography={
+				<>
+					{ choice( 'fontFamily', __( 'Schriftart', 'cf65-blocks' ), [
+						STANDARD,
+						...( window.cf65BlocksConfig?.fonts ?? [] ),
+					] ) }
+					<ResponsiveNumber
+						{ ...props }
+						attribute="lineHeight"
+						label={ __( 'Zeilenhöhe', 'cf65-blocks' ) }
+						fallback={ 1.5 }
+						min={ 0.5 }
+						max={ 3 }
+						step={ 0.05 }
+					/>
+					<LengthControl
+						label={ __( 'Buchstabenabstand', 'cf65-blocks' ) }
+						value={ attributes.letterSpacing }
+						onChange={ set( 'letterSpacing' ) }
+						units={ [ 'px', 'em', 'rem' ] }
+						maxPx={ 20 }
+						negative
+					/>
+					{ choice(
+						'textTransform',
+						__( 'Gross-/Kleinschreibung', 'cf65-blocks' ),
+						TRANSFORM_OPTIONS
+					) }
+					{ choice(
+						'fontStyle',
+						__( 'Schriftstil', 'cf65-blocks' ),
+						STYLE_OPTIONS
+					) }
+					{ choice(
+						'textDecoration',
+						__( 'Linie', 'cf65-blocks' ),
+						DECORATION_OPTIONS
+					) }
+				</>
+			}
+		>
+			<GradientFields
+				{ ...props }
+				label={ __( 'Zweite Textfarbe (Verlauf)', 'cf65-blocks' ) }
+				colorAttribute="textColor2"
+				angleAttribute="textGradientAngle"
+			/>
+			<ShadowControl
+				{ ...props }
+				attribute="textShadow"
+				label={ __( 'Textschatten', 'cf65-blocks' ) }
+				text
+			/>
+		</TypographyColorPanels>
 	);
 }

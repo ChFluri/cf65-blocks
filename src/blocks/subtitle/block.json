@@ -19,6 +19,15 @@
 		"fontWeight": { "type": "string" },
 		"textColor": { "type": "string" },
 		"textColorHover": { "type": "string" },
+		"lineHeight": { "type": "object" },
+		"fontStyle": { "type": "string" },
+		"textDecoration": { "type": "string" },
+		"fontFamily": { "type": "string" },
+		"textShadow": { "type": "string" },
+		"textShadowHover": { "type": "string" },
+		"textColor2": { "type": "string" },
+		"textColor2Hover": { "type": "string" },
+		"textGradientAngle": { "type": "string" },
 		"textTransform": { "type": "string" },
 		"letterSpacing": { "type": "string" }
 	},
@@ -69,7 +78,16 @@
 					"attr": "letterSpacing",
 					"property": "letter-spacing",
 					"type": "length"
-				}
+				},
+				{"attr": "lineHeight", "property": "line-height", "type": "number", "responsive": true},
+				{"attr": "fontStyle", "property": "font-style", "type": "enum", "values": ["normal", "italic"]},
+				{"attr": "textDecoration", "property": "text-decoration", "type": "enum", "values": ["none", "underline", "line-through", "overline"]},
+				{"attr": "fontFamily", "property": "font-family", "type": "font"},
+				{"attr": "textShadow", "property": "text-shadow", "type": "shadow"},
+				{"attr": "textShadowHover", "property": "text-shadow", "type": "shadow", "state": "hover"},
+				{"attr": "textColor2", "property": "background-image", "type": "color", "template": "linear-gradient(var(--cf65-text-angle,90deg),currentcolor,%s)", "with": {"-webkit-background-clip": "text", "background-clip": "text", "-webkit-text-fill-color": "transparent"}},
+				{"attr": "textColor2Hover", "property": "background-image", "type": "color", "state": "hover", "template": "linear-gradient(var(--cf65-text-angle,90deg),currentcolor,%s)", "with": {"-webkit-background-clip": "text", "background-clip": "text", "-webkit-text-fill-color": "transparent"}},
+				{"attr": "textGradientAngle", "property": "--cf65-text-angle", "type": "angle"}
 			]
 		}
 	},

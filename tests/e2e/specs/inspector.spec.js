@@ -76,8 +76,11 @@ test.describe( 'Seitenleiste', () => {
 		await expect( open ).toHaveText( [ 'Farben' ] );
 		await sidebar
 			.getByRole( 'button', { name: 'Hover bearbeiten' } )
+			.first() // Textfarbe; darunter Verlauf und Textschatten.
 			.click();
-		await sidebar.getByRole( 'button', { name: 'Text (Hover)' } ).click();
+		await sidebar
+			.getByRole( 'button', { name: 'Text (Hover)', exact: true } )
+			.click();
 		await page
 			.locator( '.cf65-color__popover' )
 			.getByRole( 'option' )

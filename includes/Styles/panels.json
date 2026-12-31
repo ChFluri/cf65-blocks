@@ -131,6 +131,18 @@
 		},
 		"styles": []
 	},
+	"width": {
+		"tab": "layout",
+		"auto": true,
+		"attributes": {
+			"styleMaxWidth": { "type": "object" },
+			"styleBlockAlign": { "type": "string" }
+		},
+		"styles": [
+			{ "attr": "styleMaxWidth", "property": "max-width", "type": "length", "responsive": true, "boost": true, "with": { "box-sizing": "border-box", "width": "100%" } },
+			{ "attr": "styleBlockAlign", "property": "margin-inline", "type": "enum", "values": [ "0 auto", "auto", "auto 0" ], "boost": true, "important": true }
+		]
+	},
 	"transform": {
 		"tab": "advanced",
 		"auto": true,

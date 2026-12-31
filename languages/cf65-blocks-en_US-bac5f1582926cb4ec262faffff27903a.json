@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T16:46:56+00:00",
+    "translation-revision-date": "2026-12-31T17:19:32+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/settings\/index.js",
     "domain": "messages",
@@ -88,21 +88,6 @@
             "Standard": [
                 "Default"
             ],
-            "Typografie": [
-                "Typography"
-            ],
-            "Schriftst\u00e4rke": [
-                "Font weight"
-            ],
-            "\u00dcberschrift %d": [
-                "Heading %d"
-            ],
-            "Farbe": [
-                "Color"
-            ],
-            "Entfernen": [
-                "Remove"
-            ],
             "GROSSBUCHSTABEN": [
                 "UPPERCASE"
             ],
@@ -112,11 +97,29 @@
             "Wortanf\u00e4nge Gross": [
                 "Capitalize Words"
             ],
-            "Schreibweise": [
-                "Letter case"
-            ],
             "Keine": [
                 "None"
+            ],
+            "Typografie": [
+                "Typography"
+            ],
+            "Schriftst\u00e4rke": [
+                "Font weight"
+            ],
+            "Schriftart": [
+                "Font family"
+            ],
+            "Zeilenh\u00f6he": [
+                "Line height"
+            ],
+            "\u00dcberschrift %d": [
+                "Heading %d"
+            ],
+            "Farbe": [
+                "Color"
+            ],
+            "Entfernen": [
+                "Remove"
             ],
             "Das CSS ist zu lang oder enth\u00e4lt unzul\u00e4ssige Zeichen und wird nicht ausgegeben.": [
                 "The CSS is too long or contains disallowed characters and is not output."
@@ -394,11 +397,8 @@
             "Schriftgr\u00f6sse Mobil": [
                 "Font size mobile"
             ],
-            "Schriftart": [
-                "Font family"
-            ],
-            "Zeilenh\u00f6he": [
-                "Line height"
+            "Schreibweise": [
+                "Letter case"
             ],
             "Zeichenabstand": [
                 "Letter spacing"

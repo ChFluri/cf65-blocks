@@ -43,7 +43,10 @@ final class GlobalStyles {
 	 */
 	public const THEME_COLORS = ':root{'
 		. '--cf65-base:var(--wp--preset--color--base,var(--theme-palette-color-8,#fff));'
-		. '--cf65-contrast:var(--wp--preset--color--contrast,var(--theme-palette-color-4,#111))'
+		. '--cf65-contrast:var(--wp--preset--color--contrast,var(--theme-palette-color-4,#111));'
+		. '--cf65-font-sans:' . self::SYSTEM_FONTS['system-sans'] . ';'
+		. '--cf65-font-serif:' . self::SYSTEM_FONTS['system-serif'] . ';'
+		. '--cf65-font-mono:' . self::SYSTEM_FONTS['system-mono']
 		. '}';
 
 	private const SLUG = '/^[a-z0-9](?:[a-z0-9-]{0,28}[a-z0-9])?$/D';
@@ -299,5 +302,22 @@ final class GlobalStyles {
 			'label' => \__( 'System (Schreibmaschine)', 'cf65-blocks' ),
 		);
 		return \array_values( $fonts );
+	}
+
+	/**
+	 * Schriften für die Auswahl am Block; dort sind auch Systemschriften Variablen.
+	 *
+	 * @return list<array{value: string, label: string}>
+	 */
+	public static function block_fonts(): array {
+		return \array_map(
+			static fn ( array $font ): array => array(
+				'value' => isset( self::SYSTEM_FONTS[ $font['value'] ] )
+					? 'var(--cf65-font-' . \substr( $font['value'], \strlen( 'system-' ) ) . ')'
+					: $font['value'],
+				'label' => $font['label'],
+			),
+			self::fonts()
+		);
 	}
 }
