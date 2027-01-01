@@ -19,13 +19,14 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Video Popup:** nur der Play-Button ohne Fläche, Ausrichtung, Breite, Höhe und Seitenverhältnis der Vorschau pro Gerät, Bildausschnitt, Zoom, Filter und Farbschicht, Rahmen und Schatten, Eckenradius pro Ecke; Play-Button mit eigenem Icon, Grösse pro Gerät, Form, Rahmen, Schatten, Drehung und Hover-Effekt; Farben auch bei Hover. Für Videodateien: endlos wiederholen, Vollbild und Herunterladen ausblenden.
 - **Horizontal Scroller:** mit der Maus ziehen, immer einrasten, Höhe, senkrechte Ausrichtung und Einzug am Anfang; Scrollbalken mit Farben, Höhe und Rundung; Pfeile unten, oben oder links und rechts über dem Inhalt, mit Grösse, Form, Rahmen, Schatten und Hover-Farben, auf Wunsch ein Element pro Klick. Der Editor zeigt die Pfeile in der Vorschau.
 - **Carousel:** überblenden statt gleiten, mehrere Folien nebeneinander pro Gerät, automatischer Wechsel mit Pause-Knopf, endlos, mit der Maus ziehen, Mindesthöhe, Hintergrundbild; Pfeile unter, über, auf oder neben dem Inhalt mit eigenem Icon, Grösse, Form, Rahmen, Schatten, Deckkraft und Hover-Farben; Punkte gefüllt oder als Umriss mit Grösse, Abstand und breitem aktivem Punkt, auf Wunsch auf dem Inhalt; beides auf dem Handy ausblendbar. Der Editor zeigt die Bedienung in der Vorschau.
+- **Karte:** Bild oben oder unten bis an den Rand, links oder rechts neben dem Inhalt oder dahinter; Link über die ganze Karte, Mindesthöhe, Ausrichtung und Breite des Inhalts, letzter Block nach unten, Textfarbe auch bei Hover. Der Hover-Effekt des Bildes kann für die ganze Karte gelten.
 - **Folie:** Anordnung, Ausrichtung und Abstand der Blöcke wie bei der Spalte, Mindesthöhe, Textausrichtung, Hintergrundbild und Farbschicht.
 - **Text, Überschrift und Untertitel:** Schriftart, Zeilenhöhe pro Gerät, Buchstabenabstand, Gross-/Kleinschreibung, kursiv, Linie, Textschatten und Farbverlauf (beide auch bei Hover). Beim Umwandeln untereinander bleiben alle Stile erhalten.
 - **Blockbreite** (Tab Layout) für jeden Block: maximale Breite pro Gerät und Lage.
 - **Schatten frei einstellbar** bei allen Blöcken mit Schatten: Farbe, Versatz, Weichheit, Ausdehnung, nach innen; normal und bei Hover. **Filter** beim Bild ebenso: Helligkeit, Kontrast, Sättigung, Graustufen, Sepia, Farbton, Unschärfe.
 - **Position** (Tab Erweitert) für jeden Block: relativ, absolut, haftend oder fest, Versatz pro Seite und Ebene pro Gerät, Überlauf.
 - **Alle Blöcke mit diesen Panels:** Innenabstand pro Seite, Rahmenbreite pro Seite (auch pro Gerät), Aussenabstand links und rechts, Eckenradius pro Ecke.
-- **Stackable umwandeln:** nutzt diese Einstellungen statt eigenem CSS und kennt neu die Blöcke *Icon Button* und *Icon List*.
+- **Stackable umwandeln:** nutzt diese Einstellungen statt eigenem CSS und kennt neu die Blöcke *Card*, *Icon Button* und *Icon List*.
 
 ### Geändert
 

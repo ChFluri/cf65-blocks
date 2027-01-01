@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T12:20:04+00:00",
+    "translation-revision-date": "2027-01-01T13:12:37+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/card\/index.js",
     "domain": "messages",
@@ -22,8 +22,17 @@
             "Erweitert": [
                 "Advanced"
             ],
+            "Hover (aktiv)": [
+                "Hover (active)"
+            ],
+            "Hover bearbeiten": [
+                "Edit hover"
+            ],
             "Zur\u00fccksetzen": [
                 "Reset"
+            ],
+            "%s (Hover)": [
+                "%s (hover)"
             ],
             "Wert": [
                 "Value"
@@ -49,6 +58,12 @@
             "Ger\u00e4t": [
                 "Device"
             ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
+            ],
             "Standard": [
                 "Default"
             ],
@@ -70,11 +85,137 @@
             "Unten": [
                 "Bottom"
             ],
+            "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop.": [
+                "Optional: value from the current post, also in a Query Loop."
+            ],
+            "Felder konnten nicht geladen werden.": [
+                "Fields could not be loaded."
+            ],
+            "Wert aus dem Begriff der Archivseite (Kategorie, Schlagwort \u2026). Ausserhalb von Archiven und wenn er leer ist, gilt der statische Wert.": [
+                "Value from the term of the archive page (category, tag \u2026). Outside archives and when it is empty, the static value applies."
+            ],
+            "Wert aus dem aktuellen Beitrag. Ist er leer, gilt der statische Wert.": [
+                "Value from the current post. If it is empty, the static value applies."
+            ],
+            "Dynamischer Wert": [
+                "Dynamic value"
+            ],
+            "Wird geladen \u2026": [
+                "Loading \u2026"
+            ],
+            "Kein (statischer Wert)": [
+                "None (static value)"
+            ],
+            "Nicht verf\u00fcgbares Feld": [
+                "Unavailable field"
+            ],
+            "Link": [
+                "Link"
+            ],
+            "Fallback-URL": [
+                "Fallback URL"
+            ],
+            "URL": [
+                "URL"
+            ],
+            "Adresse einf\u00fcgen oder Seite suchen": [
+                "Paste URL or search for a page"
+            ],
+            "Ung\u00fcltige oder nicht erlaubte URL \u2013 der Link wird nicht ausgegeben.": [
+                "Invalid or disallowed URL \u2013 the link is not output."
+            ],
+            "In neuem Tab \u00f6ffnen": [
+                "Open in new tab"
+            ],
+            "Beschriftung f\u00fcr Screenreader": [
+                "Label for screen readers"
+            ],
+            "Beschreibt das Ziel, z. B. \u201eZum Kontaktformular\u201c. Pflicht f\u00fcr Barrierefreiheit.": [
+                "Describes the target, e.g. \u201cTo the contact form\u201d. Required for accessibility."
+            ],
             "Abstand zwischen Elementen": [
                 "Space between elements"
             ],
+            "Im Inhalt": [
+                "Within the content"
+            ],
+            "Oben, bis an den Rand": [
+                "Top, edge to edge"
+            ],
+            "Unten, bis an den Rand": [
+                "Bottom, edge to edge"
+            ],
+            "Links neben dem Inhalt": [
+                "Left of the content"
+            ],
+            "Rechts neben dem Inhalt": [
+                "Right of the content"
+            ],
+            "Hinter dem Inhalt": [
+                "Behind the content"
+            ],
+            "Volle Breite": [
+                "Full width"
+            ],
+            "Mindesth\u00f6he": [
+                "Minimum height"
+            ],
+            "Bl\u00f6cke waagrecht": [
+                "Blocks, horizontal"
+            ],
             "Vertikale Ausrichtung": [
                 "Vertical alignment"
+            ],
+            "Aussen anliegend": [
+                "Space between"
+            ],
+            "Mit halbem Rand": [
+                "Space around"
+            ],
+            "Gleichm\u00e4ssig": [
+                "Linear"
+            ],
+            "Maximale Inhaltsbreite": [
+                "Maximum content width"
+            ],
+            "Lage des Inhalts": [
+                "Content position"
+            ],
+            "Letzten Block nach unten": [
+                "Move last block to the bottom"
+            ],
+            "Zum Beispiel Buttons in gleich hohen Karten auf einer Linie.": [
+                "For example, to line up buttons in cards of equal height."
+            ],
+            "Bild der Karte": [
+                "Card image"
+            ],
+            "Lage des Bildes": [
+                "Image position"
+            ],
+            "Gilt f\u00fcr das erste Bild in der Karte. Zuschnitt, Zoom und Farbschicht stehen beim Bild selbst.": [
+                "Applies to the first image in the card. Crop, zoom and overlay are settings of the image itself."
+            ],
+            "Die Karte enth\u00e4lt noch kein Bild. F\u00fcge einen Block \u201eBild\u201c ein.": [
+                "The card does not contain an image yet. Insert an \u201cImage\u201d block."
+            ],
+            "Breite des Bildes": [
+                "Image width"
+            ],
+            "Auf dem Handy untereinander": [
+                "Stack on mobile"
+            ],
+            "Hover des Bildes gilt f\u00fcr die ganze Karte": [
+                "Image hover applies to the whole card"
+            ],
+            "Zoom, Filter und Farbschicht des Bildes reagieren, sobald die Maus \u00fcber der Karte ist.": [
+                "Zoom, filter and overlay of the image react as soon as the mouse is over the card."
+            ],
+            "Die ganze Karte wird anklickbar. Buttons und Links darin behalten ihr eigenes Ziel.": [
+                "The whole card becomes clickable. Buttons and links inside keep their own target."
+            ],
+            "Ohne Beschriftung ist der Link f\u00fcr Screenreader nicht verst\u00e4ndlich.": [
+                "Without a label, the link is not understandable for screen readers."
             ]
         }
     }

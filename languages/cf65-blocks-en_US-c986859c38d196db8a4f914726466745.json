@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T12:20:04+00:00",
+    "translation-revision-date": "2027-01-01T13:12:37+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/columns\/index.js",
     "domain": "messages",
@@ -67,6 +67,9 @@
             "Abstand": [
                 "Gap"
             ],
+            "Mindesth\u00f6he": [
+                "Minimum height"
+            ],
             "Vertikale Ausrichtung": [
                 "Vertical alignment"
             ],
@@ -79,14 +82,11 @@
             "Gleichm\u00e4ssig": [
                 "Linear"
             ],
-            "Gleich hoch": [
-                "Equal height"
-            ],
             "Maximale Inhaltsbreite": [
                 "Maximum content width"
             ],
-            "Mindesth\u00f6he": [
-                "Minimum height"
+            "Gleich hoch": [
+                "Equal height"
             ],
             "Nie umbrechen": [
                 "Never wrap"

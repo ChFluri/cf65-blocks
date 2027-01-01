@@ -754,7 +754,7 @@ function convertColumns( block, context ) {
 }
 
 // * Hintergrund, Innenabstand und Inhalt einer Spalte.
-function convertColumn( column, context, { width, spacing } = {} ) {
+function columnNode( column, context, { width, spacing } = {} ) {
 	const { attrs } = column;
 	const container = Boolean( attrs.hasContainer );
 	const outer = Boolean( attrs.hasBackground );
@@ -835,7 +835,120 @@ function convertColumn( column, context, { width, spacing } = {} ) {
 		...linked,
 		linkLabel: linked.linkUrl && linkLabel( link, inner ),
 	};
+	return { attributes, inner };
+}
+
+/**
+ * @param {Reader}  column    Spalte.
+ * @param {Context} context   Umgebung.
+ * @param {Object}  [options] Breite und Abstand von den Spalten.
+ * @return {Object} Knoten.
+ */
+function convertColumn( column, context, options ) {
+	const { attributes, inner } = columnNode( column, context, options );
 	return finish( column, 'cf65/column', attributes, inner, context );
+}
+
+const CARD_IMAGE =
+	/^(?:id|url|alt|width|height|imageHeight|objectFit|focal[XY]|zoom(?:Hover)?|imageFilter(?:Hover)?|overlay.+)$/;
+
+/** Bauweise der Karte (Klasse `is-style-…`) → Lage des Bildes. */
+const CARD_MEDIA = { horizontal: 'left', full: 'cover', faded: 'cover' };
+
+/**
+ * Karte: Bild und Inhalt stehen in Stackable im selben Block. Hier wird das
+ * Bild zum ersten Block der Karte.
+ *
+ * @param {Reader}  block   Karte.
+ * @param {Context} context Umgebung.
+ * @return {Object} Knoten.
+ */
+function convertCard( block, context ) {
+	const design = /(?:^|\s)is-style-([a-z0-9-]+)/.exec(
+		block.attrs.className ?? ''
+	)?.[ 1 ];
+	const position = CARD_MEDIA[ design ] ?? 'top';
+	// Vorgabe von Stackable, im Inhalt deshalb nicht gespeichert.
+	block.attrs.hasContainer ??= true;
+	const boxed = block.attrs.hasContainer && ! block.attrs.hasBackground;
+
+	const image = Object.fromEntries(
+		Object.entries( convertImage( block, context ).attributes ).filter(
+			( [ key ] ) => CARD_IMAGE.test( key )
+		)
+	);
+	const width = block.lengths( 'imageWidth', 'px' );
+	const { attributes, inner } = columnNode( block, context );
+	const {
+		padding,
+		paddingTop,
+		paddingRight,
+		paddingBottom,
+		paddingLeft,
+		backgroundColor,
+		backgroundColorHover,
+		justifyContent,
+		innerGap,
+		innerDirection,
+		...rest
+	} = attributes;
+	delete rest.alignSelf;
+	if ( innerDirection === 'row' ) {
+		context.notes.push( {
+			block: block.name,
+			type: 'attribute',
+			value: 'innerBlockOrientation',
+		} );
+	}
+	if ( design === 'faded' ) {
+		context.notes.push( {
+			block: block.name,
+			type: 'attribute',
+			value: 'is-style-faded',
+		} );
+	}
+	if ( image.url ) {
+		if ( position === 'top' ) {
+			image.imageHeight ??= { desktop: '300px' };
+		} else {
+			delete image.imageHeight;
+		}
+		inner.unshift( {
+			name: 'cf65/image',
+			attributes: compact( image ),
+			inner: [],
+		} );
+	}
+	return {
+		name: 'cf65/card',
+		attributes: {
+			...rest,
+			...common( block, context ),
+			styleBackgroundColor:
+				backgroundColor ?? ( boxed ? '#ffffff' : undefined ),
+			styleBackgroundColorHover: backgroundColorHover,
+			styleShadow:
+				rest.styleShadow ??
+				( boxed && block.attrs.containerShadow !== 'none'
+					? '0px 4px 24px #0000000a'
+					: undefined ),
+			stylePaddingBlock: padding,
+			stylePaddingInline: padding,
+			stylePaddingTop: paddingTop,
+			stylePaddingRight: paddingRight,
+			stylePaddingBottom: paddingBottom,
+			stylePaddingLeft: paddingLeft,
+			verticalAlign: justifyContent,
+			// Die Blöcke bringen ihre Abstände aus Stackable mit.
+			gap: innerGap ?? { desktop: '0' },
+			mediaPosition: image.url ? position : undefined,
+			mediaWidth:
+				image.url && position === 'left'
+					? ( width ?? { desktop: '250px' } )
+					: undefined,
+		},
+		inner,
+	};
 }
 
 /**
@@ -2000,6 +2113,7 @@ function convertScroller( block, context ) {
 
 const CONVERTERS = {
 	columns: convertColumns,
+	card: convertCard,
 	heading: convertText,
 	text: convertText,
 	subtitle: convertSubtitle,

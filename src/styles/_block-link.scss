@@ -1,0 +1,37 @@
+// Link über den ganzen Block (Spalte, Karte): ein leeres `<a>` als erstes
+// Kind, das die Fläche bedeckt. Doppelte Klasse: Theme-Regeln für Links
+// (z. B. `position`) dürfen die Fläche nicht verändern.
+@mixin block-link($block) {
+
+	:where(#{$block}--linked) {
+		position: relative;
+	}
+
+	#{$block}__link#{$block}__link {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: inherit;
+		background: none;
+	}
+
+	#{$block}__link#{$block}__link:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: 2px;
+	}
+
+	// Dynamisches Ziel ohne Wert: kein Link, keine Fläche.
+	#{$block}__link#{$block}__link:not([href]) {
+		display: none;
+	}
+
+	// Bedienbares im Block liegt über der Fläche. Absolut positionierte
+	// Elemente (verschachtelte Links über den Block) behalten ihre Position.
+	:where(#{$block}__link ~ *, #{$block}__link ~ * *):where(a, button, input, select, textarea, summary, label, iframe, video, audio) {
+		position: relative;
+		z-index: 2;
+	}
+}

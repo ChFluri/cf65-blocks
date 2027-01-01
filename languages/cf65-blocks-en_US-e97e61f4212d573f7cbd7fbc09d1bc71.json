@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T12:20:04+00:00",
+    "translation-revision-date": "2027-01-01T13:12:37+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/carousel-slide\/index.js",
     "domain": "messages",
@@ -79,6 +79,15 @@
             "Anordnung": [
                 "Arrangement"
             ],
+            "Volle Breite": [
+                "Full width"
+            ],
+            "Mindesth\u00f6he": [
+                "Minimum height"
+            ],
+            "Bl\u00f6cke waagrecht": [
+                "Blocks, horizontal"
+            ],
             "Aussen anliegend": [
                 "Space between"
             ],
@@ -88,14 +97,17 @@
             "Gleichm\u00e4ssig": [
                 "Linear"
             ],
+            "Maximale Inhaltsbreite": [
+                "Maximum content width"
+            ],
+            "Lage des Inhalts": [
+                "Content position"
+            ],
+            "Letzten Block nach unten": [
+                "Move last block to the bottom"
+            ],
             "Inhalt der Spalte": [
                 "Column content"
-            ],
-            "Bl\u00f6cke waagrecht": [
-                "Blocks, horizontal"
-            ],
-            "Volle Breite": [
-                "Full width"
             ],
             "Bl\u00f6cke senkrecht": [
                 "Blocks, vertical"
@@ -109,20 +121,8 @@
             "Abstand der Bl\u00f6cke": [
                 "Block spacing"
             ],
-            "Maximale Inhaltsbreite": [
-                "Maximum content width"
-            ],
-            "Lage des Inhalts": [
-                "Content position"
-            ],
-            "Letzten Block nach unten": [
-                "Move last block to the bottom"
-            ],
             "Zum Beispiel Buttons in gleich hohen Spalten auf einer Linie.": [
                 "For example, to line up buttons in columns of equal height."
-            ],
-            "Mindesth\u00f6he": [
-                "Minimum height"
             ],
             "Inhalt der Folie": [
                 "Slide content"
