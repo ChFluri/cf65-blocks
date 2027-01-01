@@ -1,8 +1,13 @@
+@use "../../styles/block-link" as *;
+
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 // Die Variablen werden pro Hero gesetzt, damit verschachtelte sie nicht erben.
 :where(.cf65-hero) {
 	--cf65-overlay-color: transparent;
 	--cf65-overlay-opacity: 0.5;
+	--cf65-overlay-angle: 180deg;
+	--cf65-overlay-image: none;
+	--cf65-overlay-blend: normal;
 	--cf65-content-width: 800px;
 	--cf65-hero-gap: 1em;
 	position: relative;
@@ -18,6 +23,7 @@
 	background-position: center center;
 	background-size: cover;
 	overflow-wrap: break-word;
+	transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 // Overlay über dem Hintergrundbild, unter dem Inhalt.
@@ -27,9 +33,11 @@
 	inset: 0;
 	z-index: -1;
 	border-radius: inherit;
-	background-color: var(--cf65-overlay-color);
+	background: var(--cf65-overlay-image) var(--cf65-overlay-color);
 	opacity: var(--cf65-overlay-opacity);
+	mix-blend-mode: var(--cf65-overlay-blend);
 	pointer-events: none;
+	transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
 :where(.cf65-hero__inner) {
@@ -39,8 +47,19 @@
 	box-sizing: border-box;
 	width: 100%;
 	max-width: var(--cf65-content-width);
+	transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 :where(.cf65-hero__inner) > * {
 	margin-block: 0;
 }
+
+@media (prefers-reduced-motion: reduce) {
+
+	:where(.cf65-hero, .cf65-hero__inner),
+	:where(.cf65-hero)::before {
+		transition: none;
+	}
+}
+
+@include block-link(".cf65-hero");

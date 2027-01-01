@@ -1268,6 +1268,137 @@ describe( 'Karte', () => {
 	} );
 } );
 
+describe( 'Hero', () => {
+	const hero = ( attributes, after = '' ) =>
+		convert(
+			block(
+				'hero',
+				attributes,
+				`<div class="stk-block-hero stk-block"><div class="stk-block-hero__content stk-container">${ text() }</div>${ after }</div>`
+			)
+		);
+
+	it( 'Vorgaben von Stackable', () => {
+		const { first, notes } = hero( {} );
+		expect( first.name ).toBe( 'cf65/hero' );
+		expect( notes ).toEqual( [] );
+		expect( first.attributes ).toMatchObject( {
+			minHeight: { desktop: '500px' },
+			contentWidth: { desktop: '100%' },
+			gap: { desktop: '0' },
+			styleBackgroundColor: '#ffffff',
+			styleShadow: '0px 4px 24px #0000000a',
+			stylePaddingBlock: { desktop: '32px', mobile: '24px' },
+			stylePaddingInline: { desktop: '32px', mobile: '24px' },
+		} );
+		expect( first.innerBlocks[ 0 ].name ).toBe( 'cf65/text' );
+	} );
+
+	it( 'Bild pro Gerät, Lage, Fixierung und Verlauf als Farbschicht', () => {
+		const { first, notes } = hero( {
+			align: 'full',
+			containerHeight: 80,
+			containerHeightUnit: 'vh',
+			containerVerticalAlign: 'flex-end',
+			containerBackgroundMediaUrl: '/gross.jpg',
+			containerBackgroundMediaId: 5,
+			containerBackgroundMediaUrlMobile: '/klein.jpg',
+			containerBackgroundMediaIdMobile: 6,
+			containerBackgroundPosition: 'top right',
+			containerBackgroundPositionMobile: 'center center',
+			containerBackgroundSize: 'custom',
+			containerBackgroundCustomSize: 60,
+			containerFixedBackground: true,
+			containerBackgroundImageBlendMode: 'multiply',
+			containerBackgroundColorType: 'gradient',
+			containerBackgroundColor:
+				'linear-gradient(135deg,rgba(0,0,0,0.9) 0%,#ff0000 100%)',
+			containerBackgroundTintStrength: 7,
+			containerBackgroundTintStrengthHover: 3,
+		} );
+		expect( notes ).toEqual( [] );
+		expect( first.attributes ).toMatchObject( {
+			align: 'full',
+			minHeight: { desktop: '80vh' },
+			verticalAlign: { desktop: 'flex-end' },
+			contentWidth: { desktop: 'var(--cf65-content-size)' },
+			styleBackgroundImage: { url: '/gross.jpg', id: 5 },
+			styleBackgroundImages: { mobile: { url: '/klein.jpg', id: 6 } },
+			styleBackgroundFocusX: { desktop: '100%', mobile: '50%' },
+			styleBackgroundFocusY: { desktop: '0%', mobile: '50%' },
+			styleBackgroundWidth: { desktop: '60%' },
+			styleBackgroundAttachment: { desktop: 'fixed', tablet: 'scroll' },
+			styleBackgroundBlend: 'multiply',
+			overlayColor: 'rgba(0,0,0,0.9)',
+			overlayColor2: '#ff0000',
+			overlayAngle: '135deg',
+			overlayOpacity: '0.7',
+			overlayOpacityHover: '0.3',
+		} );
+		expect( first.attributes ).not.toHaveProperty(
+			'styleBackgroundColor2'
+		);
+	} );
+
+	it( 'Video mit Vorschaubild und Link', () => {
+		const { first, notes } = hero(
+			{
+				containerBackgroundMediaUrl: 'https://example.com/film.mp4',
+				containerBackgroundMediaId: 8,
+				containerBackgroundMediaThumbnailUrl: '/standbild.jpg',
+			},
+			'<a class="stk-block-link" href="/angebot/"></a>'
+		);
+		expect( notes ).toEqual( [] );
+		expect( first.attributes ).toMatchObject( {
+			cf65BackgroundVideo: {
+				url: 'https://example.com/film.mp4',
+				id: 8,
+			},
+			styleBackgroundImage: { url: '/standbild.jpg' },
+			linkUrl: '/angebot/',
+		} );
+	} );
+
+	it( 'Hintergrund und Container: Box im Abschnitt', () => {
+		const { first, notes } = hero( {
+			hasBackground: true,
+			blockBackgroundColorType: 'gradient',
+			blockBackgroundColor: 'linear-gradient(90deg,#111111,#222222)',
+			blockHeight: 600,
+			containerBackgroundColor: '#eeeeee',
+			containerWidth: 500,
+			containerHorizontalAlign: 'flex-start',
+			containerBorderRadius: 12,
+			containerShadow: 'none',
+		} );
+		expect( notes ).toEqual( [] );
+		expect( first.attributes ).toMatchObject( {
+			minHeight: { desktop: '600px' },
+			horizontalAlign: { desktop: 'flex-start' },
+			contentWidth: { desktop: '500px' },
+			styleBackgroundColor: '#111111',
+			styleBackgroundColor2: '#222222',
+			styleBackgroundAngle: '90deg',
+			contentBackground: '#eeeeee',
+			contentBorderRadius: '12px',
+			contentPaddingBlock: { desktop: '32px', mobile: '24px' },
+		} );
+		expect( first.attributes ).not.toHaveProperty( 'contentShadow' );
+		expect( first.attributes ).not.toHaveProperty( 'styleBorderRadius' );
+	} );
+
+	it( 'meldet Verläufe mit mehr als zwei Farben', () => {
+		const { notes } = hero( {
+			containerBackgroundColorType: 'gradient',
+			containerBackgroundColor: 'linear-gradient(0deg,#111,#222,#333)',
+		} );
+		expect( notes.map( ( { value } ) => value ) ).toEqual( [
+			'containerBackgroundColor',
+		] );
+	} );
+} );
+
 describe( 'Horizontal Scroller', () => {
 	it( 'übernimmt Scrollbalken, Höhe, Einzug und Spaltenabstand', () => {
 		const { first, notes } = convert(

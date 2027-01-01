@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T13:12:37+00:00",
+    "translation-revision-date": "2027-01-01T13:35:33+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/video-popup\/index.js",
     "domain": "messages",
@@ -370,15 +370,6 @@
             "Eigenes Icon": [
                 "Custom icon"
             ],
-            "H\u00f6he": [
-                "Height"
-            ],
-            "Drehung (Grad)": [
-                "Rotation (degrees)"
-            ],
-            "Deckkraft des Icons": [
-                "Icon opacity"
-            ],
             "Original": [
                 "Original"
             ],
@@ -436,18 +427,6 @@
             "Luminanz": [
                 "Luminosity"
             ],
-            "Fokuspunkt": [
-                "Focal point"
-            ],
-            "Bildausschnitt & Zoom": [
-                "Crop & zoom"
-            ],
-            "Einpassung": [
-                "Image fit"
-            ],
-            "Zoom": [
-                "Zoom"
-            ],
             "Farbschicht \u00fcber dem Bild": [
                 "Color overlay on the image"
             ],
@@ -462,6 +441,27 @@
             ],
             "Mischmodus": [
                 "Blend mode"
+            ],
+            "H\u00f6he": [
+                "Height"
+            ],
+            "Drehung (Grad)": [
+                "Rotation (degrees)"
+            ],
+            "Deckkraft des Icons": [
+                "Icon opacity"
+            ],
+            "Fokuspunkt": [
+                "Focal point"
+            ],
+            "Bildausschnitt & Zoom": [
+                "Crop & zoom"
+            ],
+            "Einpassung": [
+                "Image fit"
+            ],
+            "Zoom": [
+                "Zoom"
             ],
             "Seitenverh\u00e4ltnis": [
                 "Aspect ratio"

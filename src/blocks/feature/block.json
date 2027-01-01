@@ -35,7 +35,9 @@
 				"borderAnimation",
 				"shadow",
 				"backgroundColor",
-				"backgroundImage", "overlay",
+				"backgroundGradient",
+				"backgroundImage",
+				"backgroundVideo", "overlay",
 				"dividers"
 			],
 			"styles": [

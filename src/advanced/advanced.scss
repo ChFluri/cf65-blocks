@@ -267,6 +267,21 @@
 // Farbschicht über dem Hintergrundbild, unter dem Inhalt (wie beim Hero).
 // Die Werte stehen am Block; `inherit` holt sie genau von dort, und ein
 // verschachtelter Block ohne eigene Deckkraft erhält den Standard.
+@property --cf65-ov-color {
+	syntax: "*";
+	inherits: false;
+}
+
+@property --cf65-ov-image {
+	syntax: "*";
+	inherits: false;
+}
+
+@property --cf65-ov-blend {
+	syntax: "*";
+	inherits: false;
+}
+
 @property --cf65-ov-opacity {
 	syntax: "<number>";
 	inherits: false;
@@ -279,6 +294,9 @@
 }
 
 .cf65-has-overlay::before {
+	--cf65-ov-color: inherit;
+	--cf65-ov-image: inherit;
+	--cf65-ov-blend: inherit;
 	--cf65-ov-opacity: inherit;
 
 	content: "";
@@ -286,9 +304,83 @@
 	inset: 0;
 	z-index: -1;
 	border-radius: inherit;
-	background-color: var(--cf65-ov-color);
+	background: var(--cf65-ov-image, none) var(--cf65-ov-color, transparent);
 	opacity: var(--cf65-ov-opacity);
+	mix-blend-mode: var(--cf65-ov-blend, normal);
 	pointer-events: none;
+	transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.cf65-has-overlay::before {
+		transition: none;
+	}
+}
+
+// Hintergrundvideo: über dem Hintergrundbild, unter Farbschicht und Inhalt.
+.cf65-has-bg-video {
+	position: relative;
+	isolation: isolate;
+}
+
+.cf65-bg-video.cf65-bg-video__media {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	margin: 0;
+	border-radius: inherit;
+	object-fit: cover;
+	pointer-events: none;
+}
+
+.cf65-bg-video.cf65-bg-video__toggle {
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
+	z-index: 3;
+	display: grid;
+	place-items: center;
+	width: 36px;
+	min-width: 0;
+	height: 36px;
+	margin: 0;
+	padding: 8px;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.55);
+	color: #fff;
+	cursor: pointer;
+
+	&[hidden] {
+		display: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+		box-shadow: 0 0 0 6px #000;
+	}
+
+	svg {
+		width: 20px;
+		height: 20px;
+	}
+
+	&:not(.is-paused) .is-play,
+	&.is-paused .is-pause {
+		display: none;
+	}
+}
+
+@media (max-width: 767px) {
+
+	.cf65-bg-video.cf65-bg-video.is-hidden-mobile {
+		display: none;
+	}
 }
 
 // Pro Gerät ausgeblendet (Breakpoints wie der CSS-Generator).

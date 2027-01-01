@@ -47,7 +47,9 @@
 				"border",
 				"borderAnimation",
 				"shadow",
+				"backgroundGradient",
 				"backgroundImage",
+				"backgroundVideo",
 				"overlay",
 				"dividers"
 			],
@@ -92,13 +94,13 @@
 				{"attr": "paddingLeft", "property": "padding-left", "type": "length", "responsive": true},
 				{"attr": "textAlign", "property": "text-align", "type": "enum", "values": ["left", "center", "right"], "responsive": true},
 				{"attr": "alignSelf", "property": "align-self", "type": "enum", "values": ["flex-start", "center", "flex-end", "stretch"], "responsive": true},
-				{"attr": "contentWidth", "property": "max-width", "type": "length", "responsive": true, "selector": " > :where(:not(.cf65-column__link,.cf65-dividers,.cf65-border-anim,.block-list-appender))", "with": {"width": "100%", "box-sizing": "border-box", "margin-inline": "auto"}},
-				{"attr": "contentPosition", "property": "margin-inline", "type": "enum", "values": ["0 auto", "auto", "auto 0"], "selector": " > :where(:not(.cf65-column__link,.cf65-dividers,.cf65-border-anim,.block-list-appender))"},
+				{"attr": "contentWidth", "property": "max-width", "type": "length", "responsive": true, "selector": " > :where(:not(.cf65-column__link,.cf65-bg-video,.cf65-dividers,.cf65-border-anim,.block-list-appender))", "with": {"width": "100%", "box-sizing": "border-box", "margin-inline": "auto"}},
+				{"attr": "contentPosition", "property": "margin-inline", "type": "enum", "values": ["0 auto", "auto", "auto 0"], "selector": " > :where(:not(.cf65-column__link,.cf65-bg-video,.cf65-dividers,.cf65-border-anim,.block-list-appender))"},
 				{"attr": "alignItems", "property": "align-items", "type": "enum", "values": ["flex-start", "center", "flex-end", "stretch"], "responsive": true, "with": {"display": "flex", "flex-direction": "column"}},
 				{"attr": "justifyContent", "property": "justify-content", "type": "enum", "values": ["flex-start", "center", "flex-end", "stretch", "space-between", "space-around", "space-evenly"], "responsive": true, "with": {"display": "flex", "flex-direction": "column"}},
 				{"attr": "innerGap", "property": "gap", "type": "length", "responsive": true, "with": {"display": "flex", "flex-direction": "column"}},
 				{"attr": "lastToEnd", "property": "flex-direction", "type": "enum", "values": ["auto"], "template": "column", "with": {"display": "flex"}},
-				{"attr": "lastToEnd", "property": "margin-top", "type": "enum", "values": ["auto"], "selector": " > :nth-last-child(1 of :not(.cf65-column__link,.cf65-dividers,.cf65-border-anim,.block-list-appender))"},
+				{"attr": "lastToEnd", "property": "margin-top", "type": "enum", "values": ["auto"], "selector": " > :nth-last-child(1 of :not(.cf65-column__link,.cf65-bg-video,.cf65-dividers,.cf65-border-anim,.block-list-appender))"},
 				{"attr": "innerDirection", "property": "flex-direction", "type": "enum", "values": ["column", "row"], "with": {"display": "flex", "flex-wrap": "wrap"}}
 			]
 		}

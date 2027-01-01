@@ -6,9 +6,10 @@
 	"title": "Hero (cf65)",
 	"category": "cf65-blocks",
 	"icon": "cover-image",
-	"description": "Grosser Einstiegsbereich mit Hintergrundbild, Farb-Overlay, Mindesthöhe und begrenzter Inhaltsbreite.",
+	"description": "Grosser Einstiegsbereich mit Hintergrundbild oder -video, Farbschicht, Mindesthöhe und begrenzter Inhaltsbreite.",
 	"keywords": [ "hero", "banner", "header", "cover", "titelbild" ],
 	"textdomain": "cf65-blocks",
+	"usesContext": [ "postId", "postType" ],
 	"attributes": {
 		"uniqueId": { "type": "string" },
 		"markupVersion": { "type": "number", "default": 1 },
@@ -20,7 +21,41 @@
 		"gap": { "type": "object" },
 		"overlayColor": { "type": "string" },
 		"overlayOpacity": { "type": "string" },
-		"textColor": { "type": "string" }
+		"textColor": { "type": "string" },
+		"textColorHover": { "type": "string" },
+		"alignItems": { "type": "object" },
+		"overlayColorHover": { "type": "string" },
+		"overlayColor2": { "type": "string" },
+		"overlayAngle": { "type": "string" },
+		"overlayOpacityHover": { "type": "string" },
+		"overlayBlend": { "type": "string" },
+		"contentBackground": { "type": "string" },
+		"contentBackgroundHover": { "type": "string" },
+		"contentPaddingBlock": { "type": "object" },
+		"contentPaddingInline": { "type": "object" },
+		"contentPaddingTop": { "type": "object" },
+		"contentPaddingRight": { "type": "object" },
+		"contentPaddingBottom": { "type": "object" },
+		"contentPaddingLeft": { "type": "object" },
+		"contentBorderRadius": { "type": "string" },
+		"contentBorderRadiusTopLeft": { "type": "string" },
+		"contentBorderRadiusTopRight": { "type": "string" },
+		"contentBorderRadiusBottomRight": { "type": "string" },
+		"contentBorderRadiusBottomLeft": { "type": "string" },
+		"contentBorderWidth": { "type": "object" },
+		"contentBorderWidthTop": { "type": "object" },
+		"contentBorderWidthRight": { "type": "object" },
+		"contentBorderWidthBottom": { "type": "object" },
+		"contentBorderWidthLeft": { "type": "object" },
+		"contentBorderStyle": { "type": "string" },
+		"contentBorderColor": { "type": "string" },
+		"contentBorderColorHover": { "type": "string" },
+		"contentShadow": { "type": "string" },
+		"contentShadowHover": { "type": "string" },
+		"linkUrl": { "type": "string" },
+		"linkNewTab": { "type": "boolean", "default": false },
+		"linkLabel": { "type": "string" },
+		"dynamic": { "type": "object" }
 	},
 	"supports": {
 		"html": false,
@@ -41,7 +76,9 @@
 				"borderAnimation",
 				"shadow",
 				"backgroundColor",
+				"backgroundGradient",
 				"backgroundImage",
+				"backgroundVideo",
 				"dividers"
 			],
 			"styles": [
@@ -92,23 +129,239 @@
 				{
 					"attr": "overlayOpacity",
 					"property": "--cf65-overlay-opacity",
+					"type": "number"
+				},
+				{ "attr": "textColor", "property": "color", "type": "color" },
+				{
+					"attr": "textColorHover",
+					"property": "color",
+					"type": "color",
+					"state": "hover"
+				},
+				{
+					"attr": "alignItems",
+					"property": "align-items",
+					"type": "enum",
+					"values": [ "flex-start", "center", "flex-end", "stretch" ],
+					"responsive": true,
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "overlayColorHover",
+					"property": "--cf65-overlay-color",
+					"type": "color",
+					"state": "hover"
+				},
+				{
+					"attr": "overlayColor2",
+					"property": "--cf65-overlay-image",
+					"type": "color",
+					"template": "linear-gradient(var(--cf65-overlay-angle),var(--cf65-overlay-color),%s)"
+				},
+				{
+					"attr": "overlayAngle",
+					"property": "--cf65-overlay-angle",
+					"type": "angle"
+				},
+				{
+					"attr": "overlayOpacityHover",
+					"property": "--cf65-overlay-opacity",
+					"type": "number",
+					"state": "hover"
+				},
+				{
+					"attr": "overlayBlend",
+					"property": "--cf65-overlay-blend",
 					"type": "enum",
 					"values": [
-						"0",
-						"0.1",
-						"0.2",
-						"0.3",
-						"0.4",
-						"0.5",
-						"0.6",
-						"0.7",
-						"0.8",
-						"0.9",
-						"1"
+						"multiply",
+						"screen",
+						"overlay",
+						"darken",
+						"lighten",
+						"color-dodge",
+						"color-burn",
+						"hard-light",
+						"soft-light",
+						"difference",
+						"exclusion",
+						"hue",
+						"saturation",
+						"color",
+						"luminosity"
 					]
 				},
-				{ "attr": "textColor", "property": "color", "type": "color" }
-			]
+				{
+					"attr": "contentBackground",
+					"property": "background-color",
+					"type": "color",
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "contentBackgroundHover",
+					"property": "background-color",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "contentPaddingBlock",
+					"property": "padding-block",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "contentPaddingInline",
+					"property": "padding-inline",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "contentPaddingTop",
+					"property": "padding-top",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "contentPaddingRight",
+					"property": "padding-right",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "contentPaddingBottom",
+					"property": "padding-bottom",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "contentPaddingLeft",
+					"property": "padding-left",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "contentBorderRadius",
+					"property": "border-radius",
+					"type": "length",
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "contentBorderRadiusTopLeft",
+					"property": "border-top-left-radius",
+					"type": "length",
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "contentBorderRadiusTopRight",
+					"property": "border-top-right-radius",
+					"type": "length",
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "contentBorderRadiusBottomRight",
+					"property": "border-bottom-right-radius",
+					"type": "length",
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "contentBorderRadiusBottomLeft",
+					"property": "border-bottom-left-radius",
+					"type": "length",
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "contentBorderWidth",
+					"property": "border-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-hero__inner",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "contentBorderWidthTop",
+					"property": "border-top-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-hero__inner",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "contentBorderWidthRight",
+					"property": "border-right-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-hero__inner",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "contentBorderWidthBottom",
+					"property": "border-bottom-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-hero__inner",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "contentBorderWidthLeft",
+					"property": "border-left-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-hero__inner",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "contentBorderStyle",
+					"property": "border-style",
+					"type": "enum",
+					"values": [ "none", "solid", "dashed", "dotted", "double" ],
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "contentBorderColor",
+					"property": "border-color",
+					"type": "color",
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "contentBorderColorHover",
+					"property": "border-color",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "contentShadow",
+					"property": "box-shadow",
+					"type": "shadow",
+					"selector": " .cf65-hero__inner"
+				},
+				{
+					"attr": "contentShadowHover",
+					"property": "box-shadow",
+					"type": "shadow",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-hero__inner"
+				}
+			],
+			"urls": { "linkUrl": "link" },
+			"dynamic": {
+				"linkUrl": {
+					"kind": "link",
+					"tag": "a",
+					"class": "cf65-hero__link",
+					"newTab": "linkNewTab"
+				}
+			}
 		}
 	},
 	"editorScript": "file:./index.js",

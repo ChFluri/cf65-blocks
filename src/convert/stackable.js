@@ -16,6 +16,7 @@
  * Rand jeder Spalte 12px (0 bei einer einzelnen), Innenabstand mit
  * Hintergrund 24px, im Container 32px; unter 768px sind es 16, 8, 16 und 24px.
  */
+import { sanitizeBackgroundVideo } from '../advanced/background-video';
 import imageMetadata from '../blocks/image/block.json';
 import { TEXT_STYLES } from '../components/text-attributes';
 import {
@@ -25,7 +26,15 @@ import {
 	sanitizeUrl,
 } from '../security/sanitize';
 import Reader, { addSides, uniform } from './reader';
-import { add, DEVICES, isEmpty, length, SIDES } from './values';
+import {
+	add,
+	color,
+	deviceKey,
+	DEVICES,
+	isEmpty,
+	length,
+	SIDES,
+} from './values';
 
 export const PREFIX = 'stackable/';
 
@@ -66,6 +75,9 @@ const BACKGROUND_POSITIONS = [
 	'center left',
 	'center right',
 ];
+const BLEND_MODES = imageMetadata.supports.cf65.styles.find(
+	( { attr } ) => attr === 'overlayBlend'
+).values;
 const CONTENT_WIDTHS = {
 	content: 'var(--cf65-content-size)',
 	wide: 'var(--cf65-wide-size)',
@@ -381,36 +393,232 @@ function box( block, prefix, active ) {
 		return attributes;
 	}
 
-	const url = block.get( `${ prefix }BackgroundMediaUrl` );
-	const background = block.color( `${ prefix }BackgroundColor` );
-	put( 'styleBackgroundColor', 'background-color', background );
-	const hover = block.color( `${ prefix }BackgroundColorHover` );
-	put( 'styleBackgroundColorHover', 'background-color', hover );
-	const strength = block.get( `${ prefix }BackgroundTintStrength` );
-	if ( url ) {
-		const id = Number( block.attrs[ `${ prefix }BackgroundMediaId` ] );
-		attributes.styleBackgroundImage = {
-			url,
-			...( Number.isInteger( id ) && id > 0 ? { id } : {} ),
-		};
-		const position = block.get( `${ prefix }BackgroundPosition` );
-		attributes.styleBackgroundPosition = 'center center';
-		if ( position !== undefined ) {
-			if ( BACKGROUND_POSITIONS.includes( position ) ) {
-				attributes.styleBackgroundPosition = position;
-			} else {
-				block.clean( `${ prefix }BackgroundPosition`, undefined );
+	return Object.assign( attributes, backgroundAttributes( block, prefix ) );
+}
+
+/** Linearer Verlauf mit genau zwei Farben am Anfang und am Ende. */
+const GRADIENT =
+	/^linear-gradient\(\s*(-?[0-9.]+)deg\s*,\s*((?:rgba?\([^()]*\)|[^(),])+?)(?:\s+0%)?\s*,\s*((?:rgba?\([^()]*\)|[^(),])+?)(?:\s+100%)?\s*\)$/i;
+
+/** Blöcke, deren cf65-Gegenstück ein Hintergrundvideo kennt. */
+const VIDEO_BLOCKS = [ 'columns', 'column', 'card', 'hero' ].map(
+	( name ) => PREFIX + name
+);
+
+const BACKGROUND_SIZES = [ 'cover', 'contain', 'auto' ];
+
+const FOCUS = {
+	left: '0%',
+	top: '0%',
+	center: '50%',
+	right: '100%',
+	bottom: '100%',
+};
+
+/**
+ * Farbe, Verlauf, Bild oder Video des Hintergrunds und die Farbschicht.
+ *
+ * @param {Reader} block  Block.
+ * @param {string} prefix Präfix der Attribute.
+ * @return {Object} Attribute.
+ */
+function backgroundAttributes( block, prefix ) {
+	const attributes = {};
+	const name = ( key ) => `${ prefix }${ key }`;
+	const colorKey = name( 'BackgroundColor' );
+
+	const gradient =
+		block.get( name( 'BackgroundColorType' ) ) === 'gradient' ||
+		/gradient\(/.test( String( block.attrs[ colorKey ] ?? '' ) );
+	const stops = gradient && GRADIENT.exec( block.get( colorKey ) ?? '' );
+	const first = stops
+		? color( stops[ 2 ].trim() )
+		: ! gradient && block.color( colorKey );
+	const second = stops ? color( stops[ 3 ].trim() ) : undefined;
+	const two = Boolean( first && second );
+	if ( gradient && ! two ) {
+		// Mehr als zwei Farben oder ein anderer Verlauf.
+		block.clean( colorKey, undefined );
+	}
+	const angle = two ? `${ Number( stops[ 1 ] ) }deg` : undefined;
+	const hover = block.color( name( 'BackgroundColorHover' ) );
+	Object.assign(
+		attributes,
+		compact( {
+			styleBackgroundColor: first || undefined,
+			styleBackgroundColorHover: hover,
+		} )
+	);
+
+	const urls = {};
+	for ( const device of DEVICES ) {
+		const own = block.get(
+			deviceKey( name( 'BackgroundMediaUrl' ), device )
+		);
+		const external = block.get(
+			deviceKey( name( 'BackgroundMediaExternalUrl' ), device )
+		);
+		const url = external ?? own;
+		if ( url ) {
+			const id = Number(
+				block.attrs[ deviceKey( name( 'BackgroundMediaId' ), device ) ]
+			);
+			urls[ device ] = {
+				url,
+				...( ! external && Number.isInteger( id ) && id > 0
+					? { id }
+					: {} ),
+			};
+		}
+	}
+	const isVideo = ( media ) =>
+		/\.(?:mp4|ogg|webm)$/i.test( media?.url ?? '' );
+	if ( isVideo( urls.desktop ) ) {
+		const video =
+			VIDEO_BLOCKS.includes( block.name ) &&
+			sanitizeBackgroundVideo( urls.desktop );
+		if ( video ) {
+			attributes.cf65BackgroundVideo = video;
+		} else {
+			block.clean( name( 'BackgroundMediaUrl' ), undefined );
+		}
+		// Das Vorschaubild steht hinter dem Video.
+		delete urls.desktop;
+		const poster = block.get( name( 'BackgroundMediaThumbnailUrl' ) );
+		if ( poster ) {
+			urls.desktop = { url: poster };
+		}
+	}
+	for ( const device of [ 'tablet', 'mobile' ] ) {
+		if ( isVideo( urls[ device ] ) ) {
+			block.clean(
+				deviceKey( name( 'BackgroundMediaUrl' ), device ),
+				undefined
+			);
+			delete urls[ device ];
+		}
+	}
+
+	const { desktop, ...smaller } = urls;
+	const hasImage = Object.keys( urls ).length > 0;
+	if ( hasImage ) {
+		if ( desktop ) {
+			attributes.styleBackgroundImage = desktop;
+		}
+		if ( Object.keys( smaller ).length ) {
+			attributes.styleBackgroundImages = smaller;
+		}
+		Object.assign( attributes, imageLayout( block, name ) );
+	}
+	if ( ! hasImage && ! attributes.cf65BackgroundVideo ) {
+		if ( two ) {
+			attributes.styleBackgroundColor2 = second;
+			attributes.styleBackgroundAngle = angle;
+		}
+		return attributes;
+	}
+
+	// Die Farbe liegt als Schicht über dem Bild oder Video.
+	const key = name( 'BackgroundTintStrength' );
+	const opacity = ( value ) =>
+		String( Math.min( Math.round( Number( value ) ) / 10, 1 ) );
+	const strength = opacity( block.get( key ) ?? 5 );
+	const strengthHover = block.get( `${ key }Hover` );
+	const isSet = block.attrs[ key ] !== 0 && strength !== '0';
+	if ( first && ( isSet || strengthHover !== undefined ) ) {
+		Object.assign(
+			attributes,
+			compact( {
+				styleOverlayColor: first,
+				styleOverlayColorHover: hover,
+				styleOverlayColor2: second,
+				styleOverlayAngle: angle,
+				styleOverlayOpacity: isSet ? strength : '0',
+				styleOverlayOpacityHover:
+					strengthHover === undefined
+						? undefined
+						: opacity( strengthHover ),
+			} )
+		);
+	}
+	return attributes;
+}
+
+/**
+ * Lage, Grösse, Wiederholung, Fixierung und Mischmodus des Hintergrundbilds.
+ *
+ * @param {Reader}                  block Block.
+ * @param {(key: string) => string} name  Attribut mit Präfix.
+ * @return {Object} Attribute.
+ */
+function imageLayout( block, name ) {
+	const attributes = { styleBackgroundPosition: 'center center' };
+
+	const position = block.each( name( 'BackgroundPosition' ), ( value ) =>
+		/^(?:top|center|bottom) (?:left|center|right)$/.test( value )
+			? value
+			: undefined
+	);
+	if (
+		position?.desktop &&
+		Object.keys( position ).length === 1 &&
+		BACKGROUND_POSITIONS.includes( position.desktop )
+	) {
+		attributes.styleBackgroundPosition = position.desktop;
+	} else if ( position ) {
+		[ 'FocusY', 'FocusX' ].forEach( ( key, i ) => {
+			attributes[ `styleBackground${ key }` ] = Object.fromEntries(
+				Object.entries( position ).map( ( [ device, value ] ) => [
+					device,
+					FOCUS[ value.split( ' ' )[ i ] ],
+				] )
+			);
+		} );
+	}
+
+	attributes.styleBackgroundSize = 'cover';
+	const custom = block.lengths( name( 'BackgroundCustomSize' ), '%' );
+	const sizes = block.each( name( 'BackgroundSize' ), ( value ) =>
+		value === 'custom' || BACKGROUND_SIZES.includes( value )
+			? value
+			: undefined
+	);
+	for ( const [ device, value ] of Object.entries( sizes ?? {} ) ) {
+		if ( value === 'custom' ) {
+			if ( custom?.[ device ] ) {
+				attributes.styleBackgroundWidth = {
+					...attributes.styleBackgroundWidth,
+					[ device ]: custom[ device ],
+				};
 			}
+		} else if ( device === 'desktop' ) {
+			attributes.styleBackgroundSize = value;
+		} else {
+			block.css( '&', 'background-size', value, device );
 		}
-		attributes.styleBackgroundSize = 'cover';
-		attributes.styleBackgroundRepeat =
-			block.get( `${ prefix }BackgroundRepeat` ) ?? 'no-repeat';
-		const opacity = Math.round( Number( strength ?? 5 ) ) / 10;
-		const isSet = block.attrs[ `${ prefix }BackgroundTintStrength` ] !== 0;
-		if ( background && opacity > 0 && isSet ) {
-			attributes.styleOverlayColor = background;
-			attributes.styleOverlayOpacity = String( Math.min( opacity, 1 ) );
-		}
+	}
+
+	const repeat = block.each( name( 'BackgroundRepeat' ), ( value ) =>
+		[ 'no-repeat', 'repeat', 'repeat-x', 'repeat-y' ].includes( value )
+			? value
+			: undefined
+	);
+	attributes.styleBackgroundRepeat = repeat?.desktop ?? 'no-repeat';
+	for ( const device of [ 'tablet', 'mobile' ] ) {
+		block.css( '&', 'background-repeat', repeat?.[ device ], device );
+	}
+
+	if ( block.get( name( 'FixedBackground' ) ) ) {
+		attributes.styleBackgroundAttachment = {
+			desktop: 'fixed',
+			tablet: 'scroll',
+		};
+	}
+	const blend = block.get( name( 'BackgroundImageBlendMode' ) );
+	if ( BLEND_MODES.includes( blend ) ) {
+		attributes.styleBackgroundBlend = blend;
+	} else {
+		block.clean( name( 'BackgroundImageBlendMode' ), undefined );
 	}
 	return attributes;
 }
@@ -646,6 +854,25 @@ function columnWidths( columns, gap ) {
 	};
 }
 
+/**
+ * Breite eines Abschnitts und, wenn sein Inhalt schmaler ist, dessen Breite.
+ *
+ * @param {Reader} block Block.
+ * @return {{align?: string, limit?: string}} Ausrichtung und Inhaltsbreite.
+ */
+function alignment( block ) {
+	const align = nonEmpty(
+		[ 'wide', 'full' ].find( ( value ) => block.attrs.align === value ),
+		/\balign(wide|full)\b/.exec( block.attrs.className ?? '' )?.[ 1 ]
+	);
+	const inner = block.get( 'innerBlockContentAlign' );
+	const limit =
+		inner === 'alignfull' || ! align || ( align === 'wide' && inner )
+			? undefined
+			: CONTENT_WIDTHS[ inner === 'alignwide' ? 'wide' : 'content' ];
+	return { align, limit };
+}
+
 function convertColumns( block, context ) {
 	const columns = block.inner.map( ( raw ) => new Reader( raw ) );
 	const foreign = columns.some(
@@ -696,22 +923,12 @@ function convertColumns( block, context ) {
 			] )
 		);
 
-	const align = nonEmpty(
-		[ 'wide', 'full' ].find( ( value ) => block.attrs.align === value ),
-		/\balign(wide|full)\b/.exec( block.attrs.className ?? '' )?.[ 1 ]
-	);
+	const { align, limit } = alignment( block );
 
 	const padding = block.sides(
 		'blockPadding',
 		block.attrs.hasBackground ? BACKGROUND_PADDING : undefined
 	);
-	// Breiter Abschnitt mit schmalerem Inhalt.
-	const inner = block.get( 'innerBlockContentAlign' );
-	const limit =
-		inner === 'alignfull' || ! align || ( align === 'wide' && inner )
-			? undefined
-			: CONTENT_WIDTHS[ inner === 'alignwide' ? 'wide' : 'content' ];
-
 	let overlaps = false;
 	// Überlappt der Abschnitt den vorherigen, muss er darüber liegen.
 	if ( /^-/.test( length( block.attrs.blockMargin?.top ) ?? '' ) ) {
@@ -947,6 +1164,189 @@ function convertCard( block, context ) {
 					? ( width ?? { desktop: '250px' } )
 					: undefined,
 		},
+		inner,
+	};
+}
+
+const VERTICAL_ALIGN = {
+	'flex-start': 'flex-start',
+	center: 'center',
+	'flex-end': 'flex-end',
+};
+
+/** Fläche eines Blocks: Hintergrund, Rahmen, Ecken, Schatten, Farbschicht. */
+const SURFACE =
+	/^(?:style(?:Background|Border|Shadow|Overlay|Overflow).*|cf65BackgroundVideo)$/;
+
+/**
+ * Der Hero hat eine eigene Farbschicht (`overlay…` statt `styleOverlay…`).
+ *
+ * @param {Object} attributes Attribute.
+ * @return {Object} Attribute mit den Namen des Heros.
+ */
+const heroOverlay = ( attributes ) =>
+	Object.fromEntries(
+		Object.entries( attributes ).map( ( [ key, value ] ) => [
+			key.replace( /^styleOverlay/, 'overlay' ),
+			value,
+		] )
+	);
+
+/**
+ * Hero: Meist ist der Container der ganze Abschnitt. Mit zusätzlichem
+ * Hintergrund liegt er als Box darin.
+ *
+ * @param {Reader}  block   Hero.
+ * @param {Context} context Umgebung.
+ * @return {Object} Knoten.
+ */
+function convertHero( block, context ) {
+	// Vorgaben von Stackable, im Inhalt deshalb nicht gespeichert.
+	block.attrs.hasContainer ??= true;
+	block.attrs.contentAlign ??= 'center';
+	const { hasBackground, hasContainer } = block.attrs;
+	if ( hasContainer ) {
+		block.attrs.containerHeight ??= 500;
+	}
+	const boxed = Boolean( hasBackground && hasContainer );
+	const { align, limit } = alignment( block );
+	const { attributes, inner } = columnNode( block, context );
+	const {
+		padding,
+		paddingTop,
+		paddingRight,
+		paddingBottom,
+		paddingLeft,
+		backgroundColor,
+		backgroundColorHover,
+		justifyContent,
+		innerGap,
+		innerDirection,
+		minHeight,
+		...rest
+	} = attributes;
+	delete rest.alignSelf;
+	if ( innerDirection === 'row' ) {
+		context.notes.push( {
+			block: block.name,
+			type: 'attribute',
+			value: 'innerBlockOrientation',
+		} );
+	}
+	const vertical =
+		block.choice( 'containerVerticalAlign', VERTICAL_ALIGN ) ??
+		( Object.values( justifyContent ?? {} ).every(
+			( value ) => VERTICAL_ALIGN[ value ]
+		)
+			? justifyContent
+			: undefined );
+
+	const white = ( color1 ) =>
+		color1 ?? ( hasContainer ? '#ffffff' : undefined );
+	const shadow = ( own ) =>
+		own ??
+		( hasContainer && block.attrs.containerShadow !== 'none'
+			? '0px 4px 24px #0000000a'
+			: undefined );
+	const result = {
+		...common( block, context ),
+		align,
+		verticalAlign: vertical,
+		// Die Blöcke bringen ihre Abstände aus Stackable mit.
+		gap: innerGap ?? { desktop: '0' },
+		contentWidth: { desktop: limit ?? '100%' },
+	};
+	if ( ! boxed ) {
+		return {
+			name: 'cf65/hero',
+			attributes: heroOverlay( {
+				...rest,
+				...result,
+				minHeight: minHeight ?? { desktop: '0' },
+				styleBackgroundColor: white( backgroundColor ),
+				styleBackgroundColorHover: backgroundColorHover,
+				styleShadow: shadow( rest.styleShadow ),
+				stylePaddingBlock:
+					padding ?? ( paddingTop ? undefined : { desktop: '0' } ),
+				stylePaddingInline:
+					padding ?? ( paddingTop ? undefined : { desktop: '0' } ),
+				stylePaddingTop: paddingTop,
+				stylePaddingRight: paddingRight,
+				stylePaddingBottom: paddingBottom,
+				stylePaddingLeft: paddingLeft,
+			} ),
+			inner,
+		};
+	}
+
+	// Abschnitt mit eigenem Hintergrund und einer Box darin.
+	const outer = box( block, 'block', true );
+	const content = box( block, 'container', true );
+	const target = '& > .cf65-hero__inner';
+	block.cssEach( target, 'min-height', block.lengths( 'containerHeight' ) );
+	block.css( target, 'justify-content', vertical?.desktop ?? 'center' );
+	if ( content.styleBackgroundImage || content.styleBackgroundColor2 ) {
+		context.notes.push( {
+			block: block.name,
+			type: 'attribute',
+			value: content.styleBackgroundImage
+				? 'containerBackgroundMediaUrl'
+				: 'containerBackgroundColor',
+		} );
+	}
+	const radii = Object.fromEntries(
+		[ '', 'TopLeft', 'TopRight', 'BottomRight', 'BottomLeft' ].map(
+			( corner ) => [
+				`contentBorderRadius${ corner }`,
+				content[ `styleBorderRadius${ corner }` ],
+			]
+		)
+	);
+	const sides = Object.fromEntries(
+		SIDES.map( capital ).map( ( side ) => [
+			`contentBorderWidth${ side }`,
+			content[ `styleBorderWidth${ side }` ],
+		] )
+	);
+	return {
+		name: 'cf65/hero',
+		attributes: heroOverlay( {
+			...Object.fromEntries(
+				Object.entries( rest ).filter(
+					( [ key ] ) => ! SURFACE.test( key )
+				)
+			),
+			...result,
+			...outer,
+			...paddingPanels(
+				block,
+				block.sides( 'blockPadding', BACKGROUND_PADDING )
+			),
+			...axisValues(
+				block,
+				block.sides( 'containerPadding', CONTAINER_PADDING ),
+				'contentPadding',
+				target
+			),
+			...radii,
+			...sides,
+			minHeight: block.lengths( 'blockHeight' ) ?? { desktop: '0' },
+			contentWidth:
+				block.lengths( 'containerWidth' ) ?? result.contentWidth,
+			horizontalAlign: block.choice(
+				'containerHorizontalAlign',
+				VERTICAL_ALIGN
+			),
+			contentBackground: white( content.styleBackgroundColor ),
+			contentBackgroundHover: content.styleBackgroundColorHover,
+			contentBorderStyle: content.styleBorderStyle,
+			contentBorderColor: content.styleBorderColor,
+			contentBorderWidth: content.styleBorderWidth && {
+				desktop: content.styleBorderWidth,
+			},
+			contentShadow: shadow( content.styleShadow ),
+			contentShadowHover: content.styleShadowHover,
+		} ),
 		inner,
 	};
 }
@@ -2114,6 +2514,7 @@ function convertScroller( block, context ) {
 const CONVERTERS = {
 	columns: convertColumns,
 	card: convertCard,
+	hero: convertHero,
 	heading: convertText,
 	text: convertText,
 	subtitle: convertSubtitle,

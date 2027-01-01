@@ -93,33 +93,73 @@
 			{ "attr": "styleBackgroundColorHover", "property": "background-color", "type": "color", "state": "hover" }
 		]
 	},
+	"backgroundGradient": {
+		"tab": "style",
+		"attributes": {
+			"styleBackgroundColor2": { "type": "string" },
+			"styleBackgroundAngle": { "type": "string" }
+		},
+		"styles": [
+			{ "attr": "styleBackgroundColor2", "property": "background-image", "type": "color", "template": "linear-gradient(var(--cf65-bg-angle),transparent,%s)", "with": { "--cf65-bg-angle": "180deg" } },
+			{ "attr": "styleBackgroundAngle", "property": "--cf65-bg-angle", "type": "angle" }
+		]
+	},
 	"backgroundImage": {
 		"tab": "style",
 		"attributes": {
 			"styleBackgroundImage": { "type": "object" },
+			"styleBackgroundImages": { "type": "object" },
 			"styleBackgroundSize": { "type": "string" },
+			"styleBackgroundWidth": { "type": "object" },
 			"styleBackgroundPosition": { "type": "string" },
-			"styleBackgroundRepeat": { "type": "string" }
+			"styleBackgroundFocusX": { "type": "object" },
+			"styleBackgroundFocusY": { "type": "object" },
+			"styleBackgroundRepeat": { "type": "string" },
+			"styleBackgroundAttachment": { "type": "object" },
+			"styleBackgroundBlend": { "type": "string" }
 		},
 		"styles": [
 			{ "attr": "styleBackgroundImage", "property": "background-image", "type": "image" },
+			{ "attr": "styleBackgroundImages", "property": "background-image", "type": "image", "responsive": true },
 			{ "attr": "styleBackgroundSize", "property": "background-size", "type": "enum", "values": [ "cover", "contain", "auto" ] },
+			{ "attr": "styleBackgroundWidth", "property": "background-size", "type": "length", "responsive": true },
 			{ "attr": "styleBackgroundPosition", "property": "background-position", "type": "enum", "values": [ "center center", "top center", "bottom center", "center left", "center right" ] },
-			{ "attr": "styleBackgroundRepeat", "property": "background-repeat", "type": "enum", "values": [ "no-repeat", "repeat", "repeat-x", "repeat-y" ] }
+			{ "attr": "styleBackgroundFocusX", "property": "background-position-x", "type": "length", "responsive": true },
+			{ "attr": "styleBackgroundFocusY", "property": "background-position-y", "type": "length", "responsive": true },
+			{ "attr": "styleBackgroundRepeat", "property": "background-repeat", "type": "enum", "values": [ "no-repeat", "repeat", "repeat-x", "repeat-y" ] },
+			{ "attr": "styleBackgroundAttachment", "property": "background-attachment", "type": "enum", "values": [ "fixed", "scroll" ], "responsive": true },
+			{ "attr": "styleBackgroundBlend", "property": "background-blend-mode", "type": "enum", "values": [ "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity" ] }
 		],
 		"dynamic": {
 			"styleBackgroundImage": { "kind": "image", "style": "background-image" }
 		}
 	},
+	"backgroundVideo": {
+		"tab": "style",
+		"attributes": {
+			"cf65BackgroundVideo": { "type": "object" }
+		},
+		"styles": []
+	},
 	"overlay": {
 		"tab": "style",
 		"attributes": {
 			"styleOverlayColor": { "type": "string" },
-			"styleOverlayOpacity": { "type": "string" }
+			"styleOverlayColorHover": { "type": "string" },
+			"styleOverlayColor2": { "type": "string" },
+			"styleOverlayAngle": { "type": "string" },
+			"styleOverlayOpacity": { "type": "string" },
+			"styleOverlayOpacityHover": { "type": "string" },
+			"styleOverlayBlend": { "type": "string" }
 		},
 		"styles": [
 			{ "attr": "styleOverlayColor", "property": "--cf65-ov-color", "type": "color" },
-			{ "attr": "styleOverlayOpacity", "property": "--cf65-ov-opacity", "type": "enum", "values": [ "0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "1" ] }
+			{ "attr": "styleOverlayColorHover", "property": "--cf65-ov-color", "type": "color", "state": "hover" },
+			{ "attr": "styleOverlayColor2", "property": "--cf65-ov-image", "type": "color", "template": "linear-gradient(var(--cf65-ov-angle),var(--cf65-ov-color,transparent),%s)", "with": { "--cf65-ov-angle": "180deg" } },
+			{ "attr": "styleOverlayAngle", "property": "--cf65-ov-angle", "type": "angle" },
+			{ "attr": "styleOverlayOpacity", "property": "--cf65-ov-opacity", "type": "number" },
+			{ "attr": "styleOverlayOpacityHover", "property": "--cf65-ov-opacity", "type": "number", "state": "hover" },
+			{ "attr": "styleOverlayBlend", "property": "--cf65-ov-blend", "type": "enum", "values": [ "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity" ] }
 		]
 	},
 	"dividers": {

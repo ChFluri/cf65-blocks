@@ -29,6 +29,15 @@ import { isPanelHidden } from '../editor/roles';
 import { blockPanels } from '../extensions/panels/definitions';
 import { sanitizeColor } from '../security/sanitize';
 import {
+	ATTRIBUTE as BACKGROUND_VIDEO,
+	CLASS_NAME as BACKGROUND_VIDEO_CLASS,
+	sanitizeBackgroundVideo,
+} from './background-video';
+import {
+	BackgroundVideoPanel,
+	BackgroundVideoPreview,
+} from './background-video-panel';
+import {
 	ATTRIBUTE as BORDER_ANIMATION,
 	BorderAnimationMarkup,
 	sanitizeBorderAnimation,
@@ -54,6 +63,7 @@ const PANELS = [
 	'transform',
 	'motion',
 	'overlay',
+	'backgroundVideo',
 	'position',
 	'visibility',
 	'dividers',
@@ -147,14 +157,18 @@ const withAdvancedPanels = createHigherOrderComponent(
 		const edit = editable( support );
 		const dividers =
 			support.dividers && sanitizeDividers( attributes[ DIVIDERS ] );
+		const video =
+			support.backgroundVideo &&
+			sanitizeBackgroundVideo( attributes[ BACKGROUND_VIDEO ] );
 		const borderAnimation =
 			support.borderAnimation &&
 			sanitizeBorderAnimation( attributes[ BORDER_ANIMATION ] );
 		return (
 			<>
 				<BlockEdit { ...props } />
-				{ ( dividers || borderAnimation ) && (
+				{ ( video || dividers || borderAnimation ) && (
 					<BlockPortal clientId={ clientId }>
+						{ video && <BackgroundVideoPreview value={ video } /> }
 						{ dividers && <DividersMarkup value={ dividers } /> }
 						{ borderAnimation && (
 							<BorderAnimationMarkup attributes={ attributes } />
@@ -167,6 +181,9 @@ const withAdvancedPanels = createHigherOrderComponent(
 				{ isSelected && any( edit ) && (
 					<>
 						<StylePanels.Fill>
+							{ edit.backgroundVideo && (
+								<BackgroundVideoPanel { ...panelProps } />
+							) }
 							{ edit.borderAnimation && (
 								<BorderAnimationPanel { ...panelProps } />
 							) }
@@ -234,7 +251,14 @@ function AdvancedBlock( { BlockListBlock, blockProps, support } ) {
 		Object.values( attributes.stylePosition ?? {} ).includes( 'absolute' )
 			? [ 'cf65-is-absolute' ]
 			: [] ),
-		...( support.overlay && sanitizeColor( attributes.styleOverlayColor )
+		...( support.backgroundVideo &&
+		sanitizeBackgroundVideo( attributes[ BACKGROUND_VIDEO ] )
+			? [ BACKGROUND_VIDEO_CLASS ]
+			: [] ),
+		...( support.overlay &&
+		[ 'Color', 'ColorHover', 'Color2' ].some( ( key ) =>
+			sanitizeColor( attributes[ `styleOverlay${ key }` ] )
+		)
 			? [ 'cf65-has-overlay' ]
 			: [] ),
 		...( blob ? [ 'cf65-blob' ] : [] ),

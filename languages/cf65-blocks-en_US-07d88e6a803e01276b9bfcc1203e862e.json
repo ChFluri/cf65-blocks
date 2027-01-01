@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T13:12:37+00:00",
+    "translation-revision-date": "2027-01-01T13:35:33+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -10,6 +10,9 @@
                 "lang": "en_US",
                 "plural-forms": "nplurals=2; plural=(n != 1);"
             },
+            "Bild": [
+                "Image"
+            ],
             "Name": [
                 "Name"
             ],
@@ -178,6 +181,9 @@
             "Position": [
                 "Position"
             ],
+            "Winkel (Grad)": [
+                "Angle (degrees)"
+            ],
             "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop.": [
                 "Optional: value from the current post, also in a Query Loop."
             ],
@@ -310,8 +316,77 @@
             "Standard (Mitte)": [
                 "Default (middle)"
             ],
-            "Standard (50 %)": [
-                "Default (50 %)"
+            "Original": [
+                "Original"
+            ],
+            "F\u00fcllen (zuschneiden)": [
+                "Fill (crop)"
+            ],
+            "Einpassen (ganz sichtbar)": [
+                "Fit (fully visible)"
+            ],
+            "Strecken": [
+                "Stretch"
+            ],
+            "Originalgr\u00f6sse": [
+                "Original size"
+            ],
+            "Multiplizieren": [
+                "Multiply"
+            ],
+            "Negativ multiplizieren": [
+                "Screen"
+            ],
+            "Ineinanderkopieren": [
+                "Overlay"
+            ],
+            "Abdunkeln": [
+                "Darken"
+            ],
+            "Aufhellen": [
+                "Lighten"
+            ],
+            "Farbig abwedeln": [
+                "Color dodge"
+            ],
+            "Farbig nachbelichten": [
+                "Color burn"
+            ],
+            "Hartes Licht": [
+                "Hard light"
+            ],
+            "Weiches Licht": [
+                "Soft light"
+            ],
+            "Differenz": [
+                "Difference"
+            ],
+            "Ausschluss": [
+                "Exclusion"
+            ],
+            "Farbton": [
+                "Hue"
+            ],
+            "Farbe": [
+                "Color"
+            ],
+            "Luminanz": [
+                "Luminosity"
+            ],
+            "Farbschicht \u00fcber dem Bild": [
+                "Color overlay on the image"
+            ],
+            "Farbschicht": [
+                "Color overlay"
+            ],
+            "Zweite Farbe (Verlauf)": [
+                "Second color (gradient)"
+            ],
+            "Deckkraft der Farbschicht": [
+                "Overlay opacity"
+            ],
+            "Mischmodus": [
+                "Blend mode"
             ],
             "H\u00f6he": [
                 "Height"
@@ -358,23 +433,8 @@
             "Form": [
                 "Shape"
             ],
-            "%d %%": [
-                "%d %%"
-            ],
-            "Originalgr\u00f6sse": [
-                "Original size"
-            ],
-            "Farbe": [
-                "Color"
-            ],
-            "Farbschicht \u00fcber dem Bild": [
-                "Color overlay on the image"
-            ],
-            "Farbschicht": [
-                "Color overlay"
-            ],
-            "Deckkraft der Farbschicht": [
-                "Overlay opacity"
+            "Fokuspunkt": [
+                "Focal point"
             ],
             "Autor": [
                 "Author"
@@ -399,6 +459,27 @@
             ],
             "Bild w\u00e4hlen": [
                 "Choose image"
+            ],
+            "Video ersetzen": [
+                "Replace video"
+            ],
+            "Hintergrundvideo": [
+                "Background video"
+            ],
+            "Video w\u00e4hlen": [
+                "Choose video"
+            ],
+            "Adresse der Videodatei": [
+                "URL of the video file"
+            ],
+            "Keine Videodatei (MP4, WebM). YouTube und Vimeo gehen hier nicht.": [
+                "Not a video file (MP4, WebM). YouTube and Vimeo do not work here."
+            ],
+            "L\u00e4uft ohne Ton und endlos. Besucher k\u00f6nnen es anhalten; bei reduzierter Bewegung startet es nicht von selbst. Bis es l\u00e4dt, sieht man das Hintergrundbild.": [
+                "Plays silently in a loop. Visitors can pause it; with reduced motion it does not start by itself. Until it loads, the background image is shown."
+            ],
+            "Auf dem Handy nur das Hintergrundbild": [
+                "Only the background image on phones"
             ],
             "Umlaufendes Licht": [
                 "Orbiting light"
@@ -1038,6 +1119,48 @@
             "Im Frontend steht der Wert des jeweiligen Beitrags, im Query Loop pro Eintrag.": [
                 "On the front end, the value of the respective post appears; in a Query Loop per item."
             ],
+            "Hintergrundfarbe": [
+                "Background color"
+            ],
+            "Hintergrundverlauf": [
+                "Background gradient"
+            ],
+            "Hintergrundbild": [
+                "Background image"
+            ],
+            "Optional: Bild aus dem aktuellen Beitrag. Das gew\u00e4hlte Bild oben dient als Fallback.": [
+                "Optional: image from the current post. The image chosen above serves as a fallback."
+            ],
+            "F\u00fcllen": [
+                "Cover"
+            ],
+            "Einpassen": [
+                "Contain"
+            ],
+            "Eigene Bildbreite": [
+                "Custom image width"
+            ],
+            "Wiederholen": [
+                "Repeat"
+            ],
+            "Nicht wiederholen": [
+                "No repeat"
+            ],
+            "Horizontal": [
+                "Horizontal"
+            ],
+            "Vertikal": [
+                "Vertical"
+            ],
+            "Beim Scrollen stehen bleiben": [
+                "Stay fixed while scrolling"
+            ],
+            "Nur auf dem Desktop; auf Tablet und Handy scrollt das Bild mit.": [
+                "Desktop only; on tablets and phones the image scrolls along."
+            ],
+            "Mischmodus mit der Hintergrundfarbe": [
+                "Blend mode with the background color"
+            ],
             "Abst\u00e4nde": [
                 "Spacing"
             ],
@@ -1052,33 +1175,6 @@
             ],
             "Lage des Blocks": [
                 "Block position"
-            ],
-            "Hintergrundfarbe": [
-                "Background color"
-            ],
-            "Hintergrundbild": [
-                "Background image"
-            ],
-            "Optional: Bild aus dem aktuellen Beitrag. Das gew\u00e4hlte Bild oben dient als Fallback.": [
-                "Optional: image from the current post. The image chosen above serves as a fallback."
-            ],
-            "F\u00fcllen": [
-                "Cover"
-            ],
-            "Einpassen": [
-                "Contain"
-            ],
-            "Wiederholen": [
-                "Repeat"
-            ],
-            "Nicht wiederholen": [
-                "No repeat"
-            ],
-            "Horizontal": [
-                "Horizontal"
-            ],
-            "Vertikal": [
-                "Vertical"
             ],
             "F\u00fcgt einen Platzhalter ein. Im Frontend steht dort der Wert des Beitrags.": [
                 "Inserts a placeholder. On the front end, it shows the value of the post."

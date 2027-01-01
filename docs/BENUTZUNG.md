@@ -118,9 +118,10 @@ Viele Blöcke haben dieselben Grundeinstellungen. Sie gelten für das **äussere
 | Abstände | Layout | Innenabstand vertikal/horizontal oder pro Seite, Aussenabstand für alle vier Seiten (je responsiv). Ohne Innenabstand heisst das Panel *Aussenabstand* |
 | Blockbreite | Layout | Maximale Breite (responsiv) und Lage des Blocks (links, Mitte, rechts). Links und rechts richten sich nach dem umgebenden Element; direkt auf der Seite ist das der Seitenrand, darum den Block besser in eine Spalte setzen. Bei jedem cf65-Block ausser dem Icon-Listen-Eintrag; Blöcke mit eigener *Breite* zeigen es nur, wenn schon etwas gesetzt ist |
 | Rahmen & Schatten | Style | Rahmenstil (Keiner, Durchgezogen, Gestrichelt, Gepunktet, Doppelt), Rahmenbreite (gemeinsam oder pro Seite; pro Seite responsiv, Seiten ohne Angabe bleiben ohne Rahmen, wenn kein gemeinsamer Wert gesetzt ist), Rahmenfarbe (auch Hover), Eckenradius (gemeinsam oder pro Ecke), Schatten (Keiner, Klein, Mittel, Gross oder *Eigener Wert* mit Farbe, Versatz, Weichheit, Ausdehnung und Schatten nach innen; auch Hover). Hat ein Block nur eines von beiden, heisst das Panel *Rahmen* oder *Schatten* |
-| Hintergrundfarbe | Style | Hintergrund, Hintergrund (Hover) |
-| Hintergrundbild | Style | Bild aus der Mediathek, *Dynamischer Wert* (z. B. Beitragsbild), Grösse (Füllen, Einpassen, Originalgrösse), Position, Wiederholen |
-| Farbschicht über dem Bild | Style | Farbe und Deckkraft (Standard 50 %) einer Schicht zwischen Hintergrund und Inhalt, damit Text auf Bildern lesbar bleibt. Für Spalten, Spalte, Karte, Call to Action, Feature, Feature-Raster, Icon-Box, Zahlen-Box, Preis-Box, Team-Mitglied und Testimonial; Hero und Bild-Box haben eine eigene |
+| Hintergrundfarbe | Style | Hintergrund (auch Hover); bei Abschnitten und Boxen zusätzlich *Zweite Farbe (Verlauf)* und Winkel. Die Spalte hat ihre Farbe unter *Farben*, der Verlauf steht dort im Panel *Hintergrundverlauf* |
+| Hintergrundbild | Style | Bild aus der Mediathek, auf Wunsch ein anderes für Tablet und Handy, *Dynamischer Wert* (z. B. Beitragsbild; gilt auf allen Geräten), Fokuspunkt pro Gerät (ohne festes Bild eine Auswahl *Position*), Grösse (Füllen, Einpassen, Originalgrösse) oder *Eigene Bildbreite* pro Gerät, Wiederholen, *Beim Scrollen stehen bleiben* (nur Desktop), Mischmodus mit der Hintergrundfarbe. Ein Bild liegt über dem Verlauf |
+| Hintergrundvideo | Style | Videodatei (MP4, WebM) aus der Mediathek oder als Adresse, ohne Ton und endlos; auf dem Handy auf Wunsch nur das Hintergrundbild. Das Video lädt erst, wenn der Block sichtbar ist. Ein Pause-Knopf ist immer dabei (WCAG 2.2.2); bei reduzierter Bewegung oder im Datensparmodus startet es nicht von selbst. Der Editor zeigt ein Standbild. Für Hero, Spalten, Spalte, Karte, Call to Action, Feature und Carousel-Folie |
+| Farbschicht über dem Bild | Style | Farbe, zweite Farbe für einen Verlauf, Deckkraft (Standard 50 %) und Mischmodus einer Schicht zwischen Hintergrund und Inhalt, Farbe und Deckkraft auch bei Hover, damit Text auf Bildern lesbar bleibt. Für Spalten, Spalte, Karte, Call to Action, Feature, Feature-Raster, Icon-Box, Zahlen-Box, Preis-Box, Team-Mitglied und Testimonial; Hero und Bild-Box haben eine eigene |
 | Position | Erweitert | Position (relativ, absolut, haftend, fest), Versatz pro Seite, auch negativ, und Ebene (z-index), je responsiv; Überlauf. Versatz und Ebene wirken auch ohne gewählte Position. *Absolut* richtet sich nach dem umgebenden cf65-Block. Bei jedem cf65-Block ausser dem Icon-Listen-Eintrag |
 | Sichtbarkeit | Erweitert | Deckkraft des ganzen Blocks; Ausblenden auf Desktop, Tablet oder Mobil. Bei jedem cf65-Block ausser dem Icon-Listen-Eintrag |
 
@@ -496,11 +497,15 @@ Grosser Einstiegsbereich, als `<section>` ausgegeben. Vorlage: Untertitel, Über
 | Layout → Hero | Mindesthöhe | responsiv, Standard `400px` |
 | Layout → Hero | Maximale Inhaltsbreite | responsiv, Standard `800px` |
 | Layout → Hero | Inhalt vertikal, Inhalt horizontal, Textausrichtung | responsiv, Standard zentriert |
+| Layout → Hero | Blöcke waagrecht | responsiv; Lage der Blöcke, die schmaler sind als der Inhalt |
 | Layout → Hero | Abstand zwischen Elementen | responsiv |
-| Style → Farben | Text, Overlay | *Overlay* liegt über dem Hintergrundbild und unter dem Inhalt |
-| Style → Overlay | Deckkraft | 0–100 % in 10er-Schritten, Standard 50 %; wirkt nur mit Overlay-Farbe |
+| Layout → Link | URL, Dynamischer Wert, In neuem Tab öffnen, Beschriftung für Screenreader | der ganze Hero ist anklickbar; Buttons und Links darin behalten ihr eigenes Ziel |
+| Style → Farben | Text | auch Hover |
+| Style → Farbschicht über dem Bild | Farbschicht, zweite Farbe mit Winkel, Deckkraft, Mischmodus | Farbe und Deckkraft auch bei Hover; Standard 50 % |
+| Style → Inhalt als Box | Hintergrund, Innenabstand, Eckenradius | der Inhalt steht auf einer eigenen Fläche, z. B. über einem Bild; Hintergrund auch Hover |
+| Style → Rahmen & Schatten der Box | Rahmenstil, -breite, -farbe, Schatten | Farbe und Schatten auch bei Hover |
 
-Das Hintergrundbild kommt aus dem Panel *Hintergrundbild*, beim Hero standardmässig *cover* und zentriert.
+Bild, Verlauf und Video kommen aus den gemeinsamen Panels *Hintergrundfarbe*, *Hintergrundbild* und *Hintergrundvideo*; das Bild ist beim Hero standardmässig *cover* und zentriert.
 
 #### Feature (`cf65/feature`)
 
