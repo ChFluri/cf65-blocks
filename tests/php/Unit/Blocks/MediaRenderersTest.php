@@ -185,6 +185,81 @@ final class MediaRenderersTest extends TestCase {
 		self::assertSame( 2, \substr_count( $arrows, 'aria-controls="spur"' ) );
 	}
 
+	public function test_carousel_classes_shared_cases(): void {
+		$cases = \json_decode( (string) \file_get_contents( \dirname( __DIR__, 3 ) . '/fixtures/carousel/classes.json' ), true, 512, JSON_THROW_ON_ERROR );
+		foreach ( $cases as $case ) {
+			self::assertSame( $case['classes'], CarouselRenderer::classes( $case['attributes'] ) );
+		}
+	}
+
+	public function test_carousel_context(): void {
+		self::assertSame(
+			array(
+				'current' => 0,
+				'count'   => 4,
+				'last'    => 3,
+			),
+			CarouselRenderer::context( array(), 4 )
+		);
+		$several = CarouselRenderer::context(
+			array(
+				'slidesToShow' => array(
+					'desktop' => '3',
+					'mobile'  => '1',
+				),
+				'loop'         => true,
+			),
+			4
+		);
+		self::assertSame( 1, $several['last'] );
+		self::assertTrue( $several['loop'] );
+		self::assertArrayNotHasKey( 'playing', $several );
+
+		$auto = CarouselRenderer::context(
+			array(
+				'transition'    => 'fade',
+				'slidesToShow'  => array( 'desktop' => '3' ),
+				'autoplay'      => true,
+				'autoplaySpeed' => '2.5',
+			),
+			4
+		);
+		self::assertSame( 3, $auto['last'] );
+		self::assertSame( 2500, $auto['speed'] );
+		self::assertTrue( $auto['loop'] );
+		self::assertTrue( $auto['fade'] );
+	}
+
+	public function test_carousel_visible_and_speed_bounds(): void {
+		self::assertNull( CarouselRenderer::visible( array( 'slidesToShow' => '3' ) ) );
+		self::assertNull( CarouselRenderer::visible( array( 'slidesToShow' => array() ) ) );
+		self::assertNull( CarouselRenderer::visible( array( 'slidesToShow' => array( 'desktop' => 'x' ) ) ) );
+		self::assertSame( 1, CarouselRenderer::visible( array( 'slidesToShow' => array( 'tablet' => '2' ) ) ) );
+		self::assertSame( 4000, CarouselRenderer::speed( null ) );
+		self::assertSame( 1000, CarouselRenderer::speed( '0' ) );
+		self::assertSame( 60000, CarouselRenderer::speed( '9999' ) );
+	}
+
+	public function test_carousel_controls_with_autoplay_loop_and_several_slides(): void {
+		$context = CarouselRenderer::context(
+			array(
+				'autoplay'     => true,
+				'slidesToShow' => array( 'desktop' => '2' ),
+			),
+			3
+		);
+		$html    = CarouselRenderer::controls( 'spur', 3, true, true, $context, '<svg class="eigenes"></svg>' );
+		self::assertStringContainsString( 'cf65-carousel__toggle', $html );
+		self::assertSame( 1, \substr_count( $html, ' hidden ' ) );
+		self::assertSame( 2, \substr_count( $html, 'class="eigenes"' ) );
+		self::assertStringNotContainsString( 'aria-disabled="true"', $html );
+
+		// Die Pause bleibt auch ohne Pfeile und Punkte.
+		$pause = CarouselRenderer::controls( 'spur', 3, false, false, $context );
+		self::assertStringContainsString( 'cf65-carousel__toggle', $pause );
+		self::assertStringNotContainsString( 'cf65-carousel__dot"', $pause );
+	}
+
 	public function test_scroller_classes_shared_cases(): void {
 		$cases = \json_decode( (string) \file_get_contents( \dirname( __DIR__, 3 ) . '/fixtures/scroller/classes.json' ), true, 512, JSON_THROW_ON_ERROR );
 		foreach ( $cases as $case ) {

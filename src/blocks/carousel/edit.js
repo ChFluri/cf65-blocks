@@ -1,6 +1,6 @@
 /**
- * Editor: Leiste mit den Folien (Nummern, „+“), darunter nur die aktive
- * Folie. Aktiv ist die Folie, in der gerade etwas ausgewählt ist, sonst die
+ * Editor: nur die aktive Folie (bei mehreren nebeneinander die Gruppe mit
+ * ihr), die Bedienung als Vorschau und eine Leiste mit den Nummern und „+“. Aktiv ist die Folie, in der gerade etwas ausgewählt ist, sonst die
  * zuletzt angeklickte bzw. die erste.
  */
 import {
@@ -10,23 +10,20 @@ import {
 	useInnerBlocksProps,
 } from '@wordpress/block-editor';
 import { createBlock } from '@wordpress/blocks';
-import {
-	Button,
-	PanelBody,
-	TextControl,
-	ToggleControl,
-} from '@wordpress/components';
+import { Button } from '@wordpress/components';
 import { useDispatch, useSelect } from '@wordpress/data';
 import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 
-import ColorPanel from '../../components/color-panel';
+import { useDevice } from '../../components/device-switch';
 import InspectorTabs from '../../components/inspector-tabs';
-import ResponsiveLength from '../../components/responsive-length';
 import { withPanels } from '../../extensions/panels/definitions';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
 import useBlockCss from '../../styles/use-block-css';
 import metadata from './block.json';
+import Controls from './controls';
+import { LayoutPanels, StylePanels } from './panels';
+import { runtimeClasses, slidesOn } from './runtime';
 import { TRACK_CLASS } from './save';
 
 const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
@@ -68,13 +65,19 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		null;
 
 	const css = useBlockCss( uniqueId, STYLE_MAP, attributes );
+	const visible = slidesOn( attributes, useDevice() );
+	const last = Math.max( 0, slides.length - visible );
+	const first = Math.min( Math.max( 0, slides.indexOf( current ) ), last );
 	const hideOthers = slides
-		.filter( ( id ) => id !== current )
+		.filter( ( id, index ) => index < first || index >= first + visible )
 		.map( ( id ) => `#block-${ id }` )
 		.join( ',' );
 
 	const blockProps = useBlockProps( {
-		className: blockClassName( 'carousel', uniqueId ),
+		className: [
+			blockClassName( 'carousel', uniqueId ),
+			...runtimeClasses( attributes ),
+		].join( ' ' ),
 	} );
 	const innerBlocksProps = useInnerBlocksProps(
 		{ className: TRACK_CLASS },
@@ -95,84 +98,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		setClicked( block.clientId );
 	};
 
-	const color = ( attr, label ) => ( {
-		label,
-		value: attributes[ attr ],
-		onChange: ( next ) => setAttributes( { [ attr ]: next } ),
-	} );
-
 	return (
 		<>
 			<InspectorControls>
 				<InspectorTabs
-					layout={
-						<PanelBody title={ __( 'Carousel', 'cf65-blocks' ) }>
-							<TextControl
-								__nextHasNoMarginBottom
-								__next40pxDefaultSize
-								label={ __( 'Bezeichnung', 'cf65-blocks' ) }
-								help={ __(
-									'Für Screenreader, z. B. „Kundenstimmen“. Leer: „Carousel“.',
-									'cf65-blocks'
-								) }
-								value={ attributes.label ?? '' }
-								onChange={ ( next ) =>
-									setAttributes( { label: next } )
-								}
-							/>
-							<ToggleControl
-								__nextHasNoMarginBottom
-								label={ __( 'Pfeile', 'cf65-blocks' ) }
-								checked={ attributes.showArrows !== false }
-								onChange={ ( next ) =>
-									setAttributes( { showArrows: next } )
-								}
-							/>
-							<ToggleControl
-								__nextHasNoMarginBottom
-								label={ __( 'Punkte', 'cf65-blocks' ) }
-								checked={ attributes.showDots !== false }
-								onChange={ ( next ) =>
-									setAttributes( { showDots: next } )
-								}
-							/>
-							<ResponsiveLength
-								{ ...props }
-								attribute="gap"
-								label={ __(
-									'Abstand zwischen Folien',
-									'cf65-blocks'
-								) }
-							/>
-						</PanelBody>
-					}
-					style={
-						<ColorPanel
-							title={ __( 'Farben', 'cf65-blocks' ) }
-							colorSettings={ [
-								color(
-									'arrowColor',
-									__( 'Pfeile', 'cf65-blocks' )
-								),
-								color(
-									'arrowBackground',
-									__( 'Pfeile, Hintergrund', 'cf65-blocks' )
-								),
-								color(
-									'dotColor',
-									__( 'Punkte', 'cf65-blocks' )
-								),
-								color(
-									'dotActiveColor',
-									__( 'Aktiver Punkt', 'cf65-blocks' )
-								),
-								color(
-									'textColor',
-									__( 'Text', 'cf65-blocks' )
-								),
-							] }
-						/>
-					}
+					layout={ <LayoutPanels { ...props } /> }
+					style={ <StylePanels { ...props } /> }
 				/>
 			</InspectorControls>
 
@@ -180,6 +111,11 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 			{ hideOthers && <style>{ `${ hideOthers }{display:none}` }</style> }
 			<div { ...blockProps }>
 				<div { ...innerBlocksProps } />
+				<Controls
+					attributes={ attributes }
+					current={ first }
+					positions={ last + 1 }
+				/>
 				<div className="cf65-carousel__editor-nav">
 					{ slides.map( ( id, index ) => (
 						<Button

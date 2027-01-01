@@ -38,25 +38,6 @@ export function noteText( { block, type, value = '' } ) {
 				),
 				block
 			);
-		case 'fade':
-			return sprintf(
-				/* translators: %s: Blockname. */
-				__(
-					'%s: Die Folien gleiten, statt zu überblenden.',
-					'cf65-blocks'
-				),
-				block
-			);
-		case 'slides':
-			return sprintf(
-				/* translators: 1: Blockname, 2: Anzahl Folien. */
-				__(
-					'%1$s: zeigt eine Folie statt %2$s gleichzeitig.',
-					'cf65-blocks'
-				),
-				block,
-				value
-			);
 		default:
 			return sprintf(
 				/* translators: 1: Blockname, 2: Name der Einstellung. */

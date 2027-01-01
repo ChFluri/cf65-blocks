@@ -1,0 +1,8 @@
+[
+	{"attributes": {}, "classes": []},
+	{"attributes": {"arrowPosition": "sides"}, "classes": ["has-arrows-sides"]},
+	{"attributes": {"arrowPosition": "outside", "hideArrowsMobile": true}, "classes": ["has-arrows-outside", "hide-arrows-mobile"]},
+	{"attributes": {"showArrows": false, "arrowPosition": "sides", "controlsOverlay": true}, "classes": ["has-controls-overlay"]},
+	{"attributes": {"arrowPosition": "x\" y", "controlsOverlay": "1", "dotStyle": "x"}, "classes": []},
+	{"attributes": {"arrowPosition": "top", "dotStyle": "solid", "hideDotsMobile": true}, "classes": ["has-arrows-top", "has-dots-solid", "hide-dots-mobile"]}
+]

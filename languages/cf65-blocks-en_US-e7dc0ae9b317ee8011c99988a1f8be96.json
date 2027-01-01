@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T11:59:02+00:00",
+    "translation-revision-date": "2027-01-01T12:20:04+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/video-popup\/index.js",
     "domain": "messages",
@@ -367,6 +367,9 @@
             "Schatten": [
                 "Shadow"
             ],
+            "Eigenes Icon": [
+                "Custom icon"
+            ],
             "H\u00f6he": [
                 "Height"
             ],
@@ -375,9 +378,6 @@
             ],
             "Deckkraft des Icons": [
                 "Icon opacity"
-            ],
-            "Eigenes Icon": [
-                "Custom icon"
             ],
             "Original": [
                 "Original"

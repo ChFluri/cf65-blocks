@@ -8,12 +8,12 @@
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { getContext, getElement, store } from '@wordpress/interactivity';
 
+import { startDrag } from '../../interactivity/drag';
 import {
 	isRtl,
 	scrollBehavior,
 	scrollEdges,
 } from '../../interactivity/scroll-track';
-import { startDrag } from './drag';
 
 /** Anteil der sichtbaren Breite, um den ein Pfeil scrollt. */
 const STEP = 0.8;

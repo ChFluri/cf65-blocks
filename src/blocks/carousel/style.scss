@@ -1,16 +1,32 @@
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 // Die Spur scrollt waagrecht und rastet je Folie ein – auch ohne
-// JavaScript. Pfeile und Punkte (.cf65-carousel__controls) ergänzt der
-// Server; ohne JavaScript bleiben sie verborgen.
+// JavaScript. Pfeile, Punkte und Pause (.cf65-carousel__controls) ergänzt
+// der Server samt den Klassen für ihre Lage; ohne JavaScript bleiben sie
+// verborgen.
 :where(.cf65-carousel) {
 	--cf65-carousel-gap: 1em;
 	--cf65-carousel-arrow: currentcolor;
 	--cf65-carousel-arrow-bg: transparent;
 	--cf65-carousel-dot: currentcolor;
 	--cf65-carousel-dot-active: currentcolor;
+	--cf65-carousel-duration: 0.3s;
+	--cf65-carousel-count: 1;
+	--cf65-carousel-min-height: auto;
+	--cf65-carousel-justify: center;
+	--cf65-carousel-offset: 0.75em;
+	--cf65-carousel-arrow-align: center;
+	--cf65-carousel-arrow-offset: 0.75em;
+	--cf65-carousel-arrow-size: 2.5em;
+	--cf65-carousel-arrow-icon: 1.25em;
+	--cf65-carousel-arrow-opacity: 1;
+	--cf65-carousel-dot-size: 10px;
+	--cf65-carousel-dot-gap: 14px;
+	--cf65-carousel-dot-radius: 999px;
+	--cf65-carousel-dot-active-width: var(--cf65-carousel-dot-size);
+	--cf65-carousel-dot-active-height: var(--cf65-carousel-dot-size);
 	display: flex;
 	flex-direction: column;
-	gap: 0.75em;
+	row-gap: var(--cf65-carousel-offset);
 	box-sizing: border-box;
 	min-width: 0;
 }
@@ -28,6 +44,19 @@
 	outline-offset: 2px;
 }
 
+.cf65-carousel__track.is-dragging {
+	scroll-snap-type: none;
+	cursor: grabbing;
+	user-select: none;
+}
+
+@media (scripting: enabled) {
+
+	:where(.cf65-carousel:not(.is-static)) > :where(.cf65-carousel__track.is-draggable:not(.is-dragging)) {
+		cursor: grab;
+	}
+}
+
 // Mit Bedienelementen braucht es keinen Scrollbalken.
 :where(.cf65-carousel:has(> .cf65-carousel__controls)) > :where(.cf65-carousel__track) {
 	scrollbar-width: none;
@@ -39,11 +68,12 @@
 
 :where(.cf65-carousel-slide) {
 	display: flex;
-	flex: 0 0 100%;
+	flex: 0 0 calc((100% - (var(--cf65-carousel-count) - 1) * var(--cf65-carousel-gap)) / var(--cf65-carousel-count));
 	flex-direction: column;
 	gap: 1em;
 	box-sizing: border-box;
 	min-width: 0;
+	min-height: var(--cf65-carousel-min-height);
 	scroll-snap-align: start;
 	scroll-snap-stop: always;
 }
@@ -52,51 +82,199 @@
 	margin-block: 0;
 }
 
+// Überblenden: Die Folien liegen aufeinander, das Skript zeigt eine. Ohne
+// JavaScript bleibt die scrollbare Reihe.
+@media (scripting: enabled) {
+
+	.cf65-carousel.is-fade > .cf65-carousel__track {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		overflow: hidden;
+		touch-action: pan-y;
+
+		&.is-draggable {
+			user-select: none;
+		}
+
+		> .cf65-carousel-slide {
+			grid-area: 1 / 1;
+			transition: opacity var(--cf65-carousel-duration), visibility 0s;
+
+			&:not(.is-current) {
+				opacity: 0;
+				visibility: hidden;
+				transition-delay: 0s, var(--cf65-carousel-duration);
+			}
+		}
+	}
+}
+
 :where(.cf65-carousel__controls) {
 	display: flex;
 	gap: 0.5em;
 	align-items: center;
-	justify-content: center;
+	justify-content: var(--cf65-carousel-justify);
+}
+
+// Lage der Bedienung (Klassen vom Server). Liegt etwas auf dem Inhalt oder
+// daneben, teilen sich Spur und Bedienung ein Raster.
+:where(.cf65-carousel:is(.has-arrows-sides, .has-arrows-outside, .has-controls-overlay)) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.cf65-carousel.has-arrows-top > .cf65-carousel__controls {
+	order: -1;
+}
+
+:where(.cf65-carousel.has-arrows-sides) {
+	--cf65-carousel-arrow: #1e1e1e;
+	--cf65-carousel-arrow-bg: #fff;
+}
+
+:where(.cf65-carousel.has-arrows-outside) {
+	grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.cf65-carousel:is(.has-arrows-sides, .has-arrows-outside) {
+
+	> .cf65-carousel__track {
+		grid-area: 1 / 1;
+	}
+
+	> .cf65-carousel__controls {
+		display: contents;
+
+		> .cf65-carousel__arrow {
+			grid-area: 1 / 1;
+			z-index: 1;
+			align-self: var(--cf65-carousel-arrow-align);
+			justify-self: start;
+			margin: var(--cf65-carousel-arrow-offset);
+
+			&.is-next {
+				justify-self: end;
+			}
+		}
+
+		> .cf65-carousel__dots {
+			grid-area: 2 / 1 / auto / -1;
+		}
+	}
+}
+
+.cf65-carousel.has-arrows-outside {
+
+	> .cf65-carousel__track {
+		grid-column: 2;
+	}
+
+	> .cf65-carousel__controls > .cf65-carousel__arrow {
+		margin: 0;
+		margin-inline-end: var(--cf65-carousel-arrow-offset);
+
+		&.is-next {
+			grid-column: 3;
+			margin-inline: var(--cf65-carousel-arrow-offset) 0;
+		}
+	}
+}
+
+// Punkte (und Pfeile, wenn sie in derselben Zeile stehen) auf dem Inhalt.
+.cf65-carousel.has-controls-overlay {
+
+	&:not(.has-arrows-outside) > .cf65-carousel__track {
+		grid-area: 1 / 1;
+	}
+
+	> .cf65-carousel__controls {
+		grid-area: 1 / 1;
+		z-index: 1;
+		align-self: end;
+		margin-block: var(--cf65-carousel-offset);
+		padding-inline: 0.75em;
+		pointer-events: none;
+
+		> .cf65-carousel__dots {
+			pointer-events: none;
+		}
+
+		button {
+			pointer-events: auto;
+		}
+	}
+
+	&.has-arrows-top > .cf65-carousel__controls {
+		align-self: start;
+	}
+
+	&:is(.has-arrows-sides, .has-arrows-outside) > .cf65-carousel__controls > .cf65-carousel__dots {
+		grid-row: 1;
+		z-index: 1;
+		align-self: end;
+		margin-block-end: var(--cf65-carousel-offset);
+	}
+
+	&.has-arrows-outside > .cf65-carousel__controls > .cf65-carousel__dots {
+		grid-column: 2;
+	}
+}
+
+// Alle Folien sind gleichzeitig sichtbar: nichts zu bedienen.
+.cf65-carousel.is-static > .cf65-carousel__controls {
+	display: none;
 }
 
 :where(.cf65-carousel__arrow) {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 2.5em;
-	height: 2.5em;
+	flex-shrink: 0;
+	box-sizing: border-box;
+	width: var(--cf65-carousel-arrow-size);
+	height: var(--cf65-carousel-arrow-size);
 	padding: 0;
 	border: 1px solid currentcolor;
 	border-radius: 50%;
 	color: var(--cf65-carousel-arrow);
 	background-color: var(--cf65-carousel-arrow-bg);
 	font: inherit;
+	opacity: var(--cf65-carousel-arrow-opacity);
 	cursor: pointer;
+	transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
 }
 
-:where(.cf65-carousel__arrow) svg {
-	width: 1.25em;
-	height: 1.25em;
+.cf65-carousel__arrow > svg {
+	width: var(--cf65-carousel-arrow-icon);
+	height: var(--cf65-carousel-arrow-icon);
 }
 
 :where(.cf65-carousel__arrow[aria-disabled="true"]) {
-	opacity: 0.35;
+	opacity: calc(var(--cf65-carousel-arrow-opacity) * 0.35);
 	cursor: default;
 }
 
 :where(.cf65-carousel__dots) {
 	display: flex;
 	flex-wrap: wrap;
+	align-items: center;
+	justify-content: var(--cf65-carousel-justify);
+}
+
+// In einer Zeile mit den Pfeilen rücken die Punkte zusammen.
+:where(.cf65-carousel:not(.has-arrows-sides, .has-arrows-outside)) > :where(.cf65-carousel__controls) > :where(.cf65-carousel__dots) {
 	justify-content: center;
 }
 
 // Klickfläche 24 × 24 px (WCAG 2.5.8), sichtbar ein kleiner Punkt.
 :where(.cf65-carousel__dot) {
+	--cf65-carousel-dot-width: var(--cf65-carousel-dot-size);
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 24px;
-	height: 24px;
+	box-sizing: border-box;
+	width: max(24px, var(--cf65-carousel-dot-width) + var(--cf65-carousel-dot-gap));
+	height: max(24px, var(--cf65-carousel-dot-size), var(--cf65-carousel-dot-active-height));
 	padding: 0;
 	border: 0;
 	color: var(--cf65-carousel-dot);
@@ -106,22 +284,56 @@
 
 :where(.cf65-carousel__dot)::before {
 	content: "";
-	width: 10px;
-	height: 10px;
+	width: var(--cf65-carousel-dot-width);
+	height: var(--cf65-carousel-dot-size);
 	border: 1px solid currentcolor;
-	border-radius: 50%;
+	border-radius: var(--cf65-carousel-dot-radius);
 	box-sizing: border-box;
+	transition: width 0.2s, height 0.2s;
+}
+
+:where(.cf65-carousel.has-dots-solid) > :where(.cf65-carousel__controls) > :where(.cf65-carousel__dots) > :where(.cf65-carousel__dot)::before {
+	background-color: currentcolor;
+}
+
+.cf65-carousel__dot[hidden] {
+	display: none;
 }
 
 :where(.cf65-carousel__dot[aria-current="true"]) {
+	--cf65-carousel-dot-width: var(--cf65-carousel-dot-active-width);
 	color: var(--cf65-carousel-dot-active);
 }
 
 :where(.cf65-carousel__dot[aria-current="true"])::before {
+	height: var(--cf65-carousel-dot-active-height);
 	background-color: currentcolor;
 }
 
-:where(.cf65-carousel__arrow, .cf65-carousel__dot):focus-visible {
+:where(.cf65-carousel__toggle) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	color: var(--cf65-carousel-dot-active);
+	background: none;
+	cursor: pointer;
+}
+
+.cf65-carousel__toggle > svg {
+	width: 16px;
+	height: 16px;
+}
+
+.cf65-carousel__toggle.is-paused > .is-pause,
+.cf65-carousel__toggle:not(.is-paused) > .is-play {
+	display: none;
+}
+
+:where(.cf65-carousel__arrow, .cf65-carousel__dot, .cf65-carousel__toggle):focus-visible {
 	outline: 2px solid currentcolor;
 	outline-offset: 2px;
 }
@@ -139,6 +351,23 @@
 	transform: none;
 }
 
+@media (max-width: 767px) {
+
+	.cf65-carousel.hide-arrows-mobile > .cf65-carousel__controls > .cf65-carousel__arrow,
+	.cf65-carousel.hide-dots-mobile > .cf65-carousel__controls > .cf65-carousel__dots > .cf65-carousel__dot {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.cf65-carousel.is-fade > .cf65-carousel__track > .cf65-carousel-slide,
+	:where(.cf65-carousel__arrow),
+	:where(.cf65-carousel__dot)::before {
+		transition: none;
+	}
+}
+
 @media (scripting: none) {
 
 	.cf65-carousel > .cf65-carousel__controls {
@@ -148,6 +377,7 @@
 
 // Editor: Leiste zum Umschalten der Folien.
 :where(.cf65-carousel__editor-nav) {
+	grid-area: 3 / 1 / auto / -1;
 	display: flex;
 	flex-wrap: wrap;
 	gap: 4px;

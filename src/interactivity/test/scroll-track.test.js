@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+	dragSteps,
 	nearestIndex,
 	offsetTo,
 	scrollEdges,
@@ -55,6 +56,16 @@ describe( 'snapDelta', () => {
 		expect( snapDelta( track, items, { align: 'none' } ) ).toBe( 0 );
 		expect( snapDelta( track, [], { align: 'start' } ) ).toBe( 0 );
 	} );
+} );
+
+it( 'dragSteps: ab 15 % eines Elements weiter', () => {
+	expect( dragSteps( 0, 400 ) ).toBe( 0 );
+	expect( dragSteps( 50, 400 ) ).toBe( 0 );
+	expect( dragSteps( 80, 400 ) ).toBe( 1 );
+	expect( dragSteps( -80, 400 ) ).toBe( -1 );
+	expect( dragSteps( 410, 400 ) ).toBe( 1 );
+	expect( dragSteps( 900, 400 ) ).toBe( 3 );
+	expect( dragSteps( 80, 0 ) ).toBe( 0 );
 } );
 
 describe( 'scrollEdges', () => {

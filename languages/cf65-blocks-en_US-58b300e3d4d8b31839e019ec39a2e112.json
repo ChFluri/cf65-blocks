@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T11:59:02+00:00",
+    "translation-revision-date": "2027-01-01T12:20:04+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/column\/index.js",
     "domain": "messages",
@@ -190,8 +190,8 @@
             "Gleich hoch": [
                 "Equal height"
             ],
-            "Senkrecht wirkt nur, wenn die Spalte h\u00f6her ist als ihr Inhalt, z. B. durch eine Mindesth\u00f6he.": [
-                "Vertical alignment only takes effect if the column is taller than its content, e.g. because of a minimum height."
+            "Senkrecht wirkt nur, wenn mehr H\u00f6he da ist, als der Inhalt braucht, z. B. durch eine Mindesth\u00f6he.": [
+                "Vertical only has an effect when there is more height than the content needs, e.g. because of a minimum height."
             ],
             "Abstand der Bl\u00f6cke": [
                 "Block spacing"
@@ -208,11 +208,11 @@
             "Zum Beispiel Buttons in gleich hohen Spalten auf einer Linie.": [
                 "For example, to line up buttons in columns of equal height."
             ],
-            "Gr\u00f6sse & Lage": [
-                "Size & position"
-            ],
             "Mindesth\u00f6he": [
                 "Minimum height"
+            ],
+            "Gr\u00f6sse & Lage": [
+                "Size & position"
             ],
             "Lage der Spalte": [
                 "Column position"

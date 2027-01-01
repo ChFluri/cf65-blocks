@@ -71,6 +71,25 @@ export function snapDelta( track, items, options ) {
 }
 
 /**
+ * Um wie viele Elemente ein Ziehen weiterblättert: Ab 15 % eines Elements
+ * zählt es ganz.
+ *
+ * @param {number} travel Strecke vorwärts (px), rückwärts negativ.
+ * @param {number} size   Breite eines Elements samt Abstand (px).
+ * @return {number} Anzahl Elemente, rückwärts negativ.
+ */
+export function dragSteps( travel, size ) {
+	if ( ! ( size > 0 ) ) {
+		return 0;
+	}
+	const exact = travel / size;
+	const whole = Math.trunc( exact );
+	return (
+		whole + ( Math.abs( exact - whole ) > 0.15 ? Math.sign( exact ) : 0 )
+	);
+}
+
+/**
  * Steht der Bereich am Anfang bzw. am Ende? (`scrollLeft` ist bei RTL
  * negativ.)
  *
