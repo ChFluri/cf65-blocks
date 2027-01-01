@@ -960,9 +960,12 @@ Bei Karte und Liste wählen Sie unter *Elemente und Reihenfolge* aus Beitragsbil
 | Layout → Darstellung | Elemente, Überschrift-Ebene der Titel, Länge des Auszugs, Bildgrösse, Button-Text | nur Karte und Liste; Auszug 5–100 Wörter, Standard 20 |
 | Layout → Darstellung | Text ohne Beiträge | Standard „Keine Beiträge gefunden.“; leer: Block erscheint gar nicht |
 | Layout → Darstellung | Spalten, Abstand | responsiv; Standard Desktop 3, Tablet 2, Mobil 1 |
-| Style → Einträge | Bildformat | 16:9 (Standard), 3:2, 4:3, 1:1, Original |
-| Style → Einträge | Innenabstand, Eckenradius | pro Eintrag |
-| Style → Farben | Eintrag (Hintergrund, Rahmen), Titel, Datum/Autor, Text, Button/Seitenzahlen | |
+| Layout → Ausrichtung | Textausrichtung, Abstand der Elemente | responsiv; nur Karte und Liste |
+| Style → Einträge | Innenabstand, Eckenradius, Rahmenbreite, Schatten | pro Eintrag; Schatten auch bei Hover |
+| Style → Bild | Bildformat, Eckenradius, Zoom bei Hover | 16:9 (Standard), 3:2, 4:3, 1:1, Original; ohne eigenen Radius gilt der des Eintrags |
+| Style → Titel, Datum/Autor, Auszug, Button-Schrift | Typografie | Grösse und Zeilenhöhe pro Gerät, Stärke, Schriftart, Buchstabenabstand, Gross-/Kleinschreibung, Stil |
+| Style → Button | Innenabstand, Eckenradius, Rahmenbreite | mit Hintergrund oder Rahmen gilt ohne Angabe ein passender Innenabstand |
+| Style → Farben | Eintrag (Hintergrund, Rahmen), Titel, Datum/Autor, Text, Button/Seitenzahlen, Button (Hintergrund, Rahmen) | Eintrag, Titel und Button auch bei Hover |
 
 **Seitenzahlen:** Jede Seite hat eine eigene Adresse, z. B. `…/news/?cf65-page-ab12cd34=2#cf65-posts-ab12cd34`. Das funktioniert ohne JavaScript, mit Seiten-Caches und mit mehreren Blöcken auf einer Seite (jeder Block hat seinen eigenen Parameter). Der Link springt an den Anfang des Blocks. Hat der Block einen eigenen HTML-Anker, wird dieser verwendet. Gezeigt werden erste und letzte Seite, die aktuelle und je eine daneben, dazwischen „…“.
 

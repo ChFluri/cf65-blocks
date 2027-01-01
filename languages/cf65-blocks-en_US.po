@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: English (United States)\n"
 "Last-Translator: cf65\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2027-01-01T15:27:00+00:00\n"
+"PO-Revision-Date: 2027-01-01T18:01:48+00:00\n"
 "POT-Creation-Date: 2026-12-10T10:18:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: cf65 Blocks 1.4.0\n"
@@ -177,6 +177,7 @@ msgstr "Enlarge image"
 
 #: includes/Blocks/ImageRenderer.php:108
 #: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:7
 #: build/editor/index.js:16
 msgid "Bild"
 msgstr "Image"
@@ -575,6 +576,7 @@ msgstr "Contact"
 #: includes/Patterns/Patterns.php:68
 #: build/blocks/expand/index.js:3
 #: build/blocks/posts/index.js:3
+#: build/blocks/posts/index.js:7
 #: build/settings/index.js:15
 msgid "Button"
 msgstr "Button"
@@ -829,7 +831,7 @@ msgstr "CSS per block type was not imported: this requires the “unfiltered_htm
 #: build/blocks/map/index.js:2
 #: build/blocks/notification/index.js:2
 #: build/blocks/number-box/index.js:3
-#: build/blocks/posts/index.js:2
+#: build/blocks/posts/index.js:3
 #: build/blocks/posts/index.js:7
 #: build/blocks/price/index.js:2
 #: build/blocks/pricing-box/index.js:3
@@ -883,7 +885,7 @@ msgstr "Layout"
 #: build/blocks/map/index.js:2
 #: build/blocks/notification/index.js:2
 #: build/blocks/number-box/index.js:3
-#: build/blocks/posts/index.js:2
+#: build/blocks/posts/index.js:3
 #: build/blocks/price/index.js:2
 #: build/blocks/pricing-box/index.js:3
 #: build/blocks/progress-bar/index.js:2
@@ -936,7 +938,7 @@ msgstr "Style"
 #: build/blocks/map/index.js:2
 #: build/blocks/notification/index.js:2
 #: build/blocks/number-box/index.js:3
-#: build/blocks/posts/index.js:2
+#: build/blocks/posts/index.js:3
 #: build/blocks/price/index.js:2
 #: build/blocks/pricing-box/index.js:3
 #: build/blocks/progress-bar/index.js:2
@@ -1397,6 +1399,7 @@ msgstr "%s, slider"
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -1424,6 +1427,7 @@ msgstr "None"
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -1449,6 +1453,7 @@ msgstr "Small"
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/posts/index.js:5
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
@@ -1475,6 +1480,7 @@ msgstr "Medium"
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/posts/index.js:5
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
@@ -1501,6 +1507,7 @@ msgstr "Large"
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -1526,6 +1533,7 @@ msgstr "Black and white"
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -1551,6 +1559,7 @@ msgstr "Sepia"
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -1576,6 +1585,7 @@ msgstr "Brighter"
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -1601,6 +1611,7 @@ msgstr "Darker"
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -1626,6 +1637,7 @@ msgstr "More contrast"
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -1651,6 +1663,7 @@ msgstr "Vivid colors"
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -1676,6 +1689,7 @@ msgstr "Faded colors"
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -1701,6 +1715,7 @@ msgstr "Blurred"
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -1726,6 +1741,7 @@ msgstr "Brightness"
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -1752,6 +1768,7 @@ msgstr "Contrast"
 #: build/blocks/image-box/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -1777,6 +1794,7 @@ msgstr "Saturation"
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -1802,6 +1820,7 @@ msgstr "Grayscale"
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -1827,6 +1846,7 @@ msgstr "Hue (degrees)"
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2070,6 +2090,8 @@ msgstr "Device"
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:2
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
+#: build/blocks/posts/index.js:7
 #: build/blocks/price/index.js:2
 #: build/blocks/pricing-box/index.js:2
 #: build/blocks/social-buttons/index.js:3
@@ -2117,6 +2139,8 @@ msgstr "Default"
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:2
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
+#: build/blocks/posts/index.js:7
 #: build/blocks/price/index.js:2
 #: build/blocks/pricing-box/index.js:2
 #: build/blocks/progress-circle/index.js:3
@@ -2147,6 +2171,8 @@ msgstr "Left"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
+#: build/blocks/posts/index.js:7
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2184,6 +2210,8 @@ msgstr "Center"
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:2
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
+#: build/blocks/posts/index.js:7
 #: build/blocks/price/index.js:2
 #: build/blocks/pricing-box/index.js:2
 #: build/blocks/progress-circle/index.js:3
@@ -2212,6 +2240,7 @@ msgstr "Right"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2233,6 +2262,7 @@ msgstr "Justify"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2254,6 +2284,7 @@ msgstr "100 – Thin"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2275,6 +2306,7 @@ msgstr "200 – Extra light"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2296,6 +2328,7 @@ msgstr "300 – Light"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2317,6 +2350,7 @@ msgstr "400 – Normal"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2338,6 +2372,7 @@ msgstr "500 – Medium"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2359,6 +2394,7 @@ msgstr "600 – Semibold"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2380,6 +2416,7 @@ msgstr "700 – Bold"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2401,6 +2438,7 @@ msgstr "800 – Extra bold"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2422,6 +2460,7 @@ msgstr "900 – Black"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2444,6 +2483,7 @@ msgstr "Normal"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2466,6 +2506,7 @@ msgstr "UPPERCASE"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2488,6 +2529,7 @@ msgstr "lowercase"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2510,6 +2552,7 @@ msgstr "Capitalize Words"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2531,6 +2574,7 @@ msgstr "Italic"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2554,6 +2598,7 @@ msgstr "None"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2575,6 +2620,7 @@ msgstr "Underline"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2596,6 +2642,7 @@ msgstr "Strikethrough"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:3
@@ -2971,6 +3018,7 @@ msgstr "Item titles"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:5
@@ -2988,6 +3036,7 @@ msgstr "Font size"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/tabs/index.js:5
@@ -3115,6 +3164,7 @@ msgstr "Text"
 #: build/blocks/image-box/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:7
 #: build/blocks/pricing-box/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/team-member/index.js:3
@@ -3135,6 +3185,7 @@ msgstr "Text alignment"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:7
 #: build/blocks/price/index.js:3
 #: build/blocks/progress-circle/index.js:3
 #: build/blocks/social-buttons/index.js:4
@@ -3152,6 +3203,7 @@ msgstr "Alignment"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/text/index.js:3
@@ -3167,6 +3219,7 @@ msgstr "Font family"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/text/index.js:3
@@ -3182,6 +3235,7 @@ msgstr "Line height"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/text/index.js:3
@@ -3196,6 +3250,7 @@ msgstr "Letter spacing"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/text/index.js:3
@@ -3210,6 +3265,7 @@ msgstr "Upper/lower case"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/number-box/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/text/index.js:3
@@ -3732,6 +3788,7 @@ msgstr "Describes the target, e.g. “To the contact form”. Required for acces
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
 #: build/blocks/video-popup/index.js:3
@@ -3750,6 +3807,7 @@ msgstr "Custom value"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
 #: build/blocks/video-popup/index.js:3
@@ -3768,6 +3826,7 @@ msgstr "This shadow has several layers (e.g. from Stackable) and stays as it is.
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
 #: build/blocks/video-popup/index.js:3
@@ -3786,6 +3845,7 @@ msgstr "Shadow color"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
 #: build/blocks/video-popup/index.js:3
@@ -3804,6 +3864,7 @@ msgstr "Horizontal offset"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
 #: build/blocks/video-popup/index.js:3
@@ -3822,6 +3883,7 @@ msgstr "Vertical offset"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
 #: build/blocks/video-popup/index.js:3
@@ -3840,6 +3902,7 @@ msgstr "Softness"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
 #: build/blocks/video-popup/index.js:3
@@ -3858,6 +3921,7 @@ msgstr "Spread"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
 #: build/blocks/video-popup/index.js:3
@@ -4202,6 +4266,7 @@ msgstr "Border & shadow"
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/posts/index.js:7
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:16
 msgid "Rahmenbreite"
@@ -4226,6 +4291,7 @@ msgstr "Border color"
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/posts/index.js:7
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:16
 msgid "Schatten"
@@ -6029,6 +6095,30 @@ msgid "Leer: Block wird ausgeblendet."
 msgstr "Empty: the block is hidden."
 
 #: build/blocks/posts/index.js:7
+msgid "Standard (16:9)"
+msgstr "Default (16:9)"
+
+#: build/blocks/posts/index.js:7
+msgid "Abstand der Elemente"
+msgstr "Spacing between elements"
+
+#: build/blocks/posts/index.js:7
+msgid "Bildformat"
+msgstr "Image format"
+
+#: build/blocks/posts/index.js:7
+msgid "Zoom bei Hover"
+msgstr "Zoom on hover"
+
+#: build/blocks/posts/index.js:7
+msgid "Innenabstand oben/unten"
+msgstr "Padding top/bottom"
+
+#: build/blocks/posts/index.js:7
+msgid "Innenabstand links/rechts"
+msgstr "Padding left/right"
+
+#: build/blocks/posts/index.js:7
 msgid "Zuletzt geändert"
 msgstr "Last modified"
 
@@ -6168,10 +6258,6 @@ msgid "Nur Titel und Link"
 msgstr "Title and link only"
 
 #: build/blocks/posts/index.js:7
-msgid "Standard (16:9)"
-msgstr "Default (16:9)"
-
-#: build/blocks/posts/index.js:7
 msgid "Keine Beiträge gefunden – das Template wird ohne Beitrag gezeigt."
 msgstr "No posts found – the template is shown without a post."
 
@@ -6189,8 +6275,12 @@ msgid "Einträge"
 msgstr "Items"
 
 #: build/blocks/posts/index.js:7
-msgid "Bildformat"
-msgstr "Image format"
+msgid "Datum, Autor"
+msgstr "Date, author"
+
+#: build/blocks/posts/index.js:7
+msgid "Button-Schrift"
+msgstr "Button typography"
 
 #: build/blocks/posts/index.js:7
 msgid "Eintrag, Hintergrund"
@@ -6201,12 +6291,16 @@ msgid "Eintrag, Rahmen"
 msgstr "Item, border"
 
 #: build/blocks/posts/index.js:7
-msgid "Datum, Autor"
-msgstr "Date, author"
-
-#: build/blocks/posts/index.js:7
 msgid "Button, Seitenzahlen"
 msgstr "Button, page numbers"
+
+#: build/blocks/posts/index.js:7
+msgid "Button, Hintergrund"
+msgstr "Button, background"
+
+#: build/blocks/posts/index.js:7
+msgid "Button, Rahmen"
+msgstr "Button, border"
 
 #: build/blocks/price/index.js:3
 msgid "alt"
