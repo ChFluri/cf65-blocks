@@ -588,6 +588,133 @@ describe( 'Spalten', () => {
 		expect( styled.attributes.customCss ).toBeUndefined();
 	} );
 
+	it( 'Icon mit Text: Typografie, Hover, Form und Link', () => {
+		const svg = '<svg viewBox="0 0 1 1"><path d="M0 0h1"/></svg>';
+		const { first, notes } = convert(
+			block(
+				'icon-label',
+				{ iconGap2: 10, iconGap2Mobile: 4 },
+				block(
+					'icon',
+					{
+						icon: svg,
+						iconColor1Hover: '#111111',
+						shapeColor1: '#222222',
+						shapePadding: 8,
+						shapeBorderRadius: 50,
+						iconRotation: 90,
+					},
+					'<div><a class="stk-link" href="/ziel/"></a></div>'
+				) +
+					block(
+						'heading',
+						{
+							fontSize: 20,
+							fontWeight: '700',
+							textTransform: 'uppercase',
+							textColor1Hover: '#333333',
+						},
+						'<div class="stk-block"><h4 class="stk-block-heading__text">Anruf</h4></div>'
+					)
+			)
+		);
+		expect( notes ).toEqual( [] );
+		expect( first.name ).toBe( 'cf65/icon-label' );
+		expect( first.attributes ).toMatchObject( {
+			content: 'Anruf',
+			gapResponsive: { desktop: '10px', mobile: '4px' },
+			iconColorHover: '#111111',
+			shapeColor: '#222222',
+			shapePadding: '8px',
+			shapeRadius: '50%',
+			iconRotate: '90deg',
+			linkUrl: '/ziel/',
+			fontSize: { desktop: '20px' },
+			fontWeight: '700',
+			textTransform: 'uppercase',
+			textColorHover: '#333333',
+		} );
+		expect( first.attributes.customCss ).toBeUndefined();
+	} );
+
+	it( 'Icon-Liste mit Icons, Spalten und Trennlinien', () => {
+		const svg = '<svg viewBox="0 0 1 1"><path d="M0 0h1"/></svg>';
+		const item = ( content, attributes = {}, inner = '' ) =>
+			block(
+				'icon-list-item',
+				attributes,
+				`<li><div><span class="stk-block-icon-list-item__text">${ content }</span></div>${ inner }</li>`
+			);
+		const { blocks, notes } = convert(
+			block(
+				'icon-list',
+				{
+					icon: svg,
+					iconSize: 20,
+					iconGap: 6,
+					rowGap: 10,
+					columns: 2,
+					columnsMobile: 1,
+					markerColor: '#111111',
+					markerColorHover: '#222222',
+					listItemBorderStyle: 'dashed',
+					listItemBorderWidth: 2,
+					listItemBorderColor: '#333333',
+					iconVerticalAlignment: 'flex-start',
+					fontSize: 18,
+				},
+				item( 'Eins' ) + item( 'Zwei', { icon: svg } )
+			) +
+				block(
+					'icon-list',
+					{ ordered: true, listType: 'upper-roman' },
+					item( 'Erstens', { ordered: true } )
+				)
+		);
+		expect( notes ).toEqual( [] );
+		const [ icons, numbers ] = blocks;
+		expect( icons.name ).toBe( 'cf65/icon-list' );
+		expect( icons.attributes ).toMatchObject( {
+			iconSize: { desktop: '20px' },
+			iconGapResponsive: { desktop: '6px' },
+			gap: { desktop: '5px' },
+			columns: { desktop: '2', mobile: '1' },
+			columnGap: { desktop: '16px' },
+			iconColor: '#111111',
+			iconColorHover: '#222222',
+			dividerStyle: 'dashed',
+			dividerWidth: { desktop: '2px' },
+			dividerColor: '#333333',
+			alignItems: { desktop: 'flex-start' },
+			fontSize: { desktop: '18px' },
+		} );
+		expect( icons.attributes.ordered ).toBe( false );
+		expect(
+			icons.innerBlocks.map( ( { attributes } ) => attributes.content )
+		).toEqual( [ 'Eins', 'Zwei' ] );
+		expect( icons.innerBlocks[ 1 ].attributes.icon ).toBe(
+			icons.attributes.icon
+		);
+		expect( numbers.attributes ).toMatchObject( {
+			ordered: true,
+			numberStyle: 'upper-roman',
+			iconSize: { desktop: '16px' },
+			alignItems: { desktop: 'center' },
+		} );
+
+		// Verschachtelte Listen kann cf65 nicht abbilden.
+		const nested = convert(
+			block(
+				'icon-list',
+				{},
+				item( 'Eins', {}, block( 'icon-list', {}, item( 'Darunter' ) ) )
+			)
+		);
+		expect( nested.notes ).toEqual( [
+			{ block: 'stackable/icon-list', type: 'unsupported' },
+		] );
+	} );
+
 	it( 'Ausrichtung gilt für die Kindblöcke', () => {
 		const { first } = convert(
 			columns( {}, column( { contentAlign: 'right' }, text() ) )

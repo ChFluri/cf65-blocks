@@ -9,7 +9,7 @@
 	"icon": "minus",
 	"description": "Eintrag einer Icon-Liste, optional mit eigenem Icon.",
 	"textdomain": "cf65-blocks",
-	"usesContext": [ "cf65/iconListIcon", "postId", "postType" ],
+	"usesContext": [ "cf65/iconListIcon", "cf65/iconListOrdered", "postId", "postType" ],
 	"attributes": {
 		"markupVersion": { "type": "number", "default": 1 },
 		"content": { "type": "string", "default": "" },

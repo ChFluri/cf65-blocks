@@ -17,6 +17,7 @@
  * Hintergrund 24px, im Container 32px; unter 768px sind es 16, 8, 16 und 24px.
  */
 import imageMetadata from '../blocks/image/block.json';
+import { TEXT_STYLES } from '../components/text-attributes';
 import {
 	sanitizeFilter,
 	sanitizeLength,
@@ -903,37 +904,12 @@ function linkLabel( link, inner ) {
 
 /* ----------------------------------------------------------------- Inhalt */
 
-function convertText( block, context ) {
-	const isHeading = block.name === `${ PREFIX }heading`;
-	const element = block.find(
-		'.stk-block-heading__text, .stk-block-text__text, .stk-block-subtitle__text'
-	);
-	const tag = element?.tagName.toLowerCase() ?? '';
-	block.get( 'textTag' );
-	block.get( 'text' );
-	const level = /^h[1-6]$/.test( tag ) ? Number( tag[ 1 ] ) : undefined;
-	const name = isHeading && level ? 'cf65/heading' : 'cf65/text';
-
+// * Schrift, Textfarbe, Verlauf und Textschatten.
+function typography( block ) {
 	const transform = block.get( 'textTransform' );
 	const gradient = block.get( 'textColorType' ) === 'gradient';
 	const angle = Number( block.get( 'textGradientDirection' ) );
-	// Bei einem einzelnen Text ohne Höhe wirkungslos.
-	block.get( 'blockVerticalAlign' );
-
-	const attributes = {
-		...common( block, { ...context, text: true } ),
-		...box( block, 'block', block.attrs.hasBackground ),
-		...paddingPanels(
-			block,
-			block.sides(
-				'blockPadding',
-				block.attrs.hasBackground ? BACKGROUND_PADDING : undefined
-			)
-		),
-		content: element?.innerHTML.trim() ?? '',
-		level: name === 'cf65/heading' ? level : undefined,
-		textAlign:
-			block.choice( 'contentAlign', TEXT_ALIGN_ALL ) ?? context.align,
+	return {
 		fontSize: block.lengths( 'fontSize' ),
 		fontWeight: fontWeight( block ),
 		textColor: block.color( 'textColor1' ),
@@ -957,6 +933,38 @@ function convertText( block, context ) {
 			'fontFamily',
 			FONTS[ block.get( 'fontFamily' ) ]
 		),
+	};
+}
+
+function convertText( block, context ) {
+	const isHeading = block.name === `${ PREFIX }heading`;
+	const element = block.find(
+		'.stk-block-heading__text, .stk-block-text__text, .stk-block-subtitle__text'
+	);
+	const tag = element?.tagName.toLowerCase() ?? '';
+	block.get( 'textTag' );
+	block.get( 'text' );
+	const level = /^h[1-6]$/.test( tag ) ? Number( tag[ 1 ] ) : undefined;
+	const name = isHeading && level ? 'cf65/heading' : 'cf65/text';
+
+	// Bei einem einzelnen Text ohne Höhe wirkungslos.
+	block.get( 'blockVerticalAlign' );
+
+	const attributes = {
+		...common( block, { ...context, text: true } ),
+		...box( block, 'block', block.attrs.hasBackground ),
+		...paddingPanels(
+			block,
+			block.sides(
+				'blockPadding',
+				block.attrs.hasBackground ? BACKGROUND_PADDING : undefined
+			)
+		),
+		content: element?.innerHTML.trim() ?? '',
+		level: name === 'cf65/heading' ? level : undefined,
+		textAlign:
+			block.choice( 'contentAlign', TEXT_ALIGN_ALL ) ?? context.align,
+		...typography( block ),
 	};
 	return { name, attributes, inner: [] };
 }
@@ -1397,6 +1405,15 @@ function convertIcon( block, context ) {
 	};
 }
 
+// * Halber Abstand, z. B. `10px` → `5px`.
+function half( value ) {
+	const [ , number, unit ] = /^([0-9.]+)([a-z%]*)$/.exec( value ) ?? [];
+	return number === undefined ? value : `${ Number( number ) / 2 }${ unit }`;
+}
+
+const pick = ( source, names ) =>
+	Object.fromEntries( names.map( ( name ) => [ name, source[ name ] ] ) );
+
 function convertIconLabel( block, context ) {
 	const [ icon, label ] = [ 'icon', 'heading' ].map( ( name ) => {
 		const raw = block.inner.find(
@@ -1408,23 +1425,30 @@ function convertIconLabel( block, context ) {
 		return null;
 	}
 	const text = convertText( label, { ...base( context ), flush: true } );
-	const gap = block.lengths( 'iconGap2' )?.desktop;
+	const gap = block.lengths( 'iconGap2' ) ?? { desktop: '16px' };
 	const align = block.choice( 'contentAlign', TEXT_ALIGN ) ?? context.align;
 	icon.get( 'contentAlign' );
-	const {
-		content,
-		fontSize,
-		textColor,
-		fontWeight: weight,
-	} = text.attributes;
-	block.css( '&', 'font-weight', weight );
+	const { content, textAlign, ...style } = pick( text.attributes, [
+		'content',
+		...TEXT_STYLES,
+	] );
+	if ( label.customCss ) {
+		// Feste Zeilenhöhe oder Buchstabenabstand pro Gerät.
+		context.notes.push( {
+			block: label.name,
+			type: 'attribute',
+			value: 'lineHeight, letterSpacing',
+		} );
+	}
 	const node = {
 		name: 'cf65/icon-label',
 		attributes: {
 			...common( block, context ),
 			icon: iconName( icon, context ),
 			content,
-			gap: gap ?? '16px',
+			...( Object.keys( gap ).length > 1
+				? { gapResponsive: gap }
+				: { gap: gap.desktop } ),
 			justify:
 				align &&
 				Object.fromEntries(
@@ -1435,14 +1459,138 @@ function convertIconLabel( block, context ) {
 				),
 			iconSize: icon.lengths( 'iconSize' ) ?? { desktop: '36px' },
 			iconColor: icon.color( 'iconColor1' ) ?? '#a6a6a6',
-			fontSize,
-			textColor,
+			iconColorHover: icon.color( 'iconColor1Hover' ),
+			...iconShape( icon ),
+			shapeColorHover: icon.color( 'shapeColor1Hover' ),
+			...iconOutline( icon ),
+			...iconEffects( icon ),
+			...linkAttributes( icon, icon.find( 'a[href]' ), context ),
+			...style,
 		},
 		inner: [],
 	};
 	report( icon, context );
 	report( label, context );
 	return node;
+}
+
+// * Liste mit Icons oder Nummern; verschachtelte Listen bleiben unverändert.
+function convertIconList( block, context ) {
+	const items = block.inner.map( ( raw ) => new Reader( raw ) );
+	if (
+		! items.length ||
+		items.some(
+			( item ) =>
+				item.name !== `${ PREFIX }icon-list-item` || item.inner.length
+		)
+	) {
+		return null;
+	}
+	const ordered = block.get( 'ordered' ) === true;
+	const stored = block.get( 'icon' );
+	const iconGap = block.lengths( 'iconGap' ) ?? { desktop: '8px' };
+	const columns = block.each( 'columns', ( value ) =>
+		[ '1', '2', '3', '4', '5', '6' ].find(
+			( count ) => count === String( value )
+		)
+	);
+	const divider = block.get( 'listItemBorderStyle' );
+	const hasDivider = [ 'solid', 'dashed', 'dotted', 'double' ].includes(
+		divider
+	);
+	// Abstand über und unter der Linie zusammen ergibt den von Stackable.
+	const gap = block.lengths( 'rowGap' ) ?? { desktop: '0' };
+	if ( block.attrs.listFullWidth !== false ) {
+		block.get( 'listFullWidth' );
+		block.get( 'contentAlign' );
+	}
+	block.get( 'listDisplayStyle' );
+	if ( block.attrs.hasPeriod !== false ) {
+		block.get( 'hasPeriod' );
+	}
+	const { iconRotate, iconRotateHover, iconOpacity, iconOpacityHover } =
+		iconEffects( block );
+	return {
+		name: 'cf65/icon-list',
+		attributes: {
+			...common( block, context ),
+			...box( block, 'block', block.attrs.hasBackground ),
+			...paddingPanels(
+				block,
+				block.sides(
+					'blockPadding',
+					block.attrs.hasBackground ? BACKGROUND_PADDING : undefined
+				)
+			),
+			ordered: ordered || undefined,
+			numberStyle: block.get( 'listType' ),
+			icon:
+				typeof stored === 'string' && stored.includes( '<svg' )
+					? context.icons( stored )
+					: undefined,
+			iconSize: block.lengths( 'iconSize' ) ?? { desktop: '16px' },
+			iconColor: block.color( 'markerColor' ),
+			iconColorHover: block.color( 'markerColorHover' ),
+			iconRotate,
+			iconRotateHover,
+			iconOpacity,
+			iconOpacityHover,
+			iconGapResponsive: iconGap,
+			alignItems: block.each( 'iconVerticalAlignment', ( value ) =>
+				Object.values( JUSTIFY ).find( ( known ) => known === value )
+			) ?? { desktop: 'center' },
+			iconOffset: block.lengths( 'iconVerticalOffset' ),
+			justify: block.choice( 'listAlignment', JUSTIFY ),
+			gap: hasDivider
+				? Object.fromEntries(
+						Object.entries( gap ).map( ( [ device, value ] ) => [
+							device,
+							half( value ),
+						] )
+					)
+				: gap,
+			columns,
+			columnGap:
+				block.lengths( 'columnGap' ) ??
+				( columns ? { desktop: '16px' } : undefined ),
+			dividerStyle: block.clean(
+				'listItemBorderStyle',
+				hasDivider ? divider : undefined
+			),
+			dividerWidth: block.lengths( 'listItemBorderWidth' ),
+			dividerColor:
+				block.color( 'listItemBorderColor' ) ??
+				( hasDivider ? 'rgba(0,0,0,0.4)' : undefined ),
+			...typography( block ),
+		},
+		inner: items.map( ( item ) => {
+			const icon = item.get( 'icon' );
+			// Verweise auf die Liste, im Eintrag ohne Bedeutung.
+			[ 'text', 'ordered', 'parentUniqueId' ].forEach( ( key ) =>
+				item.get( key )
+			);
+			const attributes = {
+				content:
+					item
+						.find( '.stk-block-icon-list-item__text' )
+						?.innerHTML.trim() ?? '',
+				icon:
+					! ordered &&
+					typeof icon === 'string' &&
+					icon.includes( '<svg' )
+						? context.icons( icon )
+						: undefined,
+				className: item.className,
+			};
+			return finish(
+				item,
+				'cf65/icon-list-item',
+				attributes,
+				[],
+				context
+			);
+		} ),
+	};
 }
 
 function convertSpacer( block, context ) {
@@ -1651,6 +1799,7 @@ const CONVERTERS = {
 	icon: convertIcon,
 	'icon-button': convertIconButton,
 	'icon-label': convertIconLabel,
+	'icon-list': convertIconList,
 	spacer: convertSpacer,
 	'count-up': convertCountUp,
 	'video-popup': convertVideoPopup,

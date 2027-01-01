@@ -407,9 +407,14 @@ Icon und kurzer Text nebeneinander, z. B. für Kontaktangaben.
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Layout → Icon | Icon, Ausrichtung (responsiv), Abstand Icon – Text | |
-| Style → Grösse | Icon-Grösse, Schriftgrösse | responsiv |
-| Style → Farben | Icon, Text | |
+| Layout → Icon | Icon | |
+| Layout → Icon | Icon-Position, Ausrichtung, Ausrichtung senkrecht, Abstand Icon – Text | responsiv; Icon vor oder nach dem Text |
+| Layout → Link | URL, Dynamischer Wert, In neuem Tab öffnen, Beschriftung | macht Icon und Text zusammen anklickbar; Links im Text behalten ihr Ziel. Ohne Beschriftung liest der Screenreader den Text |
+| Style → Icon | Icon-Grösse (responsiv), Drehung, Deckkraft | Drehung und Deckkraft auch bei Hover |
+| Style → Typografie | wie beim [Text](#32-text-cf65text) | |
+| Style → Farben | Text, Icon, Form hinter dem Icon, Verlauf, Textschatten | normal und bei Hover |
+| Style → Form hinter dem Icon | Innenabstand, Eckenradius | `12px` und `50%` für einen Kreis; sichtbar mit einer Farbe oder einem Rahmen |
+| Style → Rahmen & Schatten der Form | Rahmenstil, Breite, Farbe, Schatten | *Rahmen & Schatten* ohne Zusatz gilt für den ganzen Block |
 | Werkzeugleiste | Dynamischer Wert | Platzhalter im Text |
 
 #### Icon-Liste (`cf65/icon-list`) und Eintrag (`cf65/icon-list-item`)
@@ -418,10 +423,14 @@ Liste mit Icon statt Aufzählungszeichen. **Enter** erzeugt einen neuen Eintrag,
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
+| Liste: Layout → Liste | Nummerierte Liste, Nummerierung | Nummern statt Icons: 1, 01, a, A, i oder I |
 | Liste: Layout → Liste | Icon | gilt für alle Einträge ohne eigenes Icon; Standard *check* |
-| Liste: Layout → Liste | Abstand zwischen Einträgen (responsiv), Abstand Icon – Text | |
-| Liste: Style | Icon-Grösse, Schriftgrösse, Farben Icon/Text | |
-| Eintrag: Seitenleiste → Eintrag | Eigenes Icon | *Zurücksetzen* = wieder Icon der Liste |
+| Liste: Layout → Liste | Abstand zwischen Einträgen, Abstand Icon – Text | responsiv |
+| Liste: Layout → Spalten & Ausrichtung | Spalten, Abstand der Spalten, Ausrichtung, Icon senkrecht, Icon verschieben | responsiv; auf dem Handy am besten `1` Spalte |
+| Liste: Style → Icon | Icon-Grösse (responsiv), Drehung, Deckkraft | gilt auch für Nummern |
+| Liste: Style → Typografie, Farben | wie beim [Text](#32-text-cf65text), dazu die Icon-Farbe | Hover wirkt pro Eintrag |
+| Liste: Style → Trennlinien | Linie, Linienstärke, Linienfarbe | der *Abstand zwischen Einträgen* gilt über und unter der Linie; bei mehreren Spalten hat jeder Eintrag eine Linie |
+| Eintrag: Seitenleiste → Eintrag | Eigenes Icon | *Zurücksetzen* = wieder Icon oder Nummer der Liste |
 
 Das Icon steht auf Höhe der ersten Textzeile, auch bei mehrzeiligen Einträgen.
 
@@ -1333,7 +1342,7 @@ So wird nur der geöffnete Inhalt umgewandelt. Stackable erst entfernen, wenn al
 | Columns, Column | Spalten, Spalte |
 | Heading, Text, Subtitle | Überschrift, Text, Untertitel (Heading als `p` wird Text) |
 | Button, Icon Button, Button Group | Button, Icon-Button, Button-Gruppe |
-| Image, Icon, Icon Label, Spacer | Bild, Icon, Icon mit Text, Abstandhalter |
+| Image, Icon, Icon Label, Icon List, Spacer | Bild, Icon, Icon mit Text, Icon-Liste, Abstandhalter |
 | Count Up, Video Popup | Count Up, Video Popup |
 | Carousel, Horizontal Scroller | Carousel, Horizontal Scroller |
 
@@ -1342,7 +1351,7 @@ So wird nur der geöffnete Inhalt umgewandelt. Stackable erst entfernen, wenn al
 - **Icons** werden als eigene Icons gespeichert (Name `custom-stackable-…`), gleiche Icons nur einmal. Neue Icons speichern dürfen nur Administratoren. Sie zählen zur Höchstzahl von 200.
 - **Farben des Themes** bleiben verknüpft. Design-Vorgaben von Stackable werden durch ihren Wert ersetzt.
 - **Links** von Spalten, Bildern und Icons stehen danach unter *Layout → Link*. Spalten erhalten als Beschriftung für Screenreader die erste Überschrift, sonst den ersten Text.
-- **Nicht übernommen** wird das Überblenden im Carousel. Der Dialog meldet das.
+- **Nicht übernommen** wird das Überblenden im Carousel. Icon-Listen mit verschachtelten Listen bleiben unverändert. Der Dialog meldet beides.
 
 ## 4. Erlaubte Werte
 
@@ -1441,7 +1450,7 @@ add_filter( 'cf65_blocks/auto_recovery', '__return_false' );
 - **Block-CSS:** Option `cf65_blocks_block_css` (Blockname → Text). `Settings\BlockCss` wandelt mit `CustomCss::scope_to()` um (Scope `.wp-block-cf65-<name>`, JS-Spiegel `convertScopedCss()`); `StyleRenderer` gibt es beim ersten Block des Typs vor dessen Instanz-CSS aus, im Editor lädt `enqueue_block_assets` alle Typen. Speichern über `cf65-blocks/v1/settings` nur mit `unfiltered_html`.
 - **Import/Export:** `Settings\SettingsTransfer` (Format `cf65-blocks-settings`, Version 1, Bereiche `areas`). REST `cf65-blocks/v1/settings/export` (GET, `areas[]`) und `/settings/import` (POST, `file`, `areas`), beide nur `manage_options`; WP-CLI `Cli\SettingsCommand`. Icons werden als SVG exportiert und beim Import mit `SvgImporter` neu eingelesen, Block-Stile mit `AttributeGuard` geprüft.
 - **Font Awesome:** `Icons\FontAwesome` spricht die GraphQL-API (`https://api.fontawesome.com`, Version `7.x`) nur vom Server an: API-Token → `/token` → Zugriffstoken (Transient). Suche `searchPaginated` mit `svgs(filter: { familyStyles: [{ family, style }] })`, Familie und Stil nur aus festen Listen. Treffer werden als SVG zusammengesetzt und mit `SvgImporter` eingelesen; `CustomIcons::add()` speichert sie. REST `cf65-blocks/v1/fontawesome/search` (GET) und `/fontawesome/icons` (POST) mit `edit_posts`, `/fontawesome/connect` (POST) mit `manage_options`. Editor: `cf65BlocksConfig.fontAwesome`, Reiter in `src/icons/icon-picker.js`.
-- **Ersatz-Icon:** Platzhalter ohne `data-cf65-icon` füllt ein Elternblock mit `supports.cf65.iconFallback` (Attributname, z. B. `"icon"` bei der Icon-Liste); gelesen aus `WP_Block::$attributes`, damit auch Standardwerte greifen.
+- **Ersatz-Icon:** Platzhalter ohne `data-cf65-icon` füllt ein Elternblock mit `supports.cf65.iconFallback` (Attributname, z. B. `"icon"` bei der Icon-Liste); gelesen aus `WP_Block::$attributes`, damit auch Standardwerte greifen. `iconFallbackOff` nennt ein Attribut, das den Ersatz mit `true` abschaltet (nummerierte Liste).
 - **Grösse:** CSS-Variable `--cf65-icon-size` (Standard `1.5em`), Basis-CSS in `src/styles/_icon-slot.scss`.
 
 Gleiches Prinzip beim **Trenner** und bei den **Formen am Rand**: Formen in `includes/Blocks/shapes.json` (geladen über `Advanced\Shapes`), eingesetzt von `Blocks\SeparatorRenderer` bzw. `Advanced\AdvancedRenderer`.

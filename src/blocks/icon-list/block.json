@@ -10,7 +10,10 @@
 	"keywords": [ "liste", "icon", "aufzählung", "checkliste" ],
 	"textdomain": "cf65-blocks",
 	"allowedBlocks": [ "cf65/icon-list-item" ],
-	"providesContext": { "cf65/iconListIcon": "icon" },
+	"providesContext": {
+		"cf65/iconListIcon": "icon",
+		"cf65/iconListOrdered": "ordered"
+	},
 	"attributes": {
 		"uniqueId": { "type": "string" },
 		"markupVersion": { "type": "number", "default": 1 },
@@ -20,7 +23,36 @@
 		"gap": { "type": "object" },
 		"iconGap": { "type": "string" },
 		"fontSize": { "type": "object" },
-		"textColor": { "type": "string" }
+		"textColor": { "type": "string" },
+		"fontWeight": { "type": "string" },
+		"textColorHover": { "type": "string" },
+		"lineHeight": { "type": "object" },
+		"letterSpacing": { "type": "string" },
+		"textTransform": { "type": "string" },
+		"fontStyle": { "type": "string" },
+		"textDecoration": { "type": "string" },
+		"fontFamily": { "type": "string" },
+		"textShadow": { "type": "string" },
+		"textShadowHover": { "type": "string" },
+		"textColor2": { "type": "string" },
+		"textColor2Hover": { "type": "string" },
+		"textGradientAngle": { "type": "string" },
+		"iconGapResponsive": { "type": "object" },
+		"iconColorHover": { "type": "string" },
+		"iconRotate": { "type": "string" },
+		"iconRotateHover": { "type": "string" },
+		"iconOpacity": { "type": "string" },
+		"iconOpacityHover": { "type": "string" },
+		"columns": { "type": "object" },
+		"columnGap": { "type": "object" },
+		"justify": { "type": "object" },
+		"alignItems": { "type": "object" },
+		"iconOffset": { "type": "object" },
+		"dividerStyle": { "type": "string" },
+		"dividerWidth": { "type": "object" },
+		"dividerColor": { "type": "string" },
+		"ordered": { "type": "boolean", "default": false },
+		"numberStyle": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -34,6 +66,7 @@
 			},
 			"panels": [ "margin", "padding", "border", "backgroundColor" ],
 			"iconFallback": "icon",
+			"iconFallbackOff": "ordered",
 			"styles": [
 				{
 					"attr": "iconSize",
@@ -43,9 +76,8 @@
 				},
 				{
 					"attr": "iconColor",
-					"property": "color",
-					"type": "color",
-					"selector": " .cf65-icon-slot"
+					"property": "--cf65-icon-color",
+					"type": "color"
 				},
 				{
 					"attr": "gap",
@@ -64,7 +96,39 @@
 					"type": "length",
 					"responsive": true
 				},
-				{ "attr": "textColor", "property": "color", "type": "color" }
+				{ "attr": "textColor", "property": "color", "type": "color" },
+				{"attr": "fontWeight", "property": "font-weight", "type": "enum", "values": ["100", "200", "300", "400", "500", "600", "700", "800", "900"]},
+				{"attr": "textColorHover", "property": "color", "type": "color", "state": "hover", "selector": " .cf65-icon-list-item", "hoverScope": "selector"},
+				{"attr": "lineHeight", "property": "line-height", "type": "number", "responsive": true},
+				{"attr": "letterSpacing", "property": "letter-spacing", "type": "length"},
+				{"attr": "textTransform", "property": "text-transform", "type": "enum", "values": ["none", "uppercase", "lowercase", "capitalize"]},
+				{"attr": "fontStyle", "property": "font-style", "type": "enum", "values": ["normal", "italic"]},
+				{"attr": "textDecoration", "property": "text-decoration", "type": "enum", "values": ["none", "underline", "line-through", "overline"], "selector": " .cf65-icon-list-item__text"},
+				{"attr": "fontFamily", "property": "font-family", "type": "font"},
+				{"attr": "textShadow", "property": "text-shadow", "type": "shadow"},
+				{"attr": "textShadowHover", "property": "text-shadow", "type": "shadow", "state": "hover", "selector": " .cf65-icon-list-item", "hoverScope": "selector"},
+				{"attr": "textColor2", "property": "--cf65-text-color-2", "type": "color"},
+				{"attr": "textColor2Hover", "property": "--cf65-text-color-2", "type": "color", "state": "hover", "selector": " .cf65-icon-list-item", "hoverScope": "selector"},
+				{"attr": "textColor2", "property": "background-image", "type": "color", "selector": " .cf65-icon-list-item__text", "template": "linear-gradient(var(--cf65-text-angle,90deg),currentcolor,var(--cf65-text-color-2,currentcolor))", "with": {"-webkit-background-clip": "text", "background-clip": "text", "-webkit-text-fill-color": "transparent"}},
+				{"attr": "textColor2Hover", "property": "background-image", "type": "color", "selector": " .cf65-icon-list-item__text", "template": "linear-gradient(var(--cf65-text-angle,90deg),currentcolor,var(--cf65-text-color-2,currentcolor))", "with": {"-webkit-background-clip": "text", "background-clip": "text", "-webkit-text-fill-color": "transparent"}},
+				{"attr": "textGradientAngle", "property": "--cf65-text-angle", "type": "angle"},
+				{"attr": "iconGapResponsive", "property": "--cf65-icon-gap", "type": "length", "responsive": true},
+				{"attr": "iconColorHover", "property": "--cf65-icon-color", "type": "color", "state": "hover", "selector": " .cf65-icon-list-item", "hoverScope": "selector"},
+				{"attr": "iconRotate", "property": "--cf65-icon-rotate", "type": "angle"},
+				{"attr": "iconRotateHover", "property": "--cf65-icon-rotate", "type": "angle", "state": "hover", "selector": " .cf65-icon-list-item", "hoverScope": "selector"},
+				{"attr": "iconOpacity", "property": "--cf65-icon-opacity", "type": "number"},
+				{"attr": "iconOpacityHover", "property": "--cf65-icon-opacity", "type": "number", "state": "hover", "selector": " .cf65-icon-list-item", "hoverScope": "selector"},
+				{"attr": "columns", "property": "grid-template-columns", "type": "enum", "values": ["1", "2", "3", "4", "5", "6"], "responsive": true, "template": "repeat(%s,minmax(0,1fr))", "with": {"display": "grid"}},
+				{"attr": "columns", "property": "--cf65-list-columns", "type": "enum", "values": ["1", "2", "3", "4", "5", "6"], "responsive": true},
+				{"attr": "columnGap", "property": "column-gap", "type": "length", "responsive": true},
+				{"attr": "justify", "property": "justify-content", "type": "enum", "values": ["flex-start", "center", "flex-end"], "responsive": true, "selector": " .cf65-icon-list-item"},
+				{"attr": "alignItems", "property": "align-items", "type": "enum", "values": ["flex-start", "center", "flex-end"], "responsive": true, "selector": " .cf65-icon-list-item"},
+				{"attr": "iconOffset", "property": "translate", "type": "length", "responsive": true, "template": "0 %s", "selector": " .cf65-icon-slot"},
+				{"attr": "gap", "property": "--cf65-list-gap", "type": "length", "responsive": true},
+				{"attr": "dividerStyle", "property": "--cf65-divider-style", "type": "enum", "values": ["solid", "dashed", "dotted", "double"], "with": {"--cf65-divider-space": "var(--cf65-list-gap,.5em)"}},
+				{"attr": "dividerWidth", "property": "--cf65-divider-width", "type": "length", "responsive": true},
+				{"attr": "dividerColor", "property": "--cf65-divider-color", "type": "color"},
+				{"attr": "numberStyle", "property": "--cf65-number-style", "type": "enum", "values": ["decimal", "decimal-leading-zero", "lower-alpha", "upper-alpha", "lower-roman", "upper-roman"]}
 			]
 		}
 	},

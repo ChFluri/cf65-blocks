@@ -6,3 +6,57 @@
 	gap: 0.5em;
 	align-items: center;
 }
+
+:where(.cf65-icon-label .cf65-icon-slot) {
+	// Seiten ohne eigene Rahmenbreite bleiben frei.
+	border-width: 0;
+	transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+:where(.cf65-icon-label .cf65-icon-slot svg) {
+	opacity: var(--cf65-icon-opacity, 1);
+	rotate: var(--cf65-icon-rotate, none);
+	transition: opacity 0.15s, rotate 0.15s;
+}
+
+:where(.cf65-icon-label__text) {
+	transition: color 0.15s, text-shadow 0.15s;
+}
+
+// Link über den ganzen Block; Links im Text liegen darüber.
+:where(.cf65-icon-label:has(> .cf65-icon-label__link)) {
+	position: relative;
+}
+
+.cf65-icon-label__link.cf65-icon-label__link {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: inherit;
+	background: none;
+}
+
+.cf65-icon-label__link.cf65-icon-label__link:focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+}
+
+// Dynamisches Ziel ohne Wert: kein Link, keine Fläche.
+.cf65-icon-label__link.cf65-icon-label__link:not([href]) {
+	display: none;
+}
+
+:where(.cf65-icon-label__link ~ .cf65-icon-label__text) a {
+	position: relative;
+	z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:where(.cf65-icon-label .cf65-icon-slot, .cf65-icon-label .cf65-icon-slot svg, .cf65-icon-label__text) {
+		transition: none;
+	}
+}

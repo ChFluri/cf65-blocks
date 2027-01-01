@@ -66,8 +66,14 @@ final class IconRenderer {
 	 * @param \WP_Block|null $instance Blockinstanz.
 	 */
 	public function fallback( string $name, array $block, ?\WP_Block $instance ): mixed {
-		$attr = $this->supports( $name )['iconFallback'] ?? null;
+		$supports = $this->supports( $name );
+		$attr     = $supports['iconFallback'] ?? null;
 		if ( ! \is_string( $attr ) ) {
+			return null;
+		}
+		// Nummerierte Liste: Der Platzhalter zeigt die Nummer (CSS-Zähler).
+		$off = $supports['iconFallbackOff'] ?? null;
+		if ( \is_string( $off ) && true === ( $block['attrs'][ $off ] ?? null ) ) {
 			return null;
 		}
 		$attributes = null !== $instance && \is_array( $instance->attributes ) ? $instance->attributes : array();

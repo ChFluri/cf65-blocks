@@ -32,7 +32,7 @@ export default function Edit( {
 							<IconPicker
 								label={ __( 'Eigenes Icon', 'cf65-blocks' ) }
 								help={ __(
-									'Leer: Icon der Liste.',
+									'Leer: Icon oder Nummer der Liste.',
 									'cf65-blocks'
 								) }
 								allowReset
@@ -49,7 +49,11 @@ export default function Edit( {
 			<li { ...blockProps }>
 				<IconSlot
 					name={ attributes.icon }
-					preview={ context[ 'cf65/iconListIcon' ] }
+					preview={
+						context[ 'cf65/iconListOrdered' ]
+							? undefined
+							: context[ 'cf65/iconListIcon' ]
+					}
 					edit
 				/>
 				<RichText

@@ -4,7 +4,7 @@
 :where(.cf65-icon-list) {
 	display: flex;
 	flex-direction: column;
-	row-gap: 0.5em;
+	gap: 0.5em 1em;
 	margin-inline: 0;
 	padding-inline-start: 0;
 	list-style: none;
@@ -14,9 +14,56 @@
 	display: flex;
 	gap: var(--cf65-icon-gap, 0.5em);
 	align-items: flex-start;
+	// Trennlinie in der Mitte des Abstands, sobald ein Linienstil gewählt ist.
+	padding-block-end: var(--cf65-divider-space, 0);
+	border-color: var(--cf65-divider-color, currentcolor);
+	border-style: none none var(--cf65-divider-style, none);
+	border-width: 0 0 var(--cf65-divider-width, 1px);
+	transition: color 0.15s, text-shadow 0.15s;
+}
+
+// Nach dem letzten Eintrag keine Linie, ausser bei mehreren Spalten: Dort hat
+// jeder Eintrag eine, sonst fehlte sie nur in der letzten Spalte.
+:where(.cf65-icon-list-item:last-child) {
+	padding-block-end: calc(var(--cf65-divider-space, 0px) * min(1, var(--cf65-list-columns, 1) - 1));
+	border-bottom-width: calc(var(--cf65-divider-width, 1px) * min(1, var(--cf65-list-columns, 1) - 1));
 }
 
 // Icon auf Höhe der ersten Textzeile.
 :where(.cf65-icon-list-item) .cf65-icon-slot {
 	min-height: 1lh;
+	color: var(--cf65-icon-color, inherit);
+	line-height: inherit;
+	transition: color 0.15s;
+}
+
+:where(.cf65-icon-list-item .cf65-icon-slot svg) {
+	opacity: var(--cf65-icon-opacity, 1);
+	rotate: var(--cf65-icon-rotate, none);
+	transition: opacity 0.15s, rotate 0.15s;
+}
+
+// Nummerierte Liste: Nummer statt Icon.
+:where(ol.cf65-icon-list) {
+	counter-reset: cf65-icon-list;
+}
+
+:where(ol.cf65-icon-list > .cf65-icon-list-item) {
+	counter-increment: cf65-icon-list;
+}
+
+:where(ol.cf65-icon-list > .cf65-icon-list-item) > .cf65-icon-slot:not([data-cf65-icon])::before {
+	content: counter(cf65-icon-list, var(--cf65-number-style, decimal)) ".";
+	font-size: var(--cf65-icon-size, 1em);
+	opacity: var(--cf65-icon-opacity, 1);
+	rotate: var(--cf65-icon-rotate, none);
+	transition: opacity 0.15s, rotate 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:where(.cf65-icon-list-item, .cf65-icon-list-item .cf65-icon-slot, .cf65-icon-list-item .cf65-icon-slot svg),
+	.cf65-icon-list-item > .cf65-icon-slot::before {
+		transition: none;
+	}
 }

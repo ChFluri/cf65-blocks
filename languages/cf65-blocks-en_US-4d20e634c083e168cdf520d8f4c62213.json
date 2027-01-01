@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T18:32:55+00:00",
+    "translation-revision-date": "2026-12-31T19:00:05+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/icon-list\/index.js",
     "domain": "messages",
@@ -133,11 +133,221 @@
             "Text": [
                 "Text"
             ],
+            "Keiner": [
+                "None"
+            ],
+            "Klein": [
+                "Small"
+            ],
+            "Mittel": [
+                "Medium"
+            ],
+            "Gross": [
+                "Large"
+            ],
+            "Schwarzweiss": [
+                "Black and white"
+            ],
+            "Sepia": [
+                "Sepia"
+            ],
+            "Heller": [
+                "Brighter"
+            ],
+            "Dunkler": [
+                "Darker"
+            ],
+            "Mehr Kontrast": [
+                "More contrast"
+            ],
+            "Kr\u00e4ftige Farben": [
+                "Vivid colors"
+            ],
+            "Blasse Farben": [
+                "Faded colors"
+            ],
+            "Unscharf": [
+                "Blurred"
+            ],
+            "Helligkeit": [
+                "Brightness"
+            ],
+            "Kontrast": [
+                "Contrast"
+            ],
+            "S\u00e4ttigung": [
+                "Saturation"
+            ],
+            "Graustufen": [
+                "Grayscale"
+            ],
+            "Farbton (Grad)": [
+                "Hue (degrees)"
+            ],
+            "Unsch\u00e4rfe (px)": [
+                "Blur (px)"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Zentriert": [
+                "Center"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Blocksatz": [
+                "Justify"
+            ],
+            "Ausrichtung": [
+                "Alignment"
+            ],
+            "100 \u2013 Haarfein": [
+                "100 \u2013 Thin"
+            ],
+            "200 \u2013 Extraleicht": [
+                "200 \u2013 Extra light"
+            ],
+            "300 \u2013 Leicht": [
+                "300 \u2013 Light"
+            ],
+            "400 \u2013 Normal": [
+                "400 \u2013 Normal"
+            ],
+            "500 \u2013 Medium": [
+                "500 \u2013 Medium"
+            ],
+            "600 \u2013 Halbfett": [
+                "600 \u2013 Semibold"
+            ],
+            "700 \u2013 Fett": [
+                "700 \u2013 Bold"
+            ],
+            "800 \u2013 Extrafett": [
+                "800 \u2013 Extra bold"
+            ],
+            "900 \u2013 Schwarz": [
+                "900 \u2013 Black"
+            ],
+            "Normal": [
+                "Normal"
+            ],
+            "GROSSBUCHSTABEN": [
+                "UPPERCASE"
+            ],
+            "kleinbuchstaben": [
+                "lowercase"
+            ],
+            "Wortanf\u00e4nge Gross": [
+                "Capitalize Words"
+            ],
+            "Kursiv": [
+                "Italic"
+            ],
+            "Keine": [
+                "None"
+            ],
+            "Unterstrichen": [
+                "Underline"
+            ],
+            "Durchgestrichen": [
+                "Strikethrough"
+            ],
+            "Linie oben": [
+                "Overline"
+            ],
+            "Typografie": [
+                "Typography"
+            ],
             "Schriftgr\u00f6sse": [
                 "Font size"
             ],
-            "Gr\u00f6sse": [
-                "Size"
+            "Mitte": [
+                "Middle"
+            ],
+            "Oben": [
+                "Top"
+            ],
+            "Unten": [
+                "Bottom"
+            ],
+            "Winkel (Grad)": [
+                "Angle (degrees)"
+            ],
+            "Eigener Wert": [
+                "Custom value"
+            ],
+            "Dieser Schatten hat mehrere Lagen (z. B. aus Stackable) und bleibt so. F\u00fcr die Regler zuerst eine Voreinstellung w\u00e4hlen.": [
+                "This shadow has several layers (e.g. from Stackable) and stays as it is. To use the sliders, choose a preset first."
+            ],
+            "Schattenfarbe": [
+                "Shadow color"
+            ],
+            "Versatz waagrecht": [
+                "Horizontal offset"
+            ],
+            "Versatz senkrecht": [
+                "Vertical offset"
+            ],
+            "Weichheit": [
+                "Softness"
+            ],
+            "Ausdehnung": [
+                "Spread"
+            ],
+            "Schatten nach innen": [
+                "Inner shadow"
+            ],
+            "Schriftst\u00e4rke": [
+                "Font weight"
+            ],
+            "Durchgezogen": [
+                "Solid"
+            ],
+            "Gestrichelt": [
+                "Dashed"
+            ],
+            "Gepunktet": [
+                "Dotted"
+            ],
+            "Doppelt": [
+                "Double"
+            ],
+            "Spalten": [
+                "Columns"
+            ],
+            "Linie": [
+                "Line"
+            ],
+            "Schriftart": [
+                "Font family"
+            ],
+            "Zeilenh\u00f6he": [
+                "Line height"
+            ],
+            "Buchstabenabstand": [
+                "Letter spacing"
+            ],
+            "Gross-\/Kleinschreibung": [
+                "Upper\/lower case"
+            ],
+            "Schriftstil": [
+                "Font style"
+            ],
+            "Zweite Textfarbe (Verlauf)": [
+                "Second text color (gradient)"
+            ],
+            "Textschatten": [
+                "Text shadow"
+            ],
+            "Drehung (Grad)": [
+                "Rotation (degrees)"
+            ],
+            "Deckkraft des Icons": [
+                "Icon opacity"
             ],
             "Abstand Icon \u2013 Text": [
                 "Space icon \u2013 text"
@@ -145,8 +355,41 @@
             "Liste": [
                 "List"
             ],
+            "Nummerierte Liste": [
+                "Numbered list"
+            ],
+            "Nummern statt Icons; Eintr\u00e4ge mit eigenem Icon behalten es.": [
+                "Numbers instead of icons; items with their own icon keep it."
+            ],
+            "Nummerierung": [
+                "Numbering"
+            ],
             "Gilt f\u00fcr alle Eintr\u00e4ge ohne eigenes Icon.": [
                 "Applies to all items without their own icon."
+            ],
+            "Spalten & Ausrichtung": [
+                "Columns & alignment"
+            ],
+            "Abstand der Spalten": [
+                "Column gap"
+            ],
+            "Icon senkrecht": [
+                "Icon vertical position"
+            ],
+            "Icon verschieben (senkrecht)": [
+                "Shift icon (vertically)"
+            ],
+            "Trennlinien": [
+                "Dividers"
+            ],
+            "Linie zwischen Eintr\u00e4gen": [
+                "Line between items"
+            ],
+            "Linienst\u00e4rke": [
+                "Line width"
+            ],
+            "Linienfarbe": [
+                "Line color"
             ]
         }
     }

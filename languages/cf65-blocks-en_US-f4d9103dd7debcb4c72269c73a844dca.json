@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T18:32:55+00:00",
+    "translation-revision-date": "2026-12-31T19:00:05+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/icon-list-item\/index.js",
     "domain": "messages",
@@ -91,8 +91,8 @@
             "Eigenes Icon": [
                 "Custom icon"
             ],
-            "Leer: Icon der Liste.": [
-                "Empty: icon of the list."
+            "Leer: Icon oder Nummer der Liste.": [
+                "Empty: icon or number of the list."
             ],
             "Eintrag \u2026": [
                 "Item \u2026"

@@ -78,12 +78,14 @@ export function CornersControl( { attribute = 'borderRadius', ...props } ) {
 /**
  * @param {Object}                  props
  * @param {string}                  [props.prefix]      Vorsilbe der Attribute, z. B. `shape` für `shapeBorderWidth`.
+ * @param {string}                  [props.title]       Titel des Panels.
  * @param {Object}                  props.attributes    Attribute.
  * @param {(attrs: Object) => void} props.setAttributes Setter.
  * @return {Element} Panel „Rahmen & Schatten“.
  */
 export function BorderShadowPanel( {
 	prefix = '',
+	title = __( 'Rahmen & Schatten', 'cf65-blocks' ),
 	attributes,
 	setAttributes,
 } ) {
@@ -93,10 +95,7 @@ export function BorderShadowPanel( {
 	const color = `${ border }Color`;
 	const sides = sideList( width, width );
 	return (
-		<PanelBody
-			title={ __( 'Rahmen & Schatten', 'cf65-blocks' ) }
-			initialOpen={ false }
-		>
+		<PanelBody title={ title } initialOpen={ false }>
 			<BorderStyleControl
 				value={ attributes[ `${ border }Style` ] }
 				onChange={ ( next ) =>
