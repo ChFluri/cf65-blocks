@@ -8,6 +8,11 @@
 	--cf65-columns: initial;
 	--cf65-columns-tablet: initial;
 	--cf65-columns-mobile: initial;
+	--cf65-posts-align: initial;
+	--cf65-posts-content-gap: initial;
+	--cf65-posts-image-radius: initial;
+	--cf65-posts-zoom: initial;
+	--cf65-posts-button-padding: initial;
 	box-sizing: border-box;
 }
 
@@ -48,6 +53,7 @@
 	background: var(--cf65-posts-item-bg, transparent);
 	border: 1px solid var(--cf65-posts-item-border, transparent);
 	box-sizing: border-box;
+	transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
 :where(.cf65-posts__item) > * {
@@ -58,7 +64,7 @@
 :where(.cf65-posts__card) {
 	display: flex;
 	flex-direction: column;
-	gap: 1em;
+	gap: var(--cf65-posts-content-gap, 1em);
 	height: 100%;
 }
 
@@ -72,14 +78,25 @@
 	height: auto;
 	aspect-ratio: var(--cf65-posts-ratio, 16 / 9);
 	object-fit: cover;
-	border-radius: var(--cf65-posts-item-radius, 0);
+	border-radius: inherit;
+	transition: transform 0.3s;
+}
+
+// Der Link schneidet das vergrösserte Bild ab.
+:where(.cf65-posts__image) {
+	overflow: hidden;
+	border-radius: var(--cf65-posts-image-radius, var(--cf65-posts-item-radius, 0));
+}
+
+:where(.cf65-posts__item:hover .cf65-posts__image) img {
+	transform: scale(var(--cf65-posts-zoom, 1));
 }
 
 :where(.cf65-posts__body) {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
-	gap: 0.5em;
+	gap: var(--cf65-posts-content-gap, 0.5em);
 }
 
 :where(.cf65-posts__body) > * {
@@ -113,10 +130,25 @@
 }
 
 :where(.cf65-posts__button) {
-	align-self: flex-start;
+	box-sizing: border-box;
+	align-self: var(--cf65-posts-align, flex-start);
 	margin-top: auto;
+	padding: var(--cf65-posts-button-padding, 0);
 	color: var(--cf65-posts-button, inherit);
 	font-weight: 600;
+	transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:where(.cf65-posts__item, .cf65-posts__button),
+	:where(.cf65-posts__image) img {
+		transition: none;
+	}
+
+	:where(.cf65-posts__item:hover .cf65-posts__image) img {
+		transform: none;
+	}
 }
 
 // Liste: Bild links ab Tablet.
