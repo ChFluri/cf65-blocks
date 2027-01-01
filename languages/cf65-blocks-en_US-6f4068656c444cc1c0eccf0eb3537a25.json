@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T19:00:05+00:00",
+    "translation-revision-date": "2027-01-01T10:51:47+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/text\/index.js",
     "domain": "messages",
@@ -226,9 +226,6 @@
             "Schriftst\u00e4rke": [
                 "Font weight"
             ],
-            "Linie": [
-                "Line"
-            ],
             "Schriftart": [
                 "Font family"
             ],
@@ -243,6 +240,9 @@
             ],
             "Schriftstil": [
                 "Font style"
+            ],
+            "Linie": [
+                "Line"
             ],
             "Zweite Textfarbe (Verlauf)": [
                 "Second text color (gradient)"

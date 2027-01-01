@@ -175,9 +175,15 @@ const DECORATION_OPTIONS = [
  * @param {Object}                  props.attributes    Block-Attribute.
  * @param {(attrs: Object) => void} props.setAttributes Setter.
  * @param {Array}                   [props.extraColors] Weitere Farbfelder.
+ * @param {number}                  [props.lineHeight]  Zeilenhöhe, die ohne Angabe gilt.
  * @return {Element} Panels.
  */
-export function TextStylePanels( { attributes, setAttributes, extraColors } ) {
+export function TextStylePanels( {
+	attributes,
+	setAttributes,
+	extraColors,
+	lineHeight = 1.5,
+} ) {
 	const props = { attributes, setAttributes };
 	const set = ( attribute ) => ( next ) =>
 		setAttributes( { [ attribute ]: next || undefined } );
@@ -203,7 +209,7 @@ export function TextStylePanels( { attributes, setAttributes, extraColors } ) {
 						{ ...props }
 						attribute="lineHeight"
 						label={ __( 'Zeilenhöhe', 'cf65-blocks' ) }
-						fallback={ 1.5 }
+						fallback={ lineHeight }
 						min={ 0.5 }
 						max={ 3 }
 						step={ 0.05 }

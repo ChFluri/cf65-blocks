@@ -10,17 +10,18 @@ import {
 import { PanelBody, RangeControl, TextControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
-import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import { TEXT_ALIGN_OPTIONS } from '../../components/options';
-import ResponsiveLength from '../../components/responsive-length';
 import ResponsiveSelect from '../../components/responsive-select';
+import { TextStylePanels } from '../../components/text-style-panels';
 import { withPanels } from '../../extensions/panels/definitions';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
 import useBlockCss from '../../styles/use-block-css';
 import metadata from './block.json';
 
 const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
+
+const OWN_NAMES = { fontSize: 'numberSize', textColor: 'numberColor' };
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
 	const { uniqueId, number } = attributes;
@@ -32,6 +33,23 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		className: blockClassName( 'count-up', uniqueId ),
 	} );
 	const props = { attributes, setAttributes };
+	// Grösse und Farbe heissen hier von jeher `numberSize` und `numberColor`.
+	const textProps = {
+		attributes: {
+			...attributes,
+			fontSize: attributes.numberSize,
+			textColor: attributes.numberColor,
+		},
+		setAttributes: ( next ) =>
+			setAttributes(
+				Object.fromEntries(
+					Object.entries( next ).map( ( [ name, value ] ) => [
+						OWN_NAMES[ name ] ?? name,
+						value,
+					] )
+				)
+			),
+	};
 
 	return (
 		<>
@@ -62,9 +80,9 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									'Dauer (Sekunden)',
 									'cf65-blocks'
 								) }
-								min={ 0.5 }
+								min={ 0.1 }
 								max={ 10 }
-								step={ 0.5 }
+								step={ 0.1 }
 								value={ attributes.duration }
 								onChange={ ( next ) =>
 									setAttributes( { duration: next ?? 2 } )
@@ -79,31 +97,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						</PanelBody>
 					}
 					style={
-						<>
-							<PanelBody title={ __( 'Zahl', 'cf65-blocks' ) }>
-								<ResponsiveLength
-									{ ...props }
-									attribute="numberSize"
-									label={ __(
-										'Schriftgrösse',
-										'cf65-blocks'
-									) }
-								/>
-							</PanelBody>
-							<ColorPanel
-								title={ __( 'Farben', 'cf65-blocks' ) }
-								colorSettings={ [
-									{
-										label: __( 'Zahl', 'cf65-blocks' ),
-										value: attributes.numberColor,
-										onChange: ( next ) =>
-											setAttributes( {
-												numberColor: next,
-											} ),
-									},
-								] }
-							/>
-						</>
+						<TextStylePanels { ...textProps } lineHeight={ 1.1 } />
 					}
 				/>
 			</InspectorControls>

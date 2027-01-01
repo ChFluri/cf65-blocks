@@ -715,6 +715,45 @@ describe( 'Spalten', () => {
 		] );
 	} );
 
+	it( 'Count Up: Typografie, Hintergrund und Dauer ohne eigenes CSS', () => {
+		const html =
+			'<div class="stk-block"><div class="stk-block-count-up__text">1\'200+</div></div>';
+		const { blocks, notes } = convert(
+			block(
+				'count-up',
+				{
+					duration: 2500,
+					fontSize: 60,
+					fontWeight: '300',
+					lineHeight: 1.2,
+					textColor1: '#111111',
+					textColor1Hover: '#222222',
+					hasBackground: true,
+					blockBackgroundColor: '#eeeeee',
+				},
+				html
+			) + block( 'count-up', {}, html )
+		);
+		expect( notes ).toEqual( [] );
+		expect( blocks[ 0 ].attributes ).toMatchObject( {
+			number: "1'200+",
+			duration: 2.5,
+			numberSize: { desktop: '60px' },
+			numberColor: '#111111',
+			textColorHover: '#222222',
+			fontWeight: '300',
+			lineHeight: { desktop: '1.2' },
+			styleBackgroundColor: '#eeeeee',
+		} );
+		expect( blocks[ 1 ].attributes ).toMatchObject( {
+			duration: 1,
+			numberSize: { desktop: '48px' },
+		} );
+		blocks.forEach( ( { attributes } ) =>
+			expect( attributes.customCss ).toBeUndefined()
+		);
+	} );
+
 	it( 'Ausrichtung gilt für die Kindblöcke', () => {
 		const { first } = convert(
 			columns( {}, column( { contentAlign: 'right' }, text() ) )

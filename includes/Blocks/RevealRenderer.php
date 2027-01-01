@@ -98,7 +98,7 @@ final class RevealRenderer {
 		}
 		$start    = $attributes['start'] ?? 0;
 		$duration = $attributes['duration'] ?? 2;
-		$duration = \is_int( $duration ) || \is_float( $duration ) ? \max( 0.5, \min( 10.0, (float) $duration ) ) : 2.0;
+		$duration = \is_int( $duration ) || \is_float( $duration ) ? \max( 0.1, \min( 10.0, (float) $duration ) ) : 2.0;
 		return array(
 			'shown'    => false,
 			'from'     => \is_int( $start ) || ( \is_float( $start ) && \is_finite( $start ) ) ? $start : 0,
