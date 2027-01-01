@@ -155,7 +155,11 @@ final class VideoPopupRenderer {
 		}
 		$media = $attributes['mediaId'] ?? null;
 		if ( ! \is_int( $media ) || $media <= 0 ) {
-			return null;
+			$file = self::uploaded_video( $attributes['videoUrl'] ?? null );
+			return null === $file ? null : array(
+				'kind' => 'video',
+				'src'  => $file,
+			);
 		}
 		$mime = \get_post_mime_type( $media );
 		$url  = \wp_get_attachment_url( $media );
@@ -165,6 +169,43 @@ final class VideoPopupRenderer {
 		return array(
 			'kind' => 'video',
 			'src'  => $url,
+		);
+	}
+
+	/**
+	 * Videodatei aus dem Upload-Ordner dieser Website, auch ohne Nummer der
+	 * Mediathek (z. B. aus Stackable umgewandelt). `http` und `https` gelten
+	 * als gleich, damit ältere Adressen weiter funktionieren.
+	 *
+	 * @param mixed $url Adresse.
+	 */
+	public static function uploaded_video( mixed $url ): ?string {
+		if ( ! \is_string( $url ) || \strlen( $url ) > self::MAX_LENGTH
+			|| 1 !== \preg_match( '#^https?://[^\x00-\x20\x7f"\'<>\\\\`?\#]+\.(?:mp4|m4v|webm|ogv|mov)$#Di', $url )
+			|| \str_contains( $url, '/..' )
+		) {
+			return null;
+		}
+		$base  = (string) ( \wp_get_upload_dir()['baseurl'] ?? '' );
+		$plain = static fn ( string $value ): string => (string) \preg_replace( '#^https?:#i', '', $value );
+		return '' !== $base && \str_starts_with( $plain( $url ), \rtrim( $plain( $base ), '/' ) . '/' )
+			? \set_url_scheme( $url )
+			: null;
+	}
+
+	/**
+	 * Optionen des Browser-Players (nur Dateien; nur, was vom Standard abweicht).
+	 *
+	 * @param array<mixed> $attributes Attribute.
+	 * @return array<string, true>
+	 */
+	public static function options( array $attributes ): array {
+		return \array_filter(
+			array(
+				'loop'         => true === ( $attributes['videoLoop'] ?? false ),
+				'noDownload'   => false === ( $attributes['videoDownload'] ?? true ),
+				'noFullscreen' => false === ( $attributes['videoFullscreen'] ?? true ),
+			)
 		);
 	}
 
@@ -222,7 +263,7 @@ final class VideoPopupRenderer {
 					'src'   => $player['src'],
 					'kind'  => $player['kind'],
 					'title' => $label,
-				),
+				) + ( 'video' === $player['kind'] ? self::options( $attributes ) : array() ),
 				JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES
 			)
 		);

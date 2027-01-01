@@ -98,6 +98,59 @@ final class MediaRenderersTest extends TestCase {
 		self::assertNull( VideoPopupRenderer::player( array( 'mediaId' => 7 ) ) );
 	}
 
+	public function test_player_accepts_uploaded_file_without_media_id(): void {
+		Functions\when( 'wp_get_upload_dir' )->justReturn( array( 'baseurl' => 'https://example.org/wp-content/uploads' ) );
+		Functions\when( 'set_url_scheme' )->returnArg( 1 );
+		$file = 'http://example.org/wp-content/uploads/2024/05/film.mp4';
+		self::assertSame(
+			array(
+				'kind' => 'video',
+				'src'  => $file,
+			),
+			VideoPopupRenderer::player( array( 'videoUrl' => $file ) )
+		);
+		foreach ( array(
+			'https://fremd.example/wp-content/uploads/film.mp4',
+			'https://example.org.fremd.example/wp-content/uploads/film.mp4',
+			'https://example.org/wp-content/uploads-alt/film.mp4',
+			'https://example.org/wp-content/uploads/../film.mp4',
+			'https://example.org/wp-content/uploads/film.html',
+			'https://example.org/wp-content/uploads/film.html?x=.mp4',
+			"https://example.org/wp-content/uploads/film.mp4\n",
+			'javascript:alert(1)//.mp4',
+			null,
+		) as $url ) {
+			self::assertNull( VideoPopupRenderer::uploaded_video( $url ), (string) $url );
+		}
+	}
+
+	public function test_video_options_only_contain_changes(): void {
+		self::assertSame( array(), VideoPopupRenderer::options( array() ) );
+		self::assertSame(
+			array(),
+			VideoPopupRenderer::options(
+				array(
+					'videoLoop'     => 'true',
+					'videoDownload' => 0,
+				)
+			)
+		);
+		self::assertSame(
+			array(
+				'loop'         => true,
+				'noDownload'   => true,
+				'noFullscreen' => true,
+			),
+			VideoPopupRenderer::options(
+				array(
+					'videoLoop'       => true,
+					'videoDownload'   => false,
+					'videoFullscreen' => false,
+				)
+			)
+		);
+	}
+
 	public function test_video_dialog_escapes_label(): void {
 		$html = VideoPopupRenderer::dialog( 'Film "A" <b>' );
 		self::assertStringStartsWith( '<dialog class="cf65-video-popup__dialog" aria-label="Film &quot;A&quot; &lt;b&gt;"', $html );

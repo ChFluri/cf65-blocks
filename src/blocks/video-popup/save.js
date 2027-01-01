@@ -4,12 +4,15 @@
  * Play-Button. Der Link trägt die Beschriftung (`aria-label`). Ohne Plugin
  * oder JavaScript öffnet er das Video beim Anbieter bzw. die Datei. Popup
  * und Player ergänzt der Server zur Laufzeit (VideoPopupRenderer).
+ * Nur mit den Einstellungen dazu: ohne Bild und mit `is-button-only`
+ * (`buttonOnly`) bzw. Icon-Platzhalter statt Dreieck (`icon`).
  * Änderungen erfordern eine neue Fixture unter
  * tests/fixtures/blocks/video-popup/ und eine `deprecated`-Definition.
  */
 import { useBlockProps } from '@wordpress/block-editor';
 
 import { blockClassName } from '../../extensions/unique-id';
+import { IconSlot } from '../../icons/library';
 import { IMAGE_SCHEMES, sanitizeUrl } from '../../security/sanitize';
 import { positiveInt } from '../image/save';
 
@@ -27,6 +30,20 @@ export function PlayIcon() {
 }
 
 /**
+ * Klassen des Blocks.
+ *
+ * @param {Object} attributes Attribute.
+ * @return {string} Klassen.
+ */
+export function rootClass( attributes ) {
+	const { uniqueId, buttonOnly } = attributes;
+	return (
+		blockClassName( 'video-popup', uniqueId ) +
+		( buttonOnly ? ' is-button-only' : '' )
+	);
+}
+
+/**
  * Beschriftung des Links (reiner Text, Standard falls leer).
  *
  * @param {unknown} label Attribut `label`.
@@ -38,18 +55,19 @@ export function linkLabel( label ) {
 }
 
 export default function save( { attributes } ) {
-	const { uniqueId, videoUrl, imageId, imageUrl, width, height } = attributes;
+	const { icon, buttonOnly, videoUrl, imageId, imageUrl, width, height } =
+		attributes;
 	const href = sanitizeUrl( videoUrl, IMAGE_SCHEMES );
 	if ( ! href ) {
 		return null;
 	}
-	const src = sanitizeUrl( imageUrl, IMAGE_SCHEMES );
+	const src = ! buttonOnly && sanitizeUrl( imageUrl, IMAGE_SCHEMES );
 	const mediaId = positiveInt( imageId );
 
 	return (
 		<div
 			{ ...useBlockProps.save( {
-				className: blockClassName( 'video-popup', uniqueId ),
+				className: rootClass( attributes ),
 			} ) }
 		>
 			<a
@@ -69,7 +87,7 @@ export default function save( { attributes } ) {
 					/>
 				) }
 				<span className={ PLAY_CLASS }>
-					<PlayIcon />
+					{ icon ? <IconSlot name={ icon } /> : <PlayIcon /> }
 				</span>
 			</a>
 		</div>

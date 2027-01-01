@@ -16,6 +16,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Icon mit Text:** Link für den ganzen Block, Icon vor oder nach dem Text, senkrechte Ausrichtung, volle Typografie, Form hinter dem Icon mit Rahmen und Schatten, Drehung und Deckkraft des Icons; Farben auch bei Hover, Abstand pro Gerät.
 - **Icon-Liste:** nummerierte Liste, Spalten pro Gerät, Trennlinien, Ausrichtung, volle Typografie, Drehung und Deckkraft des Icons; Hover pro Eintrag.
 - **Count Up:** volle Typografie mit Verlauf und Textschatten (Farben auch bei Hover), Hintergrundbild, Dauer ab 0,1 Sekunden.
+- **Video Popup:** nur der Play-Button ohne Fläche, Ausrichtung, Breite, Höhe und Seitenverhältnis der Vorschau pro Gerät, Bildausschnitt, Zoom, Filter und Farbschicht, Rahmen und Schatten, Eckenradius pro Ecke; Play-Button mit eigenem Icon, Grösse pro Gerät, Form, Rahmen, Schatten, Drehung und Hover-Effekt; Farben auch bei Hover. Für Videodateien: endlos wiederholen, Vollbild und Herunterladen ausblenden.
 - **Text, Überschrift und Untertitel:** Schriftart, Zeilenhöhe pro Gerät, Buchstabenabstand, Gross-/Kleinschreibung, kursiv, Linie, Textschatten und Farbverlauf (beide auch bei Hover). Beim Umwandeln untereinander bleiben alle Stile erhalten.
 - **Blockbreite** (Tab Layout) für jeden Block: maximale Breite pro Gerät und Lage.
 - **Schatten frei einstellbar** bei allen Blöcken mit Schatten: Farbe, Versatz, Weichheit, Ausdehnung, nach innen; normal und bei Hover. **Filter** beim Bild ebenso: Helligkeit, Kontrast, Sättigung, Graustufen, Sepia, Farbton, Unschärfe.
@@ -32,6 +33,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ### Behoben
 
+- Video Popup: Videodateien aus dem Upload-Ordner öffnen sich auch dann im Popup, wenn nur die Adresse gespeichert ist (z. B. aus Stackable umgewandelt).
+- Stackable umwandeln: Ein Video Popup zeigt das ganze Vorschaubild statt eines Ausschnitts in 16:9 und behält Icon, Farbschicht und Beschriftung.
 - Stackable umwandeln: Count Up ohne eigene Dauer zählt wie in Stackable eine Sekunde statt zwei.
 - Icon-Liste: Kleine Icons stehen jetzt wirklich auf der Mitte der ersten Textzeile.
 - Eine Einheit lässt sich auch vor der Zahl wählen; bisher sprang sie auf `px` zurück.

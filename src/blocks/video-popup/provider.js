@@ -131,3 +131,30 @@ export function parseVideoUrl( url ) {
 			( hash ? `&h=${ hash }` : '' ),
 	};
 }
+
+const VIDEO_FILE = /\/uploads\/[^?#]+\.(?:mp4|m4v|webm|ogv|mov)$/i;
+
+/**
+ * Ob die Adresse eine Videodatei der eigenen Website ist (auch ohne Nummer
+ * der Mediathek, z. B. aus Stackable). Nur für die Anzeige im Editor;
+ * massgebend ist VideoPopupRenderer::uploaded_video().
+ *
+ * @param {unknown} url  Adresse.
+ * @param {string}  base Adresse der Website.
+ * @return {boolean} true für eine Datei aus `uploads`.
+ */
+export function isUploadedVideo( url, base ) {
+	if (
+		typeof url !== 'string' ||
+		FORBIDDEN.test( url ) ||
+		! PARTS.test( url )
+	) {
+		return false;
+	}
+	try {
+		const { host, pathname } = new URL( url );
+		return host === new URL( base ).host && VIDEO_FILE.test( pathname );
+	} catch {
+		return false;
+	}
+}

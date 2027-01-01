@@ -26,7 +26,70 @@
 		"borderRadius": { "type": "string" },
 		"playSize": { "type": "string" },
 		"playColor": { "type": "string" },
-		"playBackground": { "type": "string" }
+		"playBackground": { "type": "string" },
+		"videoLoop": { "type": "boolean", "default": false },
+		"videoDownload": { "type": "boolean", "default": true },
+		"videoFullscreen": { "type": "boolean", "default": true },
+		"buttonOnly": { "type": "boolean", "default": false },
+		"icon": { "type": "string" },
+		"textAlign": { "type": "object" },
+		"previewWidth": { "type": "object" },
+		"previewHeight": { "type": "object" },
+		"previewRatio": { "type": "object" },
+		"previewBackground": { "type": "string" },
+		"previewBackgroundHover": { "type": "string" },
+		"borderRadiusTopLeft": { "type": "string" },
+		"borderRadiusTopRight": { "type": "string" },
+		"borderRadiusBottomRight": { "type": "string" },
+		"borderRadiusBottomLeft": { "type": "string" },
+		"objectFit": { "type": "string" },
+		"focalX": { "type": "object" },
+		"focalY": { "type": "object" },
+		"zoom": { "type": "string" },
+		"zoomHover": { "type": "string" },
+		"imageFilter": { "type": "string" },
+		"imageFilterHover": { "type": "string" },
+		"overlayColor": { "type": "string" },
+		"overlayColorHover": { "type": "string" },
+		"overlayColor2": { "type": "string" },
+		"overlayAngle": { "type": "string" },
+		"overlayOpacity": { "type": "string" },
+		"overlayOpacityHover": { "type": "string" },
+		"overlayBlend": { "type": "string" },
+		"previewBorderWidth": { "type": "object" },
+		"previewBorderWidthTop": { "type": "object" },
+		"previewBorderWidthRight": { "type": "object" },
+		"previewBorderWidthBottom": { "type": "object" },
+		"previewBorderWidthLeft": { "type": "object" },
+		"previewBorderStyle": { "type": "string" },
+		"previewBorderColor": { "type": "string" },
+		"previewBorderColorHover": { "type": "string" },
+		"previewShadow": { "type": "string" },
+		"previewShadowHover": { "type": "string" },
+		"playSizeResponsive": { "type": "object" },
+		"iconSize": { "type": "object" },
+		"playColorHover": { "type": "string" },
+		"playBackgroundHover": { "type": "string" },
+		"playRadius": { "type": "string" },
+		"playRadiusTopLeft": { "type": "string" },
+		"playRadiusTopRight": { "type": "string" },
+		"playRadiusBottomRight": { "type": "string" },
+		"playRadiusBottomLeft": { "type": "string" },
+		"playBorderWidth": { "type": "object" },
+		"playBorderWidthTop": { "type": "object" },
+		"playBorderWidthRight": { "type": "object" },
+		"playBorderWidthBottom": { "type": "object" },
+		"playBorderWidthLeft": { "type": "object" },
+		"playBorderStyle": { "type": "string" },
+		"playBorderColor": { "type": "string" },
+		"playBorderColorHover": { "type": "string" },
+		"playShadow": { "type": "string" },
+		"playShadowHover": { "type": "string" },
+		"hoverEffect": { "type": "string" },
+		"iconRotate": { "type": "string" },
+		"iconRotateHover": { "type": "string" },
+		"iconOpacity": { "type": "string" },
+		"iconOpacityHover": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -39,7 +102,14 @@
 				"Bild": "img",
 				"Abspielen": ".cf65-video-popup__play"
 			},
-			"panels": [ "margin", "shadow" ],
+			"panels": [
+				"margin",
+				"padding",
+				"border",
+				"shadow",
+				"backgroundColor",
+				"backgroundImage"
+			],
 			"urls": { "videoUrl": "image", "imageUrl": "image" },
 			"styles": [
 				{
@@ -67,6 +137,424 @@
 					"attr": "playBackground",
 					"property": "--cf65-video-play-bg",
 					"type": "color"
+				},
+				{
+					"attr": "textAlign",
+					"property": "justify-items",
+					"type": "enum",
+					"values": [ "left", "center", "right" ],
+					"responsive": true,
+					"with": {
+						"display": "grid",
+						"grid-template-columns": "minmax(0,1fr)"
+					}
+				},
+				{
+					"attr": "previewWidth",
+					"property": "width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "previewHeight",
+					"property": "height",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "previewRatio",
+					"property": "aspect-ratio",
+					"type": "enum",
+					"values": [
+						"auto",
+						"1/1",
+						"5/4",
+						"4/3",
+						"3/2",
+						"16/9",
+						"21/9",
+						"4/5",
+						"3/4",
+						"2/3",
+						"9/16"
+					],
+					"responsive": true,
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "previewBackground",
+					"property": "background-color",
+					"type": "color",
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "previewBackgroundHover",
+					"property": "background-color",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "borderRadiusTopLeft",
+					"property": "border-top-left-radius",
+					"type": "length",
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "borderRadiusTopRight",
+					"property": "border-top-right-radius",
+					"type": "length",
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "borderRadiusBottomRight",
+					"property": "border-bottom-right-radius",
+					"type": "length",
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "borderRadiusBottomLeft",
+					"property": "border-bottom-left-radius",
+					"type": "length",
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "objectFit",
+					"property": "--cf65-video-fit",
+					"type": "enum",
+					"values": [ "cover", "contain", "fill", "none" ]
+				},
+				{
+					"attr": "focalX",
+					"property": "--cf65-video-x",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "focalY",
+					"property": "--cf65-video-y",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "zoom",
+					"property": "--cf65-video-zoom",
+					"type": "number"
+				},
+				{
+					"attr": "zoomHover",
+					"property": "--cf65-video-zoom-h",
+					"type": "number"
+				},
+				{
+					"attr": "imageFilter",
+					"property": "--cf65-video-filter",
+					"type": "filter"
+				},
+				{
+					"attr": "imageFilterHover",
+					"property": "--cf65-video-filter-h",
+					"type": "filter"
+				},
+				{
+					"attr": "overlayColor",
+					"property": "--cf65-video-ov",
+					"type": "color"
+				},
+				{
+					"attr": "overlayColorHover",
+					"property": "--cf65-video-ov-h",
+					"type": "color"
+				},
+				{
+					"attr": "overlayColor2",
+					"property": "--cf65-video-ov2",
+					"type": "color"
+				},
+				{
+					"attr": "overlayAngle",
+					"property": "--cf65-video-ov-angle",
+					"type": "angle"
+				},
+				{
+					"attr": "overlayOpacity",
+					"property": "--cf65-video-ov-opacity",
+					"type": "number"
+				},
+				{
+					"attr": "overlayOpacityHover",
+					"property": "--cf65-video-ov-opacity-h",
+					"type": "number"
+				},
+				{
+					"attr": "overlayBlend",
+					"property": "--cf65-video-ov-blend",
+					"type": "enum",
+					"values": [
+						"multiply",
+						"screen",
+						"overlay",
+						"darken",
+						"lighten",
+						"color-dodge",
+						"color-burn",
+						"hard-light",
+						"soft-light",
+						"difference",
+						"exclusion",
+						"hue",
+						"saturation",
+						"color",
+						"luminosity"
+					]
+				},
+				{
+					"attr": "previewBorderWidth",
+					"property": "border-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-video-popup__link",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "previewBorderWidthTop",
+					"property": "border-top-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-video-popup__link",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "previewBorderWidthRight",
+					"property": "border-right-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-video-popup__link",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "previewBorderWidthBottom",
+					"property": "border-bottom-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-video-popup__link",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "previewBorderWidthLeft",
+					"property": "border-left-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-video-popup__link",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "previewBorderStyle",
+					"property": "border-style",
+					"type": "enum",
+					"values": [ "none", "solid", "dashed", "dotted", "double" ],
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "previewBorderColor",
+					"property": "border-color",
+					"type": "color",
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "previewBorderColorHover",
+					"property": "border-color",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "previewShadow",
+					"property": "box-shadow",
+					"type": "shadow",
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "previewShadowHover",
+					"property": "box-shadow",
+					"type": "shadow",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "playSizeResponsive",
+					"property": "--cf65-video-play-size",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "iconSize",
+					"property": "--cf65-video-icon-size",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "playColorHover",
+					"property": "--cf65-video-play",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "playBackgroundHover",
+					"property": "--cf65-video-play-bg",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "playRadius",
+					"property": "border-radius",
+					"type": "length",
+					"selector": " .cf65-video-popup__play"
+				},
+				{
+					"attr": "playRadiusTopLeft",
+					"property": "border-top-left-radius",
+					"type": "length",
+					"selector": " .cf65-video-popup__play"
+				},
+				{
+					"attr": "playRadiusTopRight",
+					"property": "border-top-right-radius",
+					"type": "length",
+					"selector": " .cf65-video-popup__play"
+				},
+				{
+					"attr": "playRadiusBottomRight",
+					"property": "border-bottom-right-radius",
+					"type": "length",
+					"selector": " .cf65-video-popup__play"
+				},
+				{
+					"attr": "playRadiusBottomLeft",
+					"property": "border-bottom-left-radius",
+					"type": "length",
+					"selector": " .cf65-video-popup__play"
+				},
+				{
+					"attr": "playBorderWidth",
+					"property": "border-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-video-popup__play",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "playBorderWidthTop",
+					"property": "border-top-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-video-popup__play",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "playBorderWidthRight",
+					"property": "border-right-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-video-popup__play",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "playBorderWidthBottom",
+					"property": "border-bottom-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-video-popup__play",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "playBorderWidthLeft",
+					"property": "border-left-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-video-popup__play",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "playBorderStyle",
+					"property": "border-style",
+					"type": "enum",
+					"values": [ "none", "solid", "dashed", "dotted", "double" ],
+					"selector": " .cf65-video-popup__play"
+				},
+				{
+					"attr": "playBorderColor",
+					"property": "--cf65-video-play-border",
+					"type": "color"
+				},
+				{
+					"attr": "playBorderColorHover",
+					"property": "--cf65-video-play-border",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "playShadow",
+					"property": "--cf65-video-play-shadow",
+					"type": "shadow"
+				},
+				{
+					"attr": "playShadowHover",
+					"property": "--cf65-video-play-shadow",
+					"type": "shadow",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "hoverEffect",
+					"property": "--cf65-video-play-hover",
+					"type": "enum",
+					"values": [
+						"none",
+						"translateY(-4px)",
+						"translateY(-8px)",
+						"translateY(4px)",
+						"scale(1.05)",
+						"scale(.95)"
+					]
+				},
+				{
+					"attr": "iconRotate",
+					"property": "--cf65-icon-rotate",
+					"type": "angle"
+				},
+				{
+					"attr": "iconRotateHover",
+					"property": "--cf65-icon-rotate",
+					"type": "angle",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-video-popup__link"
+				},
+				{
+					"attr": "iconOpacity",
+					"property": "--cf65-icon-opacity",
+					"type": "number"
+				},
+				{
+					"attr": "iconOpacityHover",
+					"property": "--cf65-icon-opacity",
+					"type": "number",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-video-popup__link"
 				}
 			]
 		}

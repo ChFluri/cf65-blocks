@@ -37,14 +37,30 @@ const CORNERS = [
  * @param {Object}                  props
  * @param {Object}                  props.attributes    Attribute.
  * @param {(attrs: Object) => void} props.setAttributes Setter.
+ * @param {boolean}                 [props.none]        „Keiner“ anbieten (wenn der Standard selbst ein Effekt ist).
  * @return {Element} Auswahl des Hover-Effekts (Attribut `hoverEffect`).
  */
-export function HoverEffectControl( { attributes, setAttributes } ) {
+export function HoverEffectControl( {
+	attributes,
+	setAttributes,
+	none = false,
+} ) {
 	return (
 		<ChoiceControl
 			label={ __( 'Hover-Effekt', 'cf65-blocks' ) }
 			value={ attributes.hoverEffect }
-			options={ HOVER_EFFECTS }
+			options={
+				none
+					? [
+							HOVER_EFFECTS[ 0 ],
+							{
+								label: __( 'Keiner', 'cf65-blocks' ),
+								value: 'none',
+							},
+							...HOVER_EFFECTS.slice( 1 ),
+						]
+					: HOVER_EFFECTS
+			}
 			onChange={ ( next ) => setAttributes( { hoverEffect: next } ) }
 		/>
 	);

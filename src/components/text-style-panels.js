@@ -48,12 +48,14 @@ const ALIGN_OPTIONS = [
  * @param {Object}                  props.attributes    Block-Attribute.
  * @param {(attrs: Object) => void} props.setAttributes Setter.
  * @param {boolean}                 [props.justify]     Blocksatz anbieten (Standard: ja).
+ * @param {string}                  [props.label]       Beschriftung.
  * @return {Element} Panel.
  */
 export function AlignmentPanel( {
 	attributes,
 	setAttributes,
 	justify = true,
+	label = __( 'Textausrichtung', 'cf65-blocks' ),
 } ) {
 	const options = justify
 		? ALIGN_OPTIONS
@@ -64,7 +66,7 @@ export function AlignmentPanel( {
 				attributes={ attributes }
 				setAttributes={ setAttributes }
 				attribute="textAlign"
-				label={ __( 'Textausrichtung', 'cf65-blocks' ) }
+				label={ label }
 				options={ options }
 			/>
 		</PanelBody>

@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { parseVideoUrl } from '../provider';
+import { isUploadedVideo, parseVideoUrl } from '../provider';
 
 const CASES = JSON.parse(
 	readFileSync(
@@ -30,4 +30,28 @@ describe( 'parseVideoUrl (gemeinsame Fälle mit PHP)', () => {
 			)
 		).toBeNull();
 	} );
+} );
+
+describe( 'isUploadedVideo', () => {
+	const base = 'https://example.org/wp-admin/post.php';
+
+	it( 'erkennt Videodateien der eigenen Website', () => {
+		expect(
+			isUploadedVideo(
+				'http://example.org/wp-content/uploads/2024/05/film.mp4',
+				base
+			)
+		).toBe( true );
+	} );
+
+	it.each( [
+		undefined,
+		'',
+		'https://fremd.example/wp-content/uploads/film.mp4',
+		'https://example.org/wp-content/uploads/film.html?x=.mp4',
+		'https://example.org/film.mp4',
+		'https://[/uploads/film.mp4',
+	] )( 'lehnt %s ab', ( url ) =>
+		expect( isUploadedVideo( url, base ) ).toBe( false )
+	);
 } );
