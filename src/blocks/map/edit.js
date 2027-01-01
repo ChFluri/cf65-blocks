@@ -18,8 +18,11 @@ import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 
 import ColorPanel from '../../components/color-panel';
+import { FilterControl } from '../../components/effect-controls';
 import InspectorTabs from '../../components/inspector-tabs';
+import LengthControl from '../../components/length-control';
 import ResponsiveLength from '../../components/responsive-length';
+import { PartTypographyPanel } from '../../components/text-style-panels';
 import { withPanels } from '../../extensions/panels/definitions';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
 import useBlockCss from '../../styles/use-block-css';
@@ -127,10 +130,17 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		}
 	};
 
-	const color = ( attr, label ) => ( {
+	const color = ( attr, label, hover = false ) => ( {
 		label,
 		value: attributes[ attr ],
 		onChange: ( next ) => setAttributes( { [ attr ]: next } ),
+		hover: hover
+			? {
+					value: attributes[ `${ attr }Hover` ],
+					onChange: ( next ) =>
+						setAttributes( { [ `${ attr }Hover` ]: next } ),
+				}
+			: undefined,
 	} );
 
 	const position = href
@@ -272,19 +282,85 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						</>
 					}
 					style={
-						<ColorPanel
-							title={ __( 'Farben', 'cf65-blocks' ) }
-							colorSettings={ [
-								color(
-									'placeholderBackground',
-									__( 'Hintergrund', 'cf65-blocks' )
-								),
-								color(
-									'textColor',
-									__( 'Text', 'cf65-blocks' )
-								),
-							] }
-						/>
+						<>
+							<PartTypographyPanel
+								{ ...props }
+								title={ __( 'Adresse', 'cf65-blocks' ) }
+								part="address"
+							/>
+							<PartTypographyPanel
+								{ ...props }
+								title={ __( 'Knopf', 'cf65-blocks' ) }
+								part="button"
+							/>
+							<PanelBody
+								title={ __(
+									'Aussehen der Karte',
+									'cf65-blocks'
+								) }
+								initialOpen={ false }
+							>
+								<LengthControl
+									label={ __(
+										'Eckenradius des Knopfs',
+										'cf65-blocks'
+									) }
+									value={ attributes.buttonRadius }
+									onChange={ ( next ) =>
+										setAttributes( { buttonRadius: next } )
+									}
+								/>
+								<FilterControl
+									{ ...props }
+									attribute="mapFilter"
+									label={ __(
+										'Filter der Karte',
+										'cf65-blocks'
+									) }
+								/>
+								<p className="components-base-control__help">
+									{ __(
+										'Wirkt auf der Website, sobald die Karte geladen ist.',
+										'cf65-blocks'
+									) }
+								</p>
+							</PanelBody>
+							<ColorPanel
+								title={ __( 'Farben', 'cf65-blocks' ) }
+								colorSettings={ [
+									color(
+										'placeholderBackground',
+										__( 'Hintergrund', 'cf65-blocks' )
+									),
+									color(
+										'textColor',
+										__( 'Text', 'cf65-blocks' )
+									),
+									color(
+										'linkColor',
+										__( 'Link', 'cf65-blocks' )
+									),
+									color(
+										'buttonColor',
+										__( 'Knopf, Text', 'cf65-blocks' ),
+										true
+									),
+									color(
+										'buttonBackground',
+										__(
+											'Knopf, Hintergrund',
+											'cf65-blocks'
+										),
+										true
+									),
+									color(
+										'buttonBorderColor',
+										__( 'Knopf, Rahmen', 'cf65-blocks' ),
+										true
+									),
+								] }
+							/>
+						</>
 					}
 				/>
 			</InspectorControls>

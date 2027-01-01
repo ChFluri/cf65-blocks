@@ -10,11 +10,17 @@ import {
 } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 
+import {
+	BorderShadowPanel,
+	CornersControl,
+	HoverEffectControl,
+} from '../../components/box-panels';
 import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import LengthControl from '../../components/length-control';
 import ResponsiveControl from '../../components/responsive-control';
 import ResponsiveLength from '../../components/responsive-length';
+import ResponsiveSelect from '../../components/responsive-select';
 import { withPanels } from '../../extensions/panels/definitions';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
 import { iconLabel, iconNames, IconSlot } from '../../icons/library';
@@ -29,6 +35,11 @@ const NETWORK_OPTIONS = iconNames( 'brands' ).map( ( name ) => ( {
 	label: iconLabel( name ),
 	value: name.replace( /^brand-/, '' ),
 } ) );
+
+const DIRECTION_OPTIONS = [
+	{ label: __( 'Nebeneinander', 'cf65-blocks' ), value: '' },
+	{ label: __( 'Untereinander', 'cf65-blocks' ), value: 'column' },
+];
 
 const JUSTIFY_OPTIONS = [
 	{ label: __( 'Standard', 'cf65-blocks' ), value: '' },
@@ -216,6 +227,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							<PanelBody
 								title={ __( 'Anordnung', 'cf65-blocks' ) }
 							>
+								<ResponsiveSelect
+									{ ...props }
+									attribute="direction"
+									label={ __( 'Richtung', 'cf65-blocks' ) }
+									options={ DIRECTION_OPTIONS }
+								/>
 								<ResponsiveControl
 									label={ __( 'Ausrichtung', 'cf65-blocks' ) }
 									value={ attributes.justify }
@@ -268,14 +285,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 										setAttributes( { padding: next } )
 									}
 								/>
-								<LengthControl
-									label={ __( 'Eckenradius', 'cf65-blocks' ) }
-									value={ attributes.borderRadius }
-									onChange={ ( next ) =>
-										setAttributes( { borderRadius: next } )
-									}
-								/>
+								<CornersControl { ...props } />
+								<HoverEffectControl { ...props } />
 							</PanelBody>
+							<BorderShadowPanel { ...props } />
 							<PanelBody title={ __( 'Farben', 'cf65-blocks' ) }>
 								<ToggleControl
 									__nextHasNoMarginBottom

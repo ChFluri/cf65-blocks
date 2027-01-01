@@ -458,8 +458,9 @@ Links zu Social-Media-Profilen. Verfügbar: Facebook, Instagram, X, Threads, Blu
 |---|---|---|
 | Layout → Profile | Netzwerk und Profil-URL pro Eintrag; Nach oben/unten, Entfernen, Profil hinzufügen | Einträge ohne gültige URL werden nicht ausgegeben |
 | Layout → Profile | In neuem Tab öffnen | Standard: an |
-| Layout → Anordnung | Ausrichtung (responsiv), Abstand | |
-| Style → Grösse & Form | Icon-Grösse, Innenabstand, Eckenradius | |
+| Layout → Anordnung | Richtung, Ausrichtung (beide responsiv), Abstand | nebeneinander oder untereinander |
+| Style → Grösse & Form | Icon-Grösse, Innenabstand, Eckenradius, Hover-Effekt | Radius auch pro Ecke |
+| Style → Rahmen & Schatten | Rahmenstil, Breite, Farbe, Schatten | Breite auch pro Seite und Gerät, Farbe und Schatten auch bei Hover |
 | Style → Farben | Markenfarben | Hintergrund in der Farbe des Netzwerks, Icon weiss |
 | Style → Eigene Farben | Icon, Hintergrund, je mit Hover | nur ohne Markenfarben |
 
@@ -926,7 +927,9 @@ Karte von OpenStreetMap mit einer Markierung, z. B. für die Anfahrt. Kein API-S
 | Layout → Karte | Höhe | responsiv, Standard `400px` |
 | Layout → Karte | Zoomen mit dem Mausrad | Standard aus: Die Seite scrollt normal weiter, gezoomt wird mit + / − |
 | Layout → Karte | Linktext | Standard „Auf OpenStreetMap öffnen“ (wird in der Sprache der Website ausgegeben) |
-| Style → Farben | Hintergrund (Platzhalter), Text | |
+| Style → Adresse, Knopf | Typografie | Grösse und Zeilenhöhe pro Gerät |
+| Style → Aussehen der Karte | Eckenradius des Knopfs, Filter der Karte | Filter z. B. Graustufen; im Editor nicht sichtbar, weil dort keine Karte geladen wird |
+| Style → Farben | Hintergrund (Platzhalter), Text, Link, Knopf (Text, Hintergrund, Rahmen) | Knopf auch bei Hover |
 
 Ohne Koordinaten zeigt die Website nichts an. Nach dem Laden liegt der Fokus auf der Karte; sie lässt sich mit den Pfeiltasten verschieben und mit + / − zoomen. Auf Touch-Geräten scrollt ein Finger die Seite, die Karte bewegt man mit zwei Fingern. Ohne JavaScript bleibt der Platzhalter mit dem Link.
 
