@@ -15,6 +15,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Icon-Button:** Rahmen, Schatten, Verlauf, Innenabstand pro Seite und Gerät, Eckenradius pro Ecke, Drehung, Deckkraft und Hover-Effekt.
 - **Icon mit Text:** Link für den ganzen Block, Icon vor oder nach dem Text, senkrechte Ausrichtung, volle Typografie, Form hinter dem Icon mit Rahmen und Schatten, Drehung und Deckkraft des Icons; Farben auch bei Hover, Abstand pro Gerät.
 - **Icon-Liste:** nummerierte Liste, Spalten pro Gerät, Trennlinien, Ausrichtung, volle Typografie, Drehung und Deckkraft des Icons; Hover pro Eintrag.
+- **Count Up:** volle Typografie mit Verlauf und Textschatten (Farben auch bei Hover), Hintergrundbild, Dauer ab 0,1 Sekunden.
 - **Text, Überschrift und Untertitel:** Schriftart, Zeilenhöhe pro Gerät, Buchstabenabstand, Gross-/Kleinschreibung, kursiv, Linie, Textschatten und Farbverlauf (beide auch bei Hover). Beim Umwandeln untereinander bleiben alle Stile erhalten.
 - **Blockbreite** (Tab Layout) für jeden Block: maximale Breite pro Gerät und Lage.
 - **Schatten frei einstellbar** bei allen Blöcken mit Schatten: Farbe, Versatz, Weichheit, Ausdehnung, nach innen; normal und bei Hover. **Filter** beim Bild ebenso: Helligkeit, Kontrast, Sättigung, Graustufen, Sepia, Farbton, Unschärfe.
@@ -31,6 +32,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ### Behoben
 
+- Stackable umwandeln: Count Up ohne eigene Dauer zählt wie in Stackable eine Sekunde statt zwei.
 - Icon-Liste: Kleine Icons stehen jetzt wirklich auf der Mitte der ersten Textzeile.
 - Eine Einheit lässt sich auch vor der Zahl wählen; bisher sprang sie auf `px` zurück.
 

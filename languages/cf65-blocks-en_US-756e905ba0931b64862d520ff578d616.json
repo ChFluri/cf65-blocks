@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T19:00:05+00:00",
+    "translation-revision-date": "2027-01-01T10:51:47+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/countdown\/index.js",
     "domain": "messages",
@@ -116,9 +116,6 @@
             "Bezeichnung": [
                 "Label"
             ],
-            "Zahl": [
-                "Number"
-            ],
             "Bei 0 stehen bleiben": [
                 "Stop at 0"
             ],
@@ -160,6 +157,9 @@
             ],
             "Hintergrund der Felder": [
                 "Field background"
+            ],
+            "Zahl": [
+                "Number"
             ],
             "Zieldatum in den Einstellungen w\u00e4hlen. Ohne Datum zeigt die Website nichts an.": [
                 "Choose the target date in the settings. Without a date, the website shows nothing."

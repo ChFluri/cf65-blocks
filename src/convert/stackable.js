@@ -1606,20 +1606,29 @@ function convertSpacer( block, context ) {
 
 function convertCountUp( block, context ) {
 	const text = block.find( '.stk-block-count-up__text' );
-	block.cssEach( '&', 'line-height', block.lengths( 'lineHeight', 'em' ) );
-	block.css( '&', 'font-weight', fontWeight( block ) );
+	const { fontSize, textColor, ...style } = typography( block );
 	const duration = Number( block.get( 'duration' ) );
 	block.get( 'text' );
 	return {
 		name: 'cf65/count-up',
 		attributes: {
 			...common( block, { ...context, text: true } ),
+			...box( block, 'block', block.attrs.hasBackground ),
+			...paddingPanels(
+				block,
+				block.sides(
+					'blockPadding',
+					block.attrs.hasBackground ? BACKGROUND_PADDING : undefined
+				)
+			),
 			number: text?.textContent.trim() ?? '',
-			duration: duration > 0 ? duration / 1000 : undefined,
+			// Ohne Angabe zählt Stackable eine Sekunde lang.
+			duration: duration > 0 ? duration / 1000 : 1,
 			textAlign:
 				block.choice( 'contentAlign', TEXT_ALIGN ) ?? context.align,
-			numberSize: block.lengths( 'fontSize' ) ?? { desktop: '48px' },
-			numberColor: block.color( 'textColor1' ),
+			numberSize: fontSize ?? { desktop: '48px' },
+			numberColor: textColor,
+			...style,
 		},
 		inner: [],
 	};

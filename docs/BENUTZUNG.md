@@ -712,10 +712,10 @@ Grosse Zahl, die beim Sichtbarwerden hochzählt. Die Zahl wird direkt getippt, m
 | Ort | Einstellung | Hinweis |
 |---|---|---|
 | Layout → Count Up | Startwert | Standard `0` |
-| Layout → Count Up | Dauer (Sekunden) | 0,5–10, Standard 2 |
+| Layout → Count Up | Dauer (Sekunden) | 0,1–10, Standard 2 |
 | Layout → Count Up | Textausrichtung | responsiv |
-| Style → Zahl | Schriftgrösse | responsiv |
-| Style → Farben | Zahl | |
+| Style → Typografie, Farben | wie beim [Text](#32-text-cf65text) | Schriftgrösse, Stärke, Schriftart, Zeilenhöhe usw.; Farbe, Verlauf und Textschatten auch bei Hover |
+| Style → Hintergrund | Farbe, Hintergrundbild | ein Verlauf im Text blendet den Hintergrund aus |
 
 #### Fortschrittsbalken (`cf65/progress-bar`)
 
