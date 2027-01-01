@@ -3,12 +3,14 @@ import {
 	useBlockProps,
 	useInnerBlocksProps,
 } from '@wordpress/block-editor';
-import { PanelBody, SelectControl } from '@wordpress/components';
+import { PanelBody } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 import ColorPanel from '../../components/color-panel';
+import ContentControls from '../../components/content-controls';
+import { OverlayPanel } from '../../components/image-panels';
 import InspectorTabs from '../../components/inspector-tabs';
-import { opacityOptions } from '../../components/opacity-options';
+import LinkPanel from '../../components/link-panel';
 import { TEXT_ALIGN_OPTIONS, VERTICAL_OPTIONS } from '../../components/options';
 import ResponsiveLength from '../../components/responsive-length';
 import ResponsiveSelect from '../../components/responsive-select';
@@ -21,18 +23,12 @@ const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
 
 const TEMPLATE = [ [ 'cf65/heading', { level: 3 } ], [ 'cf65/text' ] ];
 
-const OPACITY = opacityOptions(
-	metadata.supports.cf65.styles,
-	'overlayOpacity',
-	__( 'Standard (40 %)', 'cf65-blocks' )
-);
-const OPACITY_HOVER = opacityOptions(
-	metadata.supports.cf65.styles,
-	'overlayOpacityHover',
-	__( 'Wie normal', 'cf65-blocks' )
-);
-
-export default function Edit( { attributes, setAttributes, clientId } ) {
+export default function Edit( {
+	attributes,
+	setAttributes,
+	clientId,
+	context,
+} ) {
 	const { uniqueId } = attributes;
 
 	useUniqueId( clientId, uniqueId, setAttributes );
@@ -47,51 +43,62 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	} );
 	const props = { attributes, setAttributes };
 
-	const opacitySelect = ( attr, label, options ) => (
-		<SelectControl
-			__nextHasNoMarginBottom
-			__next40pxDefaultSize
-			label={ label }
-			value={ attributes[ attr ] ?? '' }
-			options={ options }
-			onChange={ ( next ) =>
-				setAttributes( { [ attr ]: next || undefined } )
-			}
-		/>
-	);
-
 	return (
 		<>
 			<InspectorControls>
 				<InspectorTabs
 					layout={
-						<PanelBody title={ __( 'Bild-Box', 'cf65-blocks' ) }>
-							<ResponsiveLength
+						<>
+							<PanelBody
+								title={ __( 'Bild-Box', 'cf65-blocks' ) }
+							>
+								<ResponsiveLength
+									{ ...props }
+									attribute="minHeight"
+									label={ __( 'Mindesthöhe', 'cf65-blocks' ) }
+								/>
+								<ResponsiveSelect
+									{ ...props }
+									attribute="verticalAlign"
+									label={ __(
+										'Inhalt vertikal',
+										'cf65-blocks'
+									) }
+									options={ VERTICAL_OPTIONS }
+								/>
+								<ResponsiveSelect
+									{ ...props }
+									attribute="textAlign"
+									label={ __(
+										'Textausrichtung',
+										'cf65-blocks'
+									) }
+									options={ TEXT_ALIGN_OPTIONS }
+								/>
+								<ResponsiveLength
+									{ ...props }
+									attribute="gap"
+									label={ __(
+										'Abstand zwischen Elementen',
+										'cf65-blocks'
+									) }
+								/>
+								<ContentControls
+									{ ...props }
+									height={ false }
+									last={ false }
+								/>
+							</PanelBody>
+							<LinkPanel
 								{ ...props }
-								attribute="minHeight"
-								label={ __( 'Mindesthöhe', 'cf65-blocks' ) }
-							/>
-							<ResponsiveSelect
-								{ ...props }
-								attribute="verticalAlign"
-								label={ __( 'Inhalt vertikal', 'cf65-blocks' ) }
-								options={ VERTICAL_OPTIONS }
-							/>
-							<ResponsiveSelect
-								{ ...props }
-								attribute="textAlign"
-								label={ __( 'Textausrichtung', 'cf65-blocks' ) }
-								options={ TEXT_ALIGN_OPTIONS }
-							/>
-							<ResponsiveLength
-								{ ...props }
-								attribute="gap"
-								label={ __(
-									'Abstand zwischen Elementen',
+								postType={ context?.postType }
+								labelAttribute="linkLabel"
+								help={ __(
+									'Gilt für die ganze Box. Buttons und Links darin behalten ihr eigenes Ziel.',
 									'cf65-blocks'
 								) }
 							/>
-						</PanelBody>
+						</>
 					}
 					style={
 						<>
@@ -105,29 +112,17 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 											setAttributes( {
 												textColor: next,
 											} ),
-									},
-									{
-										label: __( 'Overlay', 'cf65-blocks' ),
-										value: attributes.overlayColor,
-										onChange: ( next ) =>
-											setAttributes( {
-												overlayColor: next,
-											} ),
+										hover: {
+											value: attributes.textColorHover,
+											onChange: ( next ) =>
+												setAttributes( {
+													textColorHover: next,
+												} ),
+										},
 									},
 								] }
 							/>
-							<PanelBody title={ __( 'Overlay', 'cf65-blocks' ) }>
-								{ opacitySelect(
-									'overlayOpacity',
-									__( 'Deckkraft', 'cf65-blocks' ),
-									OPACITY
-								) }
-								{ opacitySelect(
-									'overlayOpacityHover',
-									__( 'Deckkraft (Hover)', 'cf65-blocks' ),
-									OPACITY_HOVER
-								) }
-							</PanelBody>
+							<OverlayPanel { ...props } opacity={ 0.4 } />
 						</>
 					}
 				/>

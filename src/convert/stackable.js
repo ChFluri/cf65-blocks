@@ -1066,35 +1066,16 @@ function convertColumn( column, context, options ) {
 	return finish( column, 'cf65/column', attributes, inner, context );
 }
 
-const CARD_IMAGE =
-	/^(?:id|url|alt|width|height|imageHeight|objectFit|focal[XY]|zoom(?:Hover)?|imageFilter(?:Hover)?|overlay.+)$/;
-
-/** Bauweise der Karte (Klasse `is-style-…`) → Lage des Bildes. */
-const CARD_MEDIA = { horizontal: 'left', full: 'cover', faded: 'cover' };
-
 /**
- * Karte: Bild und Inhalt stehen in Stackable im selben Block. Hier wird das
- * Bild zum ersten Block der Karte.
+ * Block mit einer einzigen Fläche: Hintergrund, Rahmen, Schatten und
+ * Innenabstand als Panels, der Inhalt untereinander.
  *
- * @param {Reader}  block   Karte.
+ * @param {Reader}  block   Block.
  * @param {Context} context Umgebung.
- * @return {Object} Knoten.
+ * @return {{attributes: Object, inner: Object[]}} Attribute und Inhalt.
  */
-function convertCard( block, context ) {
-	const design = /(?:^|\s)is-style-([a-z0-9-]+)/.exec(
-		block.attrs.className ?? ''
-	)?.[ 1 ];
-	const position = CARD_MEDIA[ design ] ?? 'top';
-	// Vorgabe von Stackable, im Inhalt deshalb nicht gespeichert.
-	block.attrs.hasContainer ??= true;
+function surfaceNode( block, context ) {
 	const boxed = block.attrs.hasContainer && ! block.attrs.hasBackground;
-
-	const image = Object.fromEntries(
-		Object.entries( convertImage( block, context ).attributes ).filter(
-			( [ key ] ) => CARD_IMAGE.test( key )
-		)
-	);
-	const width = block.lengths( 'imageWidth', 'px' );
 	const { attributes, inner } = columnNode( block, context );
 	const {
 		padding,
@@ -1117,6 +1098,61 @@ function convertCard( block, context ) {
 			value: 'innerBlockOrientation',
 		} );
 	}
+	return {
+		attributes: {
+			...rest,
+			...common( block, context ),
+			styleBackgroundColor:
+				backgroundColor ?? ( boxed ? '#ffffff' : undefined ),
+			styleBackgroundColorHover: backgroundColorHover,
+			styleShadow:
+				rest.styleShadow ??
+				( boxed && block.attrs.containerShadow !== 'none'
+					? '0px 4px 24px #0000000a'
+					: undefined ),
+			stylePaddingBlock: padding,
+			stylePaddingInline: padding,
+			stylePaddingTop: paddingTop,
+			stylePaddingRight: paddingRight,
+			stylePaddingBottom: paddingBottom,
+			stylePaddingLeft: paddingLeft,
+			verticalAlign: justifyContent,
+			// Die Blöcke bringen ihre Abstände aus Stackable mit.
+			gap: innerGap ?? { desktop: '0' },
+		},
+		inner,
+	};
+}
+
+const CARD_IMAGE =
+	/^(?:id|url|alt|width|height|imageHeight|objectFit|focal[XY]|zoom(?:Hover)?|imageFilter(?:Hover)?|overlay.+)$/;
+
+/** Bauweise der Karte (Klasse `is-style-…`) → Lage des Bildes. */
+const CARD_MEDIA = { horizontal: 'left', full: 'cover', faded: 'cover' };
+
+/**
+ * Karte: Bild und Inhalt stehen in Stackable im selben Block. Hier wird das
+ * Bild zum ersten Block der Karte.
+ *
+ * @param {Reader}  block   Karte.
+ * @param {Context} context Umgebung.
+ * @return {Object} Knoten.
+ */
+function convertCard( block, context ) {
+	const design = /(?:^|\s)is-style-([a-z0-9-]+)/.exec(
+		block.attrs.className ?? ''
+	)?.[ 1 ];
+	const position = CARD_MEDIA[ design ] ?? 'top';
+	// Vorgabe von Stackable, im Inhalt deshalb nicht gespeichert.
+	block.attrs.hasContainer ??= true;
+
+	const image = Object.fromEntries(
+		Object.entries( convertImage( block, context ).attributes ).filter(
+			( [ key ] ) => CARD_IMAGE.test( key )
+		)
+	);
+	const width = block.lengths( 'imageWidth', 'px' );
+	const { attributes, inner } = surfaceNode( block, context );
 	if ( design === 'faded' ) {
 		context.notes.push( {
 			block: block.name,
@@ -1139,25 +1175,7 @@ function convertCard( block, context ) {
 	return {
 		name: 'cf65/card',
 		attributes: {
-			...rest,
-			...common( block, context ),
-			styleBackgroundColor:
-				backgroundColor ?? ( boxed ? '#ffffff' : undefined ),
-			styleBackgroundColorHover: backgroundColorHover,
-			styleShadow:
-				rest.styleShadow ??
-				( boxed && block.attrs.containerShadow !== 'none'
-					? '0px 4px 24px #0000000a'
-					: undefined ),
-			stylePaddingBlock: padding,
-			stylePaddingInline: padding,
-			stylePaddingTop: paddingTop,
-			stylePaddingRight: paddingRight,
-			stylePaddingBottom: paddingBottom,
-			stylePaddingLeft: paddingLeft,
-			verticalAlign: justifyContent,
-			// Die Blöcke bringen ihre Abstände aus Stackable mit.
-			gap: innerGap ?? { desktop: '0' },
+			...attributes,
 			mediaPosition: image.url ? position : undefined,
 			mediaWidth:
 				image.url && position === 'left'
@@ -1165,6 +1183,94 @@ function convertCard( block, context ) {
 					: undefined,
 		},
 		inner,
+	};
+}
+
+/**
+ * Boxen ohne eigenes Bild. Vorgaben unserer Blöcke, die Stackable nicht hat,
+ * werden ausdrücklich zurückgesetzt.
+ *
+ * @param {string}  name                Name des Blocks.
+ * @param {Object}  [options]
+ * @param {boolean} [options.container] Container und zentrierter Inhalt sind
+ *                                      die Vorgabe von Stackable.
+ * @param {boolean} [options.align]     Der Block kann breiter sein als der Inhalt.
+ * @param {boolean} [options.border]    Der Block hat ab Werk einen Rahmen.
+ * @return {(block: Reader, context: Context) => Object} Konverter.
+ */
+const convertBox =
+	( name, { container = true, align = false, border = false } = {} ) =>
+	( block, context ) => {
+		if ( container ) {
+			block.attrs.hasContainer ??= true;
+			block.attrs.contentAlign ??= 'center';
+		}
+		const width = align ? alignment( block ) : {};
+		const { attributes, inner } = surfaceNode( block, context );
+		const has = ( prefix ) =>
+			Object.keys( attributes ).some(
+				( key ) =>
+					key.startsWith( prefix ) && attributes[ key ] !== undefined
+			);
+		return {
+			name,
+			attributes: {
+				...attributes,
+				align: width.align,
+				contentWidth: width.limit && { desktop: width.limit },
+				textAlign: attributes.textAlign ?? { desktop: 'left' },
+				...( ! has( 'stylePadding' ) && {
+					stylePaddingBlock: { desktop: '0' },
+					stylePaddingInline: { desktop: '0' },
+				} ),
+				...( border &&
+					! has( 'styleBorderWidth' ) && { styleBorderWidth: '0' } ),
+			},
+			inner,
+		};
+	};
+
+/**
+ * Preis: In Stackable drei Texte nebeneinander (Währung, Betrag, Rappen oder
+ * Zeitraum). Anders aufgebaute Preise bleiben unverändert.
+ *
+ * @param {Reader}  block   Preis.
+ * @param {Context} context Umgebung.
+ * @return {Object|null} Knoten.
+ */
+function convertPrice( block, context ) {
+	if (
+		block.inner.length !== 3 ||
+		block.inner.some( ( raw ) => raw.blockName !== `${ PREFIX }text` )
+	) {
+		return null;
+	}
+	const [ currency, amount, rest ] = block.inner.map( ( raw ) => {
+		const reader = new Reader( raw );
+		// Abstand und Ausrichtung gibt der Preis vor.
+		reader.get( 'contentAlign' );
+		const node = convertText( reader, base( context ) );
+		report( reader, context );
+		return node.attributes;
+	} );
+	const cents = /^[.,]/.test( rest.content );
+	block.get( 'innerBlockOrientation' );
+	return {
+		name: 'cf65/price',
+		attributes: {
+			...common( block, context ),
+			...box( block, 'block', block.attrs.hasBackground ),
+			currency: currency.content,
+			amount: amount.content + ( cents ? rest.content : '' ),
+			period: cents ? undefined : rest.content,
+			textAlign:
+				block.choice( 'contentAlign', TEXT_ALIGN ) ?? context.align,
+			amountSize: amount.fontSize ?? { desktop: '56px' },
+			currencyColor: currency.textColor,
+			amountColor: amount.textColor,
+			periodColor: cents ? undefined : rest.textColor,
+		},
+		inner: [],
 	};
 }
 
@@ -2515,6 +2621,13 @@ const CONVERTERS = {
 	columns: convertColumns,
 	card: convertCard,
 	hero: convertHero,
+	'call-to-action': convertBox( 'cf65/call-to-action', { align: true } ),
+	'icon-box': convertBox( 'cf65/icon-box', { container: false } ),
+	'pricing-box': convertBox( 'cf65/pricing-box', { border: true } ),
+	// Unsere Blöcke geben Foto und Raster vor, die Karte nicht.
+	'team-member': convertBox( 'cf65/card' ),
+	testimonial: convertBox( 'cf65/card' ),
+	price: convertPrice,
 	heading: convertText,
 	text: convertText,
 	subtitle: convertSubtitle,

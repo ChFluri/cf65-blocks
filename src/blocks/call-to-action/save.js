@@ -4,9 +4,11 @@
  * rechts neben den übrigen Inhalt. Änderungen erfordern eine neue Fixture
  * unter tests/fixtures/blocks/call-to-action/ und eine
  * `deprecated`-Definition.
+ * Mit Link steht davor das leere `<a>` aus components/box-link.js.
  */
 import { useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
 
+import { BoxLink, boxClassName } from '../../components/box-link';
 import { blockClassName } from '../../extensions/unique-id';
 
 export const INLINE_CLASS = 'is-layout-inline';
@@ -26,7 +28,13 @@ export function ctaClassName( attributes ) {
 
 export default function save( { attributes } ) {
 	const blockProps = useBlockProps.save( {
-		className: ctaClassName( attributes ),
+		className: boxClassName( ctaClassName( attributes ), attributes ),
 	} );
-	return <div { ...useInnerBlocksProps.save( blockProps ) } />;
+	const { children, ...wrapper } = useInnerBlocksProps.save( blockProps );
+	return (
+		<div { ...wrapper }>
+			<BoxLink attributes={ attributes } />
+			{ children }
+		</div>
+	);
 }

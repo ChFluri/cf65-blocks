@@ -1,12 +1,19 @@
+@use "../../styles/box" as *;
+
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 // Ohne eigene Werte: dunkles Overlay (40 %), weisser Text unten links.
 // Die Variablen werden pro Box gesetzt, damit verschachtelte sie nicht erben.
 :where(.cf65-image-box) {
+	--cf65-box-across: normal;
 	--cf65-overlay-color: #000;
 	--cf65-overlay-opacity: 0.4;
+	--cf65-overlay-angle: 180deg;
+	--cf65-overlay-image: none;
+	--cf65-overlay-blend: normal;
 	position: relative;
 	isolation: isolate;
 	display: flex;
+	align-items: var(--cf65-box-across);
 	flex-direction: column;
 	justify-content: flex-end;
 	gap: 0.5em;
@@ -28,10 +35,11 @@
 	inset: 0;
 	z-index: -1;
 	border-radius: inherit;
-	background-color: var(--cf65-overlay-color);
+	background: var(--cf65-overlay-image) var(--cf65-overlay-color);
 	opacity: var(--cf65-overlay-opacity);
+	mix-blend-mode: var(--cf65-overlay-blend);
 	pointer-events: none;
-	transition: opacity 0.25s ease;
+	transition: opacity 0.25s ease, background-color 0.25s ease;
 }
 
 :where(.cf65-image-box) > * {
@@ -44,3 +52,5 @@
 		transition: none;
 	}
 }
+
+@include box(".cf65-image-box");

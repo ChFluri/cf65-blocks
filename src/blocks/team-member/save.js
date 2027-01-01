@@ -4,9 +4,11 @@
  * Foto. `is-layout-side` stellt es links neben den übrigen Inhalt.
  * Änderungen erfordern eine neue Fixture unter
  * tests/fixtures/blocks/team-member/ und eine `deprecated`-Definition.
+ * Mit Link steht davor das leere `<a>` aus components/box-link.js.
  */
 import { useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
 
+import { BoxLink, boxClassName } from '../../components/box-link';
 import { blockClassName } from '../../extensions/unique-id';
 
 export const SIDE_CLASS = 'is-layout-side';
@@ -24,7 +26,16 @@ export function teamMemberClassName( attributes ) {
 
 export default function save( { attributes } ) {
 	const blockProps = useBlockProps.save( {
-		className: teamMemberClassName( attributes ),
+		className: boxClassName(
+			teamMemberClassName( attributes ),
+			attributes
+		),
 	} );
-	return <div { ...useInnerBlocksProps.save( blockProps ) } />;
+	const { children, ...wrapper } = useInnerBlocksProps.save( blockProps );
+	return (
+		<div { ...wrapper }>
+			<BoxLink attributes={ attributes } />
+			{ children }
+		</div>
+	);
 }

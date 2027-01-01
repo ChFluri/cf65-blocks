@@ -9,6 +9,7 @@
 	"description": "Box mit Hintergrundbild, Overlay und Text darauf; Overlay ändert sich beim Überfahren.",
 	"keywords": [ "image box", "bild", "teaser", "kachel", "overlay" ],
 	"textdomain": "cf65-blocks",
+	"usesContext": [ "postId", "postType" ],
 	"attributes": {
 		"uniqueId": { "type": "string" },
 		"markupVersion": { "type": "number", "default": 1 },
@@ -19,17 +20,26 @@
 		"overlayColor": { "type": "string" },
 		"overlayOpacity": { "type": "string" },
 		"overlayOpacityHover": { "type": "string" },
-		"textColor": { "type": "string" }
+		"textColor": { "type": "string" },
+		"overlayColorHover": { "type": "string" },
+		"overlayColor2": { "type": "string" },
+		"overlayAngle": { "type": "string" },
+		"overlayBlend": { "type": "string" },
+		"alignItems": { "type": "object" },
+		"contentWidth": { "type": "object" },
+		"contentPosition": { "type": "string" },
+		"textColorHover": { "type": "string" },
+		"linkUrl": { "type": "string" },
+		"linkNewTab": { "type": "boolean", "default": false },
+		"linkLabel": { "type": "string" },
+		"dynamic": { "type": "object" }
 	},
 	"supports": {
 		"html": false,
 		"anchor": true,
 		"className": true,
 		"cf65": {
-			"selectors": {
-				"Titel": ".cf65-heading",
-				"Text": ".cf65-text"
-			},
+			"selectors": { "Titel": ".cf65-heading", "Text": ".cf65-text" },
 			"panels": [
 				"margin",
 				"padding",
@@ -52,7 +62,14 @@
 					"attr": "verticalAlign",
 					"property": "justify-content",
 					"type": "enum",
-					"values": [ "flex-start", "center", "flex-end" ],
+					"values": [
+						"flex-start",
+						"center",
+						"flex-end",
+						"space-between",
+						"space-around",
+						"space-evenly"
+					],
 					"responsive": true
 				},
 				{
@@ -76,42 +93,96 @@
 				{
 					"attr": "overlayOpacity",
 					"property": "--cf65-overlay-opacity",
-					"type": "enum",
-					"values": [
-						"0",
-						"0.1",
-						"0.2",
-						"0.3",
-						"0.4",
-						"0.5",
-						"0.6",
-						"0.7",
-						"0.8",
-						"0.9",
-						"1"
-					]
+					"type": "number"
 				},
 				{
 					"attr": "overlayOpacityHover",
 					"property": "--cf65-overlay-opacity",
+					"type": "number",
+					"state": "hover"
+				},
+				{ "attr": "textColor", "property": "color", "type": "color" },
+				{
+					"attr": "overlayColorHover",
+					"property": "--cf65-overlay-color",
+					"type": "color",
+					"state": "hover"
+				},
+				{
+					"attr": "overlayColor2",
+					"property": "--cf65-overlay-image",
+					"type": "color",
+					"template": "linear-gradient(var(--cf65-overlay-angle),var(--cf65-overlay-color),%s)"
+				},
+				{
+					"attr": "overlayAngle",
+					"property": "--cf65-overlay-angle",
+					"type": "angle"
+				},
+				{
+					"attr": "overlayBlend",
+					"property": "--cf65-overlay-blend",
 					"type": "enum",
-					"state": "hover",
 					"values": [
-						"0",
-						"0.1",
-						"0.2",
-						"0.3",
-						"0.4",
-						"0.5",
-						"0.6",
-						"0.7",
-						"0.8",
-						"0.9",
-						"1"
+						"multiply",
+						"screen",
+						"overlay",
+						"darken",
+						"lighten",
+						"color-dodge",
+						"color-burn",
+						"hard-light",
+						"soft-light",
+						"difference",
+						"exclusion",
+						"hue",
+						"saturation",
+						"color",
+						"luminosity"
 					]
 				},
-				{ "attr": "textColor", "property": "color", "type": "color" }
-			]
+				{
+					"attr": "alignItems",
+					"property": "--cf65-box-across",
+					"type": "enum",
+					"values": [ "flex-start", "center", "flex-end", "stretch" ],
+					"responsive": true
+				},
+				{
+					"attr": "contentWidth",
+					"property": "max-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " > :where(:not(.cf65-box__link,.cf65-pricing-box__badge,.cf65-bg-video,.cf65-dividers,.cf65-border-anim,.block-list-appender))",
+					"with": {
+						"width": "100%",
+						"box-sizing": "border-box",
+						"margin-inline": "auto"
+					}
+				},
+				{
+					"attr": "contentPosition",
+					"property": "margin-inline",
+					"type": "enum",
+					"values": [ "0 auto", "auto", "auto 0" ],
+					"selector": " > :where(:not(.cf65-box__link,.cf65-pricing-box__badge,.cf65-bg-video,.cf65-dividers,.cf65-border-anim,.block-list-appender))"
+				},
+				{
+					"attr": "textColorHover",
+					"property": "color",
+					"type": "color",
+					"state": "hover"
+				}
+			],
+			"urls": { "linkUrl": "link" },
+			"dynamic": {
+				"linkUrl": {
+					"kind": "link",
+					"tag": "a",
+					"class": "cf65-box__link",
+					"newTab": "linkNewTab"
+				}
+			}
 		}
 	},
 	"editorScript": "file:./index.js",

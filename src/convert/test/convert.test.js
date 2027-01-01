@@ -1547,3 +1547,111 @@ describe( 'Sammelumwandlung ohne Editor', () => {
 		).toEqual( [ 'cf65/text', 'core/missing', 'cf65/text' ] );
 	} );
 } );
+
+describe( 'Boxen', () => {
+	const box = ( name, attributes, inner = text(), after = '' ) =>
+		convert(
+			block(
+				name,
+				attributes,
+				`<div class="stk-block-${ name } stk-block"><div class="stk-container">${ inner }</div>${ after }</div>`
+			)
+		);
+
+	it.each( [
+		[ 'call-to-action', 'cf65/call-to-action' ],
+		[ 'pricing-box', 'cf65/pricing-box' ],
+		[ 'team-member', 'cf65/card' ],
+		[ 'testimonial', 'cf65/card' ],
+	] )( '%s: Vorgaben des Containers', ( name, target ) => {
+		const { first, notes } = box( name, {
+			containerHeight: 300,
+			containerBackgroundColorHover: '#123456',
+		} );
+		expect( first.name ).toBe( target );
+		expect( notes ).toEqual( [] );
+		expect( first.attributes ).toMatchObject( {
+			styleBackgroundColor: '#ffffff',
+			styleShadow: '0px 4px 24px #0000000a',
+			stylePaddingBlock: { desktop: '32px', mobile: '24px' },
+			minHeight: { desktop: '300px' },
+			gap: { desktop: '0' },
+		} );
+		expect( first.attributes.styleBorderWidth ).toBe(
+			name === 'pricing-box' ? '0' : undefined
+		);
+		expect( first.innerBlocks[ 0 ].attributes.textAlign ).toEqual( {
+			desktop: 'center',
+		} );
+	} );
+
+	it( 'Icon-Box: ohne Container keine Fläche, Link über die ganze Box', () => {
+		const { first, notes } = box(
+			'icon-box',
+			{},
+			text( {}, 'Mehr' ),
+			'<a class="stk-block-link stk--transparent-overlay" href="/mehr/"></a>'
+		);
+		expect( notes ).toEqual( [] );
+		expect( first.name ).toBe( 'cf65/icon-box' );
+		expect( first.attributes ).toMatchObject( {
+			linkUrl: '/mehr/',
+			linkLabel: 'Mehr',
+			textAlign: { desktop: 'left' },
+			stylePaddingBlock: { desktop: '0' },
+			stylePaddingInline: { desktop: '0' },
+		} );
+		expect( first.attributes ).not.toHaveProperty( 'styleBackgroundColor' );
+		expect( first.attributes ).not.toHaveProperty( 'styleShadow' );
+	} );
+
+	it( 'Call to Action: volle Breite', () => {
+		const { first } = box( 'call-to-action', { align: 'full' } );
+		expect( first.attributes.align ).toBe( 'full' );
+	} );
+
+	it( 'Preis: Rappen gehören zum Betrag, Zeitraum bleibt eigen', () => {
+		const price = ( last ) =>
+			convert(
+				block(
+					'price',
+					{},
+					`<div class="stk-block-price stk-block">${ text(
+						{},
+						'CHF'
+					) }${ text( { textColor1: '#ff0000' }, '99' ) }${ text(
+						{},
+						last
+					) }</div>`
+				)
+			);
+		expect( price( '.50' ).first ).toMatchObject( {
+			name: 'cf65/price',
+			attributes: {
+				currency: 'CHF',
+				amount: '99.50',
+				amountColor: '#ff0000',
+				amountSize: { desktop: '56px' },
+			},
+		} );
+		expect( price( '/Monat' ).first.attributes ).toMatchObject( {
+			amount: '99',
+			period: '/Monat',
+		} );
+		expect( price( '/Monat' ).notes ).toEqual( [] );
+	} );
+
+	it( 'Preis mit anderem Aufbau bleibt unverändert', () => {
+		const { notes } = convert(
+			block(
+				'price',
+				{},
+				`<div class="stk-block-price stk-block">${ text() }</div>`
+			)
+		);
+		expect( notes ).toContainEqual( {
+			block: 'stackable/price',
+			type: 'unsupported',
+		} );
+	} );
+} );

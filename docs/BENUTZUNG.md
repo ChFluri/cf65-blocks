@@ -540,6 +540,8 @@ Handlungsaufforderung. Vorlage: Überschrift (H2), Text, Button.
 | Layout → Call to Action | Abstand zwischen Elementen, Textausrichtung | responsiv |
 | Style → Farben | Text | |
 
+Dazu kommen Link, Mindesthöhe, Ausrichtung und Inhaltsbreite aus den [gemeinsamen Einstellungen der Boxen](#gemeinsame-einstellungen-der-boxen).
+
 *Button rechts daneben* gilt ab Tablet (ab 768 px), mobil steht alles untereinander. Vorgesehen ist **ein** Button (Button oder Icon-Button). Weitere Buttons landen unter dem Inhalt. Für zwei Buttons nebeneinander *Untereinander* wählen.
 
 #### Hinweis (`cf65/notification`)
@@ -560,6 +562,21 @@ Der Schliessen-Button funktioniert nur im Frontend. Im Editor ist er bloss als V
 
 Container wie in 3.12, mit Vorlage und frei änderbaren Innenblöcken. Ausnahme ist der Preis, ein einzelner Block. Alle Boxen haben die gemeinsamen Style-Panels. Der Preis hat nur Aussenabstand, Innenabstand und Hintergrundfarbe.
 
+#### Gemeinsame Einstellungen der Boxen
+
+Gelten für Call to Action, Icon-Box, Bild-Box, Zahlen-Box, Preis-Box, Team-Mitglied und Testimonial:
+
+| Ort | Einstellung | Hinweis |
+|---|---|---|
+| Layout → Panel mit dem Namen der Box | Blöcke waagrecht | responsiv; Lage der Blöcke, die schmaler sind als die Box |
+| Layout → Panel mit dem Namen der Box | Mindesthöhe, Vertikale Ausrichtung | responsiv; die Ausrichtung wirkt, wenn die Box höher ist als ihr Inhalt |
+| Layout → Panel mit dem Namen der Box | Maximale Inhaltsbreite, Lage des Inhalts | Breite responsiv; nicht beim Testimonial und nicht nebeneinander |
+| Layout → Panel mit dem Namen der Box | Letzten Block nach unten | z. B. Buttons gleich hoher Boxen auf einer Linie; bei Call to Action, Icon-Box, Zahlen-Box und Team-Mitglied, nicht nebeneinander |
+| Layout → Link | URL, Dynamischer Wert, In neuem Tab öffnen, Beschriftung für Screenreader | die ganze Box ist anklickbar; Buttons und Links darin behalten ihr eigenes Ziel |
+| Style → Farben | Text | auch bei Hover |
+
+„Nebeneinander“ meint die Anordnungen *Button rechts daneben*, *Icon links* und *Foto links*.
+
 #### Icon-Box (`cf65/icon-box`)
 
 Vorlage: Icon (48px), Überschrift (H3), Text.
@@ -578,8 +595,8 @@ Kachel mit Text auf einem Bild, z. B. für Projekte oder Kategorien. Vorlage: Ü
 |---|---|---|
 | Layout → Bild-Box | Mindesthöhe | responsiv, Standard `300px` |
 | Layout → Bild-Box | Inhalt vertikal, Textausrichtung, Abstand | Standard: unten links |
-| Style → Farben | Text, Overlay | Standard: weisser Text, schwarzes Overlay |
-| Style → Overlay | Deckkraft, Deckkraft (Hover) | Standard 40 %; beim Überfahren sanft überblendet (nicht bei „Bewegung reduzieren“) |
+| Style → Farben | Text | Standard weiss |
+| Style → Farbschicht über dem Bild | Farbschicht, zweite Farbe mit Winkel, Deckkraft, Mischmodus | Standard schwarz mit 40 %; Farbe und Deckkraft auch bei Hover, sanft überblendet (nicht bei „Bewegung reduzieren“) |
 
 Setzt das Theme eigene Farben für Überschriften, gilt die weisse Textfarbe dort nicht. Dann die Farbe direkt an der Überschrift einstellen.
 
@@ -592,7 +609,7 @@ Kennzahl wie „250+“ oder „98 %“ mit Titel und Text. Die Zahl wird direkt
 | Layout → Zahlen-Box | Hochzählen | zählt beim Sichtbarwerden in 1,5 s von 0 hoch; nur auf der Website, nicht bei „Bewegung reduzieren“ |
 | Layout → Zahlen-Box | Abstand, Textausrichtung | responsiv |
 | Style → Zahl | Schriftgrösse | responsiv, Standard `3em` |
-| Style → Farben | Zahl, Text | |
+| Style → Farben | Zahl, Text | beide auch bei Hover |
 
 Beim Hochzählen wird die erste Zahl im Text animiert, Text davor und danach bleibt stehen. Das Format bleibt erhalten: `1'250`, `1.250`, `4,5` und `19.90` erscheinen am Ende genau wie eingegeben. Ein einzelnes `.` oder `,` gefolgt von genau drei Ziffern gilt als Tausendertrennzeichen.
 
@@ -615,7 +632,7 @@ Tarif für Preistabellen, mehrere davon z. B. im Feature-Raster. Vorlage: Übers
 |---|---|---|
 | Layout → Preis-Box | Hervorheben, Badge-Text | Rahmen 2px in der Akzentfarbe und Badge oben mittig; Standard-Text „Beliebt“, leer = kein Badge |
 | Layout → Preis-Box | Abstand, Textausrichtung | responsiv; die Icon-Liste bleibt linksbündig |
-| Style → Farben | Akzent, Badge-Text | *Akzent* = Rahmen (hervorgehoben) und Badge-Hintergrund |
+| Style → Farben | Text, Akzent, Badge-Text | *Akzent* = Rahmen (hervorgehoben) und Badge-Hintergrund |
 
 Das Panel *Rahmen* überschreibt den Standardrahmen, auch den hervorgehobenen.
 
