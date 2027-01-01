@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T13:35:33+00:00",
+    "translation-revision-date": "2027-01-01T14:00:00+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/hero\/index.js",
     "domain": "messages",
@@ -135,6 +135,9 @@
             ],
             "Unten": [
                 "Bottom"
+            ],
+            "Volle Breite": [
+                "Full width"
             ],
             "Winkel (Grad)": [
                 "Angle (degrees)"
@@ -301,20 +304,17 @@
             "Hintergrund": [
                 "Background"
             ],
-            "Abstand zwischen Elementen": [
-                "Space between elements"
-            ],
-            "Volle Breite": [
-                "Full width"
+            "Bl\u00f6cke waagrecht": [
+                "Blocks, horizontal"
             ],
             "Mindesth\u00f6he": [
                 "Minimum height"
             ],
-            "Bl\u00f6cke waagrecht": [
-                "Blocks, horizontal"
-            ],
             "Maximale Inhaltsbreite": [
                 "Maximum content width"
+            ],
+            "Abstand zwischen Elementen": [
+                "Space between elements"
             ],
             "Original": [
                 "Original"

@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T13:35:33+00:00",
+    "translation-revision-date": "2027-01-01T14:00:00+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/card\/index.js",
     "domain": "messages",
@@ -85,6 +85,9 @@
             "Unten": [
                 "Bottom"
             ],
+            "Volle Breite": [
+                "Full width"
+            ],
             "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop.": [
                 "Optional: value from the current post, also in a Query Loop."
             ],
@@ -133,35 +136,11 @@
             "Beschreibt das Ziel, z. B. \u201eZum Kontaktformular\u201c. Pflicht f\u00fcr Barrierefreiheit.": [
                 "Describes the target, e.g. \u201cTo the contact form\u201d. Required for accessibility."
             ],
-            "Abstand zwischen Elementen": [
-                "Space between elements"
-            ],
-            "Im Inhalt": [
-                "Within the content"
-            ],
-            "Oben, bis an den Rand": [
-                "Top, edge to edge"
-            ],
-            "Unten, bis an den Rand": [
-                "Bottom, edge to edge"
-            ],
-            "Links neben dem Inhalt": [
-                "Left of the content"
-            ],
-            "Rechts neben dem Inhalt": [
-                "Right of the content"
-            ],
-            "Hinter dem Inhalt": [
-                "Behind the content"
-            ],
-            "Volle Breite": [
-                "Full width"
+            "Bl\u00f6cke waagrecht": [
+                "Blocks, horizontal"
             ],
             "Mindesth\u00f6he": [
                 "Minimum height"
-            ],
-            "Bl\u00f6cke waagrecht": [
-                "Blocks, horizontal"
             ],
             "Vertikale Ausrichtung": [
                 "Vertical alignment"
@@ -186,6 +165,27 @@
             ],
             "Zum Beispiel Buttons in gleich hohen Karten auf einer Linie.": [
                 "For example, to line up buttons in cards of equal height."
+            ],
+            "Abstand zwischen Elementen": [
+                "Space between elements"
+            ],
+            "Im Inhalt": [
+                "Within the content"
+            ],
+            "Oben, bis an den Rand": [
+                "Top, edge to edge"
+            ],
+            "Unten, bis an den Rand": [
+                "Bottom, edge to edge"
+            ],
+            "Links neben dem Inhalt": [
+                "Left of the content"
+            ],
+            "Rechts neben dem Inhalt": [
+                "Right of the content"
+            ],
+            "Hinter dem Inhalt": [
+                "Behind the content"
             ],
             "Bild der Karte": [
                 "Card image"

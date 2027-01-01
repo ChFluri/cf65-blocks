@@ -37,7 +37,8 @@
 				"backgroundColor",
 				"backgroundGradient",
 				"backgroundImage",
-				"backgroundVideo", "overlay",
+				"backgroundVideo",
+				"overlay",
 				"dividers"
 			],
 			"styles": [

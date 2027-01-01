@@ -7,7 +7,9 @@ import { PanelBody, TextControl, ToggleControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 import ColorPanel from '../../components/color-panel';
+import ContentControls from '../../components/content-controls';
 import InspectorTabs from '../../components/inspector-tabs';
+import LinkPanel from '../../components/link-panel';
 import { TEXT_ALIGN_OPTIONS } from '../../components/options';
 import ResponsiveLength from '../../components/responsive-length';
 import ResponsiveSelect from '../../components/responsive-select';
@@ -35,7 +37,12 @@ const TEMPLATE = [
 	[ 'cf65/button' ],
 ];
 
-export default function Edit( { attributes, setAttributes, clientId } ) {
+export default function Edit( {
+	attributes,
+	setAttributes,
+	clientId,
+	context,
+} ) {
 	const { uniqueId, featured } = attributes;
 
 	useUniqueId( clientId, uniqueId, setAttributes );
@@ -56,54 +63,87 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 			<InspectorControls>
 				<InspectorTabs
 					layout={
-						<PanelBody title={ __( 'Preis-Box', 'cf65-blocks' ) }>
-							<ToggleControl
-								__nextHasNoMarginBottom
-								label={ __( 'Hervorheben', 'cf65-blocks' ) }
-								help={ __(
-									'Rahmen in der Akzentfarbe und Badge oben, z. B. für den empfohlenen Tarif.',
-									'cf65-blocks'
-								) }
-								checked={ featured }
-								onChange={ ( next ) =>
-									setAttributes( { featured: next } )
-								}
-							/>
-							{ featured && (
-								<TextControl
+						<>
+							<PanelBody
+								title={ __( 'Preis-Box', 'cf65-blocks' ) }
+							>
+								<ToggleControl
 									__nextHasNoMarginBottom
-									__next40pxDefaultSize
-									label={ __( 'Badge-Text', 'cf65-blocks' ) }
+									label={ __( 'Hervorheben', 'cf65-blocks' ) }
 									help={ __(
-										'Leer = kein Badge.',
+										'Rahmen in der Akzentfarbe und Badge oben, z. B. für den empfohlenen Tarif.',
 										'cf65-blocks'
 									) }
-									value={ attributes.badge }
+									checked={ featured }
 									onChange={ ( next ) =>
-										setAttributes( { badge: next } )
+										setAttributes( { featured: next } )
 									}
 								/>
-							) }
-							<ResponsiveLength
+								{ featured && (
+									<TextControl
+										__nextHasNoMarginBottom
+										__next40pxDefaultSize
+										label={ __(
+											'Badge-Text',
+											'cf65-blocks'
+										) }
+										help={ __(
+											'Leer = kein Badge.',
+											'cf65-blocks'
+										) }
+										value={ attributes.badge }
+										onChange={ ( next ) =>
+											setAttributes( { badge: next } )
+										}
+									/>
+								) }
+								<ResponsiveLength
+									{ ...props }
+									attribute="gap"
+									label={ __(
+										'Abstand zwischen Elementen',
+										'cf65-blocks'
+									) }
+								/>
+								<ResponsiveSelect
+									{ ...props }
+									attribute="textAlign"
+									label={ __(
+										'Textausrichtung',
+										'cf65-blocks'
+									) }
+									options={ TEXT_ALIGN_OPTIONS }
+								/>
+								<ContentControls { ...props } last={ false } />
+							</PanelBody>
+							<LinkPanel
 								{ ...props }
-								attribute="gap"
-								label={ __(
-									'Abstand zwischen Elementen',
+								postType={ context?.postType }
+								labelAttribute="linkLabel"
+								help={ __(
+									'Gilt für die ganze Box. Buttons und Links darin behalten ihr eigenes Ziel.',
 									'cf65-blocks'
 								) }
 							/>
-							<ResponsiveSelect
-								{ ...props }
-								attribute="textAlign"
-								label={ __( 'Textausrichtung', 'cf65-blocks' ) }
-								options={ TEXT_ALIGN_OPTIONS }
-							/>
-						</PanelBody>
+						</>
 					}
 					style={
 						<ColorPanel
 							title={ __( 'Farben', 'cf65-blocks' ) }
 							colorSettings={ [
+								{
+									label: __( 'Text', 'cf65-blocks' ),
+									value: attributes.textColor,
+									onChange: ( next ) =>
+										setAttributes( { textColor: next } ),
+									hover: {
+										value: attributes.textColorHover,
+										onChange: ( next ) =>
+											setAttributes( {
+												textColorHover: next,
+											} ),
+									},
+								},
 								{
 									label: __( 'Akzent', 'cf65-blocks' ),
 									value: attributes.accentColor,

@@ -166,12 +166,14 @@ export function CropPanel( { src, attributes, setAttributes } ) {
 /**
  * @param {Object}                  props
  * @param {string}                  [props.prefix]      Anfang der Attributnamen.
+ * @param {number}                  [props.opacity]     Deckkraft ohne Angabe.
  * @param {Object}                  props.attributes    Attribute.
  * @param {(attrs: Object) => void} props.setAttributes Setter.
  * @return {Element} Panel „Farbschicht über dem Bild“.
  */
 export function OverlayPanel( {
 	prefix = 'overlay',
+	opacity = 0.5,
 	attributes,
 	setAttributes,
 } ) {
@@ -221,7 +223,7 @@ export function OverlayPanel( {
 							'Deckkraft der Farbschicht',
 							'cf65-blocks'
 						) }
-						fallback={ Number( inherited ?? 0.5 ) }
+						fallback={ Number( inherited ?? opacity ) }
 						min={ 0 }
 						max={ 1 }
 						step={ 0.05 }

@@ -1,6 +1,10 @@
+@use "../../styles/box" as *;
+
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 :where(.cf65-number-box) {
+	--cf65-box-across: normal;
 	display: flex;
+	align-items: var(--cf65-box-across);
 	flex-direction: column;
 	gap: 0.5em;
 	box-sizing: border-box;
@@ -20,3 +24,5 @@
 	line-height: 1.1;
 	font-variant-numeric: tabular-nums;
 }
+
+@include box(".cf65-number-box");

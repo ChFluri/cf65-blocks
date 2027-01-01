@@ -1,7 +1,11 @@
+@use "../../styles/box" as *;
+
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 :where(.cf65-call-to-action) {
+	--cf65-box-across: normal;
 	--cf65-cta-gap: 1em;
 	display: flex;
+	align-items: var(--cf65-box-across);
 	flex-direction: column;
 	gap: var(--cf65-cta-gap);
 	box-sizing: border-box;
@@ -25,6 +29,7 @@
 		column-gap: calc(var(--cf65-cta-gap) * 2);
 		row-gap: 0;
 		align-items: start;
+		justify-items: var(--cf65-box-across);
 		text-align: left;
 	}
 
@@ -43,3 +48,5 @@
 		margin-block-start: 0;
 	}
 }
+
+@include box(".cf65-call-to-action");

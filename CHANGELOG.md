@@ -21,6 +21,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Carousel:** überblenden statt gleiten, mehrere Folien nebeneinander pro Gerät, automatischer Wechsel mit Pause-Knopf, endlos, mit der Maus ziehen, Mindesthöhe, Hintergrundbild; Pfeile unter, über, auf oder neben dem Inhalt mit eigenem Icon, Grösse, Form, Rahmen, Schatten, Deckkraft und Hover-Farben; Punkte gefüllt oder als Umriss mit Grösse, Abstand und breitem aktivem Punkt, auf Wunsch auf dem Inhalt; beides auf dem Handy ausblendbar. Der Editor zeigt die Bedienung in der Vorschau.
 - **Karte:** Bild oben oder unten bis an den Rand, links oder rechts neben dem Inhalt oder dahinter; Link über die ganze Karte, Mindesthöhe, Ausrichtung und Breite des Inhalts, letzter Block nach unten, Textfarbe auch bei Hover. Der Hover-Effekt des Bildes kann für die ganze Karte gelten.
 - **Hero:** Link über den ganzen Hero, Inhalt als Box mit eigenem Hintergrund, Rahmen und Schatten, Farbschicht mit Verlauf und Mischmodus, Textfarbe und Farbschicht auch bei Hover, Blöcke waagrecht ausrichten.
+- **Call to Action, Icon-Box, Bild-Box, Zahlen-Box, Preis-Box, Team-Mitglied und Testimonial:** Link über die ganze Box, Mindesthöhe, Ausrichtung der Blöcke, maximale Inhaltsbreite, letzter Block nach unten, Textfarbe auch bei Hover. Die Bild-Box hat neu eine Farbschicht mit Verlauf und Mischmodus, die Preis-Box eine Textfarbe.
 - **Hintergrund für Abschnitte und Boxen:** Verlauf, anderes Hintergrundbild auf Tablet und Handy, Fokuspunkt und eigene Bildbreite pro Gerät, beim Scrollen stehen bleiben, Mischmodus. Die Farbschicht kann neu ein Verlauf sein und reagiert bei Hover.
 - **Hintergrundvideo** (Tab Style) für Hero, Spalten, Spalte, Karte, Call to Action, Feature und Folie: stumm und endlos, mit Pause-Knopf; lädt erst, wenn es sichtbar ist, und respektiert reduzierte Bewegung.
 - **Folie:** Anordnung, Ausrichtung und Abstand der Blöcke wie bei der Spalte, Mindesthöhe, Textausrichtung, Hintergrundbild und Farbschicht.
@@ -29,7 +30,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Schatten frei einstellbar** bei allen Blöcken mit Schatten: Farbe, Versatz, Weichheit, Ausdehnung, nach innen; normal und bei Hover. **Filter** beim Bild ebenso: Helligkeit, Kontrast, Sättigung, Graustufen, Sepia, Farbton, Unschärfe.
 - **Position** (Tab Erweitert) für jeden Block: relativ, absolut, haftend oder fest, Versatz pro Seite und Ebene pro Gerät, Überlauf.
 - **Alle Blöcke mit diesen Panels:** Innenabstand pro Seite, Rahmenbreite pro Seite (auch pro Gerät), Aussenabstand links und rechts, Eckenradius pro Ecke.
-- **Stackable umwandeln:** nutzt diese Einstellungen statt eigenem CSS und kennt neu die Blöcke *Hero*, *Card*, *Icon Button* und *Icon List*.
+- **Stackable umwandeln:** nutzt diese Einstellungen statt eigenem CSS und kennt neu die Blöcke *Hero*, *Card*, *Call to Action*, *Icon Box*, *Pricing Box*, *Price*, *Team Member*, *Testimonial*, *Icon Button* und *Icon List*.
 
 ### Geändert
 
@@ -45,6 +46,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - Video Popup: Videodateien aus dem Upload-Ordner öffnen sich auch dann im Popup, wenn nur die Adresse gespeichert ist (z. B. aus Stackable umgewandelt).
 - Stackable umwandeln: Ein Video Popup zeigt das ganze Vorschaubild statt eines Ausschnitts in 16:9 und behält Icon, Farbschicht und Beschriftung.
 - Stackable umwandeln: Count Up ohne eigene Dauer zählt wie in Stackable eine Sekunde statt zwei.
+- Das Link-Feld ragt nicht mehr über den Rand der Seitenleiste.
+- Testimonial: Der Platzhalter der Bildunterschrift drückt im Editor Name und Funktion nicht mehr zusammen.
 - Icon-Liste: Kleine Icons stehen jetzt wirklich auf der Mitte der ersten Textzeile.
 - Eine Einheit lässt sich auch vor der Zahl wählen; bisher sprang sie auf `px` zurück.
 

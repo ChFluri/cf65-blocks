@@ -9,6 +9,7 @@
 	"description": "Foto, Name, Funktion, Kurztext und Social-Links einer Person; Foto oben oder links.",
 	"keywords": [ "team", "person", "mitarbeiter", "profil", "member" ],
 	"textdomain": "cf65-blocks",
+	"usesContext": [ "postId", "postType" ],
 	"attributes": {
 		"uniqueId": { "type": "string" },
 		"markupVersion": { "type": "number", "default": 1 },
@@ -21,7 +22,18 @@
 		"photoRadius": { "type": "string" },
 		"gap": { "type": "object" },
 		"textAlign": { "type": "object" },
-		"textColor": { "type": "string" }
+		"textColor": { "type": "string" },
+		"minHeight": { "type": "object" },
+		"verticalAlign": { "type": "object" },
+		"alignItems": { "type": "object" },
+		"contentWidth": { "type": "object" },
+		"contentPosition": { "type": "string" },
+		"lastToEnd": { "type": "string" },
+		"textColorHover": { "type": "string" },
+		"linkUrl": { "type": "string" },
+		"linkNewTab": { "type": "boolean", "default": false },
+		"linkLabel": { "type": "string" },
+		"dynamic": { "type": "object" }
 	},
 	"supports": {
 		"html": false,
@@ -42,7 +54,8 @@
 				"shadow",
 				"backgroundColor",
 				"backgroundGradient",
-				"backgroundImage", "overlay",
+				"backgroundImage",
+				"overlay",
 				"blob"
 			],
 			"styles": [
@@ -70,8 +83,90 @@
 					"values": [ "left", "center", "right" ],
 					"responsive": true
 				},
-				{ "attr": "textColor", "property": "color", "type": "color" }
-			]
+				{ "attr": "textColor", "property": "color", "type": "color" },
+				{
+					"attr": "minHeight",
+					"property": "min-height",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "verticalAlign",
+					"property": "justify-content",
+					"type": "enum",
+					"values": [
+						"flex-start",
+						"center",
+						"flex-end",
+						"space-between",
+						"space-around",
+						"space-evenly"
+					],
+					"responsive": true
+				},
+				{
+					"attr": "verticalAlign",
+					"property": "align-content",
+					"type": "enum",
+					"values": [
+						"flex-start",
+						"center",
+						"flex-end",
+						"space-between",
+						"space-around",
+						"space-evenly"
+					],
+					"responsive": true
+				},
+				{
+					"attr": "alignItems",
+					"property": "--cf65-box-across",
+					"type": "enum",
+					"values": [ "flex-start", "center", "flex-end", "stretch" ],
+					"responsive": true
+				},
+				{
+					"attr": "contentWidth",
+					"property": "max-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " > :where(:not(.cf65-box__link,.cf65-pricing-box__badge,.cf65-bg-video,.cf65-dividers,.cf65-border-anim,.block-list-appender))",
+					"with": {
+						"width": "100%",
+						"box-sizing": "border-box",
+						"margin-inline": "auto"
+					}
+				},
+				{
+					"attr": "contentPosition",
+					"property": "margin-inline",
+					"type": "enum",
+					"values": [ "0 auto", "auto", "auto 0" ],
+					"selector": " > :where(:not(.cf65-box__link,.cf65-pricing-box__badge,.cf65-bg-video,.cf65-dividers,.cf65-border-anim,.block-list-appender))"
+				},
+				{
+					"attr": "lastToEnd",
+					"property": "margin-top",
+					"type": "enum",
+					"values": [ "auto" ],
+					"selector": " > :nth-last-child(1 of :not(.cf65-box__link,.cf65-pricing-box__badge,.cf65-bg-video,.cf65-dividers,.cf65-border-anim,.block-list-appender))"
+				},
+				{
+					"attr": "textColorHover",
+					"property": "color",
+					"type": "color",
+					"state": "hover"
+				}
+			],
+			"urls": { "linkUrl": "link" },
+			"dynamic": {
+				"linkUrl": {
+					"kind": "link",
+					"tag": "a",
+					"class": "cf65-box__link",
+					"newTab": "linkNewTab"
+				}
+			}
 		}
 	},
 	"editorScript": "file:./index.js",

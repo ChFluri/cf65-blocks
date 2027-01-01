@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T13:35:33+00:00",
+    "translation-revision-date": "2027-01-01T14:00:00+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/image-box\/index.js",
     "domain": "messages",
@@ -61,6 +61,9 @@
             "Text": [
                 "Text"
             ],
+            "S\u00e4ttigung": [
+                "Saturation"
+            ],
             "Standard": [
                 "Default"
             ],
@@ -82,35 +85,173 @@
             "Unten": [
                 "Bottom"
             ],
-            "Abstand zwischen Elementen": [
-                "Space between elements"
+            "Volle Breite": [
+                "Full width"
+            ],
+            "Winkel (Grad)": [
+                "Angle (degrees)"
+            ],
+            "Optional: Wert aus dem aktuellen Beitrag, auch im Query Loop.": [
+                "Optional: value from the current post, also in a Query Loop."
+            ],
+            "Felder konnten nicht geladen werden.": [
+                "Fields could not be loaded."
+            ],
+            "Wert aus dem Begriff der Archivseite (Kategorie, Schlagwort \u2026). Ausserhalb von Archiven und wenn er leer ist, gilt der statische Wert.": [
+                "Value from the term of the archive page (category, tag \u2026). Outside archives and when it is empty, the static value applies."
+            ],
+            "Wert aus dem aktuellen Beitrag. Ist er leer, gilt der statische Wert.": [
+                "Value from the current post. If it is empty, the static value applies."
+            ],
+            "Dynamischer Wert": [
+                "Dynamic value"
+            ],
+            "Wird geladen \u2026": [
+                "Loading \u2026"
+            ],
+            "Kein (statischer Wert)": [
+                "None (static value)"
+            ],
+            "Nicht verf\u00fcgbares Feld": [
+                "Unavailable field"
+            ],
+            "Link": [
+                "Link"
+            ],
+            "Fallback-URL": [
+                "Fallback URL"
+            ],
+            "URL": [
+                "URL"
+            ],
+            "Adresse einf\u00fcgen oder Seite suchen": [
+                "Paste URL or search for a page"
+            ],
+            "Ung\u00fcltige oder nicht erlaubte URL \u2013 der Link wird nicht ausgegeben.": [
+                "Invalid or disallowed URL \u2013 the link is not output."
+            ],
+            "In neuem Tab \u00f6ffnen": [
+                "Open in new tab"
+            ],
+            "Beschriftung f\u00fcr Screenreader": [
+                "Label for screen readers"
+            ],
+            "Beschreibt das Ziel, z. B. \u201eZum Kontaktformular\u201c. Pflicht f\u00fcr Barrierefreiheit.": [
+                "Describes the target, e.g. \u201cTo the contact form\u201d. Required for accessibility."
+            ],
+            "Bl\u00f6cke waagrecht": [
+                "Blocks, horizontal"
             ],
             "Mindesth\u00f6he": [
                 "Minimum height"
             ],
-            "Deckkraft": [
-                "Opacity"
+            "Vertikale Ausrichtung": [
+                "Vertical alignment"
+            ],
+            "Aussen anliegend": [
+                "Space between"
+            ],
+            "Mit halbem Rand": [
+                "Space around"
+            ],
+            "Gleichm\u00e4ssig": [
+                "Linear"
+            ],
+            "Maximale Inhaltsbreite": [
+                "Maximum content width"
+            ],
+            "Lage des Inhalts": [
+                "Content position"
+            ],
+            "Letzten Block nach unten": [
+                "Move last block to the bottom"
+            ],
+            "Zum Beispiel Buttons in gleich hohen Karten auf einer Linie.": [
+                "For example, to line up buttons in cards of equal height."
+            ],
+            "Abstand zwischen Elementen": [
+                "Space between elements"
+            ],
+            "Gilt f\u00fcr die ganze Box. Buttons und Links darin behalten ihr eigenes Ziel.": [
+                "Applies to the whole box. Buttons and links inside keep their own target."
+            ],
+            "Original": [
+                "Original"
+            ],
+            "F\u00fcllen (zuschneiden)": [
+                "Fill (crop)"
+            ],
+            "Einpassen (ganz sichtbar)": [
+                "Fit (fully visible)"
+            ],
+            "Strecken": [
+                "Stretch"
+            ],
+            "Originalgr\u00f6sse": [
+                "Original size"
+            ],
+            "Multiplizieren": [
+                "Multiply"
+            ],
+            "Negativ multiplizieren": [
+                "Screen"
+            ],
+            "Ineinanderkopieren": [
+                "Overlay"
+            ],
+            "Abdunkeln": [
+                "Darken"
+            ],
+            "Aufhellen": [
+                "Lighten"
+            ],
+            "Farbig abwedeln": [
+                "Color dodge"
+            ],
+            "Farbig nachbelichten": [
+                "Color burn"
+            ],
+            "Hartes Licht": [
+                "Hard light"
+            ],
+            "Weiches Licht": [
+                "Soft light"
+            ],
+            "Differenz": [
+                "Difference"
+            ],
+            "Ausschluss": [
+                "Exclusion"
+            ],
+            "Farbton": [
+                "Hue"
+            ],
+            "Farbe": [
+                "Color"
+            ],
+            "Luminanz": [
+                "Luminosity"
+            ],
+            "Farbschicht \u00fcber dem Bild": [
+                "Color overlay on the image"
+            ],
+            "Farbschicht": [
+                "Color overlay"
+            ],
+            "Zweite Farbe (Verlauf)": [
+                "Second color (gradient)"
+            ],
+            "Deckkraft der Farbschicht": [
+                "Overlay opacity"
+            ],
+            "Mischmodus": [
+                "Blend mode"
             ],
             "Inhalt vertikal": [
                 "Content vertical"
             ],
-            "%d %%": [
-                "%d %%"
-            ],
-            "Standard (40 %)": [
-                "Default (40 %)"
-            ],
-            "Wie normal": [
-                "Same as normal"
-            ],
             "Bild-Box": [
                 "Image Box"
-            ],
-            "Overlay": [
-                "Overlay"
-            ],
-            "Deckkraft (Hover)": [
-                "Opacity (hover)"
             ]
         }
     }

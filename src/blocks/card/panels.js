@@ -5,10 +5,10 @@ import { PanelBody, SelectControl, ToggleControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 import ChoiceControl from '../../components/choice-control';
-import { horizontalIcons } from '../../components/control-icons';
 import LinkPanel from '../../components/link-panel';
 import {
-	HORIZONTAL_OPTIONS,
+	ACROSS_OPTIONS,
+	POSITION_OPTIONS,
 	spreadOptions,
 	TEXT_ALIGN_OPTIONS,
 	VERTICAL_OPTIONS,
@@ -23,33 +23,6 @@ const MEDIA_OPTIONS = [
 	{ label: __( 'Links neben dem Inhalt', 'cf65-blocks' ), value: 'left' },
 	{ label: __( 'Rechts neben dem Inhalt', 'cf65-blocks' ), value: 'right' },
 	{ label: __( 'Hinter dem Inhalt', 'cf65-blocks' ), value: 'cover' },
-];
-
-const ACROSS_OPTIONS = [
-	...HORIZONTAL_OPTIONS,
-	{
-		label: __( 'Volle Breite', 'cf65-blocks' ),
-		value: 'stretch',
-		icon: horizontalIcons.stretch,
-	},
-];
-
-const POSITION_OPTIONS = [
-	{
-		label: __( 'Links', 'cf65-blocks' ),
-		value: '0 auto',
-		icon: horizontalIcons.start,
-	},
-	{
-		label: __( 'Mitte', 'cf65-blocks' ),
-		value: 'auto',
-		icon: horizontalIcons.center,
-	},
-	{
-		label: __( 'Rechts', 'cf65-blocks' ),
-		value: 'auto 0',
-		icon: horizontalIcons.end,
-	},
 ];
 
 /**

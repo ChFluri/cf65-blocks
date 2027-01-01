@@ -6,10 +6,11 @@ import { __ } from '@wordpress/i18n';
 
 import { BorderShadowPanel, CornersControl } from '../../components/box-panels';
 import ColorPanel, { ColorField } from '../../components/color-panel';
-import { horizontalIcons, sideIcons } from '../../components/control-icons';
+import { sideIcons } from '../../components/control-icons';
 import { OverlayPanel } from '../../components/image-panels';
 import LinkPanel from '../../components/link-panel';
 import {
+	ACROSS_OPTIONS,
 	HORIZONTAL_OPTIONS,
 	TEXT_ALIGN_OPTIONS,
 	VERTICAL_OPTIONS,
@@ -18,15 +19,6 @@ import ResponsiveLength from '../../components/responsive-length';
 import ResponsiveSelect from '../../components/responsive-select';
 import { sideList } from '../../components/side-list';
 import SidesControl from '../../components/sides-control';
-
-const ACROSS_OPTIONS = [
-	...HORIZONTAL_OPTIONS,
-	{
-		label: __( 'Volle Breite', 'cf65-blocks' ),
-		value: 'stretch',
-		icon: horizontalIcons.stretch,
-	},
-];
 
 /**
  * @param {Object}                  props

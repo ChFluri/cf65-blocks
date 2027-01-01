@@ -1,12 +1,16 @@
+@use "../../styles/box" as *;
+
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 // Raster mit zwei Spalten: Zitat-Icon und Text über die ganze Breite; ab dem
 // ersten Bild (Foto) steht das Foto links, Name und Funktion rechts daneben.
 // Abstände als margin-top (row-gap würde Name und Funktion trennen).
 // Die Variablen werden pro Box gesetzt, damit verschachtelte sie nicht erben.
 :where(.cf65-testimonial) {
+	--cf65-box-across: normal;
 	--cf65-box-gap: 1em;
 	--cf65-avatar-size: 56px;
 	display: grid;
+	justify-items: var(--cf65-box-across);
 	grid-template-columns: auto minmax(0, 1fr);
 	column-gap: 0.75em;
 	align-items: center;
@@ -45,6 +49,16 @@
 	border-radius: 50%;
 }
 
+// Die Bildunterschrift macht die Spalte des Fotos nicht breiter, ihr leeres
+// Eingabefeld im Editor entfällt.
+:where(.cf65-testimonial > .cf65-image:first-of-type) figcaption {
+	contain: inline-size;
+}
+
+.cf65-testimonial > .cf65-image:first-of-type figcaption:has([data-rich-text-placeholder]) {
+	display: none;
+}
+
 // Name und Funktion rechts vom Foto, eng untereinander.
 :where(.cf65-testimonial > .cf65-image:first-of-type ~ *) {
 	grid-column: 2;
@@ -67,3 +81,5 @@
 	grid-row: span 2;
 	align-self: center;
 }
+
+@include box(".cf65-testimonial");

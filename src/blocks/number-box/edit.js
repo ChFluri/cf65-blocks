@@ -8,7 +8,9 @@ import { PanelBody, ToggleControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 import ColorPanel from '../../components/color-panel';
+import ContentControls from '../../components/content-controls';
 import InspectorTabs from '../../components/inspector-tabs';
+import LinkPanel from '../../components/link-panel';
 import { TEXT_ALIGN_OPTIONS } from '../../components/options';
 import ResponsiveLength from '../../components/responsive-length';
 import ResponsiveSelect from '../../components/responsive-select';
@@ -22,7 +24,12 @@ const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
 
 const TEMPLATE = [ [ 'cf65/heading', { level: 3 } ], [ 'cf65/text' ] ];
 
-export default function Edit( { attributes, setAttributes, clientId } ) {
+export default function Edit( {
+	attributes,
+	setAttributes,
+	clientId,
+	context,
+} ) {
 	const { uniqueId, number } = attributes;
 
 	useUniqueId( clientId, uniqueId, setAttributes );
@@ -42,34 +49,51 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 			<InspectorControls>
 				<InspectorTabs
 					layout={
-						<PanelBody title={ __( 'Zahlen-Box', 'cf65-blocks' ) }>
-							<ToggleControl
-								__nextHasNoMarginBottom
-								label={ __( 'Hochzählen', 'cf65-blocks' ) }
+						<>
+							<PanelBody
+								title={ __( 'Zahlen-Box', 'cf65-blocks' ) }
+							>
+								<ToggleControl
+									__nextHasNoMarginBottom
+									label={ __( 'Hochzählen', 'cf65-blocks' ) }
+									help={ __(
+										'Zählt beim Sichtbarwerden von 0 auf die Zahl hoch (nur auf der Website, nicht bei „Bewegung reduzieren“).',
+										'cf65-blocks'
+									) }
+									checked={ attributes.countUp }
+									onChange={ ( next ) =>
+										setAttributes( { countUp: next } )
+									}
+								/>
+								<ResponsiveLength
+									{ ...props }
+									attribute="gap"
+									label={ __(
+										'Abstand zwischen Elementen',
+										'cf65-blocks'
+									) }
+								/>
+								<ResponsiveSelect
+									{ ...props }
+									attribute="textAlign"
+									label={ __(
+										'Textausrichtung',
+										'cf65-blocks'
+									) }
+									options={ TEXT_ALIGN_OPTIONS }
+								/>
+								<ContentControls { ...props } />
+							</PanelBody>
+							<LinkPanel
+								{ ...props }
+								postType={ context?.postType }
+								labelAttribute="linkLabel"
 								help={ __(
-									'Zählt beim Sichtbarwerden von 0 auf die Zahl hoch (nur auf der Website, nicht bei „Bewegung reduzieren“).',
-									'cf65-blocks'
-								) }
-								checked={ attributes.countUp }
-								onChange={ ( next ) =>
-									setAttributes( { countUp: next } )
-								}
-							/>
-							<ResponsiveLength
-								{ ...props }
-								attribute="gap"
-								label={ __(
-									'Abstand zwischen Elementen',
+									'Gilt für die ganze Box. Buttons und Links darin behalten ihr eigenes Ziel.',
 									'cf65-blocks'
 								) }
 							/>
-							<ResponsiveSelect
-								{ ...props }
-								attribute="textAlign"
-								label={ __( 'Textausrichtung', 'cf65-blocks' ) }
-								options={ TEXT_ALIGN_OPTIONS }
-							/>
-						</PanelBody>
+						</>
 					}
 					style={
 						<>
@@ -93,6 +117,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 											setAttributes( {
 												numberColor: next,
 											} ),
+										hover: {
+											value: attributes.numberColorHover,
+											onChange: ( next ) =>
+												setAttributes( {
+													numberColorHover: next,
+												} ),
+										},
 									},
 									{
 										label: __( 'Text', 'cf65-blocks' ),
@@ -101,6 +132,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 											setAttributes( {
 												textColor: next,
 											} ),
+										hover: {
+											value: attributes.textColorHover,
+											onChange: ( next ) =>
+												setAttributes( {
+													textColorHover: next,
+												} ),
+										},
 									},
 								] }
 							/>

@@ -4,9 +4,11 @@
  * (`<span class="cf65-pricing-box__badge">`, reiner Text). Änderungen
  * erfordern eine neue Fixture unter tests/fixtures/blocks/pricing-box/ und
  * eine `deprecated`-Definition.
+ * Mit Link steht davor das leere `<a>` aus components/box-link.js.
  */
 import { InnerBlocks, useBlockProps } from '@wordpress/block-editor';
 
+import { BoxLink, boxClassName } from '../../components/box-link';
 import { blockClassName } from '../../extensions/unique-id';
 
 export const FEATURED_CLASS = 'is-featured';
@@ -40,9 +42,13 @@ export default function save( { attributes } ) {
 	return (
 		<div
 			{ ...useBlockProps.save( {
-				className: pricingBoxClassName( attributes ),
+				className: boxClassName(
+					pricingBoxClassName( attributes ),
+					attributes
+				),
 			} ) }
 		>
+			<BoxLink attributes={ attributes } />
 			{ badge && <span className={ BADGE_CLASS }>{ badge }</span> }
 			<InnerBlocks.Content />
 		</div>

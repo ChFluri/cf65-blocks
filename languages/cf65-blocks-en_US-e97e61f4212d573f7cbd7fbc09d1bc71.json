@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T13:35:33+00:00",
+    "translation-revision-date": "2027-01-01T14:00:00+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/carousel-slide\/index.js",
     "domain": "messages",
@@ -70,6 +70,9 @@
             "Unten": [
                 "Bottom"
             ],
+            "Volle Breite": [
+                "Full width"
+            ],
             "Nebeneinander": [
                 "Side by side"
             ],
@@ -79,14 +82,11 @@
             "Anordnung": [
                 "Arrangement"
             ],
-            "Volle Breite": [
-                "Full width"
+            "Bl\u00f6cke waagrecht": [
+                "Blocks, horizontal"
             ],
             "Mindesth\u00f6he": [
                 "Minimum height"
-            ],
-            "Bl\u00f6cke waagrecht": [
-                "Blocks, horizontal"
             ],
             "Aussen anliegend": [
                 "Space between"

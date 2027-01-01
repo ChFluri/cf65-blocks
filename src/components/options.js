@@ -90,3 +90,32 @@ export const HORIZONTAL_OPTIONS = [
 		icon: horizontalIcons.end,
 	},
 ];
+
+/** Waagrechte Lage der Blöcke, mit „Volle Breite“. */
+export const ACROSS_OPTIONS = [
+	...HORIZONTAL_OPTIONS,
+	{
+		label: __( 'Volle Breite', 'cf65-blocks' ),
+		value: 'stretch',
+		icon: horizontalIcons.stretch,
+	},
+];
+
+/** Lage eines schmaleren Inhalts als `margin-inline`. */
+export const POSITION_OPTIONS = [
+	{
+		label: __( 'Links', 'cf65-blocks' ),
+		value: '0 auto',
+		icon: horizontalIcons.start,
+	},
+	{
+		label: __( 'Mitte', 'cf65-blocks' ),
+		value: 'auto',
+		icon: horizontalIcons.center,
+	},
+	{
+		label: __( 'Rechts', 'cf65-blocks' ),
+		value: 'auto 0',
+		icon: horizontalIcons.end,
+	},
+];
