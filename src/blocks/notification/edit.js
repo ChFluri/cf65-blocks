@@ -13,7 +13,9 @@ import { __ } from '@wordpress/i18n';
 
 import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
+import LengthControl from '../../components/length-control';
 import ResponsiveLength from '../../components/responsive-length';
+import { AlignmentPanel } from '../../components/text-style-panels';
 import { withPanels } from '../../extensions/panels/definitions';
 import { useUniqueId } from '../../extensions/unique-id';
 import IconPicker from '../../icons/icon-picker';
@@ -33,6 +35,12 @@ export const TYPE_ICONS = {
 	warning: 'triangle-exclamation-point',
 	error: 'circle-x',
 };
+
+const ALIGN_OPTIONS = [
+	{ label: __( 'Oben (Standard)', 'cf65-blocks' ), value: '' },
+	{ label: __( 'Mitte', 'cf65-blocks' ), value: 'center' },
+	{ label: __( 'Unten', 'cf65-blocks' ), value: 'flex-end' },
+];
 
 const TYPE_OPTIONS = [
 	{ label: __( 'Info', 'cf65-blocks' ), value: 'info' },
@@ -70,66 +78,98 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 			<InspectorControls>
 				<InspectorTabs
 					layout={
-						<PanelBody title={ __( 'Hinweis', 'cf65-blocks' ) }>
-							<SelectControl
-								__nextHasNoMarginBottom
-								__next40pxDefaultSize
-								label={ __( 'Typ', 'cf65-blocks' ) }
-								help={ __(
-									'Bestimmt Standardfarben und -icon.',
-									'cf65-blocks'
-								) }
-								value={ type }
-								options={ TYPE_OPTIONS }
-								onChange={ setType }
-							/>
-							<ToggleControl
-								__nextHasNoMarginBottom
-								label={ __( 'Icon anzeigen', 'cf65-blocks' ) }
-								checked={ showIcon }
-								onChange={ ( next ) =>
-									setAttributes( { showIcon: next } )
-								}
-							/>
-							{ showIcon && (
-								<IconPicker
-									label={ __( 'Icon', 'cf65-blocks' ) }
-									value={ icon }
+						<>
+							<PanelBody title={ __( 'Hinweis', 'cf65-blocks' ) }>
+								<SelectControl
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+									label={ __( 'Typ', 'cf65-blocks' ) }
+									help={ __(
+										'Bestimmt Standardfarben und -icon.',
+										'cf65-blocks'
+									) }
+									value={ type }
+									options={ TYPE_OPTIONS }
+									onChange={ setType }
+								/>
+								<ToggleControl
+									__nextHasNoMarginBottom
+									label={ __(
+										'Icon anzeigen',
+										'cf65-blocks'
+									) }
+									checked={ showIcon }
 									onChange={ ( next ) =>
-										setAttributes( { icon: next } )
+										setAttributes( { showIcon: next } )
 									}
 								/>
-							) }
-							<ToggleControl
-								__nextHasNoMarginBottom
-								label={ __(
-									'Schliessen-Button',
-									'cf65-blocks'
+								{ showIcon && (
+									<IconPicker
+										label={ __( 'Icon', 'cf65-blocks' ) }
+										value={ icon }
+										onChange={ ( next ) =>
+											setAttributes( { icon: next } )
+										}
+									/>
 								) }
-								help={ __(
-									'Besucher können den Hinweis ausblenden; beim nächsten Seitenaufruf erscheint er wieder.',
-									'cf65-blocks'
+								<ToggleControl
+									__nextHasNoMarginBottom
+									label={ __(
+										'Schliessen-Button',
+										'cf65-blocks'
+									) }
+									help={ __(
+										'Besucher können den Hinweis ausblenden; beim nächsten Seitenaufruf erscheint er wieder.',
+										'cf65-blocks'
+									) }
+									checked={ dismissible }
+									onChange={ ( next ) =>
+										setAttributes( { dismissible: next } )
+									}
+								/>
+								{ dismissible && (
+									<TextControl
+										__nextHasNoMarginBottom
+										__next40pxDefaultSize
+										label={ __(
+											'Beschriftung für Screenreader',
+											'cf65-blocks'
+										) }
+										value={ attributes.closeLabel }
+										onChange={ ( next ) =>
+											setAttributes( {
+												closeLabel: next,
+											} )
+										}
+									/>
 								) }
-								checked={ dismissible }
-								onChange={ ( next ) =>
-									setAttributes( { dismissible: next } )
-								}
-							/>
-							{ dismissible && (
-								<TextControl
+							</PanelBody>
+							<PanelBody
+								title={ __( 'Anordnung', 'cf65-blocks' ) }
+							>
+								<SelectControl
 									__nextHasNoMarginBottom
 									__next40pxDefaultSize
 									label={ __(
-										'Beschriftung für Screenreader',
+										'Senkrechte Ausrichtung',
 										'cf65-blocks'
 									) }
-									value={ attributes.closeLabel }
+									value={ attributes.verticalAlign ?? '' }
+									options={ ALIGN_OPTIONS }
 									onChange={ ( next ) =>
-										setAttributes( { closeLabel: next } )
+										setAttributes( {
+											verticalAlign: next || undefined,
+										} )
 									}
 								/>
-							) }
-						</PanelBody>
+								<ResponsiveLength
+									{ ...props }
+									attribute="gap"
+									label={ __( 'Abstand', 'cf65-blocks' ) }
+								/>
+							</PanelBody>
+							<AlignmentPanel { ...props } justify={ false } />
+						</>
 					}
 					style={
 						<>
@@ -139,6 +179,18 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									attribute="iconSize"
 									label={ __( 'Icon-Grösse', 'cf65-blocks' ) }
 								/>
+								{ dismissible && (
+									<LengthControl
+										label={ __(
+											'Grösse des Schliessen-Buttons',
+											'cf65-blocks'
+										) }
+										value={ attributes.closeSize }
+										onChange={ ( next ) =>
+											setAttributes( { closeSize: next } )
+										}
+									/>
+								) }
 							</PanelBody>
 							<ColorPanel
 								title={ __( 'Farben', 'cf65-blocks' ) }
@@ -167,6 +219,29 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 												textColor: next,
 											} ),
 									},
+									...( dismissible
+										? [
+												{
+													label: __(
+														'Schliessen-Button',
+														'cf65-blocks'
+													),
+													value: attributes.closeColor,
+													onChange: ( next ) =>
+														setAttributes( {
+															closeColor: next,
+														} ),
+													hover: {
+														value: attributes.closeColorHover,
+														onChange: ( next ) =>
+															setAttributes( {
+																closeColorHover:
+																	next,
+															} ),
+													},
+												},
+											]
+										: [] ),
 								] }
 							/>
 						</>

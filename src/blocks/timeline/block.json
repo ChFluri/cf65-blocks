@@ -29,7 +29,13 @@
 		"lineWidth": { "type": "string" },
 		"markerColor": { "type": "string" },
 		"markerSize": { "type": "string" },
-		"textColor": { "type": "string" }
+		"textColor": { "type": "string" },
+		"lineColor2": { "type": "string" },
+		"gutter": { "type": "object" },
+		"markerTop": { "type": "string" },
+		"markerRadius": { "type": "string" },
+		"markerBorderWidth": { "type": "string" },
+		"markerBorderColor": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -73,7 +79,13 @@
 					"property": "--cf65-timeline-marker-size",
 					"type": "length"
 				},
-				{ "attr": "textColor", "property": "color", "type": "color" }
+				{ "attr": "textColor", "property": "color", "type": "color" },
+				{ "attr": "lineColor2", "property": "--cf65-timeline-line-color2", "type": "color" },
+				{ "attr": "gutter", "property": "--cf65-timeline-gutter", "type": "length", "responsive": true },
+				{ "attr": "markerTop", "property": "--cf65-timeline-marker-top", "type": "length" },
+				{ "attr": "markerRadius", "property": "--cf65-timeline-marker-radius", "type": "length" },
+				{ "attr": "markerBorderWidth", "property": "--cf65-timeline-marker-border-width", "type": "length" },
+				{ "attr": "markerBorderColor", "property": "--cf65-timeline-marker-border-color", "type": "color" }
 			]
 		}
 	},

@@ -31,7 +31,13 @@
 		"accentColor": { "type": "string" },
 		"iconColor": { "type": "string" },
 		"iconSize": { "type": "object" },
-		"textColor": { "type": "string" }
+		"textColor": { "type": "string" },
+		"gap": { "type": "object" },
+		"verticalAlign": { "type": "string" },
+		"textAlign": { "type": "object" },
+		"closeSize": { "type": "string" },
+		"closeColor": { "type": "string" },
+		"closeColorHover": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -68,7 +74,13 @@
 					"type": "length",
 					"responsive": true
 				},
-				{ "attr": "textColor", "property": "color", "type": "color" }
+				{ "attr": "textColor", "property": "color", "type": "color" },
+				{ "attr": "gap", "property": "gap", "type": "length", "responsive": true },
+				{ "attr": "verticalAlign", "property": "align-items", "type": "enum", "values": [ "flex-start", "center", "flex-end" ] },
+				{ "attr": "textAlign", "property": "text-align", "type": "enum", "values": [ "left", "center", "right" ], "responsive": true },
+				{ "attr": "closeSize", "property": "--cf65-icon-size", "type": "length", "selector": " .cf65-notification__close" },
+				{ "attr": "closeColor", "property": "color", "type": "color", "selector": " .cf65-notification__close" },
+				{ "attr": "closeColorHover", "property": "color", "type": "color", "state": "hover", "hoverScope": "selector", "selector": " .cf65-notification__close" }
 			]
 		}
 	},

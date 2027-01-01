@@ -11,6 +11,7 @@ import { PanelBody } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 import ColorPanel from '../../components/color-panel';
+import GradientFields from '../../components/gradient-fields';
 import InspectorTabs from '../../components/inspector-tabs';
 import LengthControl from '../../components/length-control';
 import {
@@ -19,6 +20,7 @@ import {
 	ProgressControls,
 } from '../../components/progress';
 import ResponsiveLength from '../../components/responsive-length';
+import { PartTypographyPanel } from '../../components/text-style-panels';
 import { withPanels } from '../../extensions/panels/definitions';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
 import useBlockCss from '../../styles/use-block-css';
@@ -80,6 +82,16 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									}
 								/>
 							</PanelBody>
+							<PartTypographyPanel
+								{ ...props }
+								title={ __( 'Bezeichnung', 'cf65-blocks' ) }
+								part="label"
+							/>
+							<PartTypographyPanel
+								{ ...props }
+								title={ __( 'Prozentzahl', 'cf65-blocks' ) }
+								part="value"
+							/>
 							<ColorPanel
 								title={ __( 'Farben', 'cf65-blocks' ) }
 								colorSettings={ [
@@ -110,8 +122,29 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 												textColor: next,
 											} ),
 									},
+									{
+										label: __(
+											'Prozentzahl',
+											'cf65-blocks'
+										),
+										value: attributes.valueColor,
+										onChange: ( next ) =>
+											setAttributes( {
+												valueColor: next,
+											} ),
+									},
 								] }
-							/>
+							>
+								<GradientFields
+									{ ...props }
+									label={ __(
+										'Zweite Füllfarbe (Verlauf)',
+										'cf65-blocks'
+									) }
+									colorAttribute="fillColor2"
+									angleAttribute="fillAngle"
+								/>
+							</ColorPanel>
 						</>
 					}
 				/>

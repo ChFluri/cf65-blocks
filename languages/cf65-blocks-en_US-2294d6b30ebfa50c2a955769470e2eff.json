@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T18:18:23+00:00",
+    "translation-revision-date": "2027-01-01T18:34:41+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/icon\/index.js",
     "domain": "messages",
@@ -424,6 +424,9 @@
             "Gr\u00f6sse": [
                 "Size"
             ],
+            "Form": [
+                "Shape"
+            ],
             "Drehung (Grad)": [
                 "Rotation (degrees)"
             ],
@@ -498,9 +501,6 @@
             ],
             "Gr\u00f6sse & Effekte": [
                 "Size & effects"
-            ],
-            "Form": [
-                "Shape"
             ],
             "Hintergrundform": [
                 "Background shape"

@@ -8,11 +8,19 @@ import LengthControl from '../../components/length-control';
 import ResponsiveControl from '../../components/responsive-control';
 import ResponsiveLength from '../../components/responsive-length';
 import { withPanels } from '../../extensions/panels/definitions';
-import { blockClassName, useUniqueId } from '../../extensions/unique-id';
+import { useUniqueId } from '../../extensions/unique-id';
 import useBlockCss from '../../styles/use-block-css';
 import metadata from './block.json';
+import { dividerClassName } from './save';
 
 const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
+
+const DESIGN_OPTIONS = [
+	{ label: __( 'Linie', 'cf65-blocks' ), value: '' },
+	{ label: __( 'Balken', 'cf65-blocks' ), value: 'bar' },
+	{ label: __( 'Punkte', 'cf65-blocks' ), value: 'dots' },
+	{ label: __( 'Sternchen', 'cf65-blocks' ), value: 'asterisks' },
+];
 
 const STYLE_OPTIONS = [
 	{ label: __( 'Standard', 'cf65-blocks' ), value: '' },
@@ -36,7 +44,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 	const css = useBlockCss( uniqueId, STYLE_MAP, attributes );
 	const blockProps = useBlockProps( {
-		className: blockClassName( 'divider', uniqueId ),
+		className: dividerClassName( attributes ),
 		role: 'separator',
 	} );
 	const props = { attributes, setAttributes };
@@ -82,15 +90,29 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								<SelectControl
 									__nextHasNoMarginBottom
 									__next40pxDefaultSize
-									label={ __( 'Stil', 'cf65-blocks' ) }
-									value={ attributes.lineStyle ?? '' }
-									options={ STYLE_OPTIONS }
+									label={ __( 'Form', 'cf65-blocks' ) }
+									value={ attributes.design ?? '' }
+									options={ DESIGN_OPTIONS }
 									onChange={ ( next ) =>
 										setAttributes( {
-											lineStyle: next || undefined,
+											design: next || undefined,
 										} )
 									}
 								/>
+								{ ! attributes.design && (
+									<SelectControl
+										__nextHasNoMarginBottom
+										__next40pxDefaultSize
+										label={ __( 'Stil', 'cf65-blocks' ) }
+										value={ attributes.lineStyle ?? '' }
+										options={ STYLE_OPTIONS }
+										onChange={ ( next ) =>
+											setAttributes( {
+												lineStyle: next || undefined,
+											} )
+										}
+									/>
+								) }
 								<LengthControl
 									label={ __( 'Stärke', 'cf65-blocks' ) }
 									value={ attributes.thickness }

@@ -49,6 +49,18 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								attribute="height"
 								label={ __( 'Höhe', 'cf65-blocks' ) }
 							/>
+							<ResponsiveLength
+								attributes={ attributes }
+								setAttributes={ setAttributes }
+								attribute="shapeWidth"
+								label={ __( 'Breite der Form', 'cf65-blocks' ) }
+							/>
+							<p className="components-base-control__help">
+								{ __(
+									'Zum Beispiel 200 %: Die Form wird breiter und am Rand abgeschnitten.',
+									'cf65-blocks'
+								) }
+							</p>
 							<ToggleControl
 								__nextHasNoMarginBottom
 								label={ __(

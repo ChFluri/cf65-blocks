@@ -337,7 +337,8 @@ Horizontale Linie. Ausgegeben als `<div role="separator">` statt `<hr>`, damit T
 |---|---|---|
 | Layout → Grösse | Breite | responsiv; Standard 100 % |
 | Layout → Grösse | Ausrichtung | responsiv; Links, Mitte, Rechts (wirkt bei Breite unter 100 %) |
-| Style → Linie | Stil, Stärke | Durchgezogen, Gestrichelt, Gepunktet, Doppelt; Standard `1px` durchgezogen |
+| Style → Linie | Form | Linie (Standard), Balken, Punkte, Sternchen; die *Stärke* ist dann die Grösse der Form |
+| Style → Linie | Stil, Stärke | Stil nur bei *Linie*: Durchgezogen, Gestrichelt, Gepunktet, Doppelt; Standard `1px` durchgezogen |
 | Style → Farben | Linie | Standard: Textfarbe |
 
 ### 3.8 Trenner (`cf65/separator`)
@@ -348,6 +349,7 @@ Dekorative Form als Übergang zwischen Abschnitten, z. B. unten an einem farbige
 |---|---|---|
 | Layout → Form | Form | Welle, Kurve, Schräge, Dreieck, Wellen, Berge, Zickzack, Pfeil, Wolken, Schwung, Buch, Pyramiden |
 | Layout → Form | Höhe | responsiv; Standard `80px` |
+| Layout → Form | Breite der Form | responsiv; z. B. `200%`, die Form wird am Rand abgeschnitten |
 | Layout → Form | Horizontal / Vertikal spiegeln | vertikal gespiegelt passt die Form an den oberen Rand eines Abschnitts |
 | Style → Farben | Form | Standard: Textfarbe |
 | Layout/Style | Panels | Aussenabstand, Hintergrundfarbe (Fläche hinter der Form) |
@@ -559,8 +561,10 @@ Hinweisbox mit farbigem Rand links, als `<div role="note">` ausgegeben. Vorlage:
 | Layout → Hinweis | Typ | *Info* (blau), *Erfolg* (grün), *Warnung* (orange), *Fehler* (rot): Standardfarben und -icon |
 | Layout → Hinweis | Icon anzeigen, Icon | Beim Typwechsel wechselt das Icon mit, solange es nicht von Hand geändert wurde |
 | Layout → Hinweis | Schliessen-Button, Beschriftung für Screenreader | Besucher blenden den Hinweis aus, beim nächsten Seitenaufruf erscheint er wieder; Standard-Beschriftung „Schliessen“ |
-| Style → Icon | Icon-Grösse | responsiv, Standard `1.5em` |
-| Style → Farben | Akzent, Icon, Text | *Akzent* = Randfarbe und Standard-Icon-Farbe; den Hintergrund steuert das Panel *Hintergrundfarbe* |
+| Layout → Anordnung | Senkrechte Ausrichtung, Abstand | Lage von Icon und Schliessen-Button neben dem Text; Abstand responsiv |
+| Layout → Ausrichtung | Textausrichtung | responsiv |
+| Style → Icon | Icon-Grösse, Grösse des Schliessen-Buttons | Icon responsiv, Standard `1.5em` |
+| Style → Farben | Akzent, Icon, Text, Schliessen-Button (auch bei Hover) | *Akzent* = Randfarbe und Standard-Icon-Farbe; den Hintergrund steuert das Panel *Hintergrundfarbe* |
 
 Der Schliessen-Button funktioniert nur im Frontend. Im Editor ist er bloss als Vorschau zu sehen.
 
@@ -678,9 +682,12 @@ Senkrechte Linie mit einem Punkt pro Eintrag, z. B. für Firmengeschichte oder P
 |---|---|---|
 | Layout → Zeitleiste | Anordnung | *Einträge rechts der Linie* (Standard) oder *Abwechselnd*: Linie in der Mitte, Einträge abwechselnd links (rechtsbündig) und rechts; ab Tablet-Breite, mobil alle rechts |
 | Layout → Zeitleiste | Abstand zwischen Einträgen | responsiv, Standard `2em` |
+| Layout → Zeitleiste | Abstand zur Linie | responsiv, Standard `1.5em` |
 | Style → Linie und Punkte | Linienbreite, Punktgrösse | Standard `2px` und `1em` |
-| Style → Farben | Linie, Punkte, Text | Standard: hellgraue Linie, blaue Punkte |
-| Eintrag: Style → Farben | Punkt | nur dieser Eintrag; leer = Farbe der Zeitleiste |
+| Style → Linie und Punkte | Eckenradius, Rahmenbreite und Abstand der Punkte von oben | Radius `0` ergibt Quadrate |
+| Style → Farben | Linie, zweite Linienfarbe (Verlauf), Punkte und ihr Rahmen, Text | Standard: hellgraue Linie, blaue Punkte |
+| Eintrag: Layout | Textausrichtung, Abstand der Blöcke | responsiv |
+| Eintrag: Style → Farben | Punkt, Rahmen des Punkts, Text | nur dieser Eintrag; leer = wie die Zeitleiste |
 
 Der Punkt sitzt auf Höhe der ersten Zeile. Hat ein Eintrag Innenabstand oben, rutscht der Text nach unten, der Punkt nicht.
 
@@ -771,7 +778,9 @@ Bezeichnung (direkt im Block getippt) und Prozentwert über einem Balken, z. B. 
 | Layout → Fortschrittsbalken | Beim Sichtbarwerden füllen | Standard an; aus = sofort voll |
 | Layout → Fortschrittsbalken | Abstand Text – Balken | responsiv |
 | Style → Balken | Höhe, Eckenradius | Höhe responsiv, Standard `0.75em` |
-| Style → Farben | Füllung, Hintergrund des Balkens, Text | Standard: Textfarbe bzw. deren 15-%-Ton |
+| Style → Bezeichnung, Prozentzahl | Typografie | Grösse und Zeilenhöhe pro Gerät |
+| Style → Farben | Füllung, Hintergrund des Balkens, Text, Prozentzahl | Standard: Textfarbe bzw. deren 15-%-Ton |
+| Style → Farben | Zweite Füllfarbe (Verlauf), Winkel | auch bei Hover |
 
 #### Fortschrittskreis (`cf65/progress-circle`)
 
@@ -784,7 +793,7 @@ Kreis mit dem Prozentwert in der Mitte, darunter die Bezeichnung. Einstellungen 
 | Style → Kreis | Grösse | responsiv, Standard `8em` |
 | Style → Kreis | Linienstärke | 1–25, Standard 8 |
 | Style → Kreis | Linienende | abgerundet (Standard) oder gerade |
-| Style → Kreis | Schriftgrösse der Prozentzahl | responsiv |
+| Style → Prozentzahl, Bezeichnung | Typografie | Grösse und Zeilenhöhe pro Gerät |
 | Style → Farben | Füllung, Hintergrund des Kreises, Prozentzahl, Text | |
 
 #### Countdown (`cf65/countdown`)

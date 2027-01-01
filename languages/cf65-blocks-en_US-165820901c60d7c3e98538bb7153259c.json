@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T18:18:23+00:00",
+    "translation-revision-date": "2027-01-01T18:34:41+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/separator\/index.js",
     "domain": "messages",
@@ -58,6 +58,9 @@
             "Farben": [
                 "Colors"
             ],
+            "Form": [
+                "Shape"
+            ],
             "H\u00f6he": [
                 "Height"
             ],
@@ -100,8 +103,11 @@
             "Blob %d": [
                 "Blob %d"
             ],
-            "Form": [
-                "Shape"
+            "Breite der Form": [
+                "Shape width"
+            ],
+            "Zum Beispiel 200 %: Die Form wird breiter und am Rand abgeschnitten.": [
+                "For example 200%: the shape becomes wider and is cut off at the edge."
             ],
             "Horizontal spiegeln": [
                 "Flip horizontally"

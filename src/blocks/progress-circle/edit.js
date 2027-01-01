@@ -14,6 +14,7 @@ import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import { clampProgress, ProgressControls } from '../../components/progress';
 import ResponsiveLength from '../../components/responsive-length';
+import { PartTypographyPanel } from '../../components/text-style-panels';
 import { withPanels } from '../../extensions/panels/definitions';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
 import useBlockCss from '../../styles/use-block-css';
@@ -112,15 +113,18 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 										} )
 									}
 								/>
-								<ResponsiveLength
-									{ ...props }
-									attribute="valueSize"
-									label={ __(
-										'Schriftgrösse der Prozentzahl',
-										'cf65-blocks'
-									) }
-								/>
 							</PanelBody>
+							<PartTypographyPanel
+								{ ...props }
+								title={ __( 'Prozentzahl', 'cf65-blocks' ) }
+								part="value"
+								lineHeight={ 1 }
+							/>
+							<PartTypographyPanel
+								{ ...props }
+								title={ __( 'Bezeichnung', 'cf65-blocks' ) }
+								part="label"
+							/>
 							<ColorPanel
 								title={ __( 'Farben', 'cf65-blocks' ) }
 								colorSettings={ [

@@ -11,6 +11,10 @@
 	--cf65-timeline-marker-size: 1em;
 	--cf65-timeline-gutter: 1.5em;
 	--cf65-timeline-marker-top: 0.3em;
+	--cf65-timeline-line-color2: initial;
+	--cf65-timeline-marker-radius: 50%;
+	--cf65-timeline-marker-border-width: 0;
+	--cf65-timeline-marker-border-color: currentcolor;
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -26,7 +30,7 @@
 	bottom: 0;
 	left: calc((var(--cf65-timeline-marker-size) - var(--cf65-timeline-line-width)) / 2);
 	width: var(--cf65-timeline-line-width);
-	background-color: var(--cf65-timeline-line-color);
+	background: linear-gradient(var(--cf65-timeline-line-color), var(--cf65-timeline-line-color2, var(--cf65-timeline-line-color)));
 	pointer-events: none;
 }
 
@@ -52,7 +56,8 @@
 	box-sizing: border-box;
 	width: var(--cf65-timeline-marker-size);
 	height: var(--cf65-timeline-marker-size);
-	border-radius: 50%;
+	border: var(--cf65-timeline-marker-border-width) solid var(--cf65-timeline-marker-border-color);
+	border-radius: var(--cf65-timeline-marker-radius);
 	background-color: var(--cf65-timeline-marker-color);
 	pointer-events: none;
 }

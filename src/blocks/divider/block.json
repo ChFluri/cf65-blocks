@@ -16,7 +16,8 @@
 		"thickness": { "type": "string" },
 		"color": { "type": "string" },
 		"width": { "type": "object" },
-		"align": { "type": "object" }
+		"align": { "type": "object" },
+		"design": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -49,7 +50,9 @@
 					"type": "enum",
 					"values": [ "0 auto", "auto", "auto 0" ],
 					"responsive": true
-				}
+				},
+				{ "attr": "thickness", "property": "--cf65-divider-size", "type": "length" },
+				{ "attr": "color", "property": "--cf65-divider-color", "type": "color" }
 			]
 		}
 	},

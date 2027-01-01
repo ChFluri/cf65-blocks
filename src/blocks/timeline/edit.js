@@ -80,6 +80,14 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									'cf65-blocks'
 								) }
 							/>
+							<ResponsiveLength
+								{ ...props }
+								attribute="gutter"
+								label={ __(
+									'Abstand zur Linie',
+									'cf65-blocks'
+								) }
+							/>
 						</PanelBody>
 					}
 					style={
@@ -98,6 +106,27 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									'markerSize',
 									__( 'Punktgrösse', 'cf65-blocks' )
 								) }
+								{ length(
+									'markerRadius',
+									__(
+										'Eckenradius der Punkte',
+										'cf65-blocks'
+									)
+								) }
+								{ length(
+									'markerBorderWidth',
+									__(
+										'Rahmenbreite der Punkte',
+										'cf65-blocks'
+									)
+								) }
+								{ length(
+									'markerTop',
+									__(
+										'Abstand der Punkte von oben',
+										'cf65-blocks'
+									)
+								) }
 							</PanelBody>
 							<ColorPanel
 								title={ __( 'Farben', 'cf65-blocks' ) }
@@ -111,11 +140,33 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 											} ),
 									},
 									{
+										label: __(
+											'Zweite Linienfarbe (Verlauf)',
+											'cf65-blocks'
+										),
+										value: attributes.lineColor2,
+										onChange: ( next ) =>
+											setAttributes( {
+												lineColor2: next,
+											} ),
+									},
+									{
 										label: __( 'Punkte', 'cf65-blocks' ),
 										value: attributes.markerColor,
 										onChange: ( next ) =>
 											setAttributes( {
 												markerColor: next,
+											} ),
+									},
+									{
+										label: __(
+											'Rahmen der Punkte',
+											'cf65-blocks'
+										),
+										value: attributes.markerBorderColor,
+										onChange: ( next ) =>
+											setAttributes( {
+												markerBorderColor: next,
 											} ),
 									},
 									{

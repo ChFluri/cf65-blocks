@@ -1885,9 +1885,8 @@ function convertNotification( block, context ) {
 				/^(?:cf65|style)/.test( key )
 		)
 	);
-	[ 'dismissibleSize', 'dismissibleColor' ].forEach( ( key ) =>
-		block.get( key )
-	);
+	const closeSize = length( block.get( 'dismissibleSize' ) );
+	const closeColor = block.color( 'dismissibleColor' );
 	return {
 		name: 'cf65/notification',
 		attributes: {
@@ -1895,6 +1894,8 @@ function convertNotification( block, context ) {
 			type: NOTE_COLORS[ type ] ? type : 'success',
 			showIcon: false,
 			dismissible: block.attrs.isDismissible !== false,
+			closeSize,
+			closeColor,
 			textColor: '#ffffff',
 			styleBackgroundColor:
 				own || ! colored
@@ -1915,13 +1916,6 @@ function convertDivider( block, context ) {
 		block.attrs.className ?? ''
 	)?.[ 1 ];
 	const dots = style === 'dots' || style === 'asterisks';
-	if ( dots ) {
-		context.notes.push( {
-			block: block.name,
-			type: 'attribute',
-			value: `is-style-${ style }`,
-		} );
-	}
 	const height = block.lengths( 'height' );
 	let thickness = '1px';
 	if ( dots ) {
@@ -1933,7 +1927,7 @@ function convertDivider( block, context ) {
 		name: 'cf65/divider',
 		attributes: {
 			...common( block, context ),
-			lineStyle: dots ? 'dotted' : undefined,
+			design: style,
 			thickness: height?.desktop ?? thickness,
 			color: block.color( 'color' ) ?? '#dddddd',
 			width: block.lengths( 'width', '%' ) ?? {
@@ -1976,28 +1970,30 @@ function convertProgress( block, context ) {
 		100,
 		Math.max( 0, Math.round( ( value / max ) * 1000 ) / 10 )
 	);
-	const type = typography( block );
+	const type = partTypography( block, context, '', 'label' );
+	// Der Text in Stackable umfasst Bezeichnung und Prozentzahl.
+	const styles = {
+		...type.styles,
+		...partTypography( block, context, '', 'value' ).styles,
+	};
 	const shown = block.get( 'showText' );
 	const label = block.find( '.stk-progress-bar__text' )?.textContent.trim();
 	const animate = block.get( 'progressAnimate' );
 	block.get( 'progressAriaValueText' );
 	block.get( 'text' );
-	lost(
-		block,
-		context,
-		type,
-		[ ...TITLE_LOST, 'fontSize', 'fontWeight' ],
-		'typography'
-	);
+	// Der Kreis kennt keinen Verlauf, er bleibt als Hinweis stehen.
+	const gradient =
+		! circle && block.get( 'progressColorType' ) === 'gradient';
 	const attributes = {
 		...common( block, context ),
+		...styles,
 		label: label || undefined,
 		value: percent,
 		showValue: shown !== false,
 		animate: animate !== false,
 		fillColor: block.color( 'progressColor1' ) ?? '#3498db',
 		trackColor: block.color( 'progressBackgroundColor' ) ?? '#f0f0f0',
-		textColor: type.textColor,
+		textColor: type.color,
 	};
 	return {
 		name: circle ? 'cf65/progress-circle' : 'cf65/progress-bar',
@@ -2011,6 +2007,13 @@ function convertProgress( block, context ) {
 				}
 			: {
 					...attributes,
+					...( gradient && {
+						fillColor2: block.color( 'progressColor2' ),
+						fillAngle: `${ number(
+							'progressColorGradientDirection',
+							90
+						) }deg`,
+					} ),
 					barHeight: {
 						desktop:
 							length( block.get( 'progressSize' ) ) ?? '32px',
