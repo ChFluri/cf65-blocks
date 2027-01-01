@@ -1546,6 +1546,23 @@ describe( 'Sammelumwandlung ohne Editor', () => {
 			result.innerBlocks[ 0 ].innerBlocks.map( ( { name } ) => name )
 		).toEqual( [ 'cf65/text', 'core/missing', 'cf65/text' ] );
 	} );
+
+	it( 'dynamische Blöcke bleiben erhalten', () => {
+		const markup = buildMarkup(
+			analyse(
+				block(
+					'countdown',
+					{},
+					'<div data-stk-countdown-date="2027-06-01T09:30" data-stk-countdown-type="dueDate"></div>'
+				) + block( 'table-of-contents', {}, '<nav></nav>' )
+			).nodes
+		);
+		blocksApi.setUnregisteredTypeHandlerName( 'core/missing' );
+		expect( markup ).toContain( '"date":"2027-06-01T09:30"' );
+		expect( markup ).toMatch(
+			/<!-- wp:cf65\/table-of-contents [^\n]+\/-->/
+		);
+	} );
 } );
 
 describe( 'Boxen', () => {
@@ -2008,6 +2025,135 @@ describe( 'Accordion, Tabs, Zeitleiste und kleine Blöcke', () => {
 				.notes
 		).toContainEqual( {
 			block: 'stackable/progress-bar',
+			type: 'unsupported',
+		} );
+	} );
+
+	it( 'Zitat: Icon und Text nebeneinander, Abstand aussen nur einmal', () => {
+		const { first, notes } = convert(
+			block(
+				'blockquote',
+				{ hasContainer: true, blockMargin: { top: 10 } },
+				`<blockquote class="stk-block-blockquote"><div class="stk-container">${ icon }${ text() }</div></blockquote>`
+			)
+		);
+		expect( notes ).toEqual( [] );
+		expect( first.name ).toBe( 'cf65/columns' );
+		expect( first.attributes.styleMarginTop ).toEqual( {
+			desktop: '10px',
+		} );
+		expect( first.attributes ).toMatchObject( {
+			gap: { desktop: '16px' },
+			wrap: { desktop: 'nowrap' },
+			styleBackgroundColor: '#ffffff',
+		} );
+		const [ left, right ] = first.innerBlocks;
+		expect( left.attributes.width ).toEqual( {
+			desktop: '36px',
+			mobile: '36px',
+		} );
+		expect( left.innerBlocks[ 0 ].name ).toBe( 'cf65/icon' );
+		expect( right.innerBlocks[ 0 ].name ).toBe( 'cf65/text' );
+
+		expect(
+			convert(
+				block(
+					'blockquote',
+					{},
+					`<blockquote class="stk-block-blockquote">${ text() }</blockquote>`
+				)
+			).first.name
+		).toBe( 'cf65/card' );
+	} );
+
+	it( 'Inhaltsverzeichnis: Ebenen, Titel und Hinweis bei Ausnahmen', () => {
+		const contents = ( attributes ) =>
+			convert(
+				block(
+					'table-of-contents',
+					attributes,
+					'<nav><p class="stk-table-of-contents__title">Übersicht</p></nav>'
+				)
+			);
+		const { first, notes } = contents( {
+			includeH5: false,
+			includeH6: false,
+			headings: [ { content: 'A' } ],
+		} );
+		expect( notes ).toEqual( [] );
+		expect( first ).toMatchObject( {
+			name: 'cf65/table-of-contents',
+			attributes: { title: 'Übersicht', minLevel: 2, maxLevel: 4 },
+		} );
+		expect(
+			contents( {
+				includeH3: false,
+				headings: [ { content: 'A', isExcluded: true } ],
+			} ).notes
+		).toHaveLength( 2 );
+	} );
+
+	it( 'Countdown: festes Datum, wiederkehrend bleibt', () => {
+		const countdown = ( type, attributes = {} ) =>
+			convert(
+				block(
+					'countdown',
+					attributes,
+					`<div class="stk-block-countdown" data-stk-countdown-date="2027-06-01T09:30" data-stk-countdown-type="${ type }" data-stk-countdown-action="showMessage"><p class="stk-block-countdown__label">Days</p><p class="stk-block-countdown__message">Vorbei</p></div>`
+				)
+			);
+		const { first, notes } = countdown( 'dueDate', {
+			secondShow: false,
+			digitFontSize: 50,
+		} );
+		expect( notes ).toEqual( [] );
+		expect( first ).toMatchObject( {
+			name: 'cf65/countdown',
+			attributes: {
+				date: '2027-06-01T09:30',
+				showDays: true,
+				showSeconds: false,
+				expiry: 'text',
+				expiredText: 'Vorbei',
+				numberSize: { desktop: '50px' },
+				boxBackground: 'transparent',
+			},
+		} );
+		expect( countdown( 'recurring' ).notes ).toContainEqual( {
+			block: 'stackable/countdown',
+			type: 'unsupported',
+		} );
+	} );
+
+	it( 'Karte: nur mit Koordinaten', () => {
+		const map = ( attributes ) =>
+			convert(
+				block(
+					'map',
+					attributes,
+					'<div class="stk-block-map"><div class="stk-block-map__canvas"></div></div>'
+				)
+			);
+		const { first, notes } = map( {
+			usesApiKey: true,
+			location: { lat: 47.05, lng: 8.31 },
+			address: 'Luzern',
+			zoom: 14,
+			height: 400,
+		} );
+		expect( notes ).toEqual( [] );
+		expect( first ).toMatchObject( {
+			name: 'cf65/map',
+			attributes: {
+				lat: 47.05,
+				lng: 8.31,
+				zoom: 14,
+				address: 'Luzern',
+				height: { desktop: '400px' },
+			},
+		} );
+		expect( map( { address: 'Luzern' } ).notes ).toContainEqual( {
+			block: 'stackable/map',
 			type: 'unsupported',
 		} );
 	} );

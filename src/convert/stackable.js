@@ -2022,6 +2022,272 @@ function convertProgress( block, context ) {
 	};
 }
 
+/* ------------------------------ Zitat, Inhaltsverzeichnis, Countdown, Karte */
+
+/**
+ * Zitat: In Stackable ein Behälter mit Icon und Text nebeneinander. Unser
+ * Zitat kennt kein Icon, deshalb zwei Spalten, die auch auf dem Handy
+ * nebeneinander bleiben. Anders aufgebaute Zitate werden zur Karte.
+ *
+ * @param {Reader}  block   Zitat.
+ * @param {Context} context Umgebung.
+ * @return {Object} Knoten.
+ */
+function convertBlockquote( block, context ) {
+	const card = convertBox( 'cf65/card', { container: false } )(
+		block,
+		context
+	);
+	const { attributes, inner } = card;
+	const [ icon, text ] = inner;
+	const size = icon?.attributes?.size;
+	if (
+		inner.length !== 2 ||
+		icon.name !== 'cf65/icon' ||
+		text.name !== 'cf65/text' ||
+		! isLengths( size ) ||
+		icon.attributes.stylePosition ||
+		block.attrs.innerBlockOrientation ||
+		attributes.linkUrl
+	) {
+		return card;
+	}
+	const padding = icon.attributes.shapePadding;
+	const width = Object.fromEntries(
+		Object.entries( size ).map( ( [ device, value ] ) => [
+			device,
+			[ value, padding, padding ].reduce( add ),
+		] )
+	);
+	delete icon.attributes.styleMarginBottom;
+	return {
+		name: 'cf65/columns',
+		attributes: {
+			...Object.fromEntries(
+				Object.entries( attributes ).filter( ( [ key ] ) =>
+					/^(?:style|cf65|className$|anchor$|minHeight$)/.test( key )
+				)
+			),
+			align: alignment( block ).align,
+			gap: block.lengths( 'innerBlockColumnGap' ) ?? { desktop: '16px' },
+			wrap: { desktop: 'nowrap' },
+			verticalAlign: attributes.verticalAlign,
+		},
+		inner: [
+			{
+				name: 'cf65/column',
+				// Ohne mobilen Wert wäre die Spalte dort 100 % breit.
+				attributes: {
+					width: {
+						...width,
+						mobile: width.mobile ?? width.tablet ?? width.desktop,
+					},
+				},
+				inner: [ icon ],
+			},
+			{ name: 'cf65/column', attributes: {}, inner: [ text ] },
+		],
+	};
+}
+
+/**
+ * Inhaltsverzeichnis: Die Einträge liest cf65 selbst aus den Überschriften.
+ * Ausgeblendete oder umbenannte Einträge und Lücken bei den Ebenen kennt es
+ * nicht.
+ *
+ * @param {Reader}  block   Inhaltsverzeichnis.
+ * @param {Context} context Umgebung.
+ * @return {Object} Knoten.
+ */
+function convertContents( block, context ) {
+	const note = ( value ) =>
+		context.notes.push( { block: block.name, type: 'attribute', value } );
+	const levels = [ 1, 2, 3, 4, 5, 6 ].filter( ( level ) => {
+		const key = `includeH${ level }`;
+		block.get( key );
+		return block.attrs[ key ] ?? level > 1;
+	} );
+	const own = levels.filter( ( level ) => level > 1 );
+	const min = own[ 0 ] ?? 2;
+	const max = own.at( -1 ) ?? 6;
+	if ( own.length !== levels.length || own.length !== max - min + 1 ) {
+		note( 'includeH…' );
+	}
+	const headings = block.get( 'headings' );
+	if (
+		Array.isArray( headings ) &&
+		headings.some( ( item ) => item?.isExcluded || item?.customContent )
+	) {
+		note( 'headings' );
+	}
+	const shown = block.attrs.titleShow !== false;
+	block.get( 'titleShow' );
+	block.get( 'titleText' );
+	return {
+		name: 'cf65/table-of-contents',
+		attributes: {
+			...common( block, context ),
+			showTitle: shown,
+			title:
+				block
+					.find( '.stk-table-of-contents__title' )
+					?.textContent.trim() || undefined,
+			minLevel: min,
+			maxLevel: max,
+			indent: block.lengths( 'indentation' ),
+			itemGap: block.lengths( 'rowGap' ),
+			titleColor: block.color( 'titleTextColor1' ),
+			linkColor: block.color( 'textColor1' ),
+			linkHoverColor: block.color( 'textColor1Hover' ),
+		},
+		inner: [],
+	};
+}
+
+const COUNTDOWN_ALIGN = {
+	left: 'start',
+	'flex-start': 'start',
+	center: 'center',
+	right: 'end',
+	'flex-end': 'end',
+};
+
+/** Beschriftungen, die cf65 selbst setzt. */
+const COUNTDOWN_LABELS =
+	/^(?:days?|hours?|minutes?|seconds?|tage?|stunden?|minuten?|sekunden?)$/i;
+
+/**
+ * Countdown mit festem Datum. Wiederkehrende bleiben unverändert.
+ *
+ * @param {Reader}  block   Countdown.
+ * @param {Context} context Umgebung.
+ * @return {Object|null} Knoten.
+ */
+function convertCountdown( block, context ) {
+	const data = ( name ) =>
+		block.root?.getAttribute( `data-stk-countdown-${ name }` ) || '';
+	const date = data( 'date' );
+	if (
+		data( 'type' ) === 'recurring' ||
+		! /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test( date )
+	) {
+		return null;
+	}
+	const note = ( value ) =>
+		context.notes.push( { block: block.name, type: 'attribute', value } );
+	if ( data( 'timezone' ) ) {
+		// cf65 rechnet mit der Zeitzone der Website.
+		note( 'timezone' );
+	}
+	const labels = [
+		...( block.root?.querySelectorAll( '.stk-block-countdown__label' ) ??
+			[] ),
+	].map( ( label ) => label.textContent.trim() );
+	if (
+		labels.some( ( label ) => label && ! COUNTDOWN_LABELS.test( label ) )
+	) {
+		note( 'label' );
+	}
+	const show = ( key ) => {
+		block.get( key );
+		return block.attrs[ key ] !== false;
+	};
+	const action = data( 'action' );
+	const container = Boolean( block.get( 'hasContainer' ) );
+	const padding = uniform(
+		block.sides(
+			'containerPadding',
+			container ? CONTAINER_PADDING : undefined
+		)
+	);
+	if ( padding === null ) {
+		note( 'containerPadding' );
+	}
+	const align =
+		COUNTDOWN_ALIGN[ block.get( 'contentAlignment' ) ] ??
+		COUNTDOWN_ALIGN[ block.get( 'contentAlign' ) ];
+	return {
+		name: 'cf65/countdown',
+		attributes: {
+			...common( block, context ),
+			date,
+			showDays: show( 'dayShow' ),
+			showHours: show( 'hourShow' ),
+			showMinutes: show( 'minuteShow' ),
+			showSeconds: show( 'secondShow' ),
+			expiry: { showMessage: 'text', hide: 'hide' }[ action ] ?? 'zero',
+			expiredText:
+				( action === 'showMessage' &&
+					block
+						.find( '.stk-block-countdown__message' )
+						?.textContent.trim() ) ||
+				undefined,
+			align: align ?? 'center',
+			gap: block.lengths( 'boxGap' ) ?? { desktop: '16px' },
+			boxPadding: container ? ( padding ?? undefined ) : { desktop: '0' },
+			boxRadius: length( block.get( 'containerBorderRadius' ) ),
+			boxBackground: container
+				? ( block.color( 'containerBackgroundColor' ) ?? '#ffffff' )
+				: 'transparent',
+			numberSize: block.lengths( 'digitFontSize' ) ?? {
+				desktop: '40px',
+			},
+			labelSize: block.lengths( 'labelFontSize' ),
+			numberColor: block.color( 'digitTextColor1' ),
+			labelColor: block.color( 'labelTextColor1' ),
+		},
+		inner: [],
+	};
+}
+
+/** Bedienelemente von Google Maps, die es bei OpenStreetMap nicht gibt. */
+const GOOGLE_CONTROLS = [
+	'usesApiKey',
+	'showZoomButtons',
+	'showMapTypeButtons',
+	'showStreetViewButton',
+	'showFullScreenButton',
+	'showMarker',
+];
+
+/**
+ * Karte: nur mit gespeicherten Koordinaten. Ist bloss eine Adresse
+ * eingetragen, müsste sie erst bei einem Dienst nachgeschlagen werden.
+ *
+ * @param {Reader}  block   Karte.
+ * @param {Context} context Umgebung.
+ * @return {Object|null} Knoten.
+ */
+function convertMap( block, context ) {
+	const { usesApiKey, location } = block.attrs;
+	const lat = Number( location?.lat ?? NaN );
+	const lng = Number( location?.lng ?? NaN );
+	if (
+		! usesApiKey ||
+		! ( Math.abs( lat ) <= 90 ) ||
+		! ( Math.abs( lng ) <= 180 )
+	) {
+		return null;
+	}
+	block.get( 'location' );
+	GOOGLE_CONTROLS.forEach( ( key ) => block.get( key ) );
+	const zoom = Number( block.get( 'zoom' ) ?? 12 );
+	return {
+		name: 'cf65/map',
+		attributes: {
+			...common( block, context ),
+			lat,
+			lng,
+			zoom: Number.isFinite( zoom )
+				? Math.min( 19, Math.max( 1, Math.round( zoom ) ) )
+				: undefined,
+			address: block.get( 'address' ),
+			height: block.lengths( 'height' ) ?? { desktop: '350px' },
+		},
+		inner: [],
+	};
+}
+
 const VERTICAL_ALIGN = {
 	'flex-start': 'flex-start',
 	center: 'center',
@@ -3383,6 +3649,10 @@ const CONVERTERS = {
 	timeline: convertTimeline,
 	notification: convertNotification,
 	divider: convertDivider,
+	blockquote: convertBlockquote,
+	'table-of-contents': convertContents,
+	countdown: convertCountdown,
+	map: convertMap,
 	'progress-bar': convertProgress,
 	'progress-circle': convertProgress,
 	heading: convertText,

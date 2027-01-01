@@ -35,7 +35,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Schatten frei einstellbar** bei allen Blöcken mit Schatten: Farbe, Versatz, Weichheit, Ausdehnung, nach innen; normal und bei Hover. **Filter** beim Bild ebenso: Helligkeit, Kontrast, Sättigung, Graustufen, Sepia, Farbton, Unschärfe.
 - **Position** (Tab Erweitert) für jeden Block: relativ, absolut, haftend oder fest, Versatz pro Seite und Ebene pro Gerät, Überlauf.
 - **Alle Blöcke mit diesen Panels:** Innenabstand pro Seite, Rahmenbreite pro Seite (auch pro Gerät), Aussenabstand links und rechts, Eckenradius pro Ecke.
-- **Stackable umwandeln:** nutzt diese Einstellungen statt eigenem CSS und kennt neu die Blöcke *Hero*, *Card*, *Call to Action*, *Icon Box*, *Pricing Box*, *Price*, *Team Member*, *Testimonial*, *Feature*, *Feature Grid*, *Accordion*, *Tabs*, *Timeline*, *Notification*, *Divider*, *Progress Bar*, *Progress Circle*, *Icon Button* und *Icon List*.
+- **Stackable umwandeln:** nutzt diese Einstellungen statt eigenem CSS und kennt neu die Blöcke *Hero*, *Card*, *Call to Action*, *Icon Box*, *Pricing Box*, *Price*, *Team Member*, *Testimonial*, *Feature*, *Feature Grid*, *Accordion*, *Tabs*, *Timeline*, *Notification*, *Divider*, *Progress Bar*, *Progress Circle*, *Blockquote*, *Table of Contents*, *Countdown*, *Map* (mit Koordinaten), *Icon Button* und *Icon List*.
 
 ### Geändert
 

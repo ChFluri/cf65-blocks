@@ -1425,6 +1425,10 @@ So wird nur der geöffnete Inhalt umgewandelt. Stackable erst entfernen, wenn al
 | Timeline | Zeitleiste, das Datum steht über dem Inhalt |
 | Notification, Divider | Hinweis, Trennlinie |
 | Progress Bar, Progress Circle | Fortschrittsbalken, Fortschrittskreis; mit dynamischem Wert unverändert |
+| Blockquote | Spalten mit Icon und Text nebeneinander, bei anderem Aufbau Karte |
+| Table of Contents | Inhaltsverzeichnis; die Einträge kommen aus den Überschriften, umbenannte oder ausgeblendete Einträge nennt der Dialog |
+| Countdown | Countdown, in der Zeitzone der Website; wiederkehrende bleiben unverändert |
+| Map | Karte von OpenStreetMap, wenn Koordinaten gespeichert sind; nur mit Adresse unverändert |
 | Count Up, Video Popup | Count Up, Video Popup |
 | Carousel, Horizontal Scroller | Carousel, Horizontal Scroller |
 
