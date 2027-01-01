@@ -473,10 +473,19 @@ Vorlage: Bild, Überschrift (H3), Text, Button. Die Karte ist so hoch wie ihr Pl
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Layout → Karte | Abstand zwischen Elementen | responsiv, Standard `1em` |
-| Layout → Karte | Textausrichtung, Vertikale Ausrichtung | responsiv; *Vertikal* verteilt den Inhalt bei gleich hohen Karten |
+| Layout → Karte | Mindesthöhe, Abstand zwischen Elementen | responsiv, Abstand Standard `1em` |
+| Layout → Karte | Textausrichtung, Blöcke waagrecht, Vertikale Ausrichtung | responsiv; *Vertikal* verteilt den Inhalt bei gleich hohen Karten |
+| Layout → Karte | Maximale Inhaltsbreite, Lage des Inhalts | responsiv; ein Bild am Rand bleibt davon unberührt |
+| Layout → Karte | Letzten Block nach unten | z. B. Buttons in gleich hohen Karten auf einer Linie; nicht mit einem Bild neben dem Inhalt |
+| Layout → Bild der Karte | Lage des Bildes | im Inhalt (Standard), oben oder unten bis an den Rand, links oder rechts neben dem Inhalt, hinter dem Inhalt |
+| Layout → Bild der Karte | Breite des Bildes, Auf dem Handy untereinander | nur links und rechts; Breite responsiv, Standard 40 % |
+| Layout → Bild der Karte | Hover des Bildes gilt für die ganze Karte | Zoom, Filter und Farbschicht des Bildes reagieren beim Überfahren der Karte |
+| Layout → Link | Adresse, neuer Tab, Beschriftung | die ganze Karte wird anklickbar; Buttons und Links darin behalten ihr eigenes Ziel |
+| Style → Farben | Text | auch bei Hover |
 
 Standard-Innenabstand `1.5em`, über das Panel *Innenabstand* änderbar.
+
+Die Lage gilt für das **erste Bild** der Karte. Zuschnitt, Zoom, Filter und Farbschicht stellst du beim Bild selbst ein. Neben oder hinter dem Inhalt gibt die Karte die Höhe des Bildes vor, eine Bildunterschrift entfällt dort. Damit Text auf einem Bild dahinter lesbar bleibt, hilft die Farbschicht der Karte oder des Bildes.
 
 #### Hero (`cf65/hero`)
 

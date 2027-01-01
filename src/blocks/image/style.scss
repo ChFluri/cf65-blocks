@@ -22,7 +22,8 @@
 // Rahmen um das Bild (Server und Editor, nur mit passenden Einstellungen;
 // Liste: supports.cf65.frame). Er trägt Grösse, Radius und Schatten und
 // schneidet Zoom und Farbschicht ab. Hover-Werte sind eigene Variablen,
-// damit sie auch in einer ganz verlinkten Spalte wirken.
+// damit sie auch in einer ganz verlinkten Spalte oder Karte wirken, und auf
+// Wunsch beim Überfahren der Karte (`has-media-hover`).
 @property --cf65-image-ov-now {
 	syntax: "<color>";
 	inherits: true;
@@ -80,8 +81,9 @@
 
 .cf65-image__frame:hover,
 .cf65-image__link:focus-visible > .cf65-image__frame,
-.cf65-column__link:is(:hover, :focus-visible) ~ .cf65-image .cf65-image__frame,
-.cf65-column__link:is(:hover, :focus-visible) ~ * .cf65-image__frame {
+.cf65-card.has-media-hover:hover > .cf65-image .cf65-image__frame,
+:is(.cf65-column__link, .cf65-card__link):is(:hover, :focus-visible) ~ .cf65-image .cf65-image__frame,
+:is(.cf65-column__link, .cf65-card__link):is(:hover, :focus-visible) ~ * .cf65-image__frame {
 	--cf65-image-zoom-now: var(--cf65-image-zoom-h, var(--cf65-image-zoom, 1));
 	--cf65-image-filter-now: var(--cf65-image-filter-h, var(--cf65-image-filter, none));
 	--cf65-image-ov-now: var(--cf65-image-ov-h, var(--cf65-image-ov, transparent));

@@ -1,15 +1,175 @@
+@use "../../styles/block-link" as *;
+
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
-// Volle Höhe, damit Karten im Raster gleich hoch sind.
+// Volle Höhe, damit Karten im Raster gleich hoch sind. Der Innenabstand
+// steht zusätzlich in Variablen (block.json), damit ein randloses Bild ihn
+// ausgleichen kann; zurückgesetzt für verschachtelte Karten.
 :where(.cf65-card) {
+	--cf65-card-pt: 1.5em;
+	--cf65-card-pr: 1.5em;
+	--cf65-card-pb: 1.5em;
+	--cf65-card-pl: 1.5em;
+	--cf65-card-media: 40%;
 	display: flex;
 	flex-direction: column;
 	gap: 1em;
+	align-content: start;
 	box-sizing: border-box;
 	height: 100%;
 	padding: 1.5em;
+	transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
 	overflow-wrap: break-word;
 }
 
 :where(.cf65-card) > * {
 	margin-block: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:where(.cf65-card) {
+		transition: none;
+	}
+}
+
+@include block-link(".cf65-card");
+
+// Lage des ersten Bildes der Karte (Klassen aus save()). Das Bild reicht
+// bis an den Rand. Abgeschnitten wird an den Ecken der Karte, ausser der
+// animierte Rahmen leuchtet über sie hinaus.
+$media: ".cf65-image:nth-child(1 of .cf65-image)";
+$extras: ".cf65-card__link, .cf65-dividers, .cf65-border-anim";
+
+.cf65-card.has-media {
+	position: relative;
+}
+
+:where(.cf65-card.has-media:not(.cf65-has-border-anim)) {
+	overflow: hidden;
+}
+
+.cf65-card.has-media > #{$media} {
+	align-self: stretch;
+	justify-self: stretch;
+	box-sizing: border-box;
+	width: auto;
+	max-width: none;
+
+	.cf65-image__link {
+		display: block;
+	}
+
+	.cf65-image__frame,
+	img {
+		display: block;
+		width: 100%;
+		max-width: none;
+		border-radius: 0;
+	}
+}
+
+@mixin media-edge($order, $top, $bottom) {
+	order: $order;
+	margin: $top calc(-1 * var(--cf65-card-pr)) $bottom calc(-1 * var(--cf65-card-pl));
+}
+
+@mixin media-top {
+	@include media-edge(-1, calc(-1 * var(--cf65-card-pt)), 0);
+}
+
+.cf65-card.has-media-top > #{$media} {
+	@include media-top;
+}
+
+// `auto`: auch in einer höheren Karte ganz unten.
+.cf65-card.has-media-bottom > #{$media} {
+	@include media-edge(99, auto, calc(-1 * var(--cf65-card-pb)));
+}
+
+// Das Bild füllt seine Fläche; ihre Höhe gibt der Inhalt vor.
+@mixin media-fill {
+	position: absolute;
+	margin: 0;
+
+	.cf65-image__link,
+	.cf65-image__frame,
+	img {
+		width: 100%;
+		height: 100%;
+		aspect-ratio: auto;
+	}
+
+	img {
+		object-fit: var(--cf65-image-fit, cover);
+		object-position: var(--cf65-image-x, 50%) var(--cf65-image-y, 50%);
+	}
+
+	.cf65-image__caption {
+		display: none;
+	}
+}
+
+// Neben dem Inhalt: Ein absolut positioniertes Element in einem Raster
+// bezieht sich auf seine Spalte, senkrecht ohne Angabe auf die ganze Karte.
+@mixin media-beside {
+	display: grid;
+
+	&.has-media-left {
+		grid-template-columns: calc(var(--cf65-card-media) - var(--cf65-card-pl)) minmax(0, 1fr);
+		column-gap: var(--cf65-card-pl);
+
+		> :not(#{$extras}) {
+			grid-column: 2;
+		}
+
+		> #{$media} {
+			@include media-fill;
+			grid-column: 1 / 2;
+			inset: 0 0 0 calc(-1 * var(--cf65-card-pl));
+		}
+	}
+
+	&.has-media-right {
+		grid-template-columns: minmax(0, 1fr) calc(var(--cf65-card-media) - var(--cf65-card-pr));
+		column-gap: var(--cf65-card-pr);
+
+		> :not(#{$extras}) {
+			grid-column: 1;
+		}
+
+		> #{$media} {
+			@include media-fill;
+			grid-column: 2 / 3;
+			inset: 0 calc(-1 * var(--cf65-card-pr)) 0 0;
+		}
+	}
+}
+
+@media (min-width: 768px) {
+
+	.cf65-card:is(.has-media-left, .has-media-right) {
+		@include media-beside;
+	}
+}
+
+@media (max-width: 767px) {
+
+	.cf65-card.is-media-fixed {
+		@include media-beside;
+	}
+
+	.cf65-card:is(.has-media-left, .has-media-right):not(.is-media-fixed) > #{$media} {
+		@include media-top;
+	}
+}
+
+// Hinter dem Inhalt, unter der Farbschicht der Karte.
+.cf65-card.has-media-cover {
+	isolation: isolate;
+
+	> #{$media} {
+		@include media-fill;
+		inset: 0;
+		z-index: -2;
+	}
 }

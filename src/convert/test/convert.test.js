@@ -1200,6 +1200,74 @@ describe( 'Weitere Blöcke', () => {
 	} );
 } );
 
+describe( 'Karte', () => {
+	const card = ( attributes, inner = text(), after = '' ) =>
+		convert(
+			block(
+				'card',
+				attributes,
+				`<div class="stk-block-card stk-block"><div class="stk-container"><img class="stk-block-card__image" src="/bild.jpg" alt="Alt"/><div class="stk-block-card__content">${ inner }</div>${ after }</div></div>`
+			)
+		);
+
+	it( 'Bild oben, Vorgaben des Containers', () => {
+		const { first, notes } = card( {
+			imageUrl: '/bild.jpg',
+			imageId: 7,
+			imageZoomHover: 1.2,
+			containerPadding: { top: 20, right: 30, bottom: 20, left: 30 },
+			contentAlign: 'center',
+		} );
+		expect( first.name ).toBe( 'cf65/card' );
+		expect( notes ).toEqual( [] );
+		expect( first.attributes ).toMatchObject( {
+			mediaPosition: 'top',
+			styleBackgroundColor: '#ffffff',
+			styleShadow: '0px 4px 24px #0000000a',
+			stylePaddingTop: { desktop: '20px' },
+			stylePaddingLeft: { desktop: '30px' },
+			gap: { desktop: '0' },
+		} );
+		expect( first.innerBlocks.map( ( { name } ) => name ) ).toEqual( [
+			'cf65/image',
+			'cf65/text',
+		] );
+		expect( first.innerBlocks[ 0 ].attributes ).toMatchObject( {
+			url: '/bild.jpg',
+			id: 7,
+			alt: 'Alt',
+			imageHeight: { desktop: '300px' },
+			zoomHover: '1.2',
+		} );
+	} );
+
+	it( 'Bild links, eigene Farben und Link über die Karte', () => {
+		const { first, notes } = card(
+			{
+				className: 'is-style-horizontal',
+				imageUrl: '/bild.jpg',
+				imageWidth: 200,
+				containerBackgroundColor: '#123456',
+				containerShadow: 'none',
+			},
+			text( {}, 'Zum Angebot' ),
+			'<a class="stk-block-link stk--transparent-overlay" href="/angebot/"></a>'
+		);
+		expect( notes ).toEqual( [] );
+		expect( first.attributes ).toMatchObject( {
+			mediaPosition: 'left',
+			mediaWidth: { desktop: '200px' },
+			styleBackgroundColor: '#123456',
+			linkUrl: '/angebot/',
+			linkLabel: 'Zum Angebot',
+		} );
+		expect( first.attributes ).not.toHaveProperty( 'styleShadow' );
+		expect( first.innerBlocks[ 0 ].attributes ).not.toHaveProperty(
+			'imageHeight'
+		);
+	} );
+} );
+
 describe( 'Horizontal Scroller', () => {
 	it( 'übernimmt Scrollbalken, Höhe, Einzug und Spaltenabstand', () => {
 		const { first, notes } = convert(

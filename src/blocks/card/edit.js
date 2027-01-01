@@ -1,19 +1,20 @@
 import {
 	InspectorControls,
+	store as blockEditorStore,
 	useBlockProps,
 	useInnerBlocksProps,
 } from '@wordpress/block-editor';
-import { PanelBody } from '@wordpress/components';
+import { useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
+import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
-import { TEXT_ALIGN_OPTIONS, VERTICAL_OPTIONS } from '../../components/options';
-import ResponsiveLength from '../../components/responsive-length';
-import ResponsiveSelect from '../../components/responsive-select';
 import { withPanels } from '../../extensions/panels/definitions';
-import { blockClassName, useUniqueId } from '../../extensions/unique-id';
+import { useUniqueId } from '../../extensions/unique-id';
 import useBlockCss from '../../styles/use-block-css';
 import metadata from './block.json';
+import { LayoutPanels } from './panels';
+import { cardClassName } from './save';
 
 const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
 
@@ -24,14 +25,26 @@ export const TEMPLATE = [
 	[ 'cf65/button' ],
 ];
 
-export default function Edit( { attributes, setAttributes, clientId } ) {
+export default function Edit( {
+	attributes,
+	setAttributes,
+	clientId,
+	context,
+} ) {
 	const { uniqueId } = attributes;
 
 	useUniqueId( clientId, uniqueId, setAttributes );
 
 	const css = useBlockCss( uniqueId, STYLE_MAP, attributes );
+	const hasImage = useSelect(
+		( select ) =>
+			select( blockEditorStore )
+				.getBlocks( clientId )
+				.some( ( { name } ) => name === 'cf65/image' ),
+		[ clientId ]
+	);
 	const blockProps = useBlockProps( {
-		className: blockClassName( 'card', uniqueId ),
+		className: cardClassName( attributes ),
 	} );
 	const innerBlocksProps = useInnerBlocksProps( blockProps, {
 		template: TEMPLATE,
@@ -44,31 +57,31 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 			<InspectorControls>
 				<InspectorTabs
 					layout={
-						<PanelBody title={ __( 'Karte', 'cf65-blocks' ) }>
-							<ResponsiveLength
-								{ ...props }
-								attribute="gap"
-								label={ __(
-									'Abstand zwischen Elementen',
-									'cf65-blocks'
-								) }
-							/>
-							<ResponsiveSelect
-								{ ...props }
-								attribute="textAlign"
-								label={ __( 'Textausrichtung', 'cf65-blocks' ) }
-								options={ TEXT_ALIGN_OPTIONS }
-							/>
-							<ResponsiveSelect
-								{ ...props }
-								attribute="verticalAlign"
-								label={ __(
-									'Vertikale Ausrichtung',
-									'cf65-blocks'
-								) }
-								options={ VERTICAL_OPTIONS }
-							/>
-						</PanelBody>
+						<LayoutPanels
+							{ ...props }
+							postType={ context?.postType }
+							hasImage={ hasImage }
+						/>
+					}
+					style={
+						<ColorPanel
+							title={ __( 'Farben', 'cf65-blocks' ) }
+							colorSettings={ [
+								{
+									label: __( 'Text', 'cf65-blocks' ),
+									value: attributes.textColor,
+									onChange: ( next ) =>
+										setAttributes( { textColor: next } ),
+									hover: {
+										value: attributes.textColorHover,
+										onChange: ( next ) =>
+											setAttributes( {
+												textColorHover: next,
+											} ),
+									},
+								},
+							] }
+						/>
 					}
 				/>
 			</InspectorControls>

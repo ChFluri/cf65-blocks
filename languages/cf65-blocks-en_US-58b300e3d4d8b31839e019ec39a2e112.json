@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T12:20:04+00:00",
+    "translation-revision-date": "2027-01-01T13:12:37+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/column\/index.js",
     "domain": "messages",
@@ -166,6 +166,15 @@
             "Hintergrund": [
                 "Background"
             ],
+            "Volle Breite": [
+                "Full width"
+            ],
+            "Mindesth\u00f6he": [
+                "Minimum height"
+            ],
+            "Bl\u00f6cke waagrecht": [
+                "Blocks, horizontal"
+            ],
             "Aussen anliegend": [
                 "Space between"
             ],
@@ -175,14 +184,20 @@
             "Gleichm\u00e4ssig": [
                 "Linear"
             ],
+            "Maximale Inhaltsbreite": [
+                "Maximum content width"
+            ],
+            "Lage des Inhalts": [
+                "Content position"
+            ],
+            "Letzten Block nach unten": [
+                "Move last block to the bottom"
+            ],
+            "Ohne Beschriftung ist der Link f\u00fcr Screenreader nicht verst\u00e4ndlich.": [
+                "Without a label, the link is not understandable for screen readers."
+            ],
             "Inhalt der Spalte": [
                 "Column content"
-            ],
-            "Bl\u00f6cke waagrecht": [
-                "Blocks, horizontal"
-            ],
-            "Volle Breite": [
-                "Full width"
             ],
             "Bl\u00f6cke senkrecht": [
                 "Blocks, vertical"
@@ -196,20 +211,8 @@
             "Abstand der Bl\u00f6cke": [
                 "Block spacing"
             ],
-            "Maximale Inhaltsbreite": [
-                "Maximum content width"
-            ],
-            "Lage des Inhalts": [
-                "Content position"
-            ],
-            "Letzten Block nach unten": [
-                "Move last block to the bottom"
-            ],
             "Zum Beispiel Buttons in gleich hohen Spalten auf einer Linie.": [
                 "For example, to line up buttons in columns of equal height."
-            ],
-            "Mindesth\u00f6he": [
-                "Minimum height"
             ],
             "Gr\u00f6sse & Lage": [
                 "Size & position"
@@ -219,9 +222,6 @@
             ],
             "Die ganze Spalte wird anklickbar. Buttons und Links darin behalten ihr eigenes Ziel.": [
                 "The whole column becomes clickable. Buttons and links inside keep their own destination."
-            ],
-            "Ohne Beschriftung ist der Link f\u00fcr Screenreader nicht verst\u00e4ndlich.": [
-                "Without a label, the link is not understandable for screen readers."
             ]
         }
     }

@@ -1,3 +1,5 @@
+@use "block-link" as *;
+
 // Basis für cf65/column – eingebunden von cf65/columns und cf65/feature,
 // weil Block-Styles nur für vorhandene Blöcke geladen werden.
 
@@ -44,36 +46,4 @@
 	}
 }
 
-// Link über die ganze Spalte. Doppelte Klasse: Theme-Regeln für Links
-// (z. B. `position`) dürfen die Fläche nicht verändern.
-:where(.cf65-column--linked) {
-	position: relative;
-}
-
-.cf65-column__link.cf65-column__link {
-	position: absolute;
-	inset: 0;
-	z-index: 1;
-	margin: 0;
-	padding: 0;
-	border: 0;
-	border-radius: inherit;
-	background: none;
-}
-
-.cf65-column__link.cf65-column__link:focus-visible {
-	outline: 2px solid currentcolor;
-	outline-offset: 2px;
-}
-
-// Dynamisches Ziel ohne Wert: kein Link, keine Fläche.
-.cf65-column__link.cf65-column__link:not([href]) {
-	display: none;
-}
-
-// Bedienbares in der Spalte liegt über der Fläche. Absolut positionierte
-// Elemente (verschachtelte Spalten-Links) behalten ihre Position.
-:where(.cf65-column__link ~ *, .cf65-column__link ~ * *):where(a, button, input, select, textarea, summary, label, iframe, video, audio) {
-	position: relative;
-	z-index: 2;
-}
+@include block-link(".cf65-column");
