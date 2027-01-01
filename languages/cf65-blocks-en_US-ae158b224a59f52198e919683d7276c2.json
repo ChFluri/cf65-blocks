@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T18:01:48+00:00",
+    "translation-revision-date": "2027-01-01T18:18:23+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/map\/index.js",
     "domain": "messages",
@@ -55,6 +55,60 @@
             "%s, Regler": [
                 "%s, slider"
             ],
+            "Keiner": [
+                "None"
+            ],
+            "Klein": [
+                "Small"
+            ],
+            "Mittel": [
+                "Medium"
+            ],
+            "Gross": [
+                "Large"
+            ],
+            "Schwarzweiss": [
+                "Black and white"
+            ],
+            "Sepia": [
+                "Sepia"
+            ],
+            "Heller": [
+                "Brighter"
+            ],
+            "Dunkler": [
+                "Darker"
+            ],
+            "Mehr Kontrast": [
+                "More contrast"
+            ],
+            "Kr\u00e4ftige Farben": [
+                "Vivid colors"
+            ],
+            "Blasse Farben": [
+                "Faded colors"
+            ],
+            "Unscharf": [
+                "Blurred"
+            ],
+            "Helligkeit": [
+                "Brightness"
+            ],
+            "Kontrast": [
+                "Contrast"
+            ],
+            "S\u00e4ttigung": [
+                "Saturation"
+            ],
+            "Graustufen": [
+                "Grayscale"
+            ],
+            "Farbton (Grad)": [
+                "Hue (degrees)"
+            ],
+            "Unsch\u00e4rfe (px)": [
+                "Blur (px)"
+            ],
             "Desktop": [
                 "Desktop"
             ],
@@ -67,11 +121,107 @@
             "Ger\u00e4t": [
                 "Device"
             ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Zentriert": [
+                "Center"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Blocksatz": [
+                "Justify"
+            ],
+            "100 \u2013 Haarfein": [
+                "100 \u2013 Thin"
+            ],
+            "200 \u2013 Extraleicht": [
+                "200 \u2013 Extra light"
+            ],
+            "300 \u2013 Leicht": [
+                "300 \u2013 Light"
+            ],
+            "400 \u2013 Normal": [
+                "400 \u2013 Normal"
+            ],
+            "500 \u2013 Medium": [
+                "500 \u2013 Medium"
+            ],
+            "600 \u2013 Halbfett": [
+                "600 \u2013 Semibold"
+            ],
+            "700 \u2013 Fett": [
+                "700 \u2013 Bold"
+            ],
+            "800 \u2013 Extrafett": [
+                "800 \u2013 Extra bold"
+            ],
+            "900 \u2013 Schwarz": [
+                "900 \u2013 Black"
+            ],
+            "Normal": [
+                "Normal"
+            ],
+            "GROSSBUCHSTABEN": [
+                "UPPERCASE"
+            ],
+            "kleinbuchstaben": [
+                "lowercase"
+            ],
+            "Wortanf\u00e4nge Gross": [
+                "Capitalize Words"
+            ],
+            "Kursiv": [
+                "Italic"
+            ],
+            "Keine": [
+                "None"
+            ],
+            "Unterstrichen": [
+                "Underline"
+            ],
+            "Durchgestrichen": [
+                "Strikethrough"
+            ],
+            "Linie oben": [
+                "Overline"
+            ],
+            "Schriftgr\u00f6sse": [
+                "Font size"
+            ],
+            "Schriftst\u00e4rke": [
+                "Font weight"
+            ],
             "Farben": [
                 "Colors"
             ],
             "Text": [
                 "Text"
+            ],
+            "Schriftart": [
+                "Font family"
+            ],
+            "Zeilenh\u00f6he": [
+                "Line height"
+            ],
+            "Buchstabenabstand": [
+                "Letter spacing"
+            ],
+            "Gross-\/Kleinschreibung": [
+                "Upper\/lower case"
+            ],
+            "Schriftstil": [
+                "Font style"
+            ],
+            "Link": [
+                "Link"
+            ],
+            "Eigener Wert": [
+                "Custom value"
             ],
             "Hintergrund": [
                 "Background"
@@ -120,6 +270,30 @@
             ],
             "Linktext": [
                 "Link text"
+            ],
+            "Knopf": [
+                "Button"
+            ],
+            "Aussehen der Karte": [
+                "Map appearance"
+            ],
+            "Eckenradius des Knopfs": [
+                "Button border radius"
+            ],
+            "Filter der Karte": [
+                "Map filter"
+            ],
+            "Wirkt auf der Website, sobald die Karte geladen ist.": [
+                "Takes effect on the website once the map has loaded."
+            ],
+            "Knopf, Text": [
+                "Button, text"
+            ],
+            "Knopf, Hintergrund": [
+                "Button, background"
+            ],
+            "Knopf, Rahmen": [
+                "Button, border"
             ],
             "Adresse in der Seitenleiste eingeben und \u201eKoordinaten suchen\u201c klicken, oder Koordinaten einf\u00fcgen.": [
                 "Enter an address in the sidebar and click \u201cSearch coordinates\u201d, or insert coordinates."

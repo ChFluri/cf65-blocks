@@ -29,7 +29,23 @@
 		"color": { "type": "string" },
 		"colorHover": { "type": "string" },
 		"backgroundColor": { "type": "string" },
-		"backgroundColorHover": { "type": "string" }
+		"backgroundColorHover": { "type": "string" },
+		"direction": { "type": "object" },
+		"borderRadiusTopLeft": { "type": "string" },
+		"borderRadiusTopRight": { "type": "string" },
+		"borderRadiusBottomRight": { "type": "string" },
+		"borderRadiusBottomLeft": { "type": "string" },
+		"borderWidth": { "type": "object" },
+		"borderWidthTop": { "type": "object" },
+		"borderWidthRight": { "type": "object" },
+		"borderWidthBottom": { "type": "object" },
+		"borderWidthLeft": { "type": "object" },
+		"borderStyle": { "type": "string" },
+		"borderColor": { "type": "string" },
+		"borderColorHover": { "type": "string" },
+		"shadow": { "type": "string" },
+		"shadowHover": { "type": "string" },
+		"hoverEffect": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -95,7 +111,24 @@
 					"state": "hover",
 					"selector": " .cf65-social-buttons__link",
 					"hoverScope": "selector"
-				}
+				},
+				{ "attr": "direction", "property": "flex-direction", "type": "enum", "values": [ "row", "column" ], "responsive": true },
+				{ "attr": "justify", "property": "align-items", "type": "enum", "values": [ "flex-start", "center", "flex-end" ], "responsive": true },
+				{ "attr": "borderRadiusTopLeft", "property": "border-top-left-radius", "type": "length", "selector": " .cf65-social-buttons__link" },
+				{ "attr": "borderRadiusTopRight", "property": "border-top-right-radius", "type": "length", "selector": " .cf65-social-buttons__link" },
+				{ "attr": "borderRadiusBottomRight", "property": "border-bottom-right-radius", "type": "length", "selector": " .cf65-social-buttons__link" },
+				{ "attr": "borderRadiusBottomLeft", "property": "border-bottom-left-radius", "type": "length", "selector": " .cf65-social-buttons__link" },
+				{ "attr": "borderWidth", "property": "border-width", "type": "length", "selector": " .cf65-social-buttons__link", "responsive": true, "with": { "border-style": "solid" } },
+				{ "attr": "borderWidthTop", "property": "border-top-width", "type": "length", "selector": " .cf65-social-buttons__link", "responsive": true, "with": { "border-style": "solid" } },
+				{ "attr": "borderWidthRight", "property": "border-right-width", "type": "length", "selector": " .cf65-social-buttons__link", "responsive": true, "with": { "border-style": "solid" } },
+				{ "attr": "borderWidthBottom", "property": "border-bottom-width", "type": "length", "selector": " .cf65-social-buttons__link", "responsive": true, "with": { "border-style": "solid" } },
+				{ "attr": "borderWidthLeft", "property": "border-left-width", "type": "length", "selector": " .cf65-social-buttons__link", "responsive": true, "with": { "border-style": "solid" } },
+				{ "attr": "borderStyle", "property": "border-style", "type": "enum", "selector": " .cf65-social-buttons__link", "values": [ "none", "solid", "dashed", "dotted", "double" ] },
+				{ "attr": "borderColor", "property": "border-color", "type": "color", "selector": " .cf65-social-buttons__link" },
+				{ "attr": "borderColorHover", "property": "border-color", "type": "color", "state": "hover", "hoverScope": "selector", "selector": " .cf65-social-buttons__link" },
+				{ "attr": "shadow", "property": "box-shadow", "type": "shadow", "selector": " .cf65-social-buttons__link" },
+				{ "attr": "shadowHover", "property": "box-shadow", "type": "shadow", "state": "hover", "hoverScope": "selector", "selector": " .cf65-social-buttons__link" },
+				{ "attr": "hoverEffect", "property": "transform", "type": "enum", "state": "hover", "hoverScope": "selector", "selector": " .cf65-social-buttons__link", "values": [ "translateY(-4px)", "translateY(-8px)", "translateY(4px)", "scale(1.05)", "scale(.95)" ] }
 			]
 		}
 	},
