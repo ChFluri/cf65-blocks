@@ -13,6 +13,12 @@
 	--cf65-tabs-active-bg: var(--cf65-tabs-bg);
 	--cf65-tabs-indicator: currentcolor;
 	--cf65-tabs-border: #ddd;
+	--cf65-tabs-size: inherit;
+	--cf65-tabs-weight: inherit;
+	--cf65-tabs-hover-color: initial;
+	--cf65-tabs-hover-bg: initial;
+	--cf65-tabs-radius: 0;
+	--cf65-tabs-fill: 0 1 auto;
 	display: flex;
 	flex-direction: column;
 	box-sizing: border-box;
@@ -27,14 +33,17 @@
 }
 
 :where(.cf65-tabs__tab) {
+	flex: var(--cf65-tabs-fill);
 	margin: 0 0 -1px;
 	padding: var(--cf65-tabs-tab-padding);
 	border: 0;
 	border-bottom: 2px solid transparent;
-	border-radius: 0;
+	border-radius: var(--cf65-tabs-radius) var(--cf65-tabs-radius) 0 0;
 	color: var(--cf65-tabs-color);
 	background-color: var(--cf65-tabs-bg);
 	font: inherit;
+	font-size: var(--cf65-tabs-size);
+	font-weight: var(--cf65-tabs-weight);
 	line-height: inherit;
 	cursor: pointer;
 }
@@ -48,6 +57,19 @@
 	border-bottom-color: var(--cf65-tabs-indicator);
 	color: var(--cf65-tabs-active-color);
 	background-color: var(--cf65-tabs-active-bg);
+}
+
+@media (hover: hover) {
+
+	:where(.cf65-tabs__tab):where(:hover) {
+		color: var(--cf65-tabs-hover-color, var(--cf65-tabs-color));
+		background-color: var(--cf65-tabs-hover-bg, var(--cf65-tabs-bg));
+	}
+
+	:where(.cf65-tabs__tab[aria-selected="true"], .cf65-tabs__tab.is-active):where(:hover) {
+		color: var(--cf65-tabs-hover-color, var(--cf65-tabs-active-color));
+		background-color: var(--cf65-tabs-hover-bg, var(--cf65-tabs-active-bg));
+	}
 }
 
 :where(.cf65-tab) {
@@ -107,7 +129,9 @@
 	}
 
 	:where(.cf65-tabs.is-vertical) :where(.cf65-tabs__tab) {
+		flex: 0 0 auto;
 		margin: 0 -1px 0 0;
+		border-radius: var(--cf65-tabs-radius) 0 0 var(--cf65-tabs-radius);
 		border-right: 2px solid transparent;
 		border-bottom: 0;
 		text-align: start;

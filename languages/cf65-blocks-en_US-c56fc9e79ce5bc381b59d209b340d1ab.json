@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T14:31:23+00:00",
+    "translation-revision-date": "2027-01-01T15:16:01+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/count-up\/index.js",
     "domain": "messages",
@@ -42,24 +42,6 @@
             ],
             "%s, Regler": [
                 "%s, slider"
-            ],
-            "Desktop": [
-                "Desktop"
-            ],
-            "Tablet": [
-                "Tablet"
-            ],
-            "Mobil": [
-                "Mobile"
-            ],
-            "Ger\u00e4t": [
-                "Device"
-            ],
-            "Farben": [
-                "Colors"
-            ],
-            "Text": [
-                "Text"
             ],
             "Keiner": [
                 "None"
@@ -115,6 +97,18 @@
             "Unsch\u00e4rfe (px)": [
                 "Blur (px)"
             ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
             "Standard": [
                 "Default"
             ],
@@ -129,9 +123,6 @@
             ],
             "Blocksatz": [
                 "Justify"
-            ],
-            "Textausrichtung": [
-                "Text alignment"
             ],
             "100 \u2013 Haarfein": [
                 "100 \u2013 Thin"
@@ -187,11 +178,23 @@
             "Linie oben": [
                 "Overline"
             ],
-            "Typografie": [
-                "Typography"
-            ],
             "Schriftgr\u00f6sse": [
                 "Font size"
+            ],
+            "Schriftst\u00e4rke": [
+                "Font weight"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
+            ],
+            "Textausrichtung": [
+                "Text alignment"
+            ],
+            "Typografie": [
+                "Typography"
             ],
             "Mitte": [
                 "Middle"
@@ -231,9 +234,6 @@
             ],
             "Schatten nach innen": [
                 "Inner shadow"
-            ],
-            "Schriftst\u00e4rke": [
-                "Font weight"
             ],
             "Schriftart": [
                 "Font family"

@@ -24,7 +24,7 @@ final class CssGenerator {
 	 * Version der Ausgabe. Erhöhen, wenn sich das erzeugte CSS für gleiche
 	 * Eingaben ändert (macht den CSS-Cache ungültig).
 	 */
-	public const VERSION = 15;
+	public const VERSION = 16;
 
 	/**
 	 * Geräte in Ausgabereihenfolge (Desktop-first) mit Media Query.
@@ -37,7 +37,7 @@ final class CssGenerator {
 
 	private const STATES          = array( 'normal', 'hover' );
 	private const PROPERTY        = '/^(?:[a-z-]+|--[a-z0-9-]+)$/D';
-	private const SELECTOR_SUFFIX = '/^(?: [a-z0-9_-]+| \.[a-z0-9_-]+| > :where\(:not\([.,a-z0-9_-]+\)\)| > :nth-last-child\(1 of :not\([.,a-z0-9_-]+\)\))*$/D';
+	private const SELECTOR_SUFFIX = '/^(?: [a-z0-9_-]+| (?:> )?\.[a-z0-9_-]+| > :where\(:not\([.,a-z0-9_-]+\)\)| > :nth-last-child\(1 of :not\([.,a-z0-9_-]+\)\))*$/D';
 
 	/**
 	 * Erzeugt CSS für eine Blockinstanz.

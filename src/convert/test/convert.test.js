@@ -1546,6 +1546,23 @@ describe( 'Sammelumwandlung ohne Editor', () => {
 			result.innerBlocks[ 0 ].innerBlocks.map( ( { name } ) => name )
 		).toEqual( [ 'cf65/text', 'core/missing', 'cf65/text' ] );
 	} );
+
+	it( 'dynamische Blöcke bleiben erhalten', () => {
+		const markup = buildMarkup(
+			analyse(
+				block(
+					'countdown',
+					{},
+					'<div data-stk-countdown-date="2027-06-01T09:30" data-stk-countdown-type="dueDate"></div>'
+				) + block( 'table-of-contents', {}, '<nav></nav>' )
+			).nodes
+		);
+		blocksApi.setUnregisteredTypeHandlerName( 'core/missing' );
+		expect( markup ).toContain( '"date":"2027-06-01T09:30"' );
+		expect( markup ).toMatch(
+			/<!-- wp:cf65\/table-of-contents [^\n]+\/-->/
+		);
+	} );
 } );
 
 describe( 'Boxen', () => {
@@ -1734,5 +1751,410 @@ describe( 'Feature und Reihenfolge der Spalten', () => {
 				undefined,
 			] );
 		}
+	} );
+} );
+
+describe( 'Accordion, Tabs, Zeitleiste und kleine Blöcke', () => {
+	const heading = ( content, attributes = {} ) =>
+		block(
+			'heading',
+			attributes,
+			`<div class="stk-block"><h4 class="stk-block-heading__text">${ content }</h4></div>`
+		);
+	const icon = block(
+		'icon',
+		{},
+		'<div class="stk-block-icon"><span class="stk--inner-svg"><svg viewBox="0 0 1 1"><path d="M0 0h1"/></svg></span></div>'
+	);
+	const accordion = ( title, attributes = {}, head = {}, reverse = false ) =>
+		block(
+			'accordion',
+			attributes,
+			`<details class="stk-block-accordion">${ column(
+				{
+					htmlTag: 'summary',
+					className:
+						'stk--container-small stk-block-accordion__heading',
+					...head,
+				},
+				block(
+					'icon-label',
+					{},
+					`<div>${
+						reverse
+							? icon + heading( title )
+							: heading( title ) + icon
+					}</div>`
+				)
+			) }${ column(
+				{ className: 'stk-block-accordion__content' },
+				text( {}, `Inhalt ${ title }` )
+			) }</details>`
+		);
+
+	it( 'Accordion: gleiche Nachbarn werden ein Block', () => {
+		const { blocks, notes } = convert(
+			accordion( 'Eins', { startOpen: true } ) +
+				accordion( 'Zwei' ) +
+				accordion( 'Drei', { onlyOnePanelOpen: true } )
+		);
+		expect( notes ).toEqual( [] );
+		expect( blocks.map( ( { name } ) => name ) ).toEqual( [
+			'cf65/accordion',
+			'cf65/accordion',
+		] );
+		const [ first ] = blocks;
+		expect( first.attributes ).toMatchObject( {
+			titleLevel: 4,
+			iconSize: { desktop: '16px' },
+			gap: { desktop: '24px', mobile: '16px' },
+		} );
+		expect(
+			first.innerBlocks.map( ( { attributes } ) => [
+				attributes.title,
+				attributes.open,
+			] )
+		).toEqual( [
+			[ 'Eins', true ],
+			[ 'Zwei', false ],
+		] );
+		expect(
+			first.innerBlocks[ 1 ].innerBlocks[ 0 ].attributes
+		).toMatchObject( { content: 'Inhalt Zwei' } );
+		expect( blocks[ 1 ].attributes.exclusive ).toBe( true );
+	} );
+
+	it( 'Accordion: Container um den Titel, Icon davor', () => {
+		const { first } = convert(
+			accordion(
+				'Eins',
+				{},
+				{ hasContainer: true, containerBackgroundColor: '#123456' },
+				true
+			)
+		);
+		expect( first.attributes ).toMatchObject( {
+			titleBackground: '#123456',
+			titlePadding: { desktop: '16px' },
+			iconSide: '-1',
+		} );
+		expect( first.innerBlocks[ 0 ].attributes.styleShadow ).toBe(
+			'0px 4px 24px #0000000a'
+		);
+	} );
+
+	const tabs = ( labels, panels, attributes = {} ) =>
+		block(
+			'tabs',
+			attributes,
+			`<div class="stk-block-tabs">${ block(
+				'tab-labels',
+				labels,
+				'<div></div>'
+			) }${ block(
+				'tab-content',
+				{},
+				`<div>${ panels.join( '' ) }</div>`
+			) }</div>`
+		);
+	const two = { tabLabels: [ { label: 'Eins' }, { label: 'Zwei' } ] };
+
+	it( 'Tabs: Beschriftungen, Farben und offener Reiter', () => {
+		const { first, notes } = convert(
+			tabs(
+				{
+					...two,
+					blockShadow: 'inset 0px -1px 0px 0px rgba(0,0,0, 0.1)',
+					tabBorderType: 'solid',
+					tabBorderColor: 'transparent',
+					tabBorderWidth: { top: 0, right: 0, bottom: 2, left: 0 },
+					activeTabBorderColor: '#000000',
+					tabTextColor1: '#999999',
+					activeTabTextColor: '#000000',
+					fullWidth: true,
+				},
+				[
+					column( {}, text( {}, 'A' ) ),
+					column( {}, text( {}, 'B' ) ),
+				],
+				{ initialTabOpen: '2', tabOrientation: 'vertical' }
+			)
+		);
+		expect( notes ).toEqual( [] );
+		expect( first.name ).toBe( 'cf65/tabs' );
+		expect( first.attributes ).toMatchObject( {
+			orientation: 'vertical',
+			activeTab: 1,
+			tabFill: '1 1 0%',
+			tabColor: '#999999',
+			activeColor: '#000000',
+			indicatorColor: '#000000',
+			borderColor: '#0000001a',
+			tabPadding: { desktop: '12px' },
+		} );
+		expect(
+			first.innerBlocks.map( ( tab ) => [
+				tab.attributes.title,
+				tab.innerBlocks[ 0 ].attributes.content,
+			] )
+		).toEqual( [
+			[ 'Eins', 'A' ],
+			[ 'Zwei', 'B' ],
+		] );
+	} );
+
+	it( 'Tabs ohne Inhalt bleiben unverändert', () => {
+		expect( convert( tabs( two, [] ) ).notes ).toContainEqual( {
+			block: 'stackable/tabs',
+			type: 'unsupported',
+		} );
+	} );
+
+	it( 'Zeitleiste: Einträge zusammen, Datum als Untertitel', () => {
+		const entry = ( date, attributes = {} ) =>
+			block(
+				'timeline',
+				attributes,
+				`<div class="stk-block-timeline"><div class="stk-block-timeline__date">${ date }</div><div class="stk-block-timeline__content">${ column(
+					{ columnSpacing: { top: 0, right: 0, bottom: 0, left: 0 } },
+					text( {}, `Zu ${ date }` )
+				) }</div></div>`
+			);
+		const { blocks, notes } = convert(
+			entry( '2024', { timelinePosition: 'left' } ) +
+				entry( '2025', { timelineIsLast: true } )
+		);
+		expect( notes ).toEqual( [] );
+		expect( blocks ).toHaveLength( 1 );
+		expect( blocks[ 0 ].attributes ).toMatchObject( {
+			layout: 'alternate',
+			lineWidth: '3px',
+			markerSize: '11px',
+		} );
+		expect(
+			blocks[ 0 ].innerBlocks.map( ( item ) =>
+				item.innerBlocks.map( ( { attributes } ) => attributes.content )
+			)
+		).toEqual( [
+			[ '2024', 'Zu 2024' ],
+			[ '2025', 'Zu 2025' ],
+		] );
+	} );
+
+	it( 'Hinweis: Farbe nach Typ, eigene Farbe geht vor', () => {
+		const note = ( attributes ) =>
+			convert(
+				block(
+					'notification',
+					attributes,
+					`<div class="stk-block-notification"><div class="stk-container">${ text() }</div></div>`
+				)
+			);
+		const { first, notes } = note( { notificationType: 'error' } );
+		expect( notes ).toEqual( [] );
+		expect( first.name ).toBe( 'cf65/notification' );
+		expect( first.attributes ).toMatchObject( {
+			type: 'error',
+			showIcon: false,
+			dismissible: true,
+			styleBackgroundColor: '#d9534f',
+			styleBorderWidth: '0',
+		} );
+		expect(
+			note( {
+				isDismissible: false,
+				containerBackgroundColor: '#123456',
+			} ).first.attributes
+		).toMatchObject( {
+			dismissible: false,
+			styleBackgroundColor: '#123456',
+		} );
+	} );
+
+	it( 'Trennlinie', () => {
+		const divider = ( attributes ) =>
+			convert(
+				block(
+					'divider',
+					attributes,
+					'<div class="stk-block-divider"><hr/></div>'
+				)
+			);
+		expect(
+			divider( { height: 3, width: 80, color: '#ff0000' } ).first
+				.attributes
+		).toMatchObject( {
+			thickness: '3px',
+			width: { desktop: '80%' },
+			color: '#ff0000',
+			align: { desktop: 'auto' },
+		} );
+		const dots = divider( { className: 'is-style-dots' } );
+		expect( dots.first.attributes.lineStyle ).toBe( 'dotted' );
+		expect( dots.notes ).toHaveLength( 1 );
+	} );
+
+	it( 'Fortschritt: Balken und Kreis, dynamischer Wert bleibt', () => {
+		const progress = ( name, attributes ) =>
+			convert(
+				block(
+					name,
+					attributes,
+					'<div><span class="stk-progress-bar__text">PHP</span></div>'
+				)
+			);
+		expect(
+			progress( 'progress-bar', { progressValue: '30', progressMax: 60 } )
+				.first
+		).toMatchObject( {
+			name: 'cf65/progress-bar',
+			attributes: {
+				value: 50,
+				label: 'PHP',
+				barHeight: { desktop: '32px' },
+			},
+		} );
+		expect(
+			progress( 'progress-circle', { progressSize: 200 } ).first
+		).toMatchObject( {
+			name: 'cf65/progress-circle',
+			attributes: { size: { desktop: '200px' }, linecap: 'butt' },
+		} );
+		expect(
+			progress( 'progress-bar', { progressValue: '!#stk_dynamic/x!#' } )
+				.notes
+		).toContainEqual( {
+			block: 'stackable/progress-bar',
+			type: 'unsupported',
+		} );
+	} );
+
+	it( 'Zitat: Icon und Text nebeneinander, Abstand aussen nur einmal', () => {
+		const { first, notes } = convert(
+			block(
+				'blockquote',
+				{ hasContainer: true, blockMargin: { top: 10 } },
+				`<blockquote class="stk-block-blockquote"><div class="stk-container">${ icon }${ text() }</div></blockquote>`
+			)
+		);
+		expect( notes ).toEqual( [] );
+		expect( first.name ).toBe( 'cf65/columns' );
+		expect( first.attributes.styleMarginTop ).toEqual( {
+			desktop: '10px',
+		} );
+		expect( first.attributes ).toMatchObject( {
+			gap: { desktop: '16px' },
+			wrap: { desktop: 'nowrap' },
+			styleBackgroundColor: '#ffffff',
+		} );
+		const [ left, right ] = first.innerBlocks;
+		expect( left.attributes.width ).toEqual( {
+			desktop: '36px',
+			mobile: '36px',
+		} );
+		expect( left.innerBlocks[ 0 ].name ).toBe( 'cf65/icon' );
+		expect( right.innerBlocks[ 0 ].name ).toBe( 'cf65/text' );
+
+		expect(
+			convert(
+				block(
+					'blockquote',
+					{},
+					`<blockquote class="stk-block-blockquote">${ text() }</blockquote>`
+				)
+			).first.name
+		).toBe( 'cf65/card' );
+	} );
+
+	it( 'Inhaltsverzeichnis: Ebenen, Titel und Hinweis bei Ausnahmen', () => {
+		const contents = ( attributes ) =>
+			convert(
+				block(
+					'table-of-contents',
+					attributes,
+					'<nav><p class="stk-table-of-contents__title">Übersicht</p></nav>'
+				)
+			);
+		const { first, notes } = contents( {
+			includeH5: false,
+			includeH6: false,
+			headings: [ { content: 'A' } ],
+		} );
+		expect( notes ).toEqual( [] );
+		expect( first ).toMatchObject( {
+			name: 'cf65/table-of-contents',
+			attributes: { title: 'Übersicht', minLevel: 2, maxLevel: 4 },
+		} );
+		expect(
+			contents( {
+				includeH3: false,
+				headings: [ { content: 'A', isExcluded: true } ],
+			} ).notes
+		).toHaveLength( 2 );
+	} );
+
+	it( 'Countdown: festes Datum, wiederkehrend bleibt', () => {
+		const countdown = ( type, attributes = {} ) =>
+			convert(
+				block(
+					'countdown',
+					attributes,
+					`<div class="stk-block-countdown" data-stk-countdown-date="2027-06-01T09:30" data-stk-countdown-type="${ type }" data-stk-countdown-action="showMessage"><p class="stk-block-countdown__label">Days</p><p class="stk-block-countdown__message">Vorbei</p></div>`
+				)
+			);
+		const { first, notes } = countdown( 'dueDate', {
+			secondShow: false,
+			digitFontSize: 50,
+		} );
+		expect( notes ).toEqual( [] );
+		expect( first ).toMatchObject( {
+			name: 'cf65/countdown',
+			attributes: {
+				date: '2027-06-01T09:30',
+				showDays: true,
+				showSeconds: false,
+				expiry: 'text',
+				expiredText: 'Vorbei',
+				numberSize: { desktop: '50px' },
+				boxBackground: 'transparent',
+			},
+		} );
+		expect( countdown( 'recurring' ).notes ).toContainEqual( {
+			block: 'stackable/countdown',
+			type: 'unsupported',
+		} );
+	} );
+
+	it( 'Karte: nur mit Koordinaten', () => {
+		const map = ( attributes ) =>
+			convert(
+				block(
+					'map',
+					attributes,
+					'<div class="stk-block-map"><div class="stk-block-map__canvas"></div></div>'
+				)
+			);
+		const { first, notes } = map( {
+			usesApiKey: true,
+			location: { lat: 47.05, lng: 8.31 },
+			address: 'Luzern',
+			zoom: 14,
+			height: 400,
+		} );
+		expect( notes ).toEqual( [] );
+		expect( first ).toMatchObject( {
+			name: 'cf65/map',
+			attributes: {
+				lat: 47.05,
+				lng: 8.31,
+				zoom: 14,
+				address: 'Luzern',
+				height: { desktop: '400px' },
+			},
+		} );
+		expect( map( { address: 'Luzern' } ).notes ).toContainEqual( {
+			block: 'stackable/map',
+			type: 'unsupported',
+		} );
 	} );
 } );

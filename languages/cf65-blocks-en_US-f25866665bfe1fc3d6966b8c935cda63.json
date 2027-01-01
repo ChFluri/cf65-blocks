@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T14:31:23+00:00",
+    "translation-revision-date": "2027-01-01T15:16:01+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/price\/index.js",
     "domain": "messages",
@@ -55,9 +55,6 @@
             "Ger\u00e4t": [
                 "Device"
             ],
-            "Farben": [
-                "Colors"
-            ],
             "Standard": [
                 "Default"
             ],
@@ -66,6 +63,9 @@
             ],
             "Rechts": [
                 "Right"
+            ],
+            "Farben": [
+                "Colors"
             ],
             "Ausrichtung": [
                 "Alignment"

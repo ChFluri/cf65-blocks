@@ -697,7 +697,9 @@ Aufklappbare Einträge, z. B. für FAQ. Ein neuer Eintrag enthält einen Text, w
 | Layout → Accordion | Überschrift-Ebene der Titel | H2–H6, Standard H3; gilt für alle Einträge |
 | Layout → Accordion | Icon | Standard Pfeil nach unten; dreht sich beim Öffnen um 180°. Leer = kein Icon |
 | Layout → Accordion | Abstand zwischen Einträgen, Innenabstand Titel und Inhalt, Icon-Grösse | responsiv; Standard: Titel `1em` oben/unten, Inhalt `1em` unten |
-| Style → Farben | Titel, Titel-Hintergrund, beide auch für geöffnete Einträge, Icon, Trennlinie, Text | Standard: hellgraue Linie unter jedem Eintrag |
+| Layout → Accordion | Icon vor dem Titel | Standard: Icon am Ende der Zeile |
+| Style → Titel der Einträge | Schriftgrösse, Schriftstärke | Grösse responsiv |
+| Style → Farben | Titel, Titel-Hintergrund, beide auch bei Hover und für geöffnete Einträge, Icon (auch geöffnet), Trennlinie, Text | Standard: hellgraue Linie unter jedem Eintrag |
 | Eintrag: Layout → Eintrag | Beim Laden geöffnet | mit „Immer nur einen …“ bleibt nur der erste geöffnete offen |
 
 Im Editor ist der Inhalt eines Eintrags sichtbar, solange er (oder ein Block darin) ausgewählt ist. Browser, die es können, klappen sanft auf. Bei „Bewegung reduzieren“ springt der Inhalt ohne Animation auf.
@@ -713,9 +715,12 @@ Inhalte in Reitern. Im Editor stehen die Reiter über dem Inhalt. Den Titel tipp
 | Layout → Tabs | Anordnung | *Reiter oben* (Standard) oder *Reiter links* (ab Tablet-Breite, mobil oben) |
 | Layout → Tabs | Beim Laden geöffnet | welcher Tab zuerst sichtbar ist |
 | Layout → Tabs | Ausrichtung der Reiter | Anfang, Mitte, Ende |
+| Layout → Tabs | Reiter füllen die ganze Breite | alle gleich breit; nur bei Reitern oben |
+| Layout → Tabs | Eckenradius der Reiter | rundet die Ecken zur Aussenseite |
+| Style → Schrift der Reiter | Schriftgrösse, Schriftstärke | Grösse responsiv |
 | Layout → Tabs | Überschrift-Ebene der Titel | H2–H6, Standard H3 (für die Ansicht ohne JavaScript) |
 | Layout → Tabs | Abstand zwischen Reitern, Innenabstand Reiter und Inhalt | responsiv |
-| Style → Farben | Reiter, Reiter-Hintergrund, aktiver Reiter (Text, Hintergrund), Markierung aktiv, Linie, Text | Standard: Strich unter dem aktiven Reiter |
+| Style → Farben | Reiter, Reiter-Hintergrund, beide auch bei Hover, aktiver Reiter (Text, Hintergrund), Markierung aktiv, Linie, Text | Standard: Strich unter dem aktiven Reiter |
 
 Auf der Website:
 
@@ -1415,6 +1420,15 @@ So wird nur der geöffnete Inhalt umgewandelt. Stackable erst entfernen, wenn al
 | Icon Box, Pricing Box | Icon-Box, Preis-Box |
 | Price | Preis, wenn er aus drei Texten besteht (Währung, Betrag, Rappen oder Zeitraum) |
 | Team Member, Testimonial | Karte |
+| Accordion | Accordion; aufeinander folgende mit gleicher Gestaltung werden zu einem Block |
+| Tabs | Tabs; Reiter mit Icon verlieren das Icon |
+| Timeline | Zeitleiste, das Datum steht über dem Inhalt |
+| Notification, Divider | Hinweis, Trennlinie |
+| Progress Bar, Progress Circle | Fortschrittsbalken, Fortschrittskreis; mit dynamischem Wert unverändert |
+| Blockquote | Spalten mit Icon und Text nebeneinander, bei anderem Aufbau Karte |
+| Table of Contents | Inhaltsverzeichnis; die Einträge kommen aus den Überschriften, umbenannte oder ausgeblendete Einträge nennt der Dialog |
+| Countdown | Countdown, in der Zeitzone der Website; wiederkehrende bleiben unverändert |
+| Map | Karte von OpenStreetMap, wenn Koordinaten gespeichert sind; nur mit Adresse unverändert |
 | Count Up, Video Popup | Count Up, Video Popup |
 | Carousel, Horizontal Scroller | Carousel, Horizontal Scroller |
 

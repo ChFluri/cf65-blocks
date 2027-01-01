@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T14:31:23+00:00",
+    "translation-revision-date": "2027-01-01T15:16:01+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/hero\/index.js",
     "domain": "messages",
@@ -42,24 +42,6 @@
             ],
             "%s, Regler": [
                 "%s, slider"
-            ],
-            "Desktop": [
-                "Desktop"
-            ],
-            "Tablet": [
-                "Tablet"
-            ],
-            "Mobil": [
-                "Mobile"
-            ],
-            "Ger\u00e4t": [
-                "Device"
-            ],
-            "Farben": [
-                "Colors"
-            ],
-            "Text": [
-                "Text"
             ],
             "Keiner": [
                 "None"
@@ -115,6 +97,18 @@
             "Unsch\u00e4rfe (px)": [
                 "Blur (px)"
             ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
             "Standard": [
                 "Default"
             ],
@@ -123,6 +117,12 @@
             ],
             "Rechts": [
                 "Right"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
             ],
             "Textausrichtung": [
                 "Text alignment"

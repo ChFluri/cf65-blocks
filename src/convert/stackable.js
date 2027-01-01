@@ -767,8 +767,13 @@ function sideValues(
  * @return {Object[]} Knoten.
  */
 const children = ( list, context ) =>
-	list.map( ( raw, index ) =>
-		convertBlock( raw, { ...context, last: index === list.length - 1 } )
+	mergeSiblings(
+		list.map( ( raw, index ) =>
+			convertBlock( raw, {
+				...context,
+				last: index === list.length - 1,
+			} )
+		)
 	);
 
 // * Umgebung ohne Angaben, die nur für einen Block gelten.
@@ -1347,6 +1352,937 @@ function convertPrice( block, context ) {
 			currencyColor: currency.textColor,
 			amountColor: amount.textColor,
 			periodColor: cents ? undefined : rest.textColor,
+		},
+		inner: [],
+	};
+}
+
+/* ------------------------------------------- Accordion, Tabs, Zeitleiste */
+
+const SMALL_PADDING = { top: 16, right: 32, bottom: 16, left: 32 };
+
+/**
+ * Hinweis auf Einstellungen, die das Ziel nicht kennt.
+ *
+ * @param {Reader}   block   Block.
+ * @param {Context}  context Umgebung.
+ * @param {Object}   source  Umgewandelte Attribute.
+ * @param {string[]} keys    Nicht übertragbare Attribute.
+ * @param {string}   value   Bezeichnung im Hinweis.
+ */
+function lost( block, context, source, keys, value ) {
+	if ( keys.some( ( key ) => source[ key ] !== undefined ) ) {
+		context.notes.push( { block: block.name, type: 'attribute', value } );
+	}
+}
+
+/**
+ * Meldet auch eigenes CSS eines Teils, der im Ziel kein eigener Block ist.
+ *
+ * @param {Reader}  block   Teil.
+ * @param {Context} context Umgebung.
+ */
+function reportPart( block, context ) {
+	report( block, context );
+	if ( block.customCss ) {
+		context.notes.push( {
+			block: block.name,
+			type: 'attribute',
+			value: 'customCss',
+		} );
+	}
+}
+
+/** Typografie, die Titel von Accordion, Tabs und Datum nicht haben. */
+const TITLE_LOST = [
+	'lineHeight',
+	'letterSpacing',
+	'textTransform',
+	'fontFamily',
+	'textColor2',
+	'textShadow',
+];
+
+/**
+ * Ersten Block mit diesem Namen suchen, auch verschachtelt.
+ *
+ * @param {Object[]} list Blöcke.
+ * @param {string}   name Name ohne Präfix.
+ * @return {Object|undefined} Block.
+ */
+function findRaw( list, name ) {
+	for ( const raw of list ) {
+		if ( raw.blockName === PREFIX + name ) {
+			return raw;
+		}
+		const inner = findRaw( raw.innerBlocks ?? [], name );
+		if ( inner ) {
+			return inner;
+		}
+	}
+	return undefined;
+}
+
+/**
+ * Accordion: In Stackable ist jeder Eintrag ein eigener Block. Aufeinander
+ * folgende fasst `mergeSiblings()` danach zusammen.
+ *
+ * @param {Reader}  block   Accordion.
+ * @param {Context} context Umgebung.
+ * @return {Object|null} Knoten.
+ */
+function convertAccordion( block, context ) {
+	const [ head, body ] = block.inner;
+	const titleRaw = findRaw( head ? [ head ] : [], 'heading' );
+	if (
+		block.inner.length !== 2 ||
+		[ head, body ].some(
+			( raw ) => raw.blockName !== `${ PREFIX }column`
+		) ||
+		! titleRaw
+	) {
+		return null;
+	}
+	const heading = new Reader( titleRaw );
+	const { attributes: title } = convertText( heading, {
+		...base( context ),
+		flush: true,
+	} );
+	lost( heading, context, title, TITLE_LOST, 'typography' );
+	reportPart( heading, context );
+
+	const iconRaw = findRaw( [ head ], 'icon' );
+	const icon = iconRaw && new Reader( iconRaw );
+	const summary = new Reader( { ...head, innerBlocks: [] } );
+	const small = /stk--container-small/.test( head.attrs?.className ?? '' );
+	const ownPadding = ! isEmpty( head.attrs?.containerPadding );
+	if ( head.attrs?.hasContainer && small && ! ownPadding ) {
+		summary.attrs = {
+			...summary.attrs,
+			containerPadding: SMALL_PADDING,
+		};
+	}
+	[ 'htmlTag', 'templateLock', 'columnSpacing' ].forEach( ( key ) =>
+		summary.get( key )
+	);
+	const { attributes: bar } = columnNode( summary, base( context ) );
+	reportPart( summary, context );
+
+	const content = new Reader( body );
+	const spacing = content.sides( 'columnSpacing', COLUMN_MARGIN );
+	content.get( 'templateLock' );
+	const { attributes: area, inner } = columnNode( content, base( context ), {
+		spacing,
+	} );
+	lost(
+		content,
+		context,
+		area,
+		[ 'backgroundColor', 'styleShadow', 'styleBorderStyle', 'linkUrl' ],
+		'Column'
+	);
+	reportPart( content, context );
+
+	const boxed = head.attrs?.hasContainer;
+	if ( ownPadding ) {
+		lost( summary, context, bar, [ 'paddingTop' ], 'containerPadding' );
+	}
+	const panels = Object.fromEntries(
+		Object.entries( bar ).filter( ( [ key ] ) =>
+			/^style(?:Border|Shadow)/.test( key )
+		)
+	);
+	lost(
+		content,
+		context,
+		area,
+		[ 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft' ],
+		'padding'
+	);
+	const iconFirst =
+		iconRaw &&
+		findRaw( [ head ], 'icon-label' )?.innerBlocks?.[ 0 ] === iconRaw;
+	const level = title.level ?? 4;
+	const attributes = {
+		...common( block, context ),
+		exclusive: Boolean( block.get( 'onlyOnePanelOpen' ) ) || undefined,
+		titleLevel: level,
+		icon: icon ? iconName( icon, context ) : undefined,
+		iconSize: icon?.lengths( 'iconSize' ) ?? { desktop: '16px' },
+		iconColor: icon?.color( 'iconColor1' ) ?? '#a6a6a6',
+		iconSide: iconFirst ? '-1' : undefined,
+		titleSize: title.fontSize,
+		titleWeight: title.fontWeight,
+		titleColor: title.textColor,
+		titleHoverColor: title.textColorHover,
+		titleBackground:
+			bar.backgroundColor ?? ( boxed ? '#ffffff' : undefined ),
+		titleHoverBackground: bar.backgroundColorHover,
+		dividerColor: 'transparent',
+		contentPadding: area.padding,
+		titlePadding:
+			bar.padding ?? ( boxed ? { desktop: '16px' } : undefined ),
+	};
+	if ( icon ) {
+		icon.get( 'contentAlign' );
+		icon.get( 'linkHasLink' );
+		reportPart( icon, context );
+	}
+	block.get( 'htmlTag' );
+	return {
+		name: 'cf65/accordion',
+		attributes,
+		inner: [
+			{
+				name: 'cf65/accordion-item',
+				attributes: compact( {
+					title: title.content,
+					level,
+					open: block.get( 'startOpen' ) ? true : undefined,
+					...panels,
+					...( boxed &&
+						head.attrs.containerShadow !== 'none' &&
+						! panels.styleShadow && {
+							styleShadow: '0px 4px 24px #0000000a',
+						} ),
+				} ),
+				inner,
+			},
+		],
+	};
+}
+
+const TABS_ALIGN = {
+	'flex-start': 'start',
+	left: 'start',
+	center: 'center',
+	'flex-end': 'end',
+	right: 'end',
+};
+
+/**
+ * Tabs: Beschriftungen und Inhalte stehen in Stackable in zwei Blöcken.
+ *
+ * @param {Reader}  block   Tabs.
+ * @param {Context} context Umgebung.
+ * @return {Object|null} Knoten.
+ */
+function convertTabs( block, context ) {
+	const raw = ( name ) =>
+		block.inner.find( ( inner ) => inner.blockName === PREFIX + name );
+	const [ labelsRaw, contentRaw ] = [
+		raw( 'tab-labels' ),
+		raw( 'tab-content' ),
+	];
+	const list = labelsRaw?.attrs?.tabLabels;
+	const panels = contentRaw?.innerBlocks ?? [];
+	if (
+		block.inner.length !== 2 ||
+		! contentRaw ||
+		! Array.isArray( list ) ||
+		! panels.length ||
+		panels.some( ( inner ) => inner.blockName !== `${ PREFIX }column` )
+	) {
+		return null;
+	}
+	const labels = new Reader( labelsRaw );
+	const content = new Reader( contentRaw );
+	labels.get( 'tabLabels' );
+	const reversed = block.inner[ 0 ] === contentRaw;
+	if ( reversed ) {
+		context.notes.push( {
+			block: block.name,
+			type: 'attribute',
+			value: 'tab-labels',
+		} );
+	}
+	if ( ! labels.attrs.showIcon ) {
+		labels.get( 'icon' );
+	}
+	const type = typography( labels );
+	lost( labels, context, type, TITLE_LOST, 'typography' );
+	const active = Number( block.get( 'initialTabOpen' ) );
+	const shadow = labels.get( 'blockShadow' );
+	const width = labels.sides( 'tabBorderWidth' );
+	labels.get( 'tabBorderType' );
+	labels.get( 'tabBorderColor' );
+	const indicator =
+		labels.color( 'activeTabBorderColor' ) ??
+		( labels.attrs.tabBorderColor && labels.attrs.tabBorderType
+			? labels.color( 'tabBorderColor' )
+			: undefined );
+	if (
+		width &&
+		SIDES.some(
+			( side ) =>
+				side !== 'bottom' && ( width.desktop?.[ side ] ?? '0' ) !== '0'
+		)
+	) {
+		context.notes.push( {
+			block: labels.name,
+			type: 'attribute',
+			value: 'tabBorderWidth',
+		} );
+	}
+	const padding = uniform( labels.sides( 'tabPadding' ) );
+	if ( padding === null ) {
+		context.notes.push( {
+			block: labels.name,
+			type: 'attribute',
+			value: 'tabPadding',
+		} );
+	}
+	const column = labels.lengths( 'columnGap' );
+
+	let common1;
+	const inner = panels.map( ( panel, i ) => {
+		const reader = new Reader( panel );
+		const { attributes, inner: nodes } = columnNode(
+			reader,
+			base( context ),
+			{ spacing: reader.sides( 'columnSpacing', COLUMN_MARGIN ) }
+		);
+		const space = attributes.padding;
+		const same =
+			i === 0 || JSON.stringify( space ) === JSON.stringify( common1 );
+		if ( i === 0 ) {
+			common1 = space;
+		}
+		lost(
+			reader,
+			context,
+			{ ...attributes, other: same ? undefined : true },
+			[
+				'paddingTop',
+				'paddingRight',
+				'paddingBottom',
+				'paddingLeft',
+				'other',
+			],
+			'padding'
+		);
+		lost(
+			reader,
+			context,
+			attributes,
+			[ 'styleShadow', 'styleBorderStyle', 'linkUrl' ],
+			'Column'
+		);
+		[ 'templateLock', 'columnWidth' ].forEach( ( key ) =>
+			reader.get( key )
+		);
+		reportPart( reader, context );
+		return {
+			name: 'cf65/tab',
+			attributes: compact( {
+				title: String( list[ i ]?.label ?? '' ),
+				styleBackgroundColor:
+					attributes.backgroundColor ??
+					( panel.attrs?.hasContainer ? '#ffffff' : undefined ),
+				styleBackgroundColorHover: attributes.backgroundColorHover,
+			} ),
+			inner: nodes,
+		};
+	} );
+	const node = {
+		name: 'cf65/tabs',
+		attributes: {
+			...common( block, context ),
+			...box( block, 'block', block.attrs.hasBackground ),
+			...paddingPanels(
+				block,
+				block.sides(
+					'blockPadding',
+					block.attrs.hasBackground ? BACKGROUND_PADDING : undefined
+				)
+			),
+			orientation:
+				block.get( 'tabOrientation' ) === 'vertical'
+					? 'vertical'
+					: undefined,
+			activeTab:
+				active > 1 && active <= panels.length ? active - 1 : undefined,
+			tabsAlign: labels.choice( 'tabAlignment', TABS_ALIGN )?.desktop,
+			tabFill: labels.get( 'fullWidth' ) ? '1 1 0%' : undefined,
+			tabGap: column ?? { desktop: '12px' },
+			tabPadding: padding ?? { desktop: '12px' },
+			panelPadding: common1,
+			tabSize: type.fontSize,
+			tabWeight: type.fontWeight,
+			tabColor: labels.color( 'tabTextColor1' ),
+			tabHoverColor:
+				labels.color( 'tabTextColor1Hover' ) ??
+				labels.color( 'tabTextColorHover' ),
+			activeColor: labels.color( 'activeTabTextColor' ),
+			tabBackground: labels.color( 'tabBackgroundColor' ),
+			tabHoverBackground: labels.color( 'tabBackgroundColorHover' ),
+			activeBackground: labels.color( 'activeTabBackgroundColor' ),
+			indicatorColor: indicator ?? 'transparent',
+			borderColor: /^inset /.test( shadow ?? '' )
+				? '#0000001a'
+				: 'transparent',
+		},
+		inner,
+	};
+	reportPart( labels, context );
+	reportPart( content, context );
+	return node;
+}
+
+/**
+ * Zeitleiste: In Stackable ist jeder Eintrag ein eigener Block, das Datum
+ * steht neben der Linie. Hier steht es als Untertitel über dem Inhalt.
+ *
+ * @param {Reader}  block   Eintrag.
+ * @param {Context} context Umgebung.
+ * @return {Object} Knoten.
+ */
+function convertTimeline( block, context ) {
+	const date = block.find( '.stk-block-timeline__date' );
+	const type = typography( block );
+	const inner = children(
+		block.inner.flatMap( ( raw ) =>
+			raw.blockName === `${ PREFIX }column` && isPlain( raw )
+				? raw.innerBlocks
+				: [ raw ]
+		),
+		base( context )
+	);
+	block.get( 'text' );
+	block.get( 'timelineIsLast' );
+	block.get( 'contentAlign' );
+	const size = length( block.get( 'timelineDotSize' ) );
+	const width = length( block.get( 'timelineThickness' ) );
+	const marker = block.color( 'timelineAccentColor' ) ?? '#000000';
+	return {
+		name: 'cf65/timeline',
+		attributes: {
+			...common( block, context ),
+			layout:
+				block.get( 'timelinePosition' ) === 'left'
+					? 'alternate'
+					: undefined,
+			lineColor: block.color( 'timelineBackgroundColor' ) ?? '#eeeeee',
+			lineWidth: width ?? '3px',
+			markerColor: marker,
+			markerSize: size ?? '11px',
+		},
+		inner: [
+			{
+				name: 'cf65/timeline-item',
+				attributes: {},
+				inner: [
+					...( date?.innerHTML.trim()
+						? [
+								{
+									name: 'cf65/subtitle',
+									attributes: compact( {
+										content: date.innerHTML.trim(),
+										...type,
+									} ),
+									inner: [],
+								},
+							]
+						: [] ),
+					...inner,
+				],
+			},
+		],
+	};
+}
+
+/**
+ * Spalte ohne eigene Gestaltung, nur als Hülle um den Inhalt.
+ *
+ * @param {Object} raw Spalte.
+ * @return {boolean} Ob sie entfallen kann.
+ */
+const isPlain = ( raw ) =>
+	Object.keys( raw.attrs ?? {} ).every( ( key ) =>
+		[ 'uniqueId', 'columnSpacing', 'templateLock' ].includes( key )
+	);
+
+/** Blöcke, deren Einträge in Stackable eigene Geschwister sind. */
+const MERGED = [ 'cf65/accordion', 'cf65/timeline' ];
+
+/**
+ * Aufeinander folgende Accordions oder Einträge einer Zeitleiste mit
+ * gleicher Gestaltung zu einem Block zusammenfassen.
+ *
+ * @param {Object[]} nodes Knoten.
+ * @return {Object[]} Knoten.
+ */
+function mergeSiblings( nodes ) {
+	const look = ( { attributes } ) =>
+		JSON.stringify(
+			Object.entries( attributes )
+				.filter(
+					( [ key ] ) =>
+						! /^(?:styleMargin(?:Top|Bottom)|layout)$/.test( key )
+				)
+				.sort( ( [ a ], [ b ] ) => a.localeCompare( b ) )
+		);
+	const result = [];
+	for ( const node of nodes ) {
+		const last = result.at( -1 );
+		if (
+			last &&
+			MERGED.includes( node.name ) &&
+			last.name === node.name &&
+			! node.attributes.anchor &&
+			look( last ) === look( node )
+		) {
+			last.inner.push( ...node.inner );
+			const { styleMarginBottom } = last.attributes;
+			if ( node.name === 'cf65/accordion' ) {
+				last.attributes.gap ??= styleMarginBottom;
+			}
+			last.attributes = compact( {
+				...last.attributes,
+				layout: last.attributes.layout ?? node.attributes.layout,
+				styleMarginBottom: node.attributes.styleMarginBottom,
+			} );
+		} else {
+			result.push( node );
+		}
+	}
+	return result;
+}
+
+/* ------------------------------------- Hinweis, Trennlinie, Fortschritt */
+
+const NOTE_COLORS = {
+	error: '#d9534f',
+	warning: '#ffdd57',
+	info: '#2091e1',
+	success: '#40ba7b',
+};
+
+function convertNotification( block, context ) {
+	block.attrs.hasContainer ??= true;
+	const type = block.get( 'notificationType' ) || 'success';
+	const colored = ! block.attrs.hasBackground;
+	const { attributes, inner } = surfaceNode( block, context );
+	const own = block.attrs.containerBackgroundColor;
+	lost(
+		block,
+		context,
+		attributes,
+		[
+			'minHeight',
+			'linkUrl',
+			'contentWidth',
+			'styleBackgroundImage',
+			'styleBackgroundColor2',
+		],
+		'Container'
+	);
+	const allowed = Object.fromEntries(
+		Object.entries( attributes ).filter(
+			( [ key ] ) =>
+				key === 'className' ||
+				key === 'anchor' ||
+				/^(?:cf65|style)/.test( key )
+		)
+	);
+	[ 'dismissibleSize', 'dismissibleColor' ].forEach( ( key ) =>
+		block.get( key )
+	);
+	return {
+		name: 'cf65/notification',
+		attributes: {
+			...allowed,
+			type: NOTE_COLORS[ type ] ? type : 'success',
+			showIcon: false,
+			dismissible: block.attrs.isDismissible !== false,
+			textColor: '#ffffff',
+			styleBackgroundColor:
+				own || ! colored
+					? attributes.styleBackgroundColor
+					: ( NOTE_COLORS[ type ] ?? NOTE_COLORS.success ),
+			...( ! Object.keys( allowed ).some( ( key ) =>
+				key.startsWith( 'styleBorderWidth' )
+			) && { styleBorderWidth: '0' } ),
+		},
+		inner,
+	};
+}
+
+const DIVIDER_ALIGN = { left: '0 auto', center: 'auto', right: 'auto 0' };
+
+function convertDivider( block, context ) {
+	const style = /is-style-(bar|dots|asterisks)/.exec(
+		block.attrs.className ?? ''
+	)?.[ 1 ];
+	const dots = style === 'dots' || style === 'asterisks';
+	if ( dots ) {
+		context.notes.push( {
+			block: block.name,
+			type: 'attribute',
+			value: `is-style-${ style }`,
+		} );
+	}
+	const height = block.lengths( 'height' );
+	let thickness = '1px';
+	if ( dots ) {
+		thickness = '8px';
+	} else if ( style === 'bar' ) {
+		thickness = '7px';
+	}
+	return {
+		name: 'cf65/divider',
+		attributes: {
+			...common( block, context ),
+			lineStyle: dots ? 'dotted' : undefined,
+			thickness: height?.desktop ?? thickness,
+			color: block.color( 'color' ) ?? '#dddddd',
+			width: block.lengths( 'width', '%' ) ?? {
+				desktop: dots ? '10%' : '50%',
+			},
+			align: block.choice( 'contentAlign', DIVIDER_ALIGN ) ??
+				( context.align &&
+					Object.fromEntries(
+						Object.entries( context.align ).map(
+							( [ device, value ] ) => [
+								device,
+								DIVIDER_ALIGN[ value ],
+							]
+						)
+					) ) ?? { desktop: 'auto' },
+		},
+		inner: [],
+	};
+}
+
+/**
+ * Fortschrittsbalken und -kreis. Dynamische Werte bleiben unverändert.
+ *
+ * @param {Reader}  block   Block.
+ * @param {Context} context Umgebung.
+ * @return {Object|null} Knoten.
+ */
+function convertProgress( block, context ) {
+	const circle = block.name === `${ PREFIX }progress-circle`;
+	const number = ( key, fallback ) => {
+		const value = block.get( key );
+		return isEmpty( value ) ? fallback : Number( value );
+	};
+	const value = number( 'progressValue', 50 );
+	const max = number( 'progressMax', 100 );
+	if ( ! Number.isFinite( value ) || ! ( max > 0 ) ) {
+		return null;
+	}
+	const percent = Math.min(
+		100,
+		Math.max( 0, Math.round( ( value / max ) * 1000 ) / 10 )
+	);
+	const type = typography( block );
+	const shown = block.get( 'showText' );
+	const label = block.find( '.stk-progress-bar__text' )?.textContent.trim();
+	const animate = block.get( 'progressAnimate' );
+	block.get( 'progressAriaValueText' );
+	block.get( 'text' );
+	lost(
+		block,
+		context,
+		type,
+		[ ...TITLE_LOST, 'fontSize', 'fontWeight' ],
+		'typography'
+	);
+	const attributes = {
+		...common( block, context ),
+		label: label || undefined,
+		value: percent,
+		showValue: shown !== false,
+		animate: animate !== false,
+		fillColor: block.color( 'progressColor1' ) ?? '#3498db',
+		trackColor: block.color( 'progressBackgroundColor' ) ?? '#f0f0f0',
+		textColor: type.textColor,
+	};
+	return {
+		name: circle ? 'cf65/progress-circle' : 'cf65/progress-bar',
+		attributes: circle
+			? {
+					...attributes,
+					size: block.lengths( 'progressSize' ) ?? {
+						desktop: '150px',
+					},
+					linecap: block.get( 'progressRounded' ) ? 'round' : 'butt',
+				}
+			: {
+					...attributes,
+					barHeight: {
+						desktop:
+							length( block.get( 'progressSize' ) ) ?? '32px',
+					},
+					barRadius:
+						length( block.get( 'progressBorderRadius' ) ) ?? '0',
+				},
+		inner: [],
+	};
+}
+
+/* ------------------------------ Zitat, Inhaltsverzeichnis, Countdown, Karte */
+
+/**
+ * Zitat: In Stackable ein Behälter mit Icon und Text nebeneinander. Unser
+ * Zitat kennt kein Icon, deshalb zwei Spalten, die auch auf dem Handy
+ * nebeneinander bleiben. Anders aufgebaute Zitate werden zur Karte.
+ *
+ * @param {Reader}  block   Zitat.
+ * @param {Context} context Umgebung.
+ * @return {Object} Knoten.
+ */
+function convertBlockquote( block, context ) {
+	const card = convertBox( 'cf65/card', { container: false } )(
+		block,
+		context
+	);
+	const { attributes, inner } = card;
+	const [ icon, text ] = inner;
+	const size = icon?.attributes?.size;
+	if (
+		inner.length !== 2 ||
+		icon.name !== 'cf65/icon' ||
+		text.name !== 'cf65/text' ||
+		! isLengths( size ) ||
+		icon.attributes.stylePosition ||
+		block.attrs.innerBlockOrientation ||
+		attributes.linkUrl
+	) {
+		return card;
+	}
+	const padding = icon.attributes.shapePadding;
+	const width = Object.fromEntries(
+		Object.entries( size ).map( ( [ device, value ] ) => [
+			device,
+			[ value, padding, padding ].reduce( add ),
+		] )
+	);
+	delete icon.attributes.styleMarginBottom;
+	return {
+		name: 'cf65/columns',
+		attributes: {
+			...Object.fromEntries(
+				Object.entries( attributes ).filter( ( [ key ] ) =>
+					/^(?:style|cf65|className$|anchor$|minHeight$)/.test( key )
+				)
+			),
+			align: alignment( block ).align,
+			gap: block.lengths( 'innerBlockColumnGap' ) ?? { desktop: '16px' },
+			wrap: { desktop: 'nowrap' },
+			verticalAlign: attributes.verticalAlign,
+		},
+		inner: [
+			{
+				name: 'cf65/column',
+				// Ohne mobilen Wert wäre die Spalte dort 100 % breit.
+				attributes: {
+					width: {
+						...width,
+						mobile: width.mobile ?? width.tablet ?? width.desktop,
+					},
+				},
+				inner: [ icon ],
+			},
+			{ name: 'cf65/column', attributes: {}, inner: [ text ] },
+		],
+	};
+}
+
+/**
+ * Inhaltsverzeichnis: Die Einträge liest cf65 selbst aus den Überschriften.
+ * Ausgeblendete oder umbenannte Einträge und Lücken bei den Ebenen kennt es
+ * nicht.
+ *
+ * @param {Reader}  block   Inhaltsverzeichnis.
+ * @param {Context} context Umgebung.
+ * @return {Object} Knoten.
+ */
+function convertContents( block, context ) {
+	const note = ( value ) =>
+		context.notes.push( { block: block.name, type: 'attribute', value } );
+	const levels = [ 1, 2, 3, 4, 5, 6 ].filter( ( level ) => {
+		const key = `includeH${ level }`;
+		block.get( key );
+		return block.attrs[ key ] ?? level > 1;
+	} );
+	const own = levels.filter( ( level ) => level > 1 );
+	const min = own[ 0 ] ?? 2;
+	const max = own.at( -1 ) ?? 6;
+	if ( own.length !== levels.length || own.length !== max - min + 1 ) {
+		note( 'includeH…' );
+	}
+	const headings = block.get( 'headings' );
+	if (
+		Array.isArray( headings ) &&
+		headings.some( ( item ) => item?.isExcluded || item?.customContent )
+	) {
+		note( 'headings' );
+	}
+	const shown = block.attrs.titleShow !== false;
+	block.get( 'titleShow' );
+	block.get( 'titleText' );
+	return {
+		name: 'cf65/table-of-contents',
+		attributes: {
+			...common( block, context ),
+			showTitle: shown,
+			title:
+				block
+					.find( '.stk-table-of-contents__title' )
+					?.textContent.trim() || undefined,
+			minLevel: min,
+			maxLevel: max,
+			indent: block.lengths( 'indentation' ),
+			itemGap: block.lengths( 'rowGap' ),
+			titleColor: block.color( 'titleTextColor1' ),
+			linkColor: block.color( 'textColor1' ),
+			linkHoverColor: block.color( 'textColor1Hover' ),
+		},
+		inner: [],
+	};
+}
+
+const COUNTDOWN_ALIGN = {
+	left: 'start',
+	'flex-start': 'start',
+	center: 'center',
+	right: 'end',
+	'flex-end': 'end',
+};
+
+/** Beschriftungen, die cf65 selbst setzt. */
+const COUNTDOWN_LABELS =
+	/^(?:days?|hours?|minutes?|seconds?|tage?|stunden?|minuten?|sekunden?)$/i;
+
+/**
+ * Countdown mit festem Datum. Wiederkehrende bleiben unverändert.
+ *
+ * @param {Reader}  block   Countdown.
+ * @param {Context} context Umgebung.
+ * @return {Object|null} Knoten.
+ */
+function convertCountdown( block, context ) {
+	const data = ( name ) =>
+		block.root?.getAttribute( `data-stk-countdown-${ name }` ) || '';
+	const date = data( 'date' );
+	if (
+		data( 'type' ) === 'recurring' ||
+		! /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test( date )
+	) {
+		return null;
+	}
+	const note = ( value ) =>
+		context.notes.push( { block: block.name, type: 'attribute', value } );
+	if ( data( 'timezone' ) ) {
+		// cf65 rechnet mit der Zeitzone der Website.
+		note( 'timezone' );
+	}
+	const labels = [
+		...( block.root?.querySelectorAll( '.stk-block-countdown__label' ) ??
+			[] ),
+	].map( ( label ) => label.textContent.trim() );
+	if (
+		labels.some( ( label ) => label && ! COUNTDOWN_LABELS.test( label ) )
+	) {
+		note( 'label' );
+	}
+	const show = ( key ) => {
+		block.get( key );
+		return block.attrs[ key ] !== false;
+	};
+	const action = data( 'action' );
+	const container = Boolean( block.get( 'hasContainer' ) );
+	const padding = uniform(
+		block.sides(
+			'containerPadding',
+			container ? CONTAINER_PADDING : undefined
+		)
+	);
+	if ( padding === null ) {
+		note( 'containerPadding' );
+	}
+	const align =
+		COUNTDOWN_ALIGN[ block.get( 'contentAlignment' ) ] ??
+		COUNTDOWN_ALIGN[ block.get( 'contentAlign' ) ];
+	return {
+		name: 'cf65/countdown',
+		attributes: {
+			...common( block, context ),
+			date,
+			showDays: show( 'dayShow' ),
+			showHours: show( 'hourShow' ),
+			showMinutes: show( 'minuteShow' ),
+			showSeconds: show( 'secondShow' ),
+			expiry: { showMessage: 'text', hide: 'hide' }[ action ] ?? 'zero',
+			expiredText:
+				( action === 'showMessage' &&
+					block
+						.find( '.stk-block-countdown__message' )
+						?.textContent.trim() ) ||
+				undefined,
+			align: align ?? 'center',
+			gap: block.lengths( 'boxGap' ) ?? { desktop: '16px' },
+			boxPadding: container ? ( padding ?? undefined ) : { desktop: '0' },
+			boxRadius: length( block.get( 'containerBorderRadius' ) ),
+			boxBackground: container
+				? ( block.color( 'containerBackgroundColor' ) ?? '#ffffff' )
+				: 'transparent',
+			numberSize: block.lengths( 'digitFontSize' ) ?? {
+				desktop: '40px',
+			},
+			labelSize: block.lengths( 'labelFontSize' ),
+			numberColor: block.color( 'digitTextColor1' ),
+			labelColor: block.color( 'labelTextColor1' ),
+		},
+		inner: [],
+	};
+}
+
+/** Bedienelemente von Google Maps, die es bei OpenStreetMap nicht gibt. */
+const GOOGLE_CONTROLS = [
+	'usesApiKey',
+	'showZoomButtons',
+	'showMapTypeButtons',
+	'showStreetViewButton',
+	'showFullScreenButton',
+	'showMarker',
+];
+
+/**
+ * Karte: nur mit gespeicherten Koordinaten. Ist bloss eine Adresse
+ * eingetragen, müsste sie erst bei einem Dienst nachgeschlagen werden.
+ *
+ * @param {Reader}  block   Karte.
+ * @param {Context} context Umgebung.
+ * @return {Object|null} Knoten.
+ */
+function convertMap( block, context ) {
+	const { usesApiKey, location } = block.attrs;
+	const lat = Number( location?.lat ?? NaN );
+	const lng = Number( location?.lng ?? NaN );
+	if (
+		! usesApiKey ||
+		! ( Math.abs( lat ) <= 90 ) ||
+		! ( Math.abs( lng ) <= 180 )
+	) {
+		return null;
+	}
+	block.get( 'location' );
+	GOOGLE_CONTROLS.forEach( ( key ) => block.get( key ) );
+	const zoom = Number( block.get( 'zoom' ) ?? 12 );
+	return {
+		name: 'cf65/map',
+		attributes: {
+			...common( block, context ),
+			lat,
+			lng,
+			zoom: Number.isFinite( zoom )
+				? Math.min( 19, Math.max( 1, Math.round( zoom ) ) )
+				: undefined,
+			address: block.get( 'address' ),
+			height: block.lengths( 'height' ) ?? { desktop: '350px' },
 		},
 		inner: [],
 	};
@@ -2708,6 +3644,17 @@ const CONVERTERS = {
 	'team-member': convertBox( 'cf65/card' ),
 	testimonial: convertBox( 'cf65/card' ),
 	price: convertPrice,
+	accordion: convertAccordion,
+	tabs: convertTabs,
+	timeline: convertTimeline,
+	notification: convertNotification,
+	divider: convertDivider,
+	blockquote: convertBlockquote,
+	'table-of-contents': convertContents,
+	countdown: convertCountdown,
+	map: convertMap,
+	'progress-bar': convertProgress,
+	'progress-circle': convertProgress,
 	heading: convertText,
 	text: convertText,
 	subtitle: convertSubtitle,
@@ -2792,7 +3739,9 @@ function convertBlock( raw, context ) {
 export function convertStackable( blocks, icons ) {
 	const notes = [];
 	return {
-		nodes: blocks.map( ( raw ) => convertBlock( raw, { notes, icons } ) ),
+		nodes: mergeSiblings(
+			blocks.map( ( raw ) => convertBlock( raw, { notes, icons } ) )
+		),
 		notes,
 	};
 }

@@ -142,6 +142,8 @@ import videoPopupSave from './video-popup/save';
 import mapMetadata from './map/block.json';
 import mapDeprecated from './map/deprecated';
 import mapSave from './map/save';
+import countdownMetadata from './countdown/block.json';
+import tocMetadata from './table-of-contents/block.json';
 import { withPanels } from '../extensions/panels/definitions';
 
 const DEFINITIONS = [
@@ -376,12 +378,25 @@ export const BLOCK_DEFINITIONS = DEFINITIONS.map( ( definition ) => ( {
 } ) );
 
 /**
+ * Dynamische Blöcke, die beim Umwandeln entstehen. Sie speichern kein HTML
+ * und haben deshalb keine Fixture.
+ */
+const DYNAMIC = [ countdownMetadata, tocMetadata ].map( ( metadata ) => ( {
+	metadata: withPanels( metadata ),
+	save: () => null,
+	deprecated: [],
+} ) );
+
+/**
  * Registriert alle Blöcke mit Dummy-Edit (idempotent).
  *
  * @param {Object} blocksApi `@wordpress/blocks` (getBlockType, registerBlockType).
  */
 export function registerDefinitions( blocksApi ) {
-	for ( const { metadata, save, deprecated } of BLOCK_DEFINITIONS ) {
+	for ( const { metadata, save, deprecated } of [
+		...BLOCK_DEFINITIONS,
+		...DYNAMIC,
+	] ) {
 		if ( ! blocksApi.getBlockType( metadata.name ) ) {
 			blocksApi.registerBlockType( metadata, {
 				edit: () => null,

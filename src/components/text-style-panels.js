@@ -73,7 +73,7 @@ export function AlignmentPanel( {
 	);
 }
 
-const WEIGHT_OPTIONS = [
+export const WEIGHT_OPTIONS = [
 	{ label: __( 'Standard', 'cf65-blocks' ), value: '' },
 	{ label: __( '100 – Haarfein', 'cf65-blocks' ), value: '100' },
 	{ label: __( '200 – Extraleicht', 'cf65-blocks' ), value: '200' },

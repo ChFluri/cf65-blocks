@@ -32,7 +32,13 @@
 		"iconColor": { "type": "string" },
 		"iconSize": { "type": "object" },
 		"dividerColor": { "type": "string" },
-		"textColor": { "type": "string" }
+		"textColor": { "type": "string" },
+		"titleSize": { "type": "object" },
+		"titleWeight": { "type": "string" },
+		"titleHoverColor": { "type": "string" },
+		"titleHoverBackground": { "type": "string" },
+		"iconSide": { "type": "string" },
+		"iconOpenColor": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -109,7 +115,52 @@
 					"property": "--cf65-accordion-divider-color",
 					"type": "color"
 				},
-				{ "attr": "textColor", "property": "color", "type": "color" }
+				{ "attr": "textColor", "property": "color", "type": "color" },
+				{
+					"attr": "titleSize",
+					"property": "font-size",
+					"type": "length",
+					"responsive": true,
+					"selector": " > .cf65-accordion-item > .cf65-accordion-item__summary > .cf65-accordion-item__title"
+				},
+				{
+					"attr": "titleWeight",
+					"property": "font-weight",
+					"type": "enum",
+					"values": [
+						"100",
+						"200",
+						"300",
+						"400",
+						"500",
+						"600",
+						"700",
+						"800",
+						"900"
+					],
+					"selector": " > .cf65-accordion-item > .cf65-accordion-item__summary > .cf65-accordion-item__title"
+				},
+				{
+					"attr": "titleHoverColor",
+					"property": "--cf65-accordion-title-hover-color",
+					"type": "color"
+				},
+				{
+					"attr": "titleHoverBackground",
+					"property": "--cf65-accordion-title-hover-bg",
+					"type": "color"
+				},
+				{
+					"attr": "iconSide",
+					"property": "--cf65-accordion-icon-order",
+					"type": "enum",
+					"values": [ "-1" ]
+				},
+				{
+					"attr": "iconOpenColor",
+					"property": "--cf65-accordion-icon-open-color",
+					"type": "color"
+				}
 			]
 		}
 	},

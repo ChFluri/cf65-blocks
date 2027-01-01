@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T14:31:23+00:00",
+    "translation-revision-date": "2027-01-01T15:16:01+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/blockquote\/index.js",
     "domain": "messages",
@@ -42,21 +42,6 @@
             ],
             "%s, Regler": [
                 "%s, slider"
-            ],
-            "Desktop": [
-                "Desktop"
-            ],
-            "Tablet": [
-                "Tablet"
-            ],
-            "Mobil": [
-                "Mobile"
-            ],
-            "Ger\u00e4t": [
-                "Device"
-            ],
-            "Farben": [
-                "Colors"
             ],
             "Keiner": [
                 "None"
@@ -112,6 +97,18 @@
             "Unsch\u00e4rfe (px)": [
                 "Blur (px)"
             ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
             "Standard": [
                 "Default"
             ],
@@ -126,12 +123,6 @@
             ],
             "Blocksatz": [
                 "Justify"
-            ],
-            "Textausrichtung": [
-                "Text alignment"
-            ],
-            "Ausrichtung": [
-                "Alignment"
             ],
             "100 \u2013 Haarfein": [
                 "100 \u2013 Thin"
@@ -187,11 +178,20 @@
             "Linie oben": [
                 "Overline"
             ],
-            "Typografie": [
-                "Typography"
-            ],
             "Schriftgr\u00f6sse": [
                 "Font size"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Textausrichtung": [
+                "Text alignment"
+            ],
+            "Ausrichtung": [
+                "Alignment"
+            ],
+            "Typografie": [
+                "Typography"
             ],
             "Gr\u00f6sse": [
                 "Size"

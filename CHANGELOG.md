@@ -25,6 +25,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Spalte:** Reihenfolge pro Gerät, z. B. das Bild auf dem Handy zuerst.
 - **Feature:** pro Gerät nebeneinander oder untereinander, eigener Abstand untereinander, maximale Inhaltsbreite, Mindesthöhe.
 - **Feature-Raster:** alle Zeilen gleich hoch, maximale Inhaltsbreite, Mindesthöhe, Formen am Rand.
+- **Accordion:** Schriftgrösse und -stärke der Titel, Farben bei Hover, Icon vor dem Titel, eigene Icon-Farbe für geöffnete Einträge.
+- **Tabs:** Schriftgrösse und -stärke der Reiter, Farben bei Hover, Eckenradius, Reiter über die ganze Breite.
 - **Hintergrund für Abschnitte und Boxen:** Verlauf, anderes Hintergrundbild auf Tablet und Handy, Fokuspunkt und eigene Bildbreite pro Gerät, beim Scrollen stehen bleiben, Mischmodus. Die Farbschicht kann neu ein Verlauf sein und reagiert bei Hover.
 - **Hintergrundvideo** (Tab Style) für Hero, Spalten, Spalte, Karte, Call to Action, Feature und Folie: stumm und endlos, mit Pause-Knopf; lädt erst, wenn es sichtbar ist, und respektiert reduzierte Bewegung.
 - **Folie:** Anordnung, Ausrichtung und Abstand der Blöcke wie bei der Spalte, Mindesthöhe, Textausrichtung, Hintergrundbild und Farbschicht.
@@ -33,7 +35,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Schatten frei einstellbar** bei allen Blöcken mit Schatten: Farbe, Versatz, Weichheit, Ausdehnung, nach innen; normal und bei Hover. **Filter** beim Bild ebenso: Helligkeit, Kontrast, Sättigung, Graustufen, Sepia, Farbton, Unschärfe.
 - **Position** (Tab Erweitert) für jeden Block: relativ, absolut, haftend oder fest, Versatz pro Seite und Ebene pro Gerät, Überlauf.
 - **Alle Blöcke mit diesen Panels:** Innenabstand pro Seite, Rahmenbreite pro Seite (auch pro Gerät), Aussenabstand links und rechts, Eckenradius pro Ecke.
-- **Stackable umwandeln:** nutzt diese Einstellungen statt eigenem CSS und kennt neu die Blöcke *Hero*, *Card*, *Call to Action*, *Icon Box*, *Pricing Box*, *Price*, *Team Member*, *Testimonial*, *Feature*, *Feature Grid*, *Icon Button* und *Icon List*.
+- **Stackable umwandeln:** nutzt diese Einstellungen statt eigenem CSS und kennt neu die Blöcke *Hero*, *Card*, *Call to Action*, *Icon Box*, *Pricing Box*, *Price*, *Team Member*, *Testimonial*, *Feature*, *Feature Grid*, *Accordion*, *Tabs*, *Timeline*, *Notification*, *Divider*, *Progress Bar*, *Progress Circle*, *Blockquote*, *Table of Contents*, *Countdown*, *Map* (mit Koordinaten), *Icon Button* und *Icon List*.
 
 ### Geändert
 

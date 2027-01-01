@@ -28,8 +28,8 @@ export const DEVICES = [
 const STATES = [ 'normal', 'hover' ];
 const PROPERTY = /^(?:[a-z-]+|--[a-z0-9-]+)$/;
 // Dazu zwei feste Formen für direkte Kinder (ohne eingefügte Ebenen).
-const SELECTOR_SUFFIX =
-	/^(?: [a-z0-9_-]+| \.[a-z0-9_-]+| > :where\(:not\([.,a-z0-9_-]+\)\)| > :nth-last-child\(1 of :not\([.,a-z0-9_-]+\)\))*$/;
+export const SELECTOR_SUFFIX =
+	/^(?: [a-z0-9_-]+| (?:> )?\.[a-z0-9_-]+| > :where\(:not\([.,a-z0-9_-]+\)\)| > :nth-last-child\(1 of :not\([.,a-z0-9_-]+\)\))*$/;
 
 /**
  * @typedef {Object} StyleEntry
