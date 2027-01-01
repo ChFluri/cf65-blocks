@@ -18,7 +18,15 @@
 		"collapsedHeight": { "type": "object" },
 		"buttonAlign": { "type": "string" },
 		"buttonColor": { "type": "string" },
-		"textColor": { "type": "string" }
+		"textColor": { "type": "string" },
+		"buttonHoverColor": { "type": "string" },
+		"buttonSize": { "type": "object" },
+		"buttonWeight": { "type": "string" },
+		"buttonFont": { "type": "string" },
+		"buttonLineHeight": { "type": "object" },
+		"buttonSpacing": { "type": "string" },
+		"buttonTransform": { "type": "string" },
+		"buttonStyle": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -55,7 +63,15 @@
 					"property": "--cf65-expand-button-color",
 					"type": "color"
 				},
-				{ "attr": "textColor", "property": "color", "type": "color" }
+				{ "attr": "textColor", "property": "color", "type": "color" },
+				{ "attr": "buttonHoverColor", "property": "--cf65-expand-button-hover-color", "type": "color" },
+				{ "attr": "buttonSize", "property": "font-size", "type": "length", "responsive": true, "selector": " > .cf65-expand__toggle" },
+				{ "attr": "buttonWeight", "property": "font-weight", "type": "enum", "values": [ "100", "200", "300", "400", "500", "600", "700", "800", "900" ], "selector": " > .cf65-expand__toggle" },
+				{ "attr": "buttonFont", "property": "font-family", "type": "font", "selector": " > .cf65-expand__toggle" },
+				{ "attr": "buttonLineHeight", "property": "line-height", "type": "number", "responsive": true, "selector": " > .cf65-expand__toggle" },
+				{ "attr": "buttonSpacing", "property": "letter-spacing", "type": "length", "selector": " > .cf65-expand__toggle" },
+				{ "attr": "buttonTransform", "property": "text-transform", "type": "enum", "values": [ "none", "uppercase", "lowercase", "capitalize" ], "selector": " > .cf65-expand__toggle" },
+				{ "attr": "buttonStyle", "property": "font-style", "type": "enum", "values": [ "normal", "italic" ], "selector": " > .cf65-expand__toggle" }
 			]
 		}
 	},

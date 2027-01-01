@@ -19,6 +19,7 @@ import { __ } from '@wordpress/i18n';
 import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import ResponsiveLength from '../../components/responsive-length';
+import { PartTypographyPanel } from '../../components/text-style-panels';
 import { withPanels } from '../../extensions/panels/definitions';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
 import useBlockCss from '../../styles/use-block-css';
@@ -121,23 +122,41 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						</PanelBody>
 					}
 					style={
-						<ColorPanel
-							title={ __( 'Farben', 'cf65-blocks' ) }
-							colorSettings={ [
-								{
-									label: __( 'Button', 'cf65-blocks' ),
-									value: attributes.buttonColor,
-									onChange: ( next ) =>
-										setAttributes( { buttonColor: next } ),
-								},
-								{
-									label: __( 'Text', 'cf65-blocks' ),
-									value: attributes.textColor,
-									onChange: ( next ) =>
-										setAttributes( { textColor: next } ),
-								},
-							] }
-						/>
+						<>
+							<PartTypographyPanel
+								{ ...props }
+								title={ __( 'Button', 'cf65-blocks' ) }
+								part="button"
+							/>
+							<ColorPanel
+								title={ __( 'Farben', 'cf65-blocks' ) }
+								colorSettings={ [
+									{
+										label: __( 'Button', 'cf65-blocks' ),
+										value: attributes.buttonColor,
+										onChange: ( next ) =>
+											setAttributes( {
+												buttonColor: next,
+											} ),
+										hover: {
+											value: attributes.buttonHoverColor,
+											onChange: ( next ) =>
+												setAttributes( {
+													buttonHoverColor: next,
+												} ),
+										},
+									},
+									{
+										label: __( 'Text', 'cf65-blocks' ),
+										value: attributes.textColor,
+										onChange: ( next ) =>
+											setAttributes( {
+												textColor: next,
+											} ),
+									},
+								] }
+							/>
+						</>
 					}
 				/>
 			</InspectorControls>

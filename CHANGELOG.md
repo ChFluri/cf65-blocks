@@ -25,6 +25,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Spalte:** Reihenfolge pro Gerät, z. B. das Bild auf dem Handy zuerst.
 - **Feature:** pro Gerät nebeneinander oder untereinander, eigener Abstand untereinander, maximale Inhaltsbreite, Mindesthöhe.
 - **Feature-Raster:** alle Zeilen gleich hoch, maximale Inhaltsbreite, Mindesthöhe, Formen am Rand.
+- **Zitat, Inhaltsverzeichnis, Countdown, Zahlen-Box und Mehr anzeigen:** volle Typografie für jeden Textteil (Zitat und Quelle, Titel und Einträge, Zahl und Bezeichnung, Button). Die Felder des Countdowns haben neu einen Rahmen, der Button von *Mehr anzeigen* eine Farbe bei Hover.
 - **Accordion:** Schriftgrösse und -stärke der Titel, Farben bei Hover, Icon vor dem Titel, eigene Icon-Farbe für geöffnete Einträge.
 - **Tabs:** Schriftgrösse und -stärke der Reiter, Farben bei Hover, Eckenradius, Reiter über die ganze Breite.
 - **Hintergrund für Abschnitte und Boxen:** Verlauf, anderes Hintergrundbild auf Tablet und Handy, Fokuspunkt und eigene Bildbreite pro Gerät, beim Scrollen stehen bleiben, Mischmodus. Die Farbschicht kann neu ein Verlauf sein und reagiert bei Hover.

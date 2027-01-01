@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T15:16:01+00:00",
+    "translation-revision-date": "2027-01-01T15:27:00+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/icon\/index.js",
     "domain": "messages",
@@ -253,9 +253,6 @@
             "Ausrichtung": [
                 "Alignment"
             ],
-            "Gr\u00f6sse": [
-                "Size"
-            ],
             "Oben": [
                 "Top"
             ],
@@ -423,6 +420,9 @@
             ],
             "Ohne Beschriftung ist der Link f\u00fcr Screenreader nicht verst\u00e4ndlich.": [
                 "Without a label, the link is not understandable for screen readers."
+            ],
+            "Gr\u00f6sse": [
+                "Size"
             ],
             "Drehung (Grad)": [
                 "Rotation (degrees)"

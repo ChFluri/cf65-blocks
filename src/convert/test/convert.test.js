@@ -2079,11 +2079,21 @@ describe( 'Accordion, Tabs, Zeitleiste und kleine Blöcke', () => {
 			includeH5: false,
 			includeH6: false,
 			headings: [ { content: 'A' } ],
+			titleFontSize: 30,
+			fontSize: 14,
+			textColor1: '#123456',
 		} );
 		expect( notes ).toEqual( [] );
 		expect( first ).toMatchObject( {
 			name: 'cf65/table-of-contents',
-			attributes: { title: 'Übersicht', minLevel: 2, maxLevel: 4 },
+			attributes: {
+				title: 'Übersicht',
+				minLevel: 2,
+				maxLevel: 4,
+				titleSize: { desktop: '30px' },
+				linkSize: { desktop: '14px' },
+				linkColor: '#123456',
+			},
 		} );
 		expect(
 			contents( {
@@ -2105,6 +2115,9 @@ describe( 'Accordion, Tabs, Zeitleiste und kleine Blöcke', () => {
 		const { first, notes } = countdown( 'dueDate', {
 			secondShow: false,
 			digitFontSize: 50,
+			digitFontWeight: '500',
+			digitTextColor1: '#ff0000',
+			labelTextTransform: 'uppercase',
 		} );
 		expect( notes ).toEqual( [] );
 		expect( first ).toMatchObject( {
@@ -2116,6 +2129,9 @@ describe( 'Accordion, Tabs, Zeitleiste und kleine Blöcke', () => {
 				expiry: 'text',
 				expiredText: 'Vorbei',
 				numberSize: { desktop: '50px' },
+				numberWeight: '500',
+				numberColor: '#ff0000',
+				labelTransform: 'uppercase',
 				boxBackground: 'transparent',
 			},
 		} );

@@ -2123,6 +2123,8 @@ function convertContents( block, context ) {
 	const shown = block.attrs.titleShow !== false;
 	block.get( 'titleShow' );
 	block.get( 'titleText' );
+	const title = partTypography( block, context, 'title', 'title' );
+	const links = partTypography( block, context, '', 'link' );
 	return {
 		name: 'cf65/table-of-contents',
 		attributes: {
@@ -2136,11 +2138,68 @@ function convertContents( block, context ) {
 			maxLevel: max,
 			indent: block.lengths( 'indentation' ),
 			itemGap: block.lengths( 'rowGap' ),
-			titleColor: block.color( 'titleTextColor1' ),
-			linkColor: block.color( 'textColor1' ),
-			linkHoverColor: block.color( 'textColor1Hover' ),
+			...title.styles,
+			...links.styles,
+			titleColor: title.color,
+			linkColor: links.color,
+			linkHoverColor: links.hover,
 		},
 		inner: [],
+	};
+}
+
+/**
+ * Typografie eines Textteils für `PartTypographyPanel`. Stackable stellt den
+ * Attributen den Namen des Teils voran, z. B. `digitFontSize`.
+ *
+ * @param {Reader}  block   Block.
+ * @param {Context} context Umgebung.
+ * @param {string}  prefix  Name des Teils in Stackable, leer für den Block.
+ * @param {string}  part    Name des Teils in cf65.
+ * @return {{styles: Object, color: string|undefined, hover: string|undefined}} Attribute und Farben.
+ */
+function partTypography( block, context, prefix, part ) {
+	const strip = ( key ) =>
+		key.startsWith( prefix ) && /^[A-Z]/.test( key.slice( prefix.length ) )
+			? key[ prefix.length ].toLowerCase() +
+				key.slice( prefix.length + 1 )
+			: null;
+	const own = prefix
+		? new Reader( {
+				blockName: block.name,
+				attrs: Object.fromEntries(
+					Object.entries( block.attrs )
+						.map( ( [ key, value ] ) => [ strip( key ), value ] )
+						.filter( ( [ key ] ) => key )
+				),
+			} )
+		: block;
+	const type = typography( own );
+	if ( prefix ) {
+		own.used.forEach( ( key ) =>
+			block.used.add( prefix + capital( key ) )
+		);
+		// Feste Zeilenhöhe in px: Der Teil hat dafür kein Feld.
+		lost( block, context, own, [ 'customCss' ], `${ prefix }LineHeight` );
+	}
+	lost(
+		block,
+		context,
+		type,
+		[ 'textColor2', 'textShadow' ],
+		prefix ? `${ prefix }TextColor2` : 'textColor2'
+	);
+	return {
+		styles: {
+			[ `${ part }Size` ]: type.fontSize,
+			[ `${ part }Weight` ]: type.fontWeight,
+			[ `${ part }Font` ]: type.fontFamily,
+			[ `${ part }LineHeight` ]: type.lineHeight,
+			[ `${ part }Spacing` ]: type.letterSpacing,
+			[ `${ part }Transform` ]: type.textTransform,
+		},
+		color: type.textColor,
+		hover: type.textColorHover,
 	};
 }
 
@@ -2206,6 +2265,8 @@ function convertCountdown( block, context ) {
 	const align =
 		COUNTDOWN_ALIGN[ block.get( 'contentAlignment' ) ] ??
 		COUNTDOWN_ALIGN[ block.get( 'contentAlign' ) ];
+	const digits = partTypography( block, context, 'digit', 'number' );
+	const label = partTypography( block, context, 'label', 'label' );
 	return {
 		name: 'cf65/countdown',
 		attributes: {
@@ -2229,12 +2290,11 @@ function convertCountdown( block, context ) {
 			boxBackground: container
 				? ( block.color( 'containerBackgroundColor' ) ?? '#ffffff' )
 				: 'transparent',
-			numberSize: block.lengths( 'digitFontSize' ) ?? {
-				desktop: '40px',
-			},
-			labelSize: block.lengths( 'labelFontSize' ),
-			numberColor: block.color( 'digitTextColor1' ),
-			labelColor: block.color( 'labelTextColor1' ),
+			...digits.styles,
+			...label.styles,
+			numberSize: digits.styles.numberSize ?? { desktop: '40px' },
+			numberColor: digits.color,
+			labelColor: label.color,
 		},
 		inner: [],
 	};

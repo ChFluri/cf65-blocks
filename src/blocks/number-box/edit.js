@@ -14,6 +14,7 @@ import LinkPanel from '../../components/link-panel';
 import { TEXT_ALIGN_OPTIONS } from '../../components/options';
 import ResponsiveLength from '../../components/responsive-length';
 import ResponsiveSelect from '../../components/responsive-select';
+import { PartTypographyPanel } from '../../components/text-style-panels';
 import { withPanels } from '../../extensions/panels/definitions';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
 import useBlockCss from '../../styles/use-block-css';
@@ -97,16 +98,12 @@ export default function Edit( {
 					}
 					style={
 						<>
-							<PanelBody title={ __( 'Zahl', 'cf65-blocks' ) }>
-								<ResponsiveLength
-									{ ...props }
-									attribute="numberSize"
-									label={ __(
-										'Schriftgrösse',
-										'cf65-blocks'
-									) }
-								/>
-							</PanelBody>
+							<PartTypographyPanel
+								{ ...props }
+								title={ __( 'Zahl', 'cf65-blocks' ) }
+								part="number"
+								lineHeight={ 1.1 }
+							/>
 							<ColorPanel
 								title={ __( 'Farben', 'cf65-blocks' ) }
 								colorSettings={ [

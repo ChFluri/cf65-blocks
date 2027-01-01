@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T15:16:01+00:00",
+    "translation-revision-date": "2027-01-01T15:27:00+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/blockquote\/index.js",
     "domain": "messages",
@@ -181,6 +181,9 @@
             "Schriftgr\u00f6sse": [
                 "Font size"
             ],
+            "Schriftst\u00e4rke": [
+                "Font weight"
+            ],
             "Farben": [
                 "Colors"
             ],
@@ -190,23 +193,32 @@
             "Ausrichtung": [
                 "Alignment"
             ],
-            "Typografie": [
-                "Typography"
+            "Schriftart": [
+                "Font family"
             ],
-            "Gr\u00f6sse": [
-                "Size"
+            "Zeilenh\u00f6he": [
+                "Line height"
             ],
-            "Akzentlinie": [
-                "Accent line"
+            "Buchstabenabstand": [
+                "Letter spacing"
             ],
-            "Breite": [
-                "Width"
+            "Gross-\/Kleinschreibung": [
+                "Upper\/lower case"
+            ],
+            "Schriftstil": [
+                "Font style"
             ],
             "Zitat": [
                 "Quote"
             ],
             "Quelle": [
                 "Source"
+            ],
+            "Akzentlinie": [
+                "Accent line"
+            ],
+            "Breite": [
+                "Width"
             ],
             "Zitat eingeben \u2026": [
                 "Enter quote \u2026"

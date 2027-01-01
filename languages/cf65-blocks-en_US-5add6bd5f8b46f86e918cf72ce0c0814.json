@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T15:16:01+00:00",
+    "translation-revision-date": "2027-01-01T15:27:00+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/horizontal-scroller\/index.js",
     "domain": "messages",
@@ -129,9 +129,6 @@
             ],
             "Text": [
                 "Text"
-            ],
-            "Gr\u00f6sse": [
-                "Size"
             ],
             "Mitte": [
                 "Middle"
@@ -273,6 +270,9 @@
             ],
             "Pfeile, Hintergrund": [
                 "Arrows, background"
+            ],
+            "Gr\u00f6sse": [
+                "Size"
             ],
             "Rahmen & Schatten der Pfeile": [
                 "Arrow border & shadow"
