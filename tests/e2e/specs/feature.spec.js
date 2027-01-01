@@ -107,6 +107,52 @@ test.describe( 'Feature und Feature-Raster', () => {
 		expect( second.bottom ).toBeLessThanOrEqual( first.top );
 	} );
 
+	test( 'Inhaltsbreite stimmt in jeder Ausrichtung', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		const section = ( name, n, align ) =>
+			block(
+				name,
+				`f09600${ n }0`,
+				{
+					...( align && { align } ),
+					contentWidth: { desktop: '400px' },
+				},
+				block( 'column', `f09600${ n }1`, {}, text( 'A' ) ) +
+					block( 'column', `f09600${ n }2`, {}, text( 'B' ) )
+			);
+		( { id } = await requestUtils.createPage( {
+			title: 'Inhaltsbreite',
+			status: 'publish',
+			content: [
+				section( 'feature', 1 ),
+				section( 'feature', 2, 'wide' ),
+				section( 'feature', 3, 'full' ),
+				section( 'columns', 4 ),
+				section( 'columns', 5, 'wide' ),
+				section( 'columns', 6, 'full' ),
+			].join( '\n\n' ),
+		} ) );
+		await page.goto( `/?page_id=${ id }` );
+		for ( const width of [ 1800, 1100 ] ) {
+			await page.setViewportSize( { width, height: 900 } );
+			for ( const n of [ 1, 2, 3, 4, 5, 6 ] ) {
+				const inner = await page.evaluate( ( key ) => {
+					const rect = ( i ) =>
+						document
+							.querySelector( `.cf65-f09600${ key }${ i }` )
+							.getBoundingClientRect();
+					return rect( 2 ).right - rect( 1 ).left;
+				}, n );
+				expect(
+					Math.abs( inner - 400 ),
+					`Abschnitt ${ n } bei ${ width } px: ${ inner }`
+				).toBeLessThan( 2 );
+			}
+		}
+	} );
+
 	test( 'Editor: Reihenfolge der Spalte einstellen', async ( {
 		admin,
 		editor,
