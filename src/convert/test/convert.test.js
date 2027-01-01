@@ -1655,3 +1655,84 @@ describe( 'Boxen', () => {
 		} );
 	} );
 } );
+
+describe( 'Feature und Reihenfolge der Spalten', () => {
+	const two = [ column( {}, text() ), column( {}, text() ) ];
+	const order = ( { first } ) =>
+		first.innerBlocks.map( ( { attributes } ) => attributes.order );
+	const feature = ( attributes ) =>
+		convert(
+			block(
+				'feature',
+				attributes,
+				`<div class="stk-block-feature">${ two.join( '' ) }</div>`
+			)
+		);
+
+	it( 'Feature: mobil steht die zweite Spalte oben', () => {
+		const result = feature( { className: 'is-style-default' } );
+		expect( result.first.name ).toBe( 'cf65/columns' );
+		expect( result.notes ).toEqual( [] );
+		expect( order( result ) ).toEqual( [
+			{ mobile: '2' },
+			{ mobile: '1' },
+		] );
+		expect( order( feature( {} ) ) ).toEqual( [ undefined, undefined ] );
+	} );
+
+	it( 'Feature mit Container: Fläche, Schatten und Innenabstand', () => {
+		const { first, notes } = feature( {
+			hasContainer: true,
+			containerBackgroundColor: '#123456',
+		} );
+		expect( notes ).toEqual( [] );
+		expect( first.attributes ).toMatchObject( {
+			styleBackgroundColor: '#123456',
+			styleShadow: '0px 4px 24px #0000000a',
+			stylePaddingBlock: { desktop: '32px', mobile: '24px' },
+		} );
+		expect(
+			feature( { hasContainer: true } ).first.attributes
+				.styleBackgroundColor
+		).toBe( '#ffffff' );
+	} );
+
+	it( 'Feature-Raster wird zu Spalten', () => {
+		const { first, notes } = convert(
+			block(
+				'feature-grid',
+				{ columnGap: 20 },
+				`<div>${ two.join( '' ) }</div>`
+			)
+		);
+		expect( first.name ).toBe( 'cf65/columns' );
+		expect( notes ).toEqual( [] );
+		expect(
+			first.innerBlocks[ 0 ].innerBlocks[ 0 ].attributes.textAlign
+		).toEqual( { desktop: 'center' } );
+	} );
+
+	it( 'Spalten: Reihenfolge pro Gerät, ungültige entfällt', () => {
+		const arranged = ( attributes ) =>
+			order( convert( columns( attributes, ...two ) ) );
+		expect( arranged( { columnArrangementTablet: '2,1' } ) ).toEqual( [
+			{ tablet: '2' },
+			{ tablet: '1' },
+		] );
+		expect(
+			arranged( {
+				columnArrangementTablet: '2,1',
+				columnArrangementMobile: '1,2',
+			} )
+		).toEqual( [
+			{ tablet: '2', mobile: '1' },
+			{ tablet: '1', mobile: '2' },
+		] );
+		for ( const wrong of [ '1,2', '2,2', '3,1', '2', 'x,y' ] ) {
+			expect( arranged( { columnArrangementMobile: wrong } ) ).toEqual( [
+				undefined,
+				undefined,
+			] );
+		}
+	} );
+} );

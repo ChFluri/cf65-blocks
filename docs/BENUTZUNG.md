@@ -301,6 +301,7 @@ Neu eingefügt enthält *Spalten* zwei leere Spalten.
 | Layout → Grösse & Lage | Mindesthöhe | responsiv |
 | Layout → Grösse & Lage | Textausrichtung | responsiv; gilt für Blöcke ohne eigene Ausrichtung |
 | Layout → Grösse & Lage | Lage der Spalte | responsiv; Oben, Mitte, Unten, Gleich hoch, abweichend von den anderen Spalten |
+| Layout → Grösse & Lage | Reihenfolge | responsiv: *Zuerst*, *Zuletzt* oder an einer bestimmten Stelle danach, z. B. das Bild auf dem Handy nach oben. Ändert nur die Darstellung; Tastatur und Screenreader folgen der Reihenfolge im Editor |
 | Layout → Inhalt der Spalte | Anordnung | *Untereinander* (Standard) oder *Nebeneinander* (bricht um, wenn der Platz nicht reicht) |
 | Layout → Inhalt der Spalte | Blöcke waagrecht, Blöcke senkrecht | responsiv; dazu je nach Anordnung *Volle Breite*, *Gleich hoch* oder eine Verteilung des freien Raums. Senkrecht wirkt nur, wenn mehr Höhe da ist, als der Inhalt braucht |
 | Layout → Inhalt der Spalte | Abstand der Blöcke | responsiv; kommt zu den Aussenabständen der Blöcke dazu |
@@ -513,10 +514,12 @@ Bild und Inhalt nebeneinander. Das Feature besteht aus **genau zwei Spalten** (`
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Layout → Feature | Bild rechts | tauscht die Spalten auf Desktop und Tablet; mobil steht die erste Spalte (Bild) immer oben |
-| Layout → Feature | Abstand | responsiv, Standard `2em` |
+| Layout → Feature | Bild rechts | tauscht die Spalten, wenn sie nebeneinander stehen; mobil steht die erste Spalte (Bild) oben |
+| Layout → Feature | Anordnung | responsiv: *Nebeneinander* oder *Untereinander*, Standard nur mobil untereinander |
+| Layout → Feature | Abstand, Abstand untereinander | responsiv, Standard `2em` |
+| Layout → Feature | Maximale Inhaltsbreite, Mindesthöhe | responsiv; wie bei [Spalten](#35-spalten-cf65columns-und-spalte-cf65column) |
 | Layout → Feature | Vertikale Ausrichtung | responsiv; Standard *Mitte* |
-| Spalte | Breite, Innenabstand, Hintergrund | wie bei [Spalten](#35-spalten-cf65columns-und-spalte-cf65column), z. B. Bildspalte `40%` |
+| Spalte | Breite, Innenabstand, Hintergrund, Reihenfolge | wie bei [Spalten](#35-spalten-cf65columns-und-spalte-cf65column), z. B. Bildspalte `40%` |
 
 #### Feature-Raster (`cf65/feature-grid`)
 
@@ -527,6 +530,8 @@ Raster mit gleich breiten Zellen. Vorlage: drei Karten. Zellen können beliebige
 | Layout → Raster | Spalten | 1–6, pro Gerät; ohne Angabe Desktop 3, Tablet wie Desktop (sonst 2), Mobil 1 |
 | Layout → Raster | Abstand horizontal, Abstand vertikal | responsiv, Standard `2em` |
 | Layout → Raster | Vertikale Ausrichtung | Standard *Gleich hoch* |
+| Layout → Raster | Alle Zeilen gleich hoch | richtet alle Zeilen nach der höchsten |
+| Layout → Raster | Maximale Inhaltsbreite, Mindesthöhe | responsiv; wie bei [Spalten](#35-spalten-cf65columns-und-spalte-cf65column) |
 
 Tipp: Bei 4 Spalten auf Desktop für Tablet *2 Spalten* wählen, sonst übernimmt das Tablet die 4.
 
@@ -1405,6 +1410,11 @@ So wird nur der geöffnete Inhalt umgewandelt. Stackable erst entfernen, wenn al
 | Heading, Text, Subtitle | Überschrift, Text, Untertitel (Heading als `p` wird Text) |
 | Button, Icon Button, Button Group | Button, Icon-Button, Button-Gruppe |
 | Image, Icon, Icon Label, Icon List, Spacer | Bild, Icon, Icon mit Text, Icon-Liste, Abstandhalter |
+| Hero, Card, Call to Action | Hero, Karte, Call to Action |
+| Feature, Feature Grid | Spalten |
+| Icon Box, Pricing Box | Icon-Box, Preis-Box |
+| Price | Preis, wenn er aus drei Texten besteht (Währung, Betrag, Rappen oder Zeitraum) |
+| Team Member, Testimonial | Karte |
 | Count Up, Video Popup | Count Up, Video Popup |
 | Carousel, Horizontal Scroller | Carousel, Horizontal Scroller |
 
@@ -1413,7 +1423,7 @@ So wird nur der geöffnete Inhalt umgewandelt. Stackable erst entfernen, wenn al
 - **Icons** werden als eigene Icons gespeichert (Name `custom-stackable-…`), gleiche Icons nur einmal. Neue Icons speichern dürfen nur Administratoren. Sie zählen zur Höchstzahl von 200.
 - **Farben des Themes** bleiben verknüpft. Design-Vorgaben von Stackable werden durch ihren Wert ersetzt.
 - **Links** von Spalten, Bildern und Icons stehen danach unter *Layout → Link*. Spalten erhalten als Beschriftung für Screenreader die erste Überschrift, sonst den ersten Text.
-- **Nicht übernommen** wird das Überblenden im Carousel. Icon-Listen mit verschachtelten Listen bleiben unverändert. Der Dialog meldet beides.
+- **Nicht übernommen** wird der weiche Übergang des Bildes im Card-Design *Faded*. Icon-Listen mit verschachtelten Listen und anders aufgebaute Preise bleiben unverändert. Der Dialog meldet alles davon.
 
 ## 4. Erlaubte Werte
 

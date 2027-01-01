@@ -22,6 +22,9 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Karte:** Bild oben oder unten bis an den Rand, links oder rechts neben dem Inhalt oder dahinter; Link über die ganze Karte, Mindesthöhe, Ausrichtung und Breite des Inhalts, letzter Block nach unten, Textfarbe auch bei Hover. Der Hover-Effekt des Bildes kann für die ganze Karte gelten.
 - **Hero:** Link über den ganzen Hero, Inhalt als Box mit eigenem Hintergrund, Rahmen und Schatten, Farbschicht mit Verlauf und Mischmodus, Textfarbe und Farbschicht auch bei Hover, Blöcke waagrecht ausrichten.
 - **Call to Action, Icon-Box, Bild-Box, Zahlen-Box, Preis-Box, Team-Mitglied und Testimonial:** Link über die ganze Box, Mindesthöhe, Ausrichtung der Blöcke, maximale Inhaltsbreite, letzter Block nach unten, Textfarbe auch bei Hover. Die Bild-Box hat neu eine Farbschicht mit Verlauf und Mischmodus, die Preis-Box eine Textfarbe.
+- **Spalte:** Reihenfolge pro Gerät, z. B. das Bild auf dem Handy zuerst.
+- **Feature:** pro Gerät nebeneinander oder untereinander, eigener Abstand untereinander, maximale Inhaltsbreite, Mindesthöhe.
+- **Feature-Raster:** alle Zeilen gleich hoch, maximale Inhaltsbreite, Mindesthöhe, Formen am Rand.
 - **Hintergrund für Abschnitte und Boxen:** Verlauf, anderes Hintergrundbild auf Tablet und Handy, Fokuspunkt und eigene Bildbreite pro Gerät, beim Scrollen stehen bleiben, Mischmodus. Die Farbschicht kann neu ein Verlauf sein und reagiert bei Hover.
 - **Hintergrundvideo** (Tab Style) für Hero, Spalten, Spalte, Karte, Call to Action, Feature und Folie: stumm und endlos, mit Pause-Knopf; lädt erst, wenn es sichtbar ist, und respektiert reduzierte Bewegung.
 - **Folie:** Anordnung, Ausrichtung und Abstand der Blöcke wie bei der Spalte, Mindesthöhe, Textausrichtung, Hintergrundbild und Farbschicht.
@@ -30,7 +33,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Schatten frei einstellbar** bei allen Blöcken mit Schatten: Farbe, Versatz, Weichheit, Ausdehnung, nach innen; normal und bei Hover. **Filter** beim Bild ebenso: Helligkeit, Kontrast, Sättigung, Graustufen, Sepia, Farbton, Unschärfe.
 - **Position** (Tab Erweitert) für jeden Block: relativ, absolut, haftend oder fest, Versatz pro Seite und Ebene pro Gerät, Überlauf.
 - **Alle Blöcke mit diesen Panels:** Innenabstand pro Seite, Rahmenbreite pro Seite (auch pro Gerät), Aussenabstand links und rechts, Eckenradius pro Ecke.
-- **Stackable umwandeln:** nutzt diese Einstellungen statt eigenem CSS und kennt neu die Blöcke *Hero*, *Card*, *Call to Action*, *Icon Box*, *Pricing Box*, *Price*, *Team Member*, *Testimonial*, *Icon Button* und *Icon List*.
+- **Stackable umwandeln:** nutzt diese Einstellungen statt eigenem CSS und kennt neu die Blöcke *Hero*, *Card*, *Call to Action*, *Icon Box*, *Pricing Box*, *Price*, *Team Member*, *Testimonial*, *Feature*, *Feature Grid*, *Icon Button* und *Icon List*.
 
 ### Geändert
 
@@ -41,6 +44,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ### Behoben
 
+- Stackable umwandeln: Eine eigene Reihenfolge der Spalten auf Tablet und Handy bleibt erhalten.
 - Stackable umwandeln: Ein Carousel überblendet, wechselt von selbst und zeigt mehrere Folien wie in Stackable; Pfeile und Punkte sehen gleich aus.
 - Stackable umwandeln: Der Horizontal Scroller rastet wie in Stackable in der Mitte ein, lässt sich mit der Maus ziehen und zeigt den Scrollbalken nur, wenn er dort eingeschaltet war.
 - Video Popup: Videodateien aus dem Upload-Ordner öffnen sich auch dann im Popup, wenn nur die Adresse gespeichert ist (z. B. aus Stackable umgewandelt).

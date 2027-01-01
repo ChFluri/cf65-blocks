@@ -873,7 +873,59 @@ function alignment( block ) {
 	return { align, limit };
 }
 
+/**
+ * Reihenfolge der Spalten pro Gerät (`columnArrangement`, z. B. „2,1“).
+ *
+ * @param {Reader} block Spalten, Feature oder Feature-Raster.
+ * @param {number} count Anzahl Spalten.
+ * @return {Array<Object|undefined>} `order` pro Spalte.
+ */
+function columnOrder( block, count ) {
+	const arrangement = block.get( 'columnArrangement' );
+	const mobile = block.get( 'columnArrangementMobile' );
+	const tablet = block.get( 'columnArrangementTablet' );
+	const order = Array.from( { length: count }, () => ( {} ) );
+	// Beim Feature steht die zweite Spalte mobil oben.
+	const swapped =
+		block.name === `${ PREFIX }feature` &&
+		count === 2 &&
+		/(?:^|\s)is-style-(?:default|horizontal)(?:\s|$)/.test(
+			block.attrs.className ?? ''
+		);
+	for ( const [ device, value ] of Object.entries( {
+		desktop: arrangement,
+		tablet,
+		mobile: mobile || ( ! tablet && swapped ? '2,1' : undefined ),
+	} ) ) {
+		const places = String( value || '' )
+			.split( ',' )
+			.map( Number );
+		if (
+			places.length !== count ||
+			count > 12 ||
+			new Set( places ).size !== count ||
+			places.some( ( place ) => ! ( place >= 1 && place <= count ) )
+		) {
+			continue;
+		}
+		const inOrder = places.every( ( place, i ) => place === i + 1 );
+		if ( inOrder && ! order[ 0 ].tablet ) {
+			continue;
+		}
+		places.forEach( ( place, i ) => {
+			order[ place - 1 ][ device ] = String( i + 1 );
+		} );
+	}
+	return order.map( ( values ) =>
+		Object.keys( values ).length ? values : undefined
+	);
+}
+
 function convertColumns( block, context ) {
+	// Vorgabe von Stackable, im Inhalt deshalb nicht gespeichert.
+	if ( block.name === `${ PREFIX }feature-grid` ) {
+		block.attrs.contentAlign ??= 'center';
+	}
 	const columns = block.inner.map( ( raw ) => new Reader( raw ) );
 	const foreign = columns.some(
 		( column ) => column.name !== `${ PREFIX }column`
@@ -925,17 +977,32 @@ function convertColumns( block, context ) {
 
 	const { align, limit } = alignment( block );
 
-	const padding = block.sides(
+	// Nur das Feature hat einen Container um die Spalten.
+	const container = Boolean(
+		block.name === `${ PREFIX }feature` && block.attrs.hasContainer
+	);
+	const plain = container && ! block.attrs.hasBackground;
+	let padding = block.sides(
 		'blockPadding',
 		block.attrs.hasBackground ? BACKGROUND_PADDING : undefined
 	);
+	if ( container ) {
+		padding = addSides(
+			padding,
+			block.sides( 'containerPadding', CONTAINER_PADDING )
+		);
+	}
 	let overlaps = false;
 	// Überlappt der Abschnitt den vorherigen, muss er darüber liegen.
 	if ( /^-/.test( length( block.attrs.blockMargin?.top ) ?? '' ) ) {
 		overlaps = true;
 	}
 
-	const minHeight = block.lengths( 'blockHeight' );
+	const minHeight = nonEmpty(
+		block.lengths( 'blockHeight' ),
+		container ? block.lengths( 'containerHeight' ) : undefined
+	);
+	const order = columnOrder( block, columns.length );
 	const vertical = nonEmpty(
 		block.choice( 'rowAlign', FLEX_ALIGN ),
 		block.choice( 'blockVerticalAlign', FLEX_ALIGN )
@@ -946,7 +1013,16 @@ function convertColumns( block, context ) {
 	};
 	const attributes = {
 		...common( block, context ),
-		...box( block, 'block', block.attrs.hasBackground ),
+		...( plain && {
+			styleBackgroundColor: '#ffffff',
+			...( block.attrs.containerShadow !== 'none' && {
+				styleShadow: '0px 4px 24px #0000000a',
+			} ),
+		} ),
+		...compact( {
+			...( container && box( block, 'container', true ) ),
+			...box( block, 'block', block.attrs.hasBackground ),
+		} ),
 		...paddingPanels( block, padding ),
 		align,
 		gap,
@@ -964,6 +1040,7 @@ function convertColumns( block, context ) {
 	const nodes = columns.map( ( column, i ) =>
 		convertColumn( column, childContext, {
 			width: widths[ i ],
+			order: order[ i ],
 			spacing: inside ? spacing[ i ] : undefined,
 		} )
 	);
@@ -1063,6 +1140,7 @@ function columnNode( column, context, { width, spacing } = {} ) {
  */
 function convertColumn( column, context, options ) {
 	const { attributes, inner } = columnNode( column, context, options );
+	attributes.order = options?.order;
 	return finish( column, 'cf65/column', attributes, inner, context );
 }
 
@@ -2619,6 +2697,8 @@ function convertScroller( block, context ) {
 
 const CONVERTERS = {
 	columns: convertColumns,
+	feature: convertColumns,
+	'feature-grid': convertColumns,
 	card: convertCard,
 	hero: convertHero,
 	'call-to-action': convertBox( 'cf65/call-to-action', { align: true } ),

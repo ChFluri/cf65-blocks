@@ -15,7 +15,10 @@
 		"columns": { "type": "object" },
 		"gap": { "type": "object" },
 		"rowGap": { "type": "object" },
-		"verticalAlign": { "type": "object" }
+		"verticalAlign": { "type": "object" },
+		"equalRows": { "type": "string" },
+		"minHeight": { "type": "object" },
+		"contentWidth": { "type": "object" }
 	},
 	"supports": {
 		"html": false,
@@ -31,7 +34,9 @@
 				"shadow",
 				"backgroundColor",
 				"backgroundGradient",
-				"backgroundImage", "overlay"
+				"backgroundImage",
+				"overlay",
+				"dividers"
 			],
 			"styles": [
 				{
@@ -60,6 +65,55 @@
 					"type": "enum",
 					"values": [ "start", "center", "end", "stretch" ],
 					"responsive": true
+				},
+				{
+					"attr": "equalRows",
+					"property": "grid-auto-rows",
+					"type": "enum",
+					"values": [ "1fr" ]
+				},
+				{
+					"attr": "minHeight",
+					"property": "min-height",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "stylePaddingInline",
+					"property": "--cf65-pad",
+					"type": "length",
+					"responsive": true,
+					"template": "%s"
+				},
+				{
+					"attr": "stylePaddingLeft",
+					"property": "--cf65-pad-left",
+					"type": "length",
+					"responsive": true,
+					"template": "%s"
+				},
+				{
+					"attr": "stylePaddingRight",
+					"property": "--cf65-pad-right",
+					"type": "length",
+					"responsive": true,
+					"template": "%s"
+				},
+				{
+					"attr": "contentWidth",
+					"property": "padding-left",
+					"type": "length",
+					"responsive": true,
+					"boost": true,
+					"template": "max(var(--cf65-pad-left,var(--cf65-pad,0px)),calc((100% + var(--cf65-bleed,0px) - %s)/2))"
+				},
+				{
+					"attr": "contentWidth",
+					"property": "padding-right",
+					"type": "length",
+					"responsive": true,
+					"boost": true,
+					"template": "max(var(--cf65-pad-right,var(--cf65-pad,0px)),calc((100% + var(--cf65-bleed,0px) - %s)/2))"
 				}
 			]
 		}

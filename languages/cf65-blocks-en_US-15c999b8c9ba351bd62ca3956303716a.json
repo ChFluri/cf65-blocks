@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T14:00:00+00:00",
+    "translation-revision-date": "2027-01-01T14:31:23+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/feature-grid\/index.js",
     "domain": "messages",
@@ -55,11 +55,26 @@
             "Unten": [
                 "Bottom"
             ],
+            "Mindesth\u00f6he": [
+                "Minimum height"
+            ],
             "Vertikale Ausrichtung": [
                 "Vertical alignment"
             ],
+            "Maximale Inhaltsbreite": [
+                "Maximum content width"
+            ],
             "Gleich hoch": [
                 "Equal height"
+            ],
+            "Theme normal": [
+                "Theme default"
+            ],
+            "Theme weit": [
+                "Theme wide"
+            ],
+            "F\u00fcr Abschnitte in weiter oder voller Breite: Der Hintergrund bleibt breit, die Spalten werden schmaler.": [
+                "For sections with wide or full width: the background stays wide, the columns become narrower."
             ],
             "Spalten": [
                 "Columns"
@@ -81,6 +96,9 @@
             ],
             "Abstand vertikal": [
                 "Vertical gap"
+            ],
+            "Alle Zeilen gleich hoch": [
+                "All rows the same height"
             ]
         }
     }
