@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T15:16:01+00:00",
+    "translation-revision-date": "2027-01-01T15:27:00+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/icon-list\/index.js",
     "domain": "messages",
@@ -265,8 +265,20 @@
             "Ausrichtung": [
                 "Alignment"
             ],
-            "Typografie": [
-                "Typography"
+            "Schriftart": [
+                "Font family"
+            ],
+            "Zeilenh\u00f6he": [
+                "Line height"
+            ],
+            "Buchstabenabstand": [
+                "Letter spacing"
+            ],
+            "Gross-\/Kleinschreibung": [
+                "Upper\/lower case"
+            ],
+            "Schriftstil": [
+                "Font style"
             ],
             "Mitte": [
                 "Middle"
@@ -304,6 +316,9 @@
             "Schatten nach innen": [
                 "Inner shadow"
             ],
+            "Typografie": [
+                "Typography"
+            ],
             "Durchgezogen": [
                 "Solid"
             ],
@@ -318,21 +333,6 @@
             ],
             "Spalten": [
                 "Columns"
-            ],
-            "Schriftart": [
-                "Font family"
-            ],
-            "Zeilenh\u00f6he": [
-                "Line height"
-            ],
-            "Buchstabenabstand": [
-                "Letter spacing"
-            ],
-            "Gross-\/Kleinschreibung": [
-                "Upper\/lower case"
-            ],
-            "Schriftstil": [
-                "Font style"
             ],
             "Linie": [
                 "Line"

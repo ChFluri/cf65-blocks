@@ -5,6 +5,7 @@
 	--cf65-expand-height: 10em;
 	--cf65-expand-align: start;
 	--cf65-expand-button-color: currentcolor;
+	--cf65-expand-button-hover-color: var(--cf65-expand-button-color);
 	display: flex;
 	flex-direction: column;
 	gap: 0.75em;
@@ -32,6 +33,10 @@
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
 	cursor: pointer;
+}
+
+:where(.cf65-expand__toggle):hover {
+	color: var(--cf65-expand-button-hover-color);
 }
 
 :where(.cf65-expand__toggle):focus-visible {

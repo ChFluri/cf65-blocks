@@ -257,3 +257,87 @@ export function TextStylePanels( {
 		</TypographyColorPanels>
 	);
 }
+
+/**
+ * Typografie eines einzelnen Textteils, z. B. der Quelle eines Zitats. Die
+ * Attribute heissen `<part>Size`, `<part>Weight`, `<part>Font`,
+ * `<part>LineHeight`, `<part>Spacing`, `<part>Transform` und `<part>Style`.
+ *
+ * @param {Object}                  props
+ * @param {Object}                  props.attributes    Block-Attribute.
+ * @param {(attrs: Object) => void} props.setAttributes Setter.
+ * @param {string}                  props.title         Titel des Panels.
+ * @param {string}                  props.part          Anfang der Attributnamen.
+ * @param {string}                  [props.size]        Abweichender Name für die Schriftgrösse.
+ * @param {number}                  [props.lineHeight]  Zeilenhöhe, die ohne Angabe gilt.
+ * @return {Element} Panel.
+ */
+export function PartTypographyPanel( {
+	attributes,
+	setAttributes,
+	title,
+	part,
+	size = `${ part }Size`,
+	lineHeight = 1.5,
+} ) {
+	const props = { attributes, setAttributes };
+	const choice = ( name, label, options ) => (
+		<ChoiceControl
+			label={ label }
+			value={ attributes[ part + name ] }
+			options={ options }
+			onChange={ ( next ) =>
+				setAttributes( { [ part + name ]: next || undefined } )
+			}
+		/>
+	);
+	return (
+		<PanelBody title={ title }>
+			<ResponsiveLength
+				{ ...props }
+				attribute={ size }
+				label={ __( 'Schriftgrösse', 'cf65-blocks' ) }
+			/>
+			{ choice(
+				'Weight',
+				__( 'Schriftstärke', 'cf65-blocks' ),
+				WEIGHT_OPTIONS
+			) }
+			{ choice( 'Font', __( 'Schriftart', 'cf65-blocks' ), [
+				STANDARD,
+				...( window.cf65BlocksConfig?.fonts ?? [] ),
+			] ) }
+			<ResponsiveNumber
+				{ ...props }
+				attribute={ `${ part }LineHeight` }
+				label={ __( 'Zeilenhöhe', 'cf65-blocks' ) }
+				fallback={ lineHeight }
+				min={ 0.5 }
+				max={ 3 }
+				step={ 0.05 }
+			/>
+			<LengthControl
+				label={ __( 'Buchstabenabstand', 'cf65-blocks' ) }
+				value={ attributes[ `${ part }Spacing` ] }
+				onChange={ ( next ) =>
+					setAttributes( {
+						[ `${ part }Spacing` ]: next || undefined,
+					} )
+				}
+				units={ [ 'px', 'em', 'rem' ] }
+				maxPx={ 20 }
+				negative
+			/>
+			{ choice(
+				'Transform',
+				__( 'Gross-/Kleinschreibung', 'cf65-blocks' ),
+				TRANSFORM_OPTIONS
+			) }
+			{ choice(
+				'Style',
+				__( 'Schriftstil', 'cf65-blocks' ),
+				STYLE_OPTIONS
+			) }
+		</PanelBody>
+	);
+}

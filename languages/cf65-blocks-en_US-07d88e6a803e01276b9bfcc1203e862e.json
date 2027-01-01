@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T15:16:01+00:00",
+    "translation-revision-date": "2027-01-01T15:27:00+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -166,9 +166,6 @@
             "Stil": [
                 "Style"
             ],
-            "Gr\u00f6sse": [
-                "Size"
-            ],
             "Mitte": [
                 "Middle"
             ],
@@ -309,6 +306,9 @@
             ],
             "Gleichm\u00e4ssig": [
                 "Linear"
+            ],
+            "Gr\u00f6sse": [
+                "Size"
             ],
             "Deckkraft": [
                 "Opacity"

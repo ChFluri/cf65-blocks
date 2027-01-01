@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T15:16:01+00:00",
+    "translation-revision-date": "2027-01-01T15:27:00+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/carousel\/index.js",
     "domain": "messages",
@@ -204,9 +204,6 @@
             ],
             "Ausrichtung": [
                 "Alignment"
-            ],
-            "Gr\u00f6sse": [
-                "Size"
             ],
             "Mitte": [
                 "Middle"
@@ -432,6 +429,9 @@
             ],
             "Ein Icon, das nach rechts zeigt; f\u00fcr \u201ezur\u00fcck\u201c wird es gespiegelt.": [
                 "An icon pointing right; it is mirrored for \u201cback\u201d."
+            ],
+            "Gr\u00f6sse": [
+                "Size"
             ],
             "Deckkraft": [
                 "Opacity"

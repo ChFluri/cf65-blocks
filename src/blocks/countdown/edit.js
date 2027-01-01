@@ -22,6 +22,7 @@ import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import LengthControl from '../../components/length-control';
 import ResponsiveLength from '../../components/responsive-length';
+import { PartTypographyPanel } from '../../components/text-style-panels';
 import { withPanels } from '../../extensions/panels/definitions';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
 import useBlockCss from '../../styles/use-block-css';
@@ -231,23 +232,31 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 										setAttributes( { boxRadius: next } )
 									}
 								/>
-								<ResponsiveLength
-									{ ...props }
-									attribute="numberSize"
+								<LengthControl
 									label={ __(
-										'Schriftgrösse Zahl',
+										'Rahmenbreite',
 										'cf65-blocks'
 									) }
-								/>
-								<ResponsiveLength
-									{ ...props }
-									attribute="labelSize"
-									label={ __(
-										'Schriftgrösse Bezeichnung',
-										'cf65-blocks'
-									) }
+									value={ attributes.boxBorderWidth }
+									onChange={ ( next ) =>
+										setAttributes( {
+											boxBorderWidth: next,
+										} )
+									}
+									maxPx={ 20 }
 								/>
 							</PanelBody>
+							<PartTypographyPanel
+								{ ...props }
+								title={ __( 'Zahl', 'cf65-blocks' ) }
+								part="number"
+								lineHeight={ 1.1 }
+							/>
+							<PartTypographyPanel
+								{ ...props }
+								title={ __( 'Bezeichnung', 'cf65-blocks' ) }
+								part="label"
+							/>
 							<ColorPanel
 								title={ __( 'Farben', 'cf65-blocks' ) }
 								colorSettings={ [
@@ -260,6 +269,17 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 										onChange: ( next ) =>
 											setAttributes( {
 												boxBackground: next,
+											} ),
+									},
+									{
+										label: __(
+											'Rahmen der Felder',
+											'cf65-blocks'
+										),
+										value: attributes.boxBorderColor,
+										onChange: ( next ) =>
+											setAttributes( {
+												boxBorderColor: next,
 											} ),
 									},
 									{

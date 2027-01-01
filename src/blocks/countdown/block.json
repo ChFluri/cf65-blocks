@@ -32,7 +32,21 @@
 		"boxBackground": { "type": "string" },
 		"numberColor": { "type": "string" },
 		"labelColor": { "type": "string" },
-		"textColor": { "type": "string" }
+		"textColor": { "type": "string" },
+		"boxBorderWidth": { "type": "string" },
+		"boxBorderColor": { "type": "string" },
+		"numberWeight": { "type": "string" },
+		"numberFont": { "type": "string" },
+		"numberLineHeight": { "type": "object" },
+		"numberSpacing": { "type": "string" },
+		"numberTransform": { "type": "string" },
+		"numberStyle": { "type": "string" },
+		"labelWeight": { "type": "string" },
+		"labelFont": { "type": "string" },
+		"labelLineHeight": { "type": "object" },
+		"labelSpacing": { "type": "string" },
+		"labelTransform": { "type": "string" },
+		"labelStyle": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -104,7 +118,21 @@
 					"property": "--cf65-countdown-label-color",
 					"type": "color"
 				},
-				{ "attr": "textColor", "property": "color", "type": "color" }
+				{ "attr": "textColor", "property": "color", "type": "color" },
+				{ "attr": "boxBorderWidth", "property": "border-width", "type": "length", "selector": " .cf65-countdown__unit", "with": { "border-style": "solid" } },
+				{ "attr": "boxBorderColor", "property": "border-color", "type": "color", "selector": " .cf65-countdown__unit" },
+				{ "attr": "numberWeight", "property": "font-weight", "type": "enum", "values": [ "100", "200", "300", "400", "500", "600", "700", "800", "900" ], "selector": " .cf65-countdown__number" },
+				{ "attr": "numberFont", "property": "font-family", "type": "font", "selector": " .cf65-countdown__number" },
+				{ "attr": "numberLineHeight", "property": "line-height", "type": "number", "responsive": true, "selector": " .cf65-countdown__number" },
+				{ "attr": "numberSpacing", "property": "letter-spacing", "type": "length", "selector": " .cf65-countdown__number" },
+				{ "attr": "numberTransform", "property": "text-transform", "type": "enum", "values": [ "none", "uppercase", "lowercase", "capitalize" ], "selector": " .cf65-countdown__number" },
+				{ "attr": "numberStyle", "property": "font-style", "type": "enum", "values": [ "normal", "italic" ], "selector": " .cf65-countdown__number" },
+				{ "attr": "labelWeight", "property": "font-weight", "type": "enum", "values": [ "100", "200", "300", "400", "500", "600", "700", "800", "900" ], "selector": " .cf65-countdown__label" },
+				{ "attr": "labelFont", "property": "font-family", "type": "font", "selector": " .cf65-countdown__label" },
+				{ "attr": "labelLineHeight", "property": "line-height", "type": "number", "responsive": true, "selector": " .cf65-countdown__label" },
+				{ "attr": "labelSpacing", "property": "letter-spacing", "type": "length", "selector": " .cf65-countdown__label" },
+				{ "attr": "labelTransform", "property": "text-transform", "type": "enum", "values": [ "none", "uppercase", "lowercase", "capitalize" ], "selector": " .cf65-countdown__label" },
+				{ "attr": "labelStyle", "property": "font-style", "type": "enum", "values": [ "normal", "italic" ], "selector": " .cf65-countdown__label" }
 			]
 		}
 	},

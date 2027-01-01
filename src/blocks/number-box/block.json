@@ -31,7 +31,13 @@
 		"linkUrl": { "type": "string" },
 		"linkNewTab": { "type": "boolean", "default": false },
 		"linkLabel": { "type": "string" },
-		"dynamic": { "type": "object" }
+		"dynamic": { "type": "object" },
+		"numberWeight": { "type": "string" },
+		"numberFont": { "type": "string" },
+		"numberLineHeight": { "type": "object" },
+		"numberSpacing": { "type": "string" },
+		"numberTransform": { "type": "string" },
+		"numberStyle": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -162,7 +168,13 @@
 					"type": "color",
 					"state": "hover",
 					"selector": " .cf65-number-box__number"
-				}
+				},
+				{ "attr": "numberWeight", "property": "font-weight", "type": "enum", "values": [ "100", "200", "300", "400", "500", "600", "700", "800", "900" ], "selector": " > .cf65-number-box__number" },
+				{ "attr": "numberFont", "property": "font-family", "type": "font", "selector": " > .cf65-number-box__number" },
+				{ "attr": "numberLineHeight", "property": "line-height", "type": "number", "responsive": true, "selector": " > .cf65-number-box__number" },
+				{ "attr": "numberSpacing", "property": "letter-spacing", "type": "length", "selector": " > .cf65-number-box__number" },
+				{ "attr": "numberTransform", "property": "text-transform", "type": "enum", "values": [ "none", "uppercase", "lowercase", "capitalize" ], "selector": " > .cf65-number-box__number" },
+				{ "attr": "numberStyle", "property": "font-style", "type": "enum", "values": [ "normal", "italic" ], "selector": " > .cf65-number-box__number" }
 			],
 			"urls": { "linkUrl": "link" },
 			"dynamic": {

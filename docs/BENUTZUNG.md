@@ -375,7 +375,7 @@ Zitat mit optionaler Quelle und Akzentlinie links.
 |---|---|---|
 | Werkzeugleiste | Dynamischer Wert | Platzhalter in Zitat und Quelle |
 | Layout → Ausrichtung | Textausrichtung | responsiv; Links, Zentriert, Rechts |
-| Style → Typografie | Schriftgrösse des Zitats | responsiv |
+| Style → Zitat, Style → Quelle | Schriftgrösse, Schriftstärke, Schriftart, Zeilenhöhe, Buchstabenabstand, Gross-/Kleinschreibung, Schriftstil | Grösse und Zeilenhöhe responsiv |
 | Style → Akzentlinie | Breite | Standard `4px`; `0` blendet sie aus |
 | Style → Farben | Zitat, Quelle, Akzentlinie | Standard: Textfarbe |
 | Layout/Style | Panels | Abstände, Schatten, Hintergrundfarbe |
@@ -613,7 +613,7 @@ Kennzahl wie „250+“ oder „98 %“ mit Titel und Text. Die Zahl wird direkt
 |---|---|---|
 | Layout → Zahlen-Box | Hochzählen | zählt beim Sichtbarwerden in 1,5 s von 0 hoch; nur auf der Website, nicht bei „Bewegung reduzieren“ |
 | Layout → Zahlen-Box | Abstand, Textausrichtung | responsiv |
-| Style → Zahl | Schriftgrösse | responsiv, Standard `3em` |
+| Style → Zahl | Schriftgrösse, Schriftstärke, Schriftart, Zeilenhöhe, Buchstabenabstand, Gross-/Kleinschreibung, Schriftstil | Grösse und Zeilenhöhe responsiv; Standard `3em`, fett |
 | Style → Farben | Zahl, Text | beide auch bei Hover |
 
 Beim Hochzählen wird die erste Zahl im Text animiert, Text davor und danach bleibt stehen. Das Format bleibt erhalten: `1'250`, `1.250`, `4,5` und `19.90` erscheinen am Ende genau wie eingegeben. Ein einzelnes `.` oder `,` gefolgt von genau drei Ziffern gilt als Tausendertrennzeichen.
@@ -738,7 +738,8 @@ Kürzt langen Inhalt auf eine einstellbare Höhe und blendet unten aus. Der Butt
 | Layout → Mehr anzeigen | Text zum Aufklappen | Standard „Mehr anzeigen“ |
 | Layout → Mehr anzeigen | Wieder zuklappen erlauben, Text zum Zuklappen | Standard an, „Weniger anzeigen“; aus = Button verschwindet nach dem Aufklappen |
 | Layout → Mehr anzeigen | Ausrichtung des Buttons | links, Mitte, rechts |
-| Style → Farben | Button, Text | |
+| Style → Button | Schriftgrösse, Schriftstärke, Schriftart, Zeilenhöhe, Buchstabenabstand, Gross-/Kleinschreibung, Schriftstil | Grösse und Zeilenhöhe responsiv |
+| Style → Farben | Button, Text | Button auch bei Hover |
 
 Springt man mit der Tab-Taste auf einen Link im ausgeblendeten Teil, klappt der Block auf. Ohne JavaScript ist der ganze Inhalt sichtbar und der Button fehlt.
 
@@ -797,8 +798,9 @@ Zählt bis zu einem Datum herunter. Datum und Uhrzeit gelten in der Zeitzone der
 | Layout → Anzeige | Nach Ablauf | bei 0 stehen bleiben (Standard), Text anzeigen, Block ausblenden |
 | Layout → Anzeige | Text nach Ablauf | nur bei „Text anzeigen“; Standard „Abgelaufen.“ |
 | Layout → Anzeige | Ausrichtung, Abstand zwischen Feldern | Abstand responsiv |
-| Style → Felder | Innenabstand, Eckenradius, Schriftgrösse Zahl und Bezeichnung | |
-| Style → Farben | Hintergrund der Felder, Zahl, Bezeichnung, Text | |
+| Style → Felder | Innenabstand, Eckenradius, Rahmenbreite | |
+| Style → Zahl, Style → Bezeichnung | Schriftgrösse, Schriftstärke, Schriftart, Zeilenhöhe, Buchstabenabstand, Gross-/Kleinschreibung, Schriftstil | Grösse und Zeilenhöhe responsiv |
+| Style → Farben | Hintergrund und Rahmen der Felder, Zahl, Bezeichnung, Text | |
 
 Der Editor zeigt eine laufende Vorschau. Ein abgelaufener Countdown mit „Block ausblenden“ erscheint dort mit einem Hinweis, auf der Website gar nicht. Für Screenreader steht vor den Ziffern „Countdown bis …“ mit Datum und Uhrzeit; die Ziffern selbst werden nicht jede Sekunde angesagt.
 
@@ -904,6 +906,7 @@ Listet die Überschriften des Beitrags als Links auf, untergeordnete Ebenen eing
 | Layout → Inhaltsverzeichnis | Titel anzeigen, Titel | Standard an, „Inhalt“; der Titel ist auch die Bezeichnung für Screenreader |
 | Layout → Inhaltsverzeichnis | Von Ebene, Bis Ebene | H2–H6, Standard H2 bis H3 |
 | Layout → Inhaltsverzeichnis | Einzug je Ebene, Abstand zwischen Einträgen | responsiv; Standard `1.25em` bzw. `0.35em` |
+| Style → Titel, Style → Einträge | Schriftgrösse, Schriftstärke, Schriftart, Zeilenhöhe, Buchstabenabstand, Gross-/Kleinschreibung, Schriftstil | Grösse und Zeilenhöhe responsiv |
 | Style → Farben | Titel, Links, Links Hover | |
 
 Im Editor zeigt der Block eine Vorschau aus den Überschrift-Blöcken (cf65 und WordPress). Gibt es keine passenden Überschriften, erscheint auf der Website nichts. Der Block wirkt nur im Inhalt eines Beitrags oder einer Seite, nicht in Templates ausserhalb des Inhalts. Er ist ein dynamischer Block (speichert kein HTML).

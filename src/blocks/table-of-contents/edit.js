@@ -20,6 +20,7 @@ import { __ } from '@wordpress/i18n';
 import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import ResponsiveLength from '../../components/responsive-length';
+import { PartTypographyPanel } from '../../components/text-style-panels';
 import { withPanels } from '../../extensions/panels/definitions';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
 import useBlockCss from '../../styles/use-block-css';
@@ -125,22 +126,34 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						</PanelBody>
 					}
 					style={
-						<ColorPanel
-							title={ __( 'Farben', 'cf65-blocks' ) }
-							colorSettings={ [
-								color(
-									'titleColor',
-									__( 'Titel', 'cf65-blocks' )
-								),
-								{
-									...color(
-										'linkColor',
-										__( 'Links', 'cf65-blocks' )
+						<>
+							<PartTypographyPanel
+								{ ...props }
+								title={ __( 'Titel', 'cf65-blocks' ) }
+								part="title"
+							/>
+							<PartTypographyPanel
+								{ ...props }
+								title={ __( 'Einträge', 'cf65-blocks' ) }
+								part="link"
+							/>
+							<ColorPanel
+								title={ __( 'Farben', 'cf65-blocks' ) }
+								colorSettings={ [
+									color(
+										'titleColor',
+										__( 'Titel', 'cf65-blocks' )
 									),
-									hover: color( 'linkHoverColor' ),
-								},
-							] }
-						/>
+									{
+										...color(
+											'linkColor',
+											__( 'Links', 'cf65-blocks' )
+										),
+										hover: color( 'linkHoverColor' ),
+									},
+								] }
+							/>
+						</>
 					}
 				/>
 			</InspectorControls>

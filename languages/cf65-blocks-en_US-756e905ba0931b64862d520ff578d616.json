@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T15:16:01+00:00",
+    "translation-revision-date": "2027-01-01T15:27:00+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/countdown\/index.js",
     "domain": "messages",
@@ -74,6 +74,60 @@
             "%s, Regler": [
                 "%s, slider"
             ],
+            "Keiner": [
+                "None"
+            ],
+            "Klein": [
+                "Small"
+            ],
+            "Mittel": [
+                "Medium"
+            ],
+            "Gross": [
+                "Large"
+            ],
+            "Schwarzweiss": [
+                "Black and white"
+            ],
+            "Sepia": [
+                "Sepia"
+            ],
+            "Heller": [
+                "Brighter"
+            ],
+            "Dunkler": [
+                "Darker"
+            ],
+            "Mehr Kontrast": [
+                "More contrast"
+            ],
+            "Kr\u00e4ftige Farben": [
+                "Vivid colors"
+            ],
+            "Blasse Farben": [
+                "Faded colors"
+            ],
+            "Unscharf": [
+                "Blurred"
+            ],
+            "Helligkeit": [
+                "Brightness"
+            ],
+            "Kontrast": [
+                "Contrast"
+            ],
+            "S\u00e4ttigung": [
+                "Saturation"
+            ],
+            "Graustufen": [
+                "Grayscale"
+            ],
+            "Farbton (Grad)": [
+                "Hue (degrees)"
+            ],
+            "Unsch\u00e4rfe (px)": [
+                "Blur (px)"
+            ],
             "Desktop": [
                 "Desktop"
             ],
@@ -92,8 +146,74 @@
             "Links": [
                 "Left"
             ],
+            "Zentriert": [
+                "Center"
+            ],
             "Rechts": [
                 "Right"
+            ],
+            "Blocksatz": [
+                "Justify"
+            ],
+            "100 \u2013 Haarfein": [
+                "100 \u2013 Thin"
+            ],
+            "200 \u2013 Extraleicht": [
+                "200 \u2013 Extra light"
+            ],
+            "300 \u2013 Leicht": [
+                "300 \u2013 Light"
+            ],
+            "400 \u2013 Normal": [
+                "400 \u2013 Normal"
+            ],
+            "500 \u2013 Medium": [
+                "500 \u2013 Medium"
+            ],
+            "600 \u2013 Halbfett": [
+                "600 \u2013 Semibold"
+            ],
+            "700 \u2013 Fett": [
+                "700 \u2013 Bold"
+            ],
+            "800 \u2013 Extrafett": [
+                "800 \u2013 Extra bold"
+            ],
+            "900 \u2013 Schwarz": [
+                "900 \u2013 Black"
+            ],
+            "Normal": [
+                "Normal"
+            ],
+            "GROSSBUCHSTABEN": [
+                "UPPERCASE"
+            ],
+            "kleinbuchstaben": [
+                "lowercase"
+            ],
+            "Wortanf\u00e4nge Gross": [
+                "Capitalize Words"
+            ],
+            "Kursiv": [
+                "Italic"
+            ],
+            "Keine": [
+                "None"
+            ],
+            "Unterstrichen": [
+                "Underline"
+            ],
+            "Durchgestrichen": [
+                "Strikethrough"
+            ],
+            "Linie oben": [
+                "Overline"
+            ],
+            "Schriftgr\u00f6sse": [
+                "Font size"
+            ],
+            "Schriftst\u00e4rke": [
+                "Font weight"
             ],
             "Farben": [
                 "Colors"
@@ -104,11 +224,29 @@
             "Ausrichtung": [
                 "Alignment"
             ],
+            "Schriftart": [
+                "Font family"
+            ],
+            "Zeilenh\u00f6he": [
+                "Line height"
+            ],
+            "Buchstabenabstand": [
+                "Letter spacing"
+            ],
+            "Gross-\/Kleinschreibung": [
+                "Upper\/lower case"
+            ],
+            "Schriftstil": [
+                "Font style"
+            ],
             "Mitte": [
                 "Middle"
             ],
             "Eckenradius": [
                 "Border radius"
+            ],
+            "Rahmenbreite": [
+                "Border width"
             ],
             "Innenabstand": [
                 "Padding"
@@ -149,17 +287,14 @@
             "Felder": [
                 "Fields"
             ],
-            "Schriftgr\u00f6sse Zahl": [
-                "Number font size"
-            ],
-            "Schriftgr\u00f6sse Bezeichnung": [
-                "Label font size"
+            "Zahl": [
+                "Number"
             ],
             "Hintergrund der Felder": [
                 "Field background"
             ],
-            "Zahl": [
-                "Number"
+            "Rahmen der Felder": [
+                "Box border"
             ],
             "Zieldatum in den Einstellungen w\u00e4hlen. Ohne Datum zeigt die Website nichts an.": [
                 "Choose the target date in the settings. Without a date, the website shows nothing."

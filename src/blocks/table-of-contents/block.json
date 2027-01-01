@@ -20,7 +20,21 @@
 		"itemGap": { "type": "object" },
 		"titleColor": { "type": "string" },
 		"linkColor": { "type": "string" },
-		"linkHoverColor": { "type": "string" }
+		"linkHoverColor": { "type": "string" },
+		"titleSize": { "type": "object" },
+		"titleWeight": { "type": "string" },
+		"titleFont": { "type": "string" },
+		"titleLineHeight": { "type": "object" },
+		"titleSpacing": { "type": "string" },
+		"titleTransform": { "type": "string" },
+		"titleStyle": { "type": "string" },
+		"linkSize": { "type": "object" },
+		"linkWeight": { "type": "string" },
+		"linkFont": { "type": "string" },
+		"linkLineHeight": { "type": "object" },
+		"linkSpacing": { "type": "string" },
+		"linkTransform": { "type": "string" },
+		"linkStyle": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -66,7 +80,21 @@
 					"attr": "linkHoverColor",
 					"property": "--cf65-toc-link-hover",
 					"type": "color"
-				}
+				},
+				{ "attr": "titleSize", "property": "font-size", "type": "length", "responsive": true, "selector": " > .cf65-toc__title" },
+				{ "attr": "titleWeight", "property": "font-weight", "type": "enum", "values": [ "100", "200", "300", "400", "500", "600", "700", "800", "900" ], "selector": " > .cf65-toc__title" },
+				{ "attr": "titleFont", "property": "font-family", "type": "font", "selector": " > .cf65-toc__title" },
+				{ "attr": "titleLineHeight", "property": "line-height", "type": "number", "responsive": true, "selector": " > .cf65-toc__title" },
+				{ "attr": "titleSpacing", "property": "letter-spacing", "type": "length", "selector": " > .cf65-toc__title" },
+				{ "attr": "titleTransform", "property": "text-transform", "type": "enum", "values": [ "none", "uppercase", "lowercase", "capitalize" ], "selector": " > .cf65-toc__title" },
+				{ "attr": "titleStyle", "property": "font-style", "type": "enum", "values": [ "normal", "italic" ], "selector": " > .cf65-toc__title" },
+				{ "attr": "linkSize", "property": "font-size", "type": "length", "responsive": true, "selector": " > .cf65-toc__list" },
+				{ "attr": "linkWeight", "property": "font-weight", "type": "enum", "values": [ "100", "200", "300", "400", "500", "600", "700", "800", "900" ], "selector": " > .cf65-toc__list" },
+				{ "attr": "linkFont", "property": "font-family", "type": "font", "selector": " > .cf65-toc__list" },
+				{ "attr": "linkLineHeight", "property": "line-height", "type": "number", "responsive": true, "selector": " > .cf65-toc__list" },
+				{ "attr": "linkSpacing", "property": "letter-spacing", "type": "length", "selector": " > .cf65-toc__list" },
+				{ "attr": "linkTransform", "property": "text-transform", "type": "enum", "values": [ "none", "uppercase", "lowercase", "capitalize" ], "selector": " > .cf65-toc__list" },
+				{ "attr": "linkStyle", "property": "font-style", "type": "enum", "values": [ "normal", "italic" ], "selector": " > .cf65-toc__list" }
 			]
 		}
 	},

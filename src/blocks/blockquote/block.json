@@ -20,7 +20,20 @@
 		"textColor": { "type": "string" },
 		"citationColor": { "type": "string" },
 		"accentColor": { "type": "string" },
-		"accentWidth": { "type": "string" }
+		"accentWidth": { "type": "string" },
+		"quoteWeight": { "type": "string" },
+		"quoteFont": { "type": "string" },
+		"quoteLineHeight": { "type": "object" },
+		"quoteSpacing": { "type": "string" },
+		"quoteTransform": { "type": "string" },
+		"quoteStyle": { "type": "string" },
+		"citationSize": { "type": "object" },
+		"citationWeight": { "type": "string" },
+		"citationFont": { "type": "string" },
+		"citationLineHeight": { "type": "object" },
+		"citationSpacing": { "type": "string" },
+		"citationTransform": { "type": "string" },
+		"citationStyle": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -69,7 +82,20 @@
 					"attr": "accentWidth",
 					"property": "border-inline-start-width",
 					"type": "length"
-				}
+				},
+				{ "attr": "quoteWeight", "property": "font-weight", "type": "enum", "values": [ "100", "200", "300", "400", "500", "600", "700", "800", "900" ], "selector": " .cf65-blockquote__text" },
+				{ "attr": "quoteFont", "property": "font-family", "type": "font", "selector": " .cf65-blockquote__text" },
+				{ "attr": "quoteLineHeight", "property": "line-height", "type": "number", "responsive": true, "selector": " .cf65-blockquote__text" },
+				{ "attr": "quoteSpacing", "property": "letter-spacing", "type": "length", "selector": " .cf65-blockquote__text" },
+				{ "attr": "quoteTransform", "property": "text-transform", "type": "enum", "values": [ "none", "uppercase", "lowercase", "capitalize" ], "selector": " .cf65-blockquote__text" },
+				{ "attr": "quoteStyle", "property": "font-style", "type": "enum", "values": [ "normal", "italic" ], "selector": " .cf65-blockquote__text" },
+				{ "attr": "citationSize", "property": "font-size", "type": "length", "responsive": true, "selector": " .cf65-blockquote__cite" },
+				{ "attr": "citationWeight", "property": "font-weight", "type": "enum", "values": [ "100", "200", "300", "400", "500", "600", "700", "800", "900" ], "selector": " .cf65-blockquote__cite" },
+				{ "attr": "citationFont", "property": "font-family", "type": "font", "selector": " .cf65-blockquote__cite" },
+				{ "attr": "citationLineHeight", "property": "line-height", "type": "number", "responsive": true, "selector": " .cf65-blockquote__cite" },
+				{ "attr": "citationSpacing", "property": "letter-spacing", "type": "length", "selector": " .cf65-blockquote__cite" },
+				{ "attr": "citationTransform", "property": "text-transform", "type": "enum", "values": [ "none", "uppercase", "lowercase", "capitalize" ], "selector": " .cf65-blockquote__cite" },
+				{ "attr": "citationStyle", "property": "font-style", "type": "enum", "values": [ "normal", "italic" ], "selector": " .cf65-blockquote__cite" }
 			]
 		}
 	},

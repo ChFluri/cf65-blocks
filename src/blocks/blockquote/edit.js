@@ -9,8 +9,10 @@ import { __ } from '@wordpress/i18n';
 import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import LengthControl from '../../components/length-control';
-import ResponsiveControl from '../../components/responsive-control';
-import { AlignmentPanel } from '../../components/text-style-panels';
+import {
+	AlignmentPanel,
+	PartTypographyPanel,
+} from '../../components/text-style-panels';
 import { withPanels } from '../../extensions/panels/definitions';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
 import useBlockCss from '../../styles/use-block-css';
@@ -37,31 +39,17 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					layout={ <AlignmentPanel { ...props } justify={ false } /> }
 					style={
 						<>
-							<PanelBody
-								title={ __( 'Typografie', 'cf65-blocks' ) }
-							>
-								<ResponsiveControl
-									label={ __(
-										'Schriftgrösse',
-										'cf65-blocks'
-									) }
-									value={ attributes.fontSize }
-									onChange={ ( next ) =>
-										setAttributes( { fontSize: next } )
-									}
-								>
-									{ ( value, onChange ) => (
-										<LengthControl
-											label={ __(
-												'Grösse',
-												'cf65-blocks'
-											) }
-											value={ value }
-											onChange={ onChange }
-										/>
-									) }
-								</ResponsiveControl>
-							</PanelBody>
+							<PartTypographyPanel
+								{ ...props }
+								title={ __( 'Zitat', 'cf65-blocks' ) }
+								part="quote"
+								size="fontSize"
+							/>
+							<PartTypographyPanel
+								{ ...props }
+								title={ __( 'Quelle', 'cf65-blocks' ) }
+								part="citation"
+							/>
 							<PanelBody
 								title={ __( 'Akzentlinie', 'cf65-blocks' ) }
 							>
