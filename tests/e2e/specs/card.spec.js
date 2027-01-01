@@ -92,6 +92,7 @@ test.describe( 'Karte: Einstellungen', () => {
 			card(
 				'q0800005',
 				{
+					...padding,
 					mediaPosition: 'cover',
 					minHeight: { desktop: '240px' },
 					lastToEnd: 'auto',
@@ -133,7 +134,11 @@ test.describe( 'Karte: Einstellungen', () => {
 		const cover = await boxes( page, 'q0800005' );
 		expect( cover.image ).toEqual( cover.card );
 		expect( cover.card.height ).toBe( 240 );
-		expect( cover.end.y ).toBeGreaterThan( cover.card.y + 180 );
+		// Letzter Block unten, bis auf den Innenabstand.
+		expect( cover.end.y + cover.end.height ).toBeCloseTo(
+			cover.card.y + 240 - 20,
+			0
+		);
 
 		await page.setViewportSize( { width: 500, height: 900 } );
 		const stacked = await boxes( page, 'q0800003' );
