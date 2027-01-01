@@ -185,6 +185,13 @@ final class MediaRenderersTest extends TestCase {
 		self::assertSame( 2, \substr_count( $arrows, 'aria-controls="spur"' ) );
 	}
 
+	public function test_scroller_classes_shared_cases(): void {
+		$cases = \json_decode( (string) \file_get_contents( \dirname( __DIR__, 3 ) . '/fixtures/scroller/classes.json' ), true, 512, JSON_THROW_ON_ERROR );
+		foreach ( $cases as $case ) {
+			self::assertSame( $case['classes'], ScrollerRenderer::classes( $case['attributes'] ) );
+		}
+	}
+
 	public function test_scroller_label_and_arrows(): void {
 		self::assertSame( '', ScrollerRenderer::label( '  ' ) );
 		self::assertSame( 'Neu', ScrollerRenderer::label( '<i>Neu</i>' ) );

@@ -39,6 +39,38 @@ export function offsetTo( track, item, rtl = false ) {
 }
 
 /**
+ * Kürzester waagrechter Scroll-Abstand bis zum nächsten Rastpunkt.
+ *
+ * @param {{left: number, right: number}}        track             Rechteck des Bereichs.
+ * @param {Array<{left: number, right: number}>} items             Rechtecke der Elemente.
+ * @param {Object}                               options           Angaben zum Einrasten.
+ * @param {string}                               [options.align]   `start`, `center` oder sonst kein Einrasten.
+ * @param {boolean}                              [options.rtl]     Schreibrichtung rechts nach links.
+ * @param {number}                               [options.padding] Einzug am Anfang des Bereichs (px).
+ * @return {number} Wert für `scrollBy( { left } )`, 0 ohne Rastpunkt.
+ */
+export function snapDelta( track, items, options ) {
+	const { align, rtl = false, padding = 0 } = options;
+	if ( align !== 'start' && align !== 'center' ) {
+		return 0;
+	}
+	const area = {
+		left: track.left + ( rtl ? 0 : padding ),
+		right: track.right - ( rtl ? padding : 0 ),
+	};
+	const deltas = items.map( ( item ) =>
+		align === 'start'
+			? offsetTo( area, item, rtl )
+			: ( item.left + item.right - area.left - area.right ) / 2
+	);
+	return deltas.reduce(
+		( best, delta ) =>
+			Math.abs( delta ) < Math.abs( best ) ? delta : best,
+		deltas[ 0 ] ?? 0
+	);
+}
+
+/**
  * Steht der Bereich am Anfang bzw. am Ende? (`scrollLeft` ist bei RTL
  * negativ.)
  *

@@ -9,6 +9,9 @@
 	--cf65-scroller-scrollbar: auto;
 	--cf65-scroller-arrow: currentcolor;
 	--cf65-scroller-arrow-bg: transparent;
+	--cf65-scroller-snap-type: proximity;
+	--cf65-scroller-offset: 0px;
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	gap: 0.75em;
@@ -22,7 +25,10 @@
 	align-items: stretch;
 	overflow-x: auto;
 	overscroll-behavior-x: contain;
-	scroll-snap-type: x proximity;
+	box-sizing: border-box;
+	padding-inline-start: var(--cf65-scroller-offset);
+	scroll-padding-inline-start: var(--cf65-scroller-offset);
+	scroll-snap-type: x var(--cf65-scroller-snap-type);
 	scrollbar-width: var(--cf65-scroller-scrollbar);
 }
 
@@ -40,10 +46,72 @@
 	scroll-snap-align: var(--cf65-scroller-snap);
 }
 
+.cf65-scroller__track.is-dragging {
+	scroll-snap-type: none;
+	cursor: grabbing;
+	user-select: none;
+}
+
+@media (scripting: enabled) {
+
+	:where(.cf65-scroller:not(.is-static)) > :where(.cf65-scroller__track.is-draggable:not(.is-dragging)) {
+		cursor: grab;
+	}
+}
+
+// Höhe und Rundung kennt nur `::-webkit-scrollbar`, und nur ohne die
+// Standard-Eigenschaften. Firefox zeigt Farben und „schmal“.
+@supports selector(::-webkit-scrollbar) {
+
+	.cf65-scroller.has-scrollbar-style > .cf65-scroller__track {
+		scrollbar-color: auto;
+		scrollbar-width: auto;
+
+		&::-webkit-scrollbar {
+			height: var(--cf65-scroller-bar-size, 10px);
+		}
+
+		&::-webkit-scrollbar-track {
+			border-radius: var(--cf65-scroller-bar-radius, 0);
+			background-color: var(--cf65-scroller-rail, rgba(0, 0, 0, 0.08));
+		}
+
+		&::-webkit-scrollbar-thumb {
+			border-radius: var(--cf65-scroller-bar-radius, 0);
+			background-color: var(--cf65-scroller-thumb, rgba(0, 0, 0, 0.35));
+		}
+	}
+}
+
 :where(.cf65-scroller__arrows) {
 	display: flex;
 	gap: 0.5em;
 	justify-content: flex-end;
+}
+
+// Anordnung der Pfeile (Klassen vom Server): oben oder links und rechts
+// über dem Inhalt.
+.has-arrows-top > .cf65-scroller__arrows {
+	order: -1;
+}
+
+:where(.cf65-scroller.has-arrows-sides) {
+	--cf65-scroller-arrow: #1e1e1e;
+	--cf65-scroller-arrow-bg: #fff;
+}
+
+.cf65-scroller.has-arrows-sides > .cf65-scroller__arrows {
+	position: absolute;
+	z-index: 1;
+	inset: 0;
+	align-items: center;
+	justify-content: space-between;
+	padding-inline: 0.5em;
+	pointer-events: none;
+
+	> .cf65-scroller__arrow {
+		pointer-events: auto;
+	}
 }
 
 :where(.cf65-scroller.is-static) > :where(.cf65-scroller__arrows) {
@@ -54,8 +122,10 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 2.5em;
-	height: 2.5em;
+	flex-shrink: 0;
+	box-sizing: border-box;
+	width: var(--cf65-scroller-arrow-size, 2.5em);
+	height: var(--cf65-scroller-arrow-size, 2.5em);
 	padding: 0;
 	border: 1px solid currentcolor;
 	border-radius: 50%;
@@ -63,11 +133,12 @@
 	background-color: var(--cf65-scroller-arrow-bg);
 	font: inherit;
 	cursor: pointer;
+	transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
 :where(.cf65-scroller__arrow) svg {
-	width: 1.25em;
-	height: 1.25em;
+	width: var(--cf65-scroller-arrow-icon, 1.25em);
+	height: var(--cf65-scroller-arrow-icon, 1.25em);
 }
 
 :where(.cf65-scroller__arrow.is-prev) svg {
@@ -90,6 +161,13 @@
 :where(.cf65-scroller__arrow):focus-visible {
 	outline: 2px solid currentcolor;
 	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:where(.cf65-scroller__arrow) {
+		transition: none;
+	}
 }
 
 @media (scripting: none) {

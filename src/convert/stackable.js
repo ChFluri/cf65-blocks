@@ -1827,17 +1827,22 @@ function convertScroller( block, context ) {
 	const gap = block.lengths( 'horizontalScrollerColumnGap' ) ?? {
 		desktop: '0',
 	};
-	const track = block.color( 'scrollbarTrackColor' );
-	const thumb = block.color( 'scrollbarThumbColor' );
-	const TRACK = '.cf65-scroller__track';
-	if ( track || thumb ) {
-		block.css(
-			TRACK,
-			'scrollbar-color',
-			`${ thumb ?? 'currentcolor' } ${ track ?? 'transparent' }`
-		);
-	}
-	const bar = block.get( 'scrollbarHeight' );
+	const margin = block.lengths( 'columnSpacing' ) ?? COLUMN_MARGIN;
+	// Ohne `showScrollbar` blendet Stackable den Scrollbalken aus, die
+	// gespeicherten Angaben dazu gelten dann nicht.
+	const visible = block.get( 'showScrollbar' ) === true;
+	const height = Number( block.get( 'scrollbarHeight' ) ?? 10 );
+	const bar = {
+		scrollbarColor: block.color( 'scrollbarThumbColor' ) ?? '#d3d3d3',
+		scrollbarTrackColor: block.color( 'scrollbarTrackColor' ) ?? '#eeeeee',
+		scrollbarSize: `${ height }px`,
+		scrollbarRadius: length(
+			block.get( 'scrollbarThumbRadius' ),
+			block.unit( 'scrollbarThumbRadius', 'desktop', 'px' )
+		),
+	};
+	const snap = block.get( 'horizontalScrollerSnap' ) ?? 'center';
+	const trackHeight = length( block.get( 'horizontalScrollerHeight' ) );
 	return {
 		name: 'cf65/horizontal-scroller',
 		attributes: {
@@ -1852,9 +1857,12 @@ function convertScroller( block, context ) {
 			),
 			itemWidth: width ?? { desktop: '300px' },
 			gap,
-			snap: 'start',
-			scrollbar:
-				bar !== undefined && Number( bar ) < 8 ? 'thin' : undefined,
+			snap,
+			snapType: snap === 'none' ? undefined : 'mandatory',
+			dragScroll: true,
+			trackHeight: trackHeight && { desktop: trackHeight },
+			startOffset: block.lengths( 'horizontalScrollerLeftOffset' ),
+			...( visible && height > 0 ? bar : { scrollbar: 'none' } ),
 		},
 		// Spalten sind nur in „Spalten“ erlaubt: jede bekommt ihre eigene.
 		inner: block.inner.map( ( raw ) => {
@@ -1862,7 +1870,7 @@ function convertScroller( block, context ) {
 				return convertBlock( raw, { ...base( context ), last: true } );
 			}
 			const column = new Reader( raw );
-			const spacing = column.sides( 'columnSpacing', COLUMN_MARGIN );
+			const spacing = column.sides( 'columnSpacing', margin );
 			return {
 				name: 'cf65/columns',
 				attributes: { gap: { desktop: '0' } },

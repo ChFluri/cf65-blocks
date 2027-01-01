@@ -788,14 +788,21 @@ Beliebige Blöcke in einer waagrecht scrollbaren Reihe, z. B. Karten oder Logos.
 | Ort | Einstellung | Hinweis |
 |---|---|---|
 | Layout → Scroller | Bezeichnung | für Screenreader, z. B. „Neue Produkte“ |
-| Layout → Scroller | Pfeile | Standard aus; erscheinen nur, wenn der Inhalt breiter ist als der Bereich |
 | Layout → Scroller | Breite je Element | responsiv, Standard `280px` (höchstens die volle Breite) |
 | Layout → Scroller | Abstand | responsiv, Standard `1em` |
-| Layout → Scroller | Einrasten | am Anfang (Standard), in der Mitte, frei |
-| Layout → Scroller | Scrollbalken | Standard, schmal, ausgeblendet; ausgeblendet nur zusammen mit Pfeilen empfohlen |
-| Style → Farben | Pfeile, Pfeile-Hintergrund, Text | |
-
-Ein Pfeil scrollt um rund vier Fünftel der sichtbaren Breite.
+| Layout → Scroller | Höhe | responsiv, Standard so hoch wie der Inhalt |
+| Layout → Scroller | Ausrichtung senkrecht | responsiv, Standard gleiche Höhe |
+| Layout → Scroller | Einzug am Anfang | responsiv; Abstand vor dem ersten Element, der beim Scrollen verschwindet |
+| Layout → Bedienung & Pfeile | Einrasten, Immer einrasten | am Anfang (Standard), in der Mitte, frei; ohne „Immer“ nur in der Nähe eines Elements |
+| Layout → Bedienung & Pfeile | Mit der Maus ziehen | Standard aus; Links bleiben anklickbar, Text lässt sich mit der Maus nicht mehr markieren |
+| Layout → Bedienung & Pfeile | Pfeile | Standard aus; erscheinen nur, wenn der Inhalt breiter ist als der Bereich |
+| Layout → Bedienung & Pfeile | Lage und Ausrichtung der Pfeile | unter, über oder links und rechts auf dem Inhalt |
+| Layout → Bedienung & Pfeile | Ein Klick scrollt um | rund vier Fünftel der sichtbaren Breite (Standard) oder ein Element |
+| Style → Farben | Pfeile, Pfeile-Hintergrund, Text | Pfeile auch bei Hover |
+| Style → Scrollbalken | Standard, schmal, ausgeblendet | ausgeblendet nur zusammen mit Pfeilen empfohlen |
+| Style → Scrollbalken | Balken, Schiene, Höhe, Rundung | Firefox übernimmt nur die Farben, Handys zeigen ihren eigenen Balken |
+| Style → Pfeile | Grösse, Icon-Grösse, Eckenradius | nur mit Pfeilen |
+| Style → Rahmen & Schatten der Pfeile | Rahmenstil, -breite, -farbe, Schatten | Farbe und Schatten auch bei Hover |
 
 #### Video Popup (`cf65/video-popup`)
 

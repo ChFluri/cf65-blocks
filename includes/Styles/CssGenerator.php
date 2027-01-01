@@ -24,7 +24,7 @@ final class CssGenerator {
 	 * Version der Ausgabe. Erhöhen, wenn sich das erzeugte CSS für gleiche
 	 * Eingaben ändert (macht den CSS-Cache ungültig).
 	 */
-	public const VERSION = 12;
+	public const VERSION = 13;
 
 	/**
 	 * Geräte in Ausgabereihenfolge (Desktop-first) mit Media Query.

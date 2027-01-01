@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T11:40:30+00:00",
+    "translation-revision-date": "2027-01-01T11:59:02+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -313,6 +313,9 @@
             "Deckkraft": [
                 "Opacity"
             ],
+            "H\u00f6he": [
+                "Height"
+            ],
             "Welle": [
                 "Wave"
             ],
@@ -372,9 +375,6 @@
             ],
             "Deckkraft der Farbschicht": [
                 "Overlay opacity"
-            ],
-            "H\u00f6he": [
-                "Height"
             ],
             "Autor": [
                 "Author"
