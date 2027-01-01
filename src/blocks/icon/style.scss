@@ -5,3 +5,25 @@
 	color: inherit;
 	text-decoration: none;
 }
+
+// Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
+:where(.cf65-icon .cf65-icon-slot) {
+	// Seiten ohne eigene Rahmenbreite bleiben frei.
+	border-width: 0;
+	// Verlauf auch unter einem durchscheinenden Rahmen ohne Wiederholung.
+	background-origin: border-box;
+	transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+:where(.cf65-icon .cf65-icon-slot svg) {
+	opacity: var(--cf65-icon-opacity, 1);
+	rotate: var(--cf65-icon-rotate, none);
+	transition: opacity 0.15s, rotate 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:where(.cf65-icon .cf65-icon-slot, .cf65-icon .cf65-icon-slot svg) {
+		transition: none;
+	}
+}

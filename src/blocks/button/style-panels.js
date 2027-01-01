@@ -4,11 +4,14 @@
 import { PanelBody } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
-import BorderStyleControl from '../../components/border-style-control';
+import {
+	BorderShadowPanel,
+	CornersControl,
+	HoverEffectControl,
+} from '../../components/box-panels';
 import ChoiceControl from '../../components/choice-control';
 import { ColorField } from '../../components/color-panel';
 import { sideIcons } from '../../components/control-icons';
-import { ShadowControl } from '../../components/effect-controls';
 import LengthControl from '../../components/length-control';
 import ResponsiveLength from '../../components/responsive-length';
 import { sideList } from '../../components/side-list';
@@ -29,37 +32,6 @@ const ICON_POSITIONS = [
 		value: 'row-reverse',
 		icon: sideIcons.right,
 	},
-];
-
-const HOVER_EFFECTS = [
-	STANDARD,
-	{ label: __( 'Anheben', 'cf65-blocks' ), value: 'translateY(-4px)' },
-	{ label: __( 'Stark anheben', 'cf65-blocks' ), value: 'translateY(-8px)' },
-	{ label: __( 'Absenken', 'cf65-blocks' ), value: 'translateY(4px)' },
-	{ label: __( 'Vergrössern', 'cf65-blocks' ), value: 'scale(1.05)' },
-	{ label: __( 'Verkleinern', 'cf65-blocks' ), value: 'scale(.95)' },
-];
-
-const CORNERS = [
-	[ 'TopLeft', __( 'oben links', 'cf65-blocks' ), sideIcons.topLeft ],
-	[ 'TopRight', __( 'oben rechts', 'cf65-blocks' ), sideIcons.topRight ],
-	[
-		'BottomRight',
-		__( 'unten rechts', 'cf65-blocks' ),
-		sideIcons.bottomRight,
-	],
-	[ 'BottomLeft', __( 'unten links', 'cf65-blocks' ), sideIcons.bottomLeft ],
-].map( ( [ name, label, icon ] ) => ( {
-	attribute: `borderRadius${ name }`,
-	label,
-	icon,
-	shared: 'borderRadius',
-} ) );
-
-const BORDER_SIDES = sideList( 'borderWidth', 'borderWidth' );
-const BORDER_WIDTHS = [
-	'borderWidth',
-	...BORDER_SIDES.map( ( side ) => side.attribute ),
 ];
 
 /**
@@ -121,8 +93,6 @@ export function IconPanel( { attributes, setAttributes } ) {
  */
 export default function ButtonStylePanels( { attributes, setAttributes } ) {
 	const props = { attributes, setAttributes };
-	const set = ( attribute ) => ( next ) =>
-		setAttributes( { [ attribute ]: next } );
 	return (
 		<>
 			<PanelBody title={ __( 'Abstände & Form', 'cf65-blocks' ) }>
@@ -148,66 +118,15 @@ export default function ButtonStylePanels( { attributes, setAttributes } ) {
 						Left: 'paddingInline',
 					} ) }
 				/>
-				<SidesControl
-					{ ...props }
-					label={ __( 'Eckenradius', 'cf65-blocks' ) }
-					shared={ [ { attribute: 'borderRadius' } ] }
-					sides={ CORNERS }
-					responsive={ false }
-					corners
-				/>
+				<CornersControl { ...props } />
 				<ResponsiveLength
 					{ ...props }
 					attribute="width"
 					label={ __( 'Breite', 'cf65-blocks' ) }
 				/>
-				<ChoiceControl
-					label={ __( 'Hover-Effekt', 'cf65-blocks' ) }
-					value={ attributes.hoverEffect }
-					options={ HOVER_EFFECTS }
-					onChange={ set( 'hoverEffect' ) }
-				/>
+				<HoverEffectControl { ...props } />
 			</PanelBody>
-			<PanelBody
-				title={ __( 'Rahmen & Schatten', 'cf65-blocks' ) }
-				initialOpen={ false }
-			>
-				<BorderStyleControl
-					value={ attributes.borderStyle }
-					onChange={ ( next ) =>
-						setAttributes( {
-							borderStyle: next,
-							// Ohne Breite wäre der Rahmen unsichtbar.
-							...( next &&
-								next !== 'none' &&
-								! BORDER_WIDTHS.some(
-									( name ) => attributes[ name ]
-								) && { borderWidth: { desktop: '1px' } } ),
-						} )
-					}
-				/>
-				<SidesControl
-					{ ...props }
-					label={ __( 'Rahmenbreite', 'cf65-blocks' ) }
-					shared={ [ { attribute: 'borderWidth' } ] }
-					sides={ BORDER_SIDES }
-					maxPx={ 20 }
-				/>
-				<ColorField
-					label={ __( 'Rahmenfarbe', 'cf65-blocks' ) }
-					value={ attributes.borderColor }
-					onChange={ set( 'borderColor' ) }
-					hover={ {
-						value: attributes.borderColorHover,
-						onChange: set( 'borderColorHover' ),
-					} }
-				/>
-				<ShadowControl
-					{ ...props }
-					attribute="shadow"
-					label={ __( 'Schatten', 'cf65-blocks' ) }
-				/>
-			</PanelBody>
+			<BorderShadowPanel { ...props } />
 		</>
 	);
 }

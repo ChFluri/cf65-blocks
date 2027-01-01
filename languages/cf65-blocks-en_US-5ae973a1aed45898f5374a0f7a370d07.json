@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T18:12:09+00:00",
+    "translation-revision-date": "2026-12-31T18:32:55+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/button\/index.js",
     "domain": "messages",
@@ -382,12 +382,6 @@
             "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
                 "Set together (removes the individual values)"
             ],
-            "Vor dem Text": [
-                "Before the text"
-            ],
-            "Nach dem Text": [
-                "After the text"
-            ],
             "Anheben": [
                 "Lift"
             ],
@@ -415,6 +409,30 @@
             "unten links": [
                 "bottom left"
             ],
+            "Hover-Effekt": [
+                "Hover effect"
+            ],
+            "Eckenradius": [
+                "Border radius"
+            ],
+            "Rahmen & Schatten": [
+                "Border & shadow"
+            ],
+            "Rahmenbreite": [
+                "Border width"
+            ],
+            "Rahmenfarbe": [
+                "Border color"
+            ],
+            "Schatten": [
+                "Shadow"
+            ],
+            "Vor dem Text": [
+                "Before the text"
+            ],
+            "Nach dem Text": [
+                "After the text"
+            ],
             "Icon-Position": [
                 "Icon position"
             ],
@@ -435,24 +453,6 @@
             ],
             "horizontal": [
                 "horizontal"
-            ],
-            "Eckenradius": [
-                "Border radius"
-            ],
-            "Hover-Effekt": [
-                "Hover effect"
-            ],
-            "Rahmen & Schatten": [
-                "Border & shadow"
-            ],
-            "Rahmenbreite": [
-                "Border width"
-            ],
-            "Rahmenfarbe": [
-                "Border color"
-            ],
-            "Schatten": [
-                "Shadow"
             ],
             "Button-Text \u2026": [
                 "Button text \u2026"

@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T18:12:09+00:00",
+    "translation-revision-date": "2026-12-31T18:32:55+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/icon\/index.js",
     "domain": "messages",
@@ -313,14 +313,122 @@
             "Beschreibt das Ziel, z. B. \u201eZum Kontaktformular\u201c. Pflicht f\u00fcr Barrierefreiheit.": [
                 "Describes the target, e.g. \u201cTo the contact form\u201d. Required for accessibility."
             ],
-            "Innenabstand": [
-                "Padding"
+            "Eigener Wert": [
+                "Custom value"
+            ],
+            "Dieser Schatten hat mehrere Lagen (z. B. aus Stackable) und bleibt so. F\u00fcr die Regler zuerst eine Voreinstellung w\u00e4hlen.": [
+                "This shadow has several layers (e.g. from Stackable) and stays as it is. To use the sliders, choose a preset first."
+            ],
+            "Schattenfarbe": [
+                "Shadow color"
+            ],
+            "Versatz waagrecht": [
+                "Horizontal offset"
+            ],
+            "Versatz senkrecht": [
+                "Vertical offset"
+            ],
+            "Weichheit": [
+                "Softness"
+            ],
+            "Ausdehnung": [
+                "Spread"
+            ],
+            "Schatten nach innen": [
+                "Inner shadow"
+            ],
+            "Durchgezogen": [
+                "Solid"
+            ],
+            "Gestrichelt": [
+                "Dashed"
+            ],
+            "Gepunktet": [
+                "Dotted"
+            ],
+            "Doppelt": [
+                "Double"
+            ],
+            "Rahmen": [
+                "Border"
+            ],
+            "oben": [
+                "top"
+            ],
+            "rechts": [
+                "right"
+            ],
+            "unten": [
+                "bottom"
+            ],
+            "links": [
+                "left"
+            ],
+            "Ecken einzeln einstellen": [
+                "Set corners individually"
+            ],
+            "Seiten einzeln einstellen": [
+                "Set sides individually"
+            ],
+            "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
+                "Set together (removes the individual values)"
+            ],
+            "Anheben": [
+                "Lift"
+            ],
+            "Stark anheben": [
+                "Lift more"
+            ],
+            "Absenken": [
+                "Lower"
+            ],
+            "Vergr\u00f6ssern": [
+                "Enlarge"
+            ],
+            "Verkleinern": [
+                "Shrink"
+            ],
+            "oben links": [
+                "top left"
+            ],
+            "oben rechts": [
+                "top right"
+            ],
+            "unten rechts": [
+                "bottom right"
+            ],
+            "unten links": [
+                "bottom left"
+            ],
+            "Hover-Effekt": [
+                "Hover effect"
             ],
             "Eckenradius": [
                 "Border radius"
             ],
+            "Rahmen & Schatten": [
+                "Border & shadow"
+            ],
+            "Rahmenbreite": [
+                "Border width"
+            ],
+            "Rahmenfarbe": [
+                "Border color"
+            ],
+            "Schatten": [
+                "Shadow"
+            ],
+            "Innenabstand": [
+                "Padding"
+            ],
             "Ohne Beschriftung ist der Link f\u00fcr Screenreader nicht verst\u00e4ndlich.": [
                 "Without a label, the link is not understandable for screen readers."
+            ],
+            "Drehung (Grad)": [
+                "Rotation (degrees)"
+            ],
+            "Deckkraft des Icons": [
+                "Icon opacity"
             ],
             "Welle": [
                 "Wave"
@@ -387,6 +495,9 @@
             ],
             "Leer lassen, wenn das Icon nur Dekoration ist.": [
                 "Leave empty if the icon is purely decorative."
+            ],
+            "Gr\u00f6sse & Effekte": [
+                "Size & effects"
             ],
             "Form": [
                 "Shape"

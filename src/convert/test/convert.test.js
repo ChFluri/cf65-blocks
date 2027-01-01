@@ -473,6 +473,121 @@ describe( 'Spalten', () => {
 		expect( notes ).toEqual( [] );
 	} );
 
+	it( 'Icon: Hover, Umriss, Drehung, Deckkraft und Verlauf ohne eigenes CSS', () => {
+		const icon = '<svg viewBox="0 0 1 1"><path d="M0 0h1"/></svg>';
+		const { blocks, notes } = convert(
+			block( 'icon', {
+				icon,
+				shapeColor1: '#111111',
+				shapeColor1Hover: '#222222',
+				shapeOutlineWidth: { top: 2, right: 2, bottom: 2, left: 2 },
+				shapeOutlineColor: '#333333',
+				shapeOutlineColorHover: '#444444',
+				iconRotation: 45,
+				iconRotationHover: 0,
+				iconOpacity: 0.5,
+				iconOpacityHover: 1,
+			} ) +
+				block( 'icon', {
+					icon,
+					iconColorType: 'gradient',
+					iconColor1: '#ff0000',
+					iconColor2: '#0000ff',
+					iconColorGradientDirection: 300,
+				} ) +
+				block( 'icon', { icon, shapeOutlineWidth: { top: 2 } } )
+		);
+		expect( notes ).toEqual( [] );
+		expect( blocks[ 0 ].attributes ).toMatchObject( {
+			shapeColorHover: '#222222',
+			shapeBorderStyle: 'solid',
+			shapeBorderWidth: { desktop: '2px' },
+			shapeBorderColor: '#333333',
+			shapeBorderColorHover: '#444444',
+			iconRotate: '45deg',
+			iconRotateHover: '0deg',
+			iconOpacity: '0.5',
+			iconOpacityHover: '1',
+		} );
+		expect( blocks[ 1 ].attributes.iconGradient ).toEqual( {
+			from: '#ff0000',
+			to: '#0000ff',
+			angle: 30,
+		} );
+		// Stackable zeigt einen Umriss nur mit Breite an allen Seiten.
+		expect( blocks[ 2 ].attributes ).not.toHaveProperty(
+			'shapeBorderStyle'
+		);
+		blocks.forEach( ( { attributes } ) =>
+			expect( attributes.customCss ).toBeUndefined()
+		);
+	} );
+
+	it( 'Icon-Button in der Button-Gruppe', () => {
+		const icon = '<svg viewBox="0 0 1 1"><path d="M0 0h1"/></svg>';
+		const html =
+			'<div><a class="stk-link stk-button" href="/a/" target="_blank" aria-label="Weiter"></a></div>';
+		const { first, notes } = convert(
+			block(
+				'button-group',
+				{},
+				block( 'icon-button', { icon }, html ) +
+					block(
+						'icon-button',
+						{
+							icon,
+							iconSize: 20,
+							iconColor1: '#111111',
+							iconColor1Hover: '#222222',
+							buttonBackgroundColor: '#333333',
+							buttonBackgroundColorHover: '#444444',
+							buttonBorderType: 'solid',
+							buttonBorderColor: '#555555',
+							buttonBorderRadius: 0,
+							buttonPadding: {
+								top: 1,
+								right: 2,
+								bottom: 1,
+								left: 2,
+							},
+							buttonHoverEffect: 'lift',
+							iconRotationHover: 90,
+						},
+						html
+					)
+			)
+		);
+		expect( notes ).toEqual( [] );
+		const [ plain, styled ] = first.innerBlocks;
+		expect( plain.name ).toBe( 'cf65/icon-button' );
+		expect( plain.attributes ).toMatchObject( {
+			label: 'Weiter',
+			url: '/a/',
+			opensInNewTab: true,
+			padding: '12px',
+			borderRadius: '50%',
+			size: { desktop: '1em' },
+			color: '#ffffff',
+			backgroundColor: '#008de4',
+		} );
+		expect( styled.attributes ).toMatchObject( {
+			size: { desktop: '20px' },
+			color: '#111111',
+			colorHover: '#222222',
+			backgroundColor: '#333333',
+			backgroundColorHover: '#444444',
+			borderStyle: 'solid',
+			borderWidth: { desktop: '1px' },
+			borderColor: '#555555',
+			borderRadius: '0',
+			paddingTop: { desktop: '1px' },
+			paddingRight: { desktop: '2px' },
+			hoverEffect: 'translateY(-4px)',
+			iconRotateHover: '90deg',
+		} );
+		expect( styled.attributes.customCss ).toBeUndefined();
+	} );
+
 	it( 'Ausrichtung gilt für die Kindblöcke', () => {
 		const { first } = convert(
 			columns( {}, column( { contentAlign: 'right' }, text() ) )

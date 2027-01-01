@@ -966,12 +966,15 @@ function convertSubtitle( block, context ) {
 	return { ...node, name: 'cf65/subtitle' };
 }
 
-function convertButton( block, context ) {
-	const link = block.find( 'a.stk-button, a.stk-link, button.stk-button' );
-	const text = block.find( '.stk-button__inner-text' );
-	const ghost = /\bis-style-ghost\b/.test( block.attrs.className ?? '' );
-
-	const LINK = '.cf65-button__link';
+/**
+ * Rahmen, Ecken, Schatten, Verlauf und Hover-Effekt von Button und Icon-Button.
+ *
+ * @param {Reader}  block   Block.
+ * @param {string}  target  Selektor des Links für eigenes CSS.
+ * @param {boolean} [ghost] Stil „Ghost“: nur Rahmen, ohne Fläche.
+ * @return {Object} Attribute.
+ */
+function buttonBox( block, target, ghost = false ) {
 	const background = block.color( 'buttonBackgroundColor' );
 	const gradient = block.get( 'buttonBackgroundColorType' ) === 'gradient';
 	const second = block.color( 'buttonBackgroundColor2' );
@@ -994,7 +997,7 @@ function convertButton( block, context ) {
 						? { borderWidth: uniform( width ) }
 						: sideValues( block, width, 'borderWidth', {
 								property: ( side ) => `border-${ side }-width`,
-								target: LINK,
+								target,
 							} ) ),
 				}
 			: {};
@@ -1009,6 +1012,34 @@ function convertButton( block, context ) {
 		block.clean( 'buttonHoverEffect', undefined );
 	}
 
+	const shadowOf = ( key ) =>
+		block.clean( key, sanitizeShadow( block.get( key ) ) ?? undefined );
+
+	return {
+		borderRadius: corners.value ?? ( corners.css ? undefined : '0' ),
+		...cornerValues( corners, 'borderRadius' ),
+		...border,
+		borderColorHover: block.color( 'buttonBorderColorHover' ),
+		shadow: shadowOf( 'buttonShadow' ),
+		shadowHover: shadowOf( 'buttonShadowHover' ),
+		hoverEffect: lift,
+		backgroundColor: ghost ? 'transparent' : ( background ?? '#008de4' ),
+		backgroundColorHover: block.color( 'buttonBackgroundColorHover' ),
+		backgroundColor2: gradient && ! ghost ? second : undefined,
+		backgroundAngle:
+			gradient && ! ghost && Number.isFinite( angle )
+				? `${ angle }deg`
+				: undefined,
+	};
+}
+
+function convertButton( block, context ) {
+	const link = block.find( 'a.stk-button, a.stk-link, button.stk-button' );
+	const text = block.find( '.stk-button__inner-text' );
+	const ghost = /\bis-style-ghost\b/.test( block.attrs.className ?? '' );
+
+	const LINK = '.cf65-button__link';
+	const background = block.color( 'buttonBackgroundColor' );
 	const padding = block.sides( 'buttonPadding' ) ?? {
 		desktop: { top: '12px', right: '16px', bottom: '12px', left: '16px' },
 	};
@@ -1025,8 +1056,6 @@ function convertButton( block, context ) {
 	const iconGap = length( block.get( 'iconGap' ) );
 	const fullWidth =
 		! context.inGroup && block.get( 'buttonFullWidth' ) === true;
-	const shadowOf = ( key ) =>
-		block.clean( key, sanitizeShadow( block.get( key ) ) ?? undefined );
 	[ 'url', 'text', 'newTab', 'linkUrl' ].forEach( ( key ) =>
 		block.get( key )
 	);
@@ -1043,19 +1072,8 @@ function convertButton( block, context ) {
 		fontSize: block.lengths( 'fontSize' ),
 		fontWeight: fontWeight( block ),
 		...axisValues( block, padding, 'padding', LINK ),
-		borderRadius: corners.value ?? ( corners.css ? undefined : '0' ),
-		...cornerValues( corners, 'borderRadius' ),
-		...border,
-		borderColorHover: block.color( 'buttonBorderColorHover' ),
-		shadow: shadowOf( 'buttonShadow' ),
-		shadowHover: shadowOf( 'buttonShadowHover' ),
-		hoverEffect: lift,
+		...buttonBox( block, LINK, ghost ),
 		width: fullWidth ? { desktop: '100%' } : undefined,
-		backgroundColor2: gradient && ! ghost ? second : undefined,
-		backgroundAngle:
-			gradient && ! ghost && Number.isFinite( angle )
-				? `${ angle }deg`
-				: undefined,
 		...( icon && {
 			icon,
 			iconPosition: iconRight ? 'row-reverse' : undefined,
@@ -1067,8 +1085,6 @@ function convertButton( block, context ) {
 		textColor:
 			block.color( 'textColor1' ) ?? ( ghost ? background : undefined ),
 		textColorHover: block.color( 'textColor1Hover' ),
-		backgroundColor: ghost ? 'transparent' : ( background ?? '#008de4' ),
-		backgroundColorHover: block.color( 'buttonBackgroundColorHover' ),
 	};
 	return { name: 'cf65/button', attributes, inner: [] };
 }
@@ -1247,6 +1263,118 @@ function iconShape( block ) {
 	};
 }
 
+// * Drehung und Deckkraft des Icons, normal und bei Hover.
+function iconEffects( block ) {
+	const number = ( key, format ) => {
+		const value = block.get( key );
+		return value !== undefined &&
+			value !== '' &&
+			Number.isFinite( Number( value ) )
+			? format( Number( value ) )
+			: block.clean( key, undefined );
+	};
+	const angle = ( value ) => `${ value }deg`;
+	return {
+		iconRotate: number( 'iconRotation', angle ),
+		iconRotateHover: number( 'iconRotationHover', angle ),
+		iconOpacity: number( 'iconOpacity', String ),
+		iconOpacityHover: number( 'iconOpacityHover', String ),
+	};
+}
+
+// * Umriss der Form; Stackable zeigt ihn nur, wenn alle vier Seiten breit sind.
+function iconOutline( block ) {
+	const width = block.sides( 'shapeOutlineWidth' );
+	const colors = {
+		shapeBorderColor: block.color( 'shapeOutlineColor' ),
+		shapeBorderColorHover: block.color( 'shapeOutlineColorHover' ),
+	};
+	const visible =
+		width &&
+		SIDES.every( ( side ) => parseFloat( width.desktop?.[ side ] ) > 0 );
+	if ( ! visible ) {
+		return {};
+	}
+	const same = uniform( width );
+	return {
+		shapeBorderStyle: 'solid',
+		...colors,
+		...( same
+			? { shapeBorderWidth: same }
+			: sideValues( block, width, 'shapeBorderWidth', {
+					property: ( side ) => `border-${ side }-width`,
+					target: '.cf65-icon-slot',
+				} ) ),
+	};
+}
+
+// * Verlauf des Icons. Winkel 0 läuft in Stackable von links nach rechts.
+function iconGradient( block ) {
+	if ( block.attrs.iconColorType !== 'gradient' ) {
+		return undefined;
+	}
+	const from = block.color( 'iconColor1' );
+	const to = block.color( 'iconColor2' );
+	if ( ! from || ! to ) {
+		return undefined;
+	}
+	block.get( 'iconColorType' );
+	const turn = Number( block.get( 'iconColorGradientDirection' ) ?? 0 ) || 0;
+	return { from, to, angle: ( ( ( turn + 90 ) % 360 ) + 360 ) % 360 };
+}
+
+/**
+ * @param {Reader}  block   Block.
+ * @param {Context} context Umgebung.
+ * @return {Object} Knoten.
+ */
+function convertIconButton( block, context ) {
+	const LINK = '.cf65-icon-button__link';
+	const link = block.find( 'a.stk-button, a.stk-link, button.stk-button' );
+	const frame = buttonBox( block, LINK );
+	const padding = block.sides( 'buttonPadding' );
+	const same = padding && uniform( padding );
+	// `padding` gilt für alle Geräte; sonst einzelne Seiten.
+	const plain = ! padding
+		? '12px'
+		: same && Object.keys( same ).length === 1 && same.desktop;
+	block.get( 'blockPadding' );
+	[ 'url', 'newTab', 'linkUrl' ].forEach( ( key ) => block.get( key ) );
+	return {
+		name: 'cf65/icon-button',
+		attributes: {
+			...common( block, context ),
+			icon: iconName( block, context ),
+			label:
+				link?.getAttribute( 'aria-label' ) ||
+				block.get( 'ariaLabel' ) ||
+				undefined,
+			url: link?.getAttribute( 'href' ) || undefined,
+			opensInNewTab:
+				link?.getAttribute( 'target' ) === '_blank' ? true : undefined,
+			textAlign: context.inGroup
+				? undefined
+				: ( block.choice( 'contentAlign', TEXT_ALIGN ) ??
+					context.align ),
+			size: block.lengths( 'iconSize' ) ?? { desktop: '1em' },
+			...frame,
+			// Ohne Angabe ist der Icon-Button in Stackable rund.
+			borderRadius:
+				isEmpty( block.attrs.buttonBorderRadius ) &&
+				isEmpty( block.attrs.buttonBorderRadius2 )
+					? '50%'
+					: frame.borderRadius,
+			...( plain
+				? { padding: plain }
+				: sideValues( block, padding, 'padding', { target: LINK } ) ),
+			color: block.color( 'iconColor1' ) ?? '#ffffff',
+			colorHover: block.color( 'iconColor1Hover' ),
+			...iconEffects( block ),
+		},
+		inner: [],
+	};
+}
+
 function convertIcon( block, context ) {
 	return {
 		name: 'cf65/icon',
@@ -1260,6 +1388,10 @@ function convertIcon( block, context ) {
 			color: block.color( 'iconColor1' ) ?? '#a6a6a6',
 			colorHover: block.color( 'iconColor1Hover' ),
 			...iconShape( block ),
+			shapeColorHover: block.color( 'shapeColor1Hover' ),
+			iconGradient: iconGradient( block ),
+			...iconOutline( block ),
+			...iconEffects( block ),
 		},
 		inner: [],
 	};
@@ -1517,6 +1649,7 @@ const CONVERTERS = {
 	'button-group': convertButtonGroup,
 	image: convertImage,
 	icon: convertIcon,
+	'icon-button': convertIconButton,
 	'icon-label': convertIconLabel,
 	spacer: convertSpacer,
 	'count-up': convertCountUp,

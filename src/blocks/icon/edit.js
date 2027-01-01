@@ -2,14 +2,21 @@ import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import { PanelBody, SelectControl, TextControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
+import {
+	BorderShadowPanel,
+	CornersControl,
+	HoverEffectControl,
+} from '../../components/box-panels';
 import ColorPanel from '../../components/color-panel';
 import { GradientControl } from '../../advanced/controls';
 import { IconGradientDefs, iconStyleOutput } from '../../advanced/icon-style';
 import { BLOB_OPTIONS } from '../../advanced/shapes';
+import IconEffects from '../../components/icon-effects';
 import InspectorTabs from '../../components/inspector-tabs';
-import LengthControl from '../../components/length-control';
 import LinkPanel from '../../components/link-panel';
 import ResponsiveLength from '../../components/responsive-length';
+import { sideList } from '../../components/side-list';
+import SidesControl from '../../components/sides-control';
 import { AlignmentPanel } from '../../components/text-style-panels';
 import { withPanels } from '../../extensions/panels/definitions';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
@@ -27,6 +34,10 @@ const SHAPE_OPTIONS = [
 	{ value: 'rounded', label: __( 'Abgerundet', 'cf65-blocks' ) },
 	{ value: 'blob', label: __( 'Blob', 'cf65-blocks' ) },
 ];
+
+// Der gemeinsame Wert ist älter und gilt für alle Geräte (Text statt Objekt).
+const SHAPE_PADDING = [ { attribute: 'shapePadding', plain: true } ];
+const SHAPE_PADDING_SIDES = sideList( 'shapePadding', 'shapePadding' );
 
 export default function Edit( {
 	attributes,
@@ -98,12 +109,19 @@ export default function Edit( {
 					}
 					style={
 						<>
-							<PanelBody title={ __( 'Grösse', 'cf65-blocks' ) }>
+							<PanelBody
+								title={ __(
+									'Grösse & Effekte',
+									'cf65-blocks'
+								) }
+							>
 								<ResponsiveLength
 									{ ...props }
 									attribute="size"
 									label={ __( 'Grösse', 'cf65-blocks' ) }
 								/>
+								<IconEffects { ...props } />
+								<HoverEffectControl { ...props } />
 							</PanelBody>
 							<ColorPanel
 								title={ __( 'Farben', 'cf65-blocks' ) }
@@ -128,6 +146,13 @@ export default function Edit( {
 											setAttributes( {
 												shapeColor: next,
 											} ),
+										hover: {
+											value: attributes.shapeColorHover,
+											onChange: ( next ) =>
+												setAttributes( {
+													shapeColorHover: next,
+												} ),
+										},
 									},
 								] }
 							/>
@@ -165,31 +190,29 @@ export default function Edit( {
 										}
 									/>
 								) }
-								<LengthControl
+								<SidesControl
+									{ ...props }
 									label={ __(
 										'Innenabstand',
 										'cf65-blocks'
 									) }
-									value={ attributes.shapePadding }
-									onChange={ ( next ) =>
-										setAttributes( { shapePadding: next } )
-									}
+									shared={ SHAPE_PADDING }
+									sides={ SHAPE_PADDING_SIDES }
 								/>
 								{ ! attributes.shapeType && (
-									<LengthControl
-										label={ __(
-											'Eckenradius',
-											'cf65-blocks'
-										) }
-										value={ attributes.shapeRadius }
-										onChange={ ( next ) =>
-											setAttributes( {
-												shapeRadius: next,
-											} )
-										}
+									<CornersControl
+										{ ...props }
+										attribute="shapeRadius"
 									/>
 								) }
 							</PanelBody>
+							{ /* Die Maske des Blobs schneidet Rahmen und Schatten ab. */ }
+							{ attributes.shapeType !== 'blob' && (
+								<BorderShadowPanel
+									{ ...props }
+									prefix="shape"
+								/>
+							) }
 							<PanelBody
 								title={ __( 'Verläufe', 'cf65-blocks' ) }
 								initialOpen={ false }

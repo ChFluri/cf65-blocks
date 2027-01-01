@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-31T18:12:09+00:00",
+    "translation-revision-date": "2026-12-31T18:32:55+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -274,15 +274,6 @@
             "unten links": [
                 "bottom left"
             ],
-            "Innenabstand": [
-                "Padding"
-            ],
-            "vertikal": [
-                "vertical"
-            ],
-            "horizontal": [
-                "horizontal"
-            ],
             "Eckenradius": [
                 "Border radius"
             ],
@@ -297,6 +288,15 @@
             ],
             "Schatten": [
                 "Shadow"
+            ],
+            "Innenabstand": [
+                "Padding"
+            ],
+            "vertikal": [
+                "vertical"
+            ],
+            "horizontal": [
+                "horizontal"
             ],
             "Hintergrund": [
                 "Background"
