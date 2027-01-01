@@ -16,7 +16,7 @@ import {
 
 /** Ohne Wirkung auf die Darstellung oder über einen anderen Weg gelesen. */
 const IGNORED =
-	/^(?:uniqueId|version|hasP|lock|className|anchor|align|hasBackground|hasContainer|columnAdjacentCount.*|imageWidthAttribute|imageHeightAttribute|blockBackgroundMediaId|useThemeTextMargins|.+Unit(?:Tablet|Mobile)?|buttonBackgroundColorParentHover|backgroundColorScheme)$/;
+	/^(?:uniqueId|version|hasP|lock|className|anchor|align|hasBackground|hasContainer|columnAdjacentCount.*|imageWidthAttribute|imageHeightAttribute|(?:block|container)BackgroundMedia(?:Thumbnail)?Id(?:Tablet|Mobile)?|useThemeTextMargins|.+Unit(?:Tablet|Mobile)?|buttonBackgroundColorParentHover|backgroundColorScheme)$/;
 
 /** Klassen, die Stackable und der Editor selbst vergeben. */
 const OWN_CLASS =

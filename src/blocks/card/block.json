@@ -53,7 +53,9 @@
 				"borderAnimation",
 				"shadow",
 				"backgroundColor",
+				"backgroundGradient",
 				"backgroundImage",
+				"backgroundVideo",
 				"overlay",
 				"dividers"
 			],
@@ -124,7 +126,7 @@
 					"property": "max-width",
 					"type": "length",
 					"responsive": true,
-					"selector": " > :where(:not(.cf65-card__link,.cf65-dividers,.cf65-border-anim,.block-list-appender))",
+					"selector": " > :where(:not(.cf65-card__link,.cf65-bg-video,.cf65-dividers,.cf65-border-anim,.block-list-appender))",
 					"with": {
 						"width": "100%",
 						"box-sizing": "border-box",
@@ -136,14 +138,14 @@
 					"property": "margin-inline",
 					"type": "enum",
 					"values": [ "0 auto", "auto", "auto 0" ],
-					"selector": " > :where(:not(.cf65-card__link,.cf65-dividers,.cf65-border-anim,.block-list-appender))"
+					"selector": " > :where(:not(.cf65-card__link,.cf65-bg-video,.cf65-dividers,.cf65-border-anim,.block-list-appender))"
 				},
 				{
 					"attr": "lastToEnd",
 					"property": "margin-top",
 					"type": "enum",
 					"values": [ "auto" ],
-					"selector": " > :nth-last-child(1 of :not(.cf65-card__link,.cf65-dividers,.cf65-border-anim,.block-list-appender))"
+					"selector": " > :nth-last-child(1 of :not(.cf65-card__link,.cf65-bg-video,.cf65-dividers,.cf65-border-anim,.block-list-appender))"
 				},
 				{
 					"attr": "mediaWidth",

@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T13:12:37+00:00",
+    "translation-revision-date": "2027-01-01T13:35:33+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/image-box\/index.js",
     "domain": "messages",
@@ -94,9 +94,6 @@
             "Inhalt vertikal": [
                 "Content vertical"
             ],
-            "Overlay": [
-                "Overlay"
-            ],
             "%d %%": [
                 "%d %%"
             ],
@@ -108,6 +105,9 @@
             ],
             "Bild-Box": [
                 "Image Box"
+            ],
+            "Overlay": [
+                "Overlay"
             ],
             "Deckkraft (Hover)": [
                 "Opacity (hover)"

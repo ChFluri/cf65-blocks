@@ -31,6 +31,7 @@ declare( strict_types = 1 );
 
 namespace Cf65\Blocks\Security;
 
+use Cf65\Blocks\Advanced\BackgroundVideo;
 use Cf65\Blocks\Advanced\BorderAnimation;
 use Cf65\Blocks\Advanced\CustomCss;
 use Cf65\Blocks\Advanced\Dividers;
@@ -208,6 +209,7 @@ final class AttributeGuard {
 		return array(
 			Motion::ATTRIBUTE          => Motion::sanitize( ... ),
 			Dividers::ATTRIBUTE        => Dividers::sanitize( ... ),
+			BackgroundVideo::ATTRIBUTE => BackgroundVideo::sanitize( ... ),
 			BorderAnimation::ATTRIBUTE => BorderAnimation::sanitize( ... ),
 			Visibility::ATTRIBUTE      => Visibility::sanitize( ... ),
 			'styleBlob'                => Shapes::blob_name( ... ),
@@ -310,10 +312,6 @@ final class AttributeGuard {
 	 * @return mixed Bereinigter Wert oder null (entfernen).
 	 */
 	private static function sanitize_style( array $entry, mixed $value ): mixed {
-		// Bilder bleiben Objekte ({ url, id? }), werden aber normalisiert.
-		if ( 'image' === ( $entry['type'] ?? null ) ) {
-			return empty( $entry['responsive'] ) ? Sanitizer::image( $value ) : null;
-		}
 		if ( empty( $entry['responsive'] ) ) {
 			return self::sanitize_value( $entry, $value );
 		}
@@ -362,8 +360,9 @@ final class AttributeGuard {
 	 *
 	 * @param array<mixed> $entry Map-Eintrag.
 	 * @param mixed        $value Rohwert.
+	 * @return string|array{url: string, id?: int}|null
 	 */
-	private static function sanitize_value( array $entry, mixed $value ): ?string {
+	private static function sanitize_value( array $entry, mixed $value ): string|array|null {
 		return match ( $entry['type'] ?? null ) {
 			'color'  => Sanitizer::color( $value ),
 			'length' => Sanitizer::length( $value ),
@@ -373,6 +372,8 @@ final class AttributeGuard {
 			'font'   => Sanitizer::font( $value ),
 			'number' => Sanitizer::number( $value ),
 			'enum'   => Sanitizer::enum( $value, \is_array( $entry['values'] ?? null ) ? $entry['values'] : array() ),
+			// Bilder bleiben Objekte ({ url, id? }), werden aber normalisiert.
+			'image'  => Sanitizer::image( $value ),
 			default  => null,
 		};
 	}

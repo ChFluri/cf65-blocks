@@ -45,7 +45,7 @@ const FITS = enumOptions( 'objectFit', [
 	__( 'Originalgrösse', 'cf65-blocks' ),
 ] );
 
-const BLENDS = enumOptions( 'overlayBlend', [
+export const BLENDS = enumOptions( 'overlayBlend', [
 	__( 'Multiplizieren', 'cf65-blocks' ),
 	__( 'Negativ multiplizieren', 'cf65-blocks' ),
 	__( 'Ineinanderkopieren', 'cf65-blocks' ),
@@ -64,17 +64,26 @@ const BLENDS = enumOptions( 'overlayBlend', [
 ] );
 
 /**
- * Fokuspunkt pro Gerät (Attribute `focalX` und `focalY`, Prozent).
+ * Fokuspunkt pro Gerät in Prozent.
  *
  * @param {Object}                  props
  * @param {string}                  props.src           Bild.
+ * @param {string}                  [props.x]           Attribut der waagrechten Lage.
+ * @param {string}                  [props.y]           Attribut der senkrechten Lage.
  * @param {Object}                  props.attributes    Attribute.
  * @param {(attrs: Object) => void} props.setAttributes Setter.
  * @return {Element} Control.
  */
-function FocalPoint( { src, attributes, setAttributes } ) {
+export function FocalPoint( {
+	src,
+	x = 'focalX',
+	y = 'focalY',
+	attributes,
+	setAttributes,
+} ) {
 	const device = useDevice();
-	const { focalX, focalY } = attributes;
+	const focalX = attributes[ x ];
+	const focalY = attributes[ y ];
 	const label = __( 'Fokuspunkt', 'cf65-blocks' );
 	const read = ( values ) => {
 		const key = [ device, ...LARGER[ device ] ].find(
@@ -85,12 +94,12 @@ function FocalPoint( { src, attributes, setAttributes } ) {
 	const percent = ( value ) => `${ Math.round( value * 100 ) }%`;
 	const set = ( point ) =>
 		setAttributes( {
-			focalX: withDeviceValue(
+			[ x ]: withDeviceValue(
 				focalX,
 				device,
 				point && percent( point.x )
 			),
-			focalY: withDeviceValue(
+			[ y ]: withDeviceValue(
 				focalY,
 				device,
 				point && percent( point.y )
@@ -156,14 +165,20 @@ export function CropPanel( { src, attributes, setAttributes } ) {
 
 /**
  * @param {Object}                  props
+ * @param {string}                  [props.prefix]      Anfang der Attributnamen.
  * @param {Object}                  props.attributes    Attribute.
  * @param {(attrs: Object) => void} props.setAttributes Setter.
  * @return {Element} Panel „Farbschicht über dem Bild“.
  */
-export function OverlayPanel( { attributes, setAttributes } ) {
+export function OverlayPanel( {
+	prefix = 'overlay',
+	attributes,
+	setAttributes,
+} ) {
 	const props = { attributes, setAttributes };
-	const set = ( attribute ) => ( next ) =>
-		setAttributes( { [ attribute ]: next } );
+	const set = ( name ) => ( next ) =>
+		setAttributes( { [ prefix + name ]: next } );
+	const get = ( name ) => attributes[ prefix + name ];
 	return (
 		<ColorPanel
 			title={ __( 'Farbschicht über dem Bild', 'cf65-blocks' ) }
@@ -171,28 +186,26 @@ export function OverlayPanel( { attributes, setAttributes } ) {
 			colorSettings={ [
 				{
 					label: __( 'Farbschicht', 'cf65-blocks' ),
-					value: attributes.overlayColor,
-					onChange: set( 'overlayColor' ),
+					value: get( 'Color' ),
+					onChange: set( 'Color' ),
 					hover: {
-						value: attributes.overlayColorHover,
-						onChange: set( 'overlayColorHover' ),
+						value: get( 'ColorHover' ),
+						onChange: set( 'ColorHover' ),
 					},
 				},
 			] }
 		>
 			<ColorField
 				label={ __( 'Zweite Farbe (Verlauf)', 'cf65-blocks' ) }
-				value={ attributes.overlayColor2 }
-				onChange={ set( 'overlayColor2' ) }
+				value={ get( 'Color2' ) }
+				onChange={ set( 'Color2' ) }
 			/>
-			{ attributes.overlayColor2 && (
+			{ get( 'Color2' ) && (
 				<NumberSlider
 					label={ __( 'Winkel (Grad)', 'cf65-blocks' ) }
-					value={ attributes.overlayAngle?.replace( 'deg', '' ) }
+					value={ get( 'Angle' )?.replace( 'deg', '' ) }
 					onChange={ ( next ) =>
-						setAttributes( {
-							overlayAngle: next && `${ next }deg`,
-						} )
+						set( 'Angle' )( next && `${ next }deg` )
 					}
 					fallback={ 180 }
 					min={ 0 }
@@ -200,7 +213,7 @@ export function OverlayPanel( { attributes, setAttributes } ) {
 					step={ 15 }
 				/>
 			) }
-			<HoverField { ...props } attribute="overlayOpacity">
+			<HoverField { ...props } attribute={ `${ prefix }Opacity` }>
 				{ ( { inherited, ...field } ) => (
 					<NumberSlider
 						{ ...field }
@@ -217,9 +230,9 @@ export function OverlayPanel( { attributes, setAttributes } ) {
 			</HoverField>
 			<ChoiceControl
 				label={ __( 'Mischmodus', 'cf65-blocks' ) }
-				value={ attributes.overlayBlend }
+				value={ get( 'Blend' ) }
 				options={ BLENDS }
-				onChange={ set( 'overlayBlend' ) }
+				onChange={ set( 'Blend' ) }
 			/>
 		</ColorPanel>
 	);

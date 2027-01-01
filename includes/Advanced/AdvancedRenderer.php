@@ -12,6 +12,8 @@
  * - Shape Divider: SVG-Lagen vor dem schliessenden Tag (Dividers).
  * - Rahmen-Animation: Licht-Element vor dem schliessenden Tag
  *   (BorderAnimation), reines CSS.
+ * - Hintergrundvideo: `<video>` und Pause-Knopf (BackgroundVideo) mit
+ *   eigenem Skript.
  * - Farbschicht über dem Hintergrundbild: Klasse `cf65-has-overlay`, Werte
  *   aus dem CSS-Generator (`--cf65-ov-*`).
  * - Sichtbarkeit: Klassen `cf65-hide-<gerät>` (Visibility).
@@ -41,6 +43,8 @@ final class AdvancedRenderer {
 	public const STYLE_HANDLE = 'cf65-blocks-advanced';
 
 	public const SCRIPT_HANDLE = 'cf65-blocks-motion';
+
+	public const VIDEO_HANDLE = 'cf65-blocks-background-video';
 
 	/** Variablen-Präfix der Transform-Werte. */
 	private const TRANSFORM_PREFIX = '--cf65-tf-';
@@ -128,8 +132,11 @@ final class AdvancedRenderer {
 			$style[] = $motion['style'];
 		}
 
-		if ( null !== Sanitizer::color( $attributes['styleOverlayColor'] ?? null ) ) {
-			$classes[] = 'cf65-has-overlay';
+		foreach ( array( 'styleOverlayColor', 'styleOverlayColorHover', 'styleOverlayColor2' ) as $color ) {
+			if ( null !== Sanitizer::color( $attributes[ $color ] ?? null ) ) {
+				$classes[] = 'cf65-has-overlay';
+				break;
+			}
 		}
 		$classes = \array_merge( $classes, Visibility::classes( $attributes[ Visibility::ATTRIBUTE ] ?? null ) );
 
@@ -139,10 +146,16 @@ final class AdvancedRenderer {
 			$style[]   = '--cf65-blob:' . $blob;
 		}
 
+		$video = BackgroundVideo::markup( $attributes[ BackgroundVideo::ATTRIBUTE ] ?? null );
+		if ( '' !== $video ) {
+			$classes[] = BackgroundVideo::CLASS_NAME;
+			$append   .= $video;
+		}
+
 		$dividers = Dividers::markup( $attributes[ Dividers::ATTRIBUTE ] ?? null );
 		if ( '' !== $dividers ) {
 			$classes[] = 'cf65-has-dividers';
-			$append    = $dividers;
+			$append   .= $dividers;
 		}
 
 		$border = BorderAnimation::markup( $attributes );
@@ -218,16 +231,20 @@ final class AdvancedRenderer {
 			$html = self::insert_before_close_tag( $html, $decoration['append'] );
 		}
 
-		$this->enqueue( $decoration['script'] );
+		$this->enqueue_style();
+		if ( $decoration['script'] ) {
+			$this->enqueue_script( self::SCRIPT_HANDLE, 'motion' );
+		}
+		if ( \in_array( BackgroundVideo::CLASS_NAME, $decoration['classes'], true ) ) {
+			$this->enqueue_script( self::VIDEO_HANDLE, 'video' );
+		}
 		return $html;
 	}
 
 	/**
-	 * Stylesheet (und für Motion das Skript) laden.
-	 *
-	 * @param bool $script Skript laden.
+	 * Stylesheet laden.
 	 */
-	private function enqueue( bool $script ): void {
+	private function enqueue_style(): void {
 		$dir = \dirname( $this->plugin_file ) . '/build/advanced/';
 		if ( ! \wp_style_is( self::STYLE_HANDLE, 'registered' ) && \is_readable( $dir . 'index.asset.php' ) ) {
 			/** @var array{dependencies: list<non-empty-string>, version: string} $asset */
@@ -236,16 +253,22 @@ final class AdvancedRenderer {
 			\wp_style_add_data( self::STYLE_HANDLE, 'rtl', 'replace' );
 		}
 		\wp_enqueue_style( self::STYLE_HANDLE );
+	}
 
-		if ( ! $script ) {
-			return;
-		}
-		$url = \plugins_url( 'build/advanced/motion.js', $this->plugin_file );
-		if ( '' !== $url && ! \wp_script_is( self::SCRIPT_HANDLE, 'registered' ) && \is_readable( $dir . 'motion.asset.php' ) ) {
+	/**
+	 * Skript aus build/advanced laden.
+	 *
+	 * @param non-empty-string $handle Handle.
+	 * @param string           $name   Dateiname ohne Endung.
+	 */
+	private function enqueue_script( string $handle, string $name ): void {
+		$dir = \dirname( $this->plugin_file ) . '/build/advanced/';
+		$url = \plugins_url( 'build/advanced/' . $name . '.js', $this->plugin_file );
+		if ( '' !== $url && ! \wp_script_is( $handle, 'registered' ) && \is_readable( $dir . $name . '.asset.php' ) ) {
 			/** @var array{dependencies: list<non-empty-string>, version: string} $asset */
-			$asset = require $dir . 'motion.asset.php';
+			$asset = require $dir . $name . '.asset.php';
 			\wp_register_script(
-				self::SCRIPT_HANDLE,
+				$handle,
 				$url,
 				$asset['dependencies'],
 				$asset['version'],
@@ -255,6 +278,6 @@ final class AdvancedRenderer {
 				)
 			);
 		}
-		\wp_enqueue_script( self::SCRIPT_HANDLE );
+		\wp_enqueue_script( $handle );
 	}
 }

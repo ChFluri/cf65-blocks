@@ -38,6 +38,7 @@
 				"borderAnimation",
 				"shadow",
 				"backgroundColor",
+				"backgroundGradient",
 				"backgroundImage", "overlay"
 			],
 			"styles": [

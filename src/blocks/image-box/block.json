@@ -37,6 +37,7 @@
 				"borderAnimation",
 				"shadow",
 				"backgroundColor",
+				"backgroundGradient",
 				"backgroundImage",
 				"blob"
 			],

@@ -38,7 +38,7 @@
 // bis an den Rand. Abgeschnitten wird an den Ecken der Karte, ausser der
 // animierte Rahmen leuchtet über sie hinaus.
 $media: ".cf65-image:nth-child(1 of .cf65-image)";
-$extras: ".cf65-card__link, .cf65-dividers, .cf65-border-anim";
+$extras: ".cf65-card__link, .cf65-bg-video, .cf65-dividers, .cf65-border-anim";
 
 .cf65-card.has-media {
 	position: relative;

@@ -11,16 +11,12 @@ import { getBlockType } from '@wordpress/blocks';
 import { createHigherOrderComponent } from '@wordpress/compose';
 import { addFilter } from '@wordpress/hooks';
 
+import { OverlayPanel } from '../../components/image-panels';
 import { LayoutPanels, StylePanels } from '../../components/inspector-tabs';
 import { useDynamicPreview } from '../../dynamic/hooks';
 import { sanitizeCssImage, sanitizeUniqueId } from '../../security/sanitize';
-import {
-	BackgroundPanel,
-	BorderShadowPanel,
-	OverlayPanel,
-	SpacingPanel,
-	WidthPanel,
-} from './controls';
+import { BackgroundPanel } from './background';
+import { BorderShadowPanel, SpacingPanel, WidthPanel } from './controls';
 import { blockPanels } from './definitions';
 
 /**
@@ -81,7 +77,10 @@ const withPanels = createHigherOrderComponent(
 							<BorderShadowPanel { ...panelProps } />
 							<BackgroundPanel { ...panelProps } />
 							{ panels.includes( 'overlay' ) && (
-								<OverlayPanel { ...panelProps } />
+								<OverlayPanel
+									{ ...panelProps }
+									prefix="styleOverlay"
+								/>
 							) }
 						</StylePanels.Fill>
 					</>

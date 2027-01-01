@@ -1,0 +1,77 @@
+[
+	[
+		null,
+		null
+	],
+	[
+		{
+			"url": "/film.mp4"
+		},
+		{
+			"url": "/film.mp4"
+		}
+	],
+	[
+		{
+			"url": "https://example.org/a/Film.WEBM?v=2",
+			"id": 4,
+			"hideMobile": true,
+			"x": 1
+		},
+		{
+			"url": "https://example.org/a/Film.WEBM?v=2",
+			"id": 4,
+			"hideMobile": true
+		}
+	],
+	[
+		{
+			"url": "/film.mp4",
+			"id": "4",
+			"hideMobile": "1"
+		},
+		{
+			"url": "/film.mp4"
+		}
+	],
+	[
+		{
+			"url": "https://www.youtube.com/watch?v=abcdefghijk"
+		},
+		null
+	],
+	[
+		{
+			"url": "https://example.org/?a=film.mp4"
+		},
+		null
+	],
+	[
+		{
+			"url": "javascript:alert(1)//a.mp4"
+		},
+		null
+	],
+	[
+		{
+			"url": "/a\"b.mp4"
+		},
+		null
+	],
+	[
+		[
+			"/film.mp4"
+		],
+		null
+	],
+	[
+		"/film.mp4",
+		null
+	],
+	[
+		{
+			"url": ""
+		},
+		null
+	]
+]

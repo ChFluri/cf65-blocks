@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T13:12:37+00:00",
+    "translation-revision-date": "2027-01-01T13:35:33+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/image\/index.js",
     "domain": "messages",
@@ -331,21 +331,6 @@
             "Eckenradius": [
                 "Border radius"
             ],
-            "H\u00f6he": [
-                "Height"
-            ],
-            "Gr\u00f6sse & Form": [
-                "Size & shape"
-            ],
-            "Bildgr\u00f6sse": [
-                "Image size"
-            ],
-            "Datei, die geladen wird. Der Browser w\u00e4hlt bei Bildern aus der Mediathek selbst eine passende kleinere.": [
-                "File to load. For images from the media library, the browser picks a suitable smaller one by itself."
-            ],
-            "Wie eingef\u00fcgt": [
-                "As inserted"
-            ],
             "Original": [
                 "Original"
             ],
@@ -403,18 +388,6 @@
             "Luminanz": [
                 "Luminosity"
             ],
-            "Fokuspunkt": [
-                "Focal point"
-            ],
-            "Bildausschnitt & Zoom": [
-                "Crop & zoom"
-            ],
-            "Einpassung": [
-                "Image fit"
-            ],
-            "Zoom": [
-                "Zoom"
-            ],
             "Farbschicht \u00fcber dem Bild": [
                 "Color overlay on the image"
             ],
@@ -429,6 +402,33 @@
             ],
             "Mischmodus": [
                 "Blend mode"
+            ],
+            "H\u00f6he": [
+                "Height"
+            ],
+            "Gr\u00f6sse & Form": [
+                "Size & shape"
+            ],
+            "Bildgr\u00f6sse": [
+                "Image size"
+            ],
+            "Datei, die geladen wird. Der Browser w\u00e4hlt bei Bildern aus der Mediathek selbst eine passende kleinere.": [
+                "File to load. For images from the media library, the browser picks a suitable smaller one by itself."
+            ],
+            "Wie eingef\u00fcgt": [
+                "As inserted"
+            ],
+            "Fokuspunkt": [
+                "Focal point"
+            ],
+            "Bildausschnitt & Zoom": [
+                "Crop & zoom"
+            ],
+            "Einpassung": [
+                "Image fit"
+            ],
+            "Zoom": [
+                "Zoom"
             ],
             "Seitenverh\u00e4ltnis": [
                 "Aspect ratio"
