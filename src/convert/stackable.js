@@ -1332,6 +1332,130 @@ function iconGradient( block ) {
 }
 
 /**
+ * Schalter mit Vorgabe „an“ (`get()` meldet `false` als leer).
+ *
+ * @param {Reader} block Block.
+ * @param {string} key   Attribut.
+ * @return {boolean} Ob er an ist.
+ */
+function isOn( block, key ) {
+	block.get( key );
+	return block.attrs[ key ] !== false;
+}
+
+/**
+ * Übergang, Folien nebeneinander und Ablauf.
+ *
+ * @param {Reader} block Carousel.
+ * @return {Object} Attribute.
+ */
+function carouselFlow( block ) {
+	const fade = block.get( 'carouselType' ) === 'fade';
+	const shown = block.each( 'slidesToShow', ( value ) =>
+		Number( value ) >= 1 ? String( Number( value ) ) : undefined
+	);
+	const several =
+		! fade && Object.values( shown ?? {} ).some( ( value ) => value > 1 );
+	const gap = block.lengths( 'slideColumnGap' ) ?? { desktop: '30px' };
+	const duration = block.get( 'fadeDuration' );
+	const speed = Number( block.get( 'autoplaySpeed' ) ?? 4000 );
+	block.get( 'infiniteScroll' );
+	return {
+		transition: fade ? 'fade' : undefined,
+		transitionDuration:
+			fade && duration !== undefined ? String( duration ) : undefined,
+		slidesToShow: several ? shown : undefined,
+		gap: several ? gap : undefined,
+		// In Stackable an, solange nichts anderes gespeichert ist.
+		...( isOn( block, 'autoplay' )
+			? {
+					autoplay: true,
+					autoplaySpeed:
+						speed > 0 && speed !== 4000
+							? String( speed / 1000 )
+							: undefined,
+				}
+			: // Die Pfeile laufen dort auch ohne „Infinite“ im Kreis.
+				{ loop: true } ),
+		dragScroll: true,
+	};
+}
+
+/**
+ * Pfeile mit den Vorgaben von Stackable: rund, weiss, auf dem Inhalt.
+ *
+ * @param {Reader}  block   Carousel.
+ * @param {Context} context Umgebung.
+ * @return {Object} Attribute.
+ */
+function carouselArrows( block, context ) {
+	if ( ! isOn( block, 'showArrows' ) ) {
+		return { showArrows: false };
+	}
+	const icon = block.find( '.stk-block-carousel__button__next svg' );
+	const size = block.lengths( 'arrowWidth' ) ?? { desktop: '40px' };
+	const height = block.attrs.arrowHeight;
+	if ( isEmpty( height ) || height === block.attrs.arrowWidth ) {
+		block.get( 'arrowHeight' );
+	}
+	const opacity = block.get( 'arrowOpacity' );
+	const opacityHover = block.get( 'arrowOpacityHover' );
+	return {
+		arrowPosition:
+			block.get( 'arrowPosition' ) === 'outside' ? 'outside' : 'sides',
+		arrowAlign: block.choice( 'arrowAlign', FLEX_ALIGN ),
+		arrowOffset: block.lengths( 'arrowButtonOffset' ) ?? {
+			desktop: '12px',
+		},
+		arrowIcon:
+			icon && icon.getAttribute( 'data-icon' ) !== 'chevron-right'
+				? context.icons( icon.outerHTML )
+				: undefined,
+		arrowSize: size,
+		arrowIconSize: block.lengths( 'arrowIconSize' ) ?? { desktop: '16px' },
+		arrowRadius: length( block.get( 'arrowBorderRadius' ) ),
+		arrowBorderWidth: { desktop: '0' },
+		arrowColor: block.color( 'arrowIconColor' ) ?? '#000000',
+		arrowColorHover: block.color( 'arrowIconColorHover' ),
+		arrowBackground: block.color( 'arrowButtonColor' ) ?? '#ffffff',
+		arrowBackgroundHover: block.color( 'arrowButtonColorHover' ),
+		arrowOpacity: String( opacity ?? 0.9 ),
+		arrowOpacityHover:
+			opacityHover === undefined ? undefined : String( opacityHover ),
+		hideArrowsMobile: isOn( block, 'showArrowsOnMobile' )
+			? undefined
+			: true,
+	};
+}
+
+/**
+ * Punkte mit den Vorgaben von Stackable: klein, grau, der aktive breit.
+ *
+ * @param {Reader} block Carousel.
+ * @return {Object} Attribute.
+ */
+function carouselDots( block ) {
+	if ( ! isOn( block, 'showDots' ) ) {
+		return { showDots: false };
+	}
+	const size = length( block.get( 'dotsSize' ) ) ?? '8px';
+	return {
+		dotStyle: block.get( 'dotsStyle' ) === 'outline' ? undefined : 'solid',
+		dotSize: size,
+		dotGap: length( block.get( 'dotsGap' ) ) ?? '16px',
+		dotRadius: length( block.get( 'dotsBorderRadius' ) ),
+		dotActiveWidth: length( block.get( 'dotsActiveWidth' ) ) ?? '30px',
+		dotActiveHeight: length( block.get( 'dotsActiveHeight' ) ),
+		dotColor: block.color( 'dotsColor' ) ?? '#aaaaaa',
+		dotColorHover: block.color( 'dotsColorHover' ) ?? '#1b1b1b',
+		dotActiveColor: block.color( 'dotsActiveColor' ) ?? '#1b1b1b',
+		controlsAlign: block.choice( 'dotsJustify', FLEX_ALIGN ),
+		controlsOffset: block.lengths( 'dotsOffset' ) ?? { desktop: '12px' },
+		hideDotsMobile: isOn( block, 'showDotsOnMobile' ) ? undefined : true,
+	};
+}
+
+/**
  * @param {Reader}  block   Block.
  * @param {Context} context Umgebung.
  * @return {Object} Knoten.
@@ -1770,19 +1894,6 @@ function convertCarousel( block, context ) {
 	if ( slides.some( ( slide ) => slide.name !== `${ PREFIX }column` ) ) {
 		return null;
 	}
-	const fade = block.get( 'carouselType' ) === 'fade';
-	const count = Number( block.get( 'slidesToShow' ) ?? 1 );
-	block.get( 'slidesToShowTablet' );
-	block.get( 'slidesToShowMobile' );
-	if ( fade ) {
-		context.notes.push( { block: block.name, type: 'fade' } );
-	} else if ( count > 1 ) {
-		context.notes.push( {
-			block: block.name,
-			type: 'slides',
-			value: String( count ),
-		} );
-	}
 	const align = { center: 'center', 'flex-end': 'end' }[
 		block.get( 'blockVerticalAlign' )
 	];
@@ -1790,28 +1901,33 @@ function convertCarousel( block, context ) {
 		...common( block, context ),
 		...box( block, 'block', block.attrs.hasBackground ),
 		...paddingPanels( block, block.sides( 'blockPadding' ) ),
+		...carouselFlow( block ),
+		...carouselArrows( block, context ),
+		...carouselDots( block ),
 	};
 	return {
 		name: 'cf65/carousel',
 		attributes,
 		inner: slides.map( ( slide ) => {
 			const node = convertColumn( slide, base( context ) );
-			const { backgroundColor, padding, minHeight, ...rest } =
+			const { backgroundColor, backgroundColorHover, padding, ...rest } =
 				node.attributes;
+			// Breite und Lage gibt das Carousel vor.
 			delete rest.width;
-			if ( minHeight ) {
-				rest.customCss = [
-					rest.customCss,
-					`& {\n\tmin-height: ${ minHeight.desktop };\n}`,
-				]
-					.filter( Boolean )
-					.join( '\n' );
+			delete rest.alignSelf;
+			if ( rest.linkUrl ) {
+				context.notes.push( {
+					block: slide.name,
+					type: 'attribute',
+					value: 'blockLinkUrl',
+				} );
 			}
 			return {
 				name: 'cf65/carousel-slide',
 				attributes: compact( {
 					...rest,
 					styleBackgroundColor: backgroundColor,
+					styleBackgroundColorHover: backgroundColorHover,
 					stylePaddingBlock: padding,
 					stylePaddingInline: padding,
 					verticalAlign: align,

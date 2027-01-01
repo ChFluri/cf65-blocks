@@ -1,5 +1,5 @@
 /**
- * Panel „Inhalt der Spalte“: Anordnung, Ausrichtung und Abstand der Blöcke.
+ * Panel „Inhalt der Spalte“ bzw. „Inhalt der Folie“: Anordnung, Ausrichtung und Abstand der Blöcke.
  *
  * `justifyContent` und `alignItems` sind die CSS-Achsen. Welche davon
  * waagrecht wirkt, hängt von der Anordnung ab; beim Umschalten tauschen
@@ -42,16 +42,18 @@ const stretch = ( label, icon ) => ( { label, value: 'stretch', icon } );
  * @param {Object}                  props
  * @param {Object}                  props.attributes    Attribute.
  * @param {(attrs: Object) => void} props.setAttributes Setter.
+ * @param {string}                  [props.title]       Titel des Panels.
  * @return {Element} Panel.
  */
-export default function InnerBlocksPanel( { attributes, setAttributes } ) {
+export default function InnerBlocksPanel( {
+	attributes,
+	setAttributes,
+	title = __( 'Inhalt der Spalte', 'cf65-blocks' ),
+} ) {
 	const props = { attributes, setAttributes };
 	const isRow = attributes.innerDirection === 'row';
 	return (
-		<PanelBody
-			title={ __( 'Inhalt der Spalte', 'cf65-blocks' ) }
-			initialOpen={ false }
-		>
+		<PanelBody title={ title } initialOpen={ false }>
 			<ChoiceControl
 				label={ __( 'Anordnung', 'cf65-blocks' ) }
 				value={ attributes.innerDirection }
@@ -94,7 +96,7 @@ export default function InnerBlocksPanel( { attributes, setAttributes } ) {
 			/>
 			<p className="components-base-control__help">
 				{ __(
-					'Senkrecht wirkt nur, wenn die Spalte höher ist als ihr Inhalt, z. B. durch eine Mindesthöhe.',
+					'Senkrecht wirkt nur, wenn mehr Höhe da ist, als der Inhalt braucht, z. B. durch eine Mindesthöhe.',
 					'cf65-blocks'
 				) }
 			</p>

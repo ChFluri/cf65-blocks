@@ -301,7 +301,7 @@ Neu eingefügt enthält *Spalten* zwei leere Spalten.
 | Layout → Grösse & Lage | Textausrichtung | responsiv; gilt für Blöcke ohne eigene Ausrichtung |
 | Layout → Grösse & Lage | Lage der Spalte | responsiv; Oben, Mitte, Unten, Gleich hoch, abweichend von den anderen Spalten |
 | Layout → Inhalt der Spalte | Anordnung | *Untereinander* (Standard) oder *Nebeneinander* (bricht um, wenn der Platz nicht reicht) |
-| Layout → Inhalt der Spalte | Blöcke waagrecht, Blöcke senkrecht | responsiv; dazu je nach Anordnung *Volle Breite*, *Gleich hoch* oder eine Verteilung des freien Raums. Senkrecht wirkt nur, wenn die Spalte höher ist als ihr Inhalt |
+| Layout → Inhalt der Spalte | Blöcke waagrecht, Blöcke senkrecht | responsiv; dazu je nach Anordnung *Volle Breite*, *Gleich hoch* oder eine Verteilung des freien Raums. Senkrecht wirkt nur, wenn mehr Höhe da ist, als der Inhalt braucht |
 | Layout → Inhalt der Spalte | Abstand der Blöcke | responsiv; kommt zu den Aussenabständen der Blöcke dazu |
 | Layout → Inhalt der Spalte | Maximale Inhaltsbreite, Lage des Inhalts | nur untereinander; Links, Mitte (Standard), Rechts |
 | Layout → Inhalt der Spalte | Letzten Block nach unten | nur untereinander; z. B. Buttons in gleich hohen Spalten auf einer Linie |
@@ -769,17 +769,33 @@ Blöcke für Inhalte nebeneinander und für Videos. Carousel und Scroller scroll
 
 #### Carousel (`cf65/carousel`) und Folie (`cf65/carousel-slide`)
 
-Eine Folie aufs Mal, mit Pfeilen und Punkten zum Wechseln. Eine Folie kann beliebige Blöcke enthalten. Im Editor steht unter dem Carousel eine Leiste mit den Nummern der Folien: Ein Klick zeigt die Folie, **+** fügt eine hinzu, *Folie auswählen* wählt den Folien-Block (zum Verschieben oder Löschen).
+Folien zum Wischen oder Überblenden, eine oder mehrere nebeneinander, mit Pfeilen und Punkten zum Wechseln. Eine Folie kann beliebige Blöcke enthalten. Im Editor steht unter dem Carousel eine Leiste mit den Nummern der Folien: Ein Klick zeigt die Folie, **+** fügt eine hinzu, *Folie auswählen* wählt den Folien-Block (zum Verschieben oder Löschen). Pfeile und Punkte sind im Editor eine Vorschau ohne Funktion.
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
 | Layout → Carousel | Bezeichnung | für Screenreader, z. B. „Kundenstimmen“; leer = „Carousel“ |
-| Layout → Carousel | Pfeile, Punkte | je an/aus, Standard beide an; bei nur einer Folie gibt es keine |
-| Layout → Carousel | Abstand zwischen Folien | responsiv, Standard `1em` (sichtbar beim Wischen) |
-| Style → Farben | Pfeile, Pfeile-Hintergrund, Punkte, aktiver Punkt, Text | |
-| Folie: Layout → Folie | Inhalt senkrecht | oben (Standard), Mitte, unten; gilt, wenn eine andere Folie höher ist |
+| Layout → Carousel | Übergang | *Gleiten* (Standard) oder *Überblenden* mit Dauer (Standard 0,3 Sekunden) |
+| Layout → Carousel | Folien nebeneinander | pro Gerät 1–8, nur beim Gleiten; ein Klick geht um eine Folie weiter |
+| Layout → Carousel | Abstand zwischen Folien, Mindesthöhe der Folien | responsiv |
+| Layout → Ablauf | Automatisch wechseln, Sekunden pro Folie | Standard 4 Sekunden; läuft endlos |
+| Layout → Ablauf | Endlos | nach der letzten Folie folgt die erste |
+| Layout → Ablauf | Mit der Maus ziehen | Wischen mit dem Finger geht immer |
+| Layout → Pfeile & Punkte | Pfeile, Lage der Pfeile | unter oder über dem Inhalt, seitlich auf oder neben dem Inhalt; seitlich auch Höhe und Abstand pro Gerät |
+| Layout → Pfeile & Punkte | Punkte, Punkte bzw. Bedienung auf dem Inhalt, Ausrichtung, Abstand zum Inhalt | Ausrichtung und Abstand responsiv |
+| Layout → Pfeile & Punkte | Pfeile bzw. Punkte auf dem Handy ausblenden | bis 767 px Breite |
+| Style → Farben | Pfeile, Pfeile-Hintergrund, Punkte (je auch bei Hover), aktiver Punkt, Text | |
+| Style → Pfeile | Eigenes Icon, Grösse, Icon-Grösse, Eckenradius, Deckkraft | das Icon zeigt nach rechts, „zurück“ ist gespiegelt; Deckkraft auch bei Hover |
+| Style → Rahmen & Schatten der Pfeile | Rahmen, Farbe, Schatten | auch bei Hover |
+| Style → Punkte | Umriss oder gefüllt, Grösse, Abstand, Masse des aktiven Punkts, Eckenradius | jeder Punkt behält 24 px Klickfläche |
+| Folie: Layout → Folie | Mindesthöhe, Textausrichtung | responsiv |
+| Folie: Layout → Inhalt der Folie | wie [Inhalt der Spalte](#35-spalten-cf65columns-und-spalte-cf65column) | Anordnung, Ausrichtung, Abstand, Inhaltsbreite |
+| Folie: Style | Hintergrundfarbe, Hintergrundbild, Farbschicht, Rahmen, Formen | |
 
-Alle Folien sind so hoch wie die höchste. Am Anfang und am Ende sind „Vorherige“ bzw. „Nächste“ abgeschwächt; es gibt kein automatisches Weiterlaufen und keine Endlosschleife. Für Screenreader ist das Carousel eine benannte Region, jede Folie heisst „1 von 3“ usw.; der aktive Punkt ist markiert, und ein Wechsel wird angesagt.
+Alle Folien sind so hoch wie die höchste. Ohne *Endlos* sind am Anfang und am Ende „Vorherige“ bzw. „Nächste“ abgeschwächt. Passen alle Folien nebeneinander, verschwindet die Bedienung.
+
+Der automatische Wechsel hält an, solange die Maus über dem Carousel ist oder der Tastaturfokus darin steht. Er hat immer einen Pause-Knopf bei den Punkten, auch wenn die Punkte ausgeschaltet sind: Bewegte Inhalte müssen sich anhalten lassen (WCAG 2.2.2). Bei reduzierter Bewegung startet er nicht von selbst.
+
+Für Screenreader ist das Carousel eine benannte Region, jede Folie heisst „1 von 3“ usw.; der aktive Punkt ist markiert. Ein Wechsel wird angesagt, ausser wenn die Folien von selbst laufen.
 
 #### Horizontal Scroller (`cf65/horizontal-scroller`)
 

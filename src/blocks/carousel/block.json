@@ -6,7 +6,7 @@
 	"title": "Carousel (cf65)",
 	"category": "cf65-blocks",
 	"icon": "slides",
-	"description": "Folien nebeneinander zum Wischen, mit Pfeilen und Punkten. Ohne JavaScript bleibt eine waagrecht scrollbare Liste.",
+	"description": "Folien zum Wischen oder Überblenden, mit Pfeilen, Punkten und automatischem Wechsel. Ohne JavaScript bleibt eine waagrecht scrollbare Liste.",
 	"keywords": [ "carousel", "karussell", "slider", "folien", "slideshow" ],
 	"textdomain": "cf65-blocks",
 	"allowedBlocks": [ "cf65/carousel-slide" ],
@@ -21,7 +21,61 @@
 		"arrowBackground": { "type": "string" },
 		"dotColor": { "type": "string" },
 		"dotActiveColor": { "type": "string" },
-		"textColor": { "type": "string" }
+		"textColor": { "type": "string" },
+		"transition": {
+			"type": "string",
+			"enum": [ "fade" ]
+		},
+		"transitionDuration": { "type": "string" },
+		"slidesToShow": { "type": "object" },
+		"minHeight": { "type": "object" },
+		"loop": { "type": "boolean", "default": false },
+		"autoplay": { "type": "boolean", "default": false },
+		"autoplaySpeed": { "type": "string" },
+		"dragScroll": { "type": "boolean", "default": false },
+		"arrowPosition": {
+			"type": "string",
+			"enum": [ "top", "sides", "outside" ]
+		},
+		"controlsOverlay": { "type": "boolean", "default": false },
+		"hideArrowsMobile": { "type": "boolean", "default": false },
+		"hideDotsMobile": { "type": "boolean", "default": false },
+		"controlsAlign": { "type": "object" },
+		"controlsOffset": { "type": "object" },
+		"arrowAlign": { "type": "object" },
+		"arrowOffset": { "type": "object" },
+		"arrowIcon": { "type": "string" },
+		"arrowColorHover": { "type": "string" },
+		"arrowBackgroundHover": { "type": "string" },
+		"arrowSize": { "type": "object" },
+		"arrowIconSize": { "type": "object" },
+		"arrowOpacity": { "type": "string" },
+		"arrowOpacityHover": { "type": "string" },
+		"arrowRadius": { "type": "string" },
+		"arrowRadiusTopLeft": { "type": "string" },
+		"arrowRadiusTopRight": { "type": "string" },
+		"arrowRadiusBottomRight": { "type": "string" },
+		"arrowRadiusBottomLeft": { "type": "string" },
+		"arrowBorderWidth": { "type": "object" },
+		"arrowBorderWidthTop": { "type": "object" },
+		"arrowBorderWidthRight": { "type": "object" },
+		"arrowBorderWidthBottom": { "type": "object" },
+		"arrowBorderWidthLeft": { "type": "object" },
+		"arrowBorderStyle": { "type": "string" },
+		"arrowBorderColor": { "type": "string" },
+		"arrowBorderColorHover": { "type": "string" },
+		"arrowShadow": { "type": "string" },
+		"arrowShadowHover": { "type": "string" },
+		"dotStyle": {
+			"type": "string",
+			"enum": [ "solid" ]
+		},
+		"dotColorHover": { "type": "string" },
+		"dotSize": { "type": "string" },
+		"dotGap": { "type": "string" },
+		"dotRadius": { "type": "string" },
+		"dotActiveWidth": { "type": "string" },
+		"dotActiveHeight": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -33,21 +87,24 @@
 				"Folie": ".cf65-carousel-slide",
 				"Spur": ".cf65-carousel__track",
 				"Pfeile": ".cf65-carousel__arrow",
-				"Punkte": ".cf65-carousel__dot"
+				"Punkte": ".cf65-carousel__dot",
+				"Pause": ".cf65-carousel__toggle"
 			},
 			"panels": [
 				"margin",
 				"padding",
 				"border",
 				"shadow",
-				"backgroundColor"
+				"backgroundColor",
+				"backgroundImage"
 			],
 			"styles": [
 				{
 					"attr": "gap",
 					"property": "--cf65-carousel-gap",
 					"type": "length",
-					"responsive": true
+					"responsive": true,
+					"template": "%s"
 				},
 				{
 					"attr": "arrowColor",
@@ -69,7 +126,240 @@
 					"property": "--cf65-carousel-dot-active",
 					"type": "color"
 				},
-				{ "attr": "textColor", "property": "color", "type": "color" }
+				{ "attr": "textColor", "property": "color", "type": "color" },
+				{
+					"attr": "transitionDuration",
+					"property": "--cf65-carousel-duration",
+					"type": "number",
+					"template": "%ss"
+				},
+				{
+					"attr": "slidesToShow",
+					"property": "--cf65-carousel-count",
+					"type": "number",
+					"responsive": true
+				},
+				{
+					"attr": "minHeight",
+					"property": "--cf65-carousel-min-height",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "controlsAlign",
+					"property": "--cf65-carousel-justify",
+					"type": "enum",
+					"values": [
+						"flex-start",
+						"center",
+						"flex-end",
+						"space-between"
+					],
+					"responsive": true
+				},
+				{
+					"attr": "controlsOffset",
+					"property": "--cf65-carousel-offset",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "arrowAlign",
+					"property": "--cf65-carousel-arrow-align",
+					"type": "enum",
+					"values": [ "flex-start", "center", "flex-end" ],
+					"responsive": true
+				},
+				{
+					"attr": "arrowOffset",
+					"property": "--cf65-carousel-arrow-offset",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "arrowColorHover",
+					"property": "color",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-carousel__arrow"
+				},
+				{
+					"attr": "arrowBackgroundHover",
+					"property": "background-color",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-carousel__arrow"
+				},
+				{
+					"attr": "arrowSize",
+					"property": "--cf65-carousel-arrow-size",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "arrowIconSize",
+					"property": "--cf65-carousel-arrow-icon",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "arrowOpacity",
+					"property": "--cf65-carousel-arrow-opacity",
+					"type": "number",
+					"selector": " .cf65-carousel__arrow"
+				},
+				{
+					"attr": "arrowOpacityHover",
+					"property": "--cf65-carousel-arrow-opacity",
+					"type": "number",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-carousel__arrow"
+				},
+				{
+					"attr": "arrowRadius",
+					"property": "border-radius",
+					"type": "length",
+					"selector": " .cf65-carousel__arrow"
+				},
+				{
+					"attr": "arrowRadiusTopLeft",
+					"property": "border-top-left-radius",
+					"type": "length",
+					"selector": " .cf65-carousel__arrow"
+				},
+				{
+					"attr": "arrowRadiusTopRight",
+					"property": "border-top-right-radius",
+					"type": "length",
+					"selector": " .cf65-carousel__arrow"
+				},
+				{
+					"attr": "arrowRadiusBottomRight",
+					"property": "border-bottom-right-radius",
+					"type": "length",
+					"selector": " .cf65-carousel__arrow"
+				},
+				{
+					"attr": "arrowRadiusBottomLeft",
+					"property": "border-bottom-left-radius",
+					"type": "length",
+					"selector": " .cf65-carousel__arrow"
+				},
+				{
+					"attr": "arrowBorderWidth",
+					"property": "border-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-carousel__arrow",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "arrowBorderWidthTop",
+					"property": "border-top-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-carousel__arrow",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "arrowBorderWidthRight",
+					"property": "border-right-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-carousel__arrow",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "arrowBorderWidthBottom",
+					"property": "border-bottom-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-carousel__arrow",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "arrowBorderWidthLeft",
+					"property": "border-left-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-carousel__arrow",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "arrowBorderStyle",
+					"property": "border-style",
+					"type": "enum",
+					"values": [ "none", "solid", "dashed", "dotted", "double" ],
+					"selector": " .cf65-carousel__arrow"
+				},
+				{
+					"attr": "arrowBorderColor",
+					"property": "border-color",
+					"type": "color",
+					"selector": " .cf65-carousel__arrow"
+				},
+				{
+					"attr": "arrowBorderColorHover",
+					"property": "border-color",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-carousel__arrow"
+				},
+				{
+					"attr": "arrowShadow",
+					"property": "box-shadow",
+					"type": "shadow",
+					"selector": " .cf65-carousel__arrow"
+				},
+				{
+					"attr": "arrowShadowHover",
+					"property": "box-shadow",
+					"type": "shadow",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-carousel__arrow"
+				},
+				{
+					"attr": "dotColorHover",
+					"property": "color",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-carousel__dot"
+				},
+				{
+					"attr": "dotSize",
+					"property": "--cf65-carousel-dot-size",
+					"type": "length",
+					"template": "%s"
+				},
+				{
+					"attr": "dotGap",
+					"property": "--cf65-carousel-dot-gap",
+					"type": "length",
+					"template": "%s"
+				},
+				{
+					"attr": "dotRadius",
+					"property": "--cf65-carousel-dot-radius",
+					"type": "length"
+				},
+				{
+					"attr": "dotActiveWidth",
+					"property": "--cf65-carousel-dot-active-width",
+					"type": "length",
+					"template": "%s"
+				},
+				{
+					"attr": "dotActiveHeight",
+					"property": "--cf65-carousel-dot-active-height",
+					"type": "length",
+					"template": "%s"
+				}
 			]
 		}
 	},

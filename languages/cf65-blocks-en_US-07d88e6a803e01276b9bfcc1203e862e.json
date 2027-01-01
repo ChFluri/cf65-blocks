@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T11:59:02+00:00",
+    "translation-revision-date": "2027-01-01T12:20:04+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -304,14 +304,14 @@
             "Gleichm\u00e4ssig": [
                 "Linear"
             ],
+            "Deckkraft": [
+                "Opacity"
+            ],
             "Standard (Mitte)": [
                 "Default (middle)"
             ],
             "Standard (50 %)": [
                 "Default (50 %)"
-            ],
-            "Deckkraft": [
-                "Opacity"
             ],
             "H\u00f6he": [
                 "Height"
@@ -993,12 +993,6 @@
             ],
             "%s: Das Icon im Button wird nicht \u00fcbernommen.": [
                 "%s: the icon in the button is not carried over."
-            ],
-            "%s: Die Folien gleiten, statt zu \u00fcberblenden.": [
-                "%s: slides move instead of fading."
-            ],
-            "%1$s: zeigt eine Folie statt %2$s gleichzeitig.": [
-                "%1$s: shows one slide at a time instead of %2$s."
             ],
             "%1$s: Einstellung \u201e%2$s\u201c wird nicht \u00fcbernommen.": [
                 "%1$s: the setting \u201c%2$s\u201d is not carried over."

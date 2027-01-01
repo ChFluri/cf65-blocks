@@ -1090,9 +1090,90 @@ describe( 'Weitere Blöcke', () => {
 			'cf65/carousel-slide',
 			'cf65/carousel-slide',
 		] );
+		expect( notes ).toEqual( [] );
+		// Vorgaben von Stackable: wechselt von selbst, Pfeile auf dem Inhalt.
+		expect( first.attributes ).toMatchObject( {
+			transition: 'fade',
+			autoplay: true,
+			dragScroll: true,
+			arrowPosition: 'sides',
+			arrowBackground: '#ffffff',
+			arrowOpacity: '0.9',
+			dotStyle: 'solid',
+			dotActiveWidth: '30px',
+			controlsOffset: { desktop: '12px' },
+		} );
+		expect( first.attributes ).not.toHaveProperty( 'slidesToShow' );
+		expect( first.attributes ).not.toHaveProperty( 'autoplaySpeed' );
+		expect( first.attributes ).not.toHaveProperty( 'arrowIcon' );
+	} );
+
+	it( 'Karussell: mehrere Folien, eigene Zeiten, Pfeile und Punkte', () => {
+		const { first, notes, icons } = convert(
+			block(
+				'carousel',
+				{
+					slidesToShow: 3,
+					slidesToShowMobile: 1,
+					slideColumnGap: 10,
+					autoplay: false,
+					arrowPosition: 'outside',
+					arrowAlign: 'flex-end',
+					arrowWidth: 50,
+					arrowButtonColor: '#123456',
+					showArrowsOnMobile: false,
+					dotsStyle: 'outline',
+					dotsSize: 12,
+					dotsJustify: 'flex-start',
+				},
+				`<div>${ column(
+					{ columnMinHeight: 1, blockHeight: 300 },
+					text()
+				) }<div class="stk-block-carousel__buttons"><button class="stk-block-carousel__button__next"><svg data-icon="star" viewBox="0 0 1 1"><path d="M0 0h1"/></svg></button></div></div>`
+			)
+		);
+		expect( first.attributes ).toMatchObject( {
+			slidesToShow: { desktop: '3', mobile: '1' },
+			gap: { desktop: '10px' },
+			loop: true,
+			arrowPosition: 'outside',
+			arrowAlign: { desktop: 'flex-end' },
+			arrowSize: { desktop: '50px' },
+			arrowBackground: '#123456',
+			arrowIcon: Object.keys( icons )[ 0 ],
+			hideArrowsMobile: true,
+			dotSize: '12px',
+			controlsAlign: { desktop: 'flex-start' },
+		} );
+		expect( first.attributes.autoplay ).toBe( false );
+		expect( first.attributes ).not.toHaveProperty( 'dotStyle' );
+		expect( first.attributes ).not.toHaveProperty( 'transition' );
+		const [ slide ] = first.innerBlocks;
+		expect( slide.attributes.minHeight ).toEqual( { desktop: '300px' } );
+		expect( slide.attributes.customCss ).toBeUndefined();
 		expect( notes ).toEqual( [
-			{ block: 'stackable/carousel', type: 'fade' },
+			{
+				block: 'stackable/column',
+				type: 'attribute',
+				value: 'columnMinHeight',
+			},
 		] );
+	} );
+
+	it( 'Karussell: ausgeschaltete Bedienung und eigene Zeit', () => {
+		const { first } = convert(
+			block(
+				'carousel',
+				{ showArrows: false, showDots: false, autoplaySpeed: 2500 },
+				`<div>${ column( {}, text() ) }</div>`
+			)
+		);
+		expect( first.attributes ).toMatchObject( {
+			showArrows: false,
+			showDots: false,
+			autoplay: true,
+			autoplaySpeed: '2.5',
+		} );
 	} );
 
 	it( 'Horizontal Scroller: Spalten bleiben gültig verschachtelt', () => {

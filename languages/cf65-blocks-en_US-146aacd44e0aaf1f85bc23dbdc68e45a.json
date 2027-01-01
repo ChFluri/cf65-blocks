@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T11:59:02+00:00",
+    "translation-revision-date": "2027-01-01T12:20:04+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/posts\/index.js",
     "domain": "messages",
@@ -100,6 +100,9 @@
             "Innenabstand": [
                 "Padding"
             ],
+            "Darstellung": [
+                "Appearance"
+            ],
             "Spalten": [
                 "Columns"
             ],
@@ -144,9 +147,6 @@
             ],
             "%s nach unten": [
                 "Move %s down"
-            ],
-            "Darstellung": [
-                "Appearance"
             ],
             "Die Bl\u00f6cke im ersten Eintrag gelten f\u00fcr alle Beitr\u00e4ge. Werte \u00fcber \u201eDynamischer Inhalt\u201c (Quelle: Aktueller Beitrag) zeigen den jeweiligen Beitrag.": [
                 "The blocks in the first item apply to all posts. Values via \u201cDynamic content\u201d (source: current post) show the respective post."

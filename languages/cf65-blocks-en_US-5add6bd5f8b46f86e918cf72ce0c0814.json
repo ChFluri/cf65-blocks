@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T11:59:02+00:00",
+    "translation-revision-date": "2027-01-01T12:20:04+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/horizontal-scroller\/index.js",
     "domain": "messages",
@@ -247,14 +247,35 @@
             "Schatten": [
                 "Shadow"
             ],
+            "Unter dem Inhalt": [
+                "Below the content"
+            ],
+            "\u00dcber dem Inhalt": [
+                "Above the content"
+            ],
+            "Aussen": [
+                "Outer edges"
+            ],
             "Bezeichnung": [
                 "Label"
+            ],
+            "Mit der Maus ziehen": [
+                "Drag with the mouse"
+            ],
+            "Auf Handy und Tablet geht Wischen immer. Text l\u00e4sst sich dann mit der Maus nicht mehr markieren.": [
+                "Swiping always works on phones and tablets. Text can then no longer be selected with the mouse."
             ],
             "Pfeile": [
                 "Arrows"
             ],
+            "Lage der Pfeile": [
+                "Arrow position"
+            ],
             "Pfeile, Hintergrund": [
                 "Arrows, background"
+            ],
+            "Rahmen & Schatten der Pfeile": [
+                "Arrow border & shadow"
             ],
             "Am Anfang": [
                 "At the start"
@@ -274,17 +295,8 @@
             "Gleiche H\u00f6he": [
                 "Equal height"
             ],
-            "Unter dem Inhalt": [
-                "Below the content"
-            ],
-            "\u00dcber dem Inhalt": [
-                "Above the content"
-            ],
             "Links und rechts": [
                 "Left and right"
-            ],
-            "Aussen": [
-                "Outer edges"
             ],
             "Fast ganze Breite": [
                 "Almost the full width"
@@ -322,17 +334,8 @@
             "Sonst nur, wenn ein Element schon fast an seinem Platz ist.": [
                 "Otherwise only when an item is already close to its position."
             ],
-            "Mit der Maus ziehen": [
-                "Drag with the mouse"
-            ],
-            "Auf Handy und Tablet geht Wischen immer. Text l\u00e4sst sich dann mit der Maus nicht mehr markieren.": [
-                "Swiping always works on phones and tablets. Text can then no longer be selected with the mouse."
-            ],
             "Erscheinen nur, wenn der Inhalt breiter ist als der Bereich.": [
                 "Only appear when the content is wider than the area."
-            ],
-            "Lage der Pfeile": [
-                "Arrow position"
             ],
             "Ausrichtung der Pfeile": [
                 "Arrow alignment"
@@ -360,9 +363,6 @@
             ],
             "Firefox \u00fcbernimmt nur die Farben, Handys zeigen ihren eigenen Balken.": [
                 "Firefox only applies the colors, phones show their own scrollbar."
-            ],
-            "Rahmen & Schatten der Pfeile": [
-                "Arrow border & shadow"
             ]
         }
     }
