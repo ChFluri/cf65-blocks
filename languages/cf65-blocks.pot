@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-01T13:59:44+00:00\n"
+"POT-Creation-Date: 2027-01-01T14:31:07+00:00\n"
 "Project-Id-Version: cf65 Blocks 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ChFluri/cf65-blocks/issues\n"
 "X-Domain: cf65-blocks\n"
@@ -808,13 +808,13 @@ msgstr ""
 #: build/blocks/carousel-slide/index.js:1
 #: build/blocks/carousel/index.js:1
 #: build/blocks/column/index.js:2
-#: build/blocks/columns/index.js:1
+#: build/blocks/columns/index.js:2
 #: build/blocks/count-up/index.js:1
 #: build/blocks/countdown/index.js:2
 #: build/blocks/divider/index.js:2
 #: build/blocks/expand/index.js:2
-#: build/blocks/feature-grid/index.js:1
-#: build/blocks/feature/index.js:1
+#: build/blocks/feature-grid/index.js:2
+#: build/blocks/feature/index.js:2
 #: build/blocks/heading/index.js:1
 #: build/blocks/hero/index.js:1
 #: build/blocks/horizontal-scroller/index.js:3
@@ -862,13 +862,13 @@ msgstr ""
 #: build/blocks/carousel-slide/index.js:1
 #: build/blocks/carousel/index.js:1
 #: build/blocks/column/index.js:2
-#: build/blocks/columns/index.js:1
+#: build/blocks/columns/index.js:2
 #: build/blocks/count-up/index.js:1
 #: build/blocks/countdown/index.js:2
 #: build/blocks/divider/index.js:2
 #: build/blocks/expand/index.js:2
-#: build/blocks/feature-grid/index.js:1
-#: build/blocks/feature/index.js:1
+#: build/blocks/feature-grid/index.js:2
+#: build/blocks/feature/index.js:2
 #: build/blocks/heading/index.js:1
 #: build/blocks/hero/index.js:1
 #: build/blocks/horizontal-scroller/index.js:3
@@ -915,13 +915,13 @@ msgstr ""
 #: build/blocks/carousel-slide/index.js:1
 #: build/blocks/carousel/index.js:1
 #: build/blocks/column/index.js:2
-#: build/blocks/columns/index.js:1
+#: build/blocks/columns/index.js:2
 #: build/blocks/count-up/index.js:1
 #: build/blocks/countdown/index.js:2
 #: build/blocks/divider/index.js:2
 #: build/blocks/expand/index.js:2
-#: build/blocks/feature-grid/index.js:1
-#: build/blocks/feature/index.js:1
+#: build/blocks/feature-grid/index.js:2
+#: build/blocks/feature/index.js:2
 #: build/blocks/heading/index.js:1
 #: build/blocks/hero/index.js:1
 #: build/blocks/horizontal-scroller/index.js:3
@@ -1929,7 +1929,7 @@ msgstr ""
 #: build/blocks/call-to-action/index.js:3
 #: build/blocks/card/index.js:3
 #: build/blocks/carousel/index.js:3
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
 #: build/blocks/count-up/index.js:3
 #: build/blocks/countdown/index.js:3
 #: build/blocks/divider/index.js:3
@@ -2535,7 +2535,7 @@ msgstr ""
 #: build/blocks/call-to-action/index.js:3
 #: build/blocks/card/index.js:3
 #: build/blocks/carousel-slide/index.js:2
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
 #: build/blocks/count-up/index.js:3
 #: build/blocks/heading/index.js:3
 #: build/blocks/hero/index.js:3
@@ -2892,7 +2892,7 @@ msgstr ""
 
 #: build/blocks/blockquote/index.js:3
 #: build/blocks/button/index.js:3
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
 #: build/blocks/divider/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/video-popup/index.js:3
@@ -3030,6 +3030,7 @@ msgstr ""
 #: build/blocks/button-group/index.js:2
 #: build/blocks/carousel-slide/index.js:2
 #: build/blocks/column/index.js:3
+#: build/blocks/feature/index.js:2
 msgid "Nebeneinander"
 msgstr ""
 
@@ -3037,6 +3038,7 @@ msgstr ""
 #: build/blocks/call-to-action/index.js:3
 #: build/blocks/carousel-slide/index.js:2
 #: build/blocks/column/index.js:3
+#: build/blocks/feature/index.js:2
 msgid "Untereinander"
 msgstr ""
 
@@ -3048,6 +3050,7 @@ msgstr ""
 #: build/blocks/call-to-action/index.js:3
 #: build/blocks/carousel-slide/index.js:2
 #: build/blocks/column/index.js:3
+#: build/blocks/feature/index.js:2
 #: build/blocks/icon-box/index.js:3
 #: build/blocks/social-buttons/index.js:4
 #: build/blocks/tabs/index.js:4
@@ -3925,7 +3928,7 @@ msgid "Abstände & Form"
 msgstr ""
 
 #: build/blocks/button/index.js:3
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
 #: build/blocks/countdown/index.js:3
 #: build/blocks/hero/index.js:3
 #: build/blocks/icon-button/index.js:3
@@ -3954,7 +3957,7 @@ msgid "Button-Text …"
 msgstr ""
 
 #: build/blocks/button/index.js:3
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
 #: build/blocks/hero/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/map/index.js:4
@@ -3985,8 +3988,10 @@ msgstr ""
 #: build/blocks/call-to-action/index.js:3
 #: build/blocks/card/index.js:3
 #: build/blocks/carousel-slide/index.js:2
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
 #: build/blocks/columns/index.js:2
+#: build/blocks/feature-grid/index.js:4
+#: build/blocks/feature/index.js:2
 #: build/blocks/hero/index.js:3
 #: build/blocks/icon-box/index.js:3
 #: build/blocks/image-box/index.js:3
@@ -4059,6 +4064,8 @@ msgstr ""
 #: build/blocks/carousel-slide/index.js:2
 #: build/blocks/column/index.js:3
 #: build/blocks/columns/index.js:2
+#: build/blocks/feature-grid/index.js:2
+#: build/blocks/feature/index.js:2
 #: build/blocks/hero/index.js:3
 #: build/blocks/icon-box/index.js:3
 #: build/blocks/image-box/index.js:3
@@ -4201,7 +4208,7 @@ msgid "Die ganze Karte wird anklickbar. Buttons und Links darin behalten ihr eig
 msgstr ""
 
 #: build/blocks/card/index.js:3
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
 msgid "Ohne Beschriftung ist der Link für Screenreader nicht verständlich."
@@ -4451,15 +4458,60 @@ msgid "Folie auswählen"
 msgstr ""
 
 #: build/blocks/column/index.js:3
+msgid "Wie im Editor"
+msgstr ""
+
+#: build/blocks/column/index.js:3
+msgid "Zuerst"
+msgstr ""
+
+#: build/blocks/column/index.js:3
+msgid "Zuletzt"
+msgstr ""
+
+#. translators: %s: Platz unter den Spalten, die zuletzt stehen.
+#: build/blocks/column/index.js:4
+#, js-format
+msgid "Zuletzt, an %s. Stelle"
+msgstr ""
+
+#: build/blocks/column/index.js:4
 msgid "Grösse & Lage"
 msgstr ""
 
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
 msgid "Lage der Spalte"
 msgstr ""
 
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
+#: build/blocks/posts/index.js:7
+msgid "Reihenfolge"
+msgstr ""
+
+#: build/blocks/column/index.js:4
+msgid "Ändert nur die Darstellung. Tastatur und Screenreader folgen der Reihenfolge im Editor."
+msgstr ""
+
+#: build/blocks/column/index.js:4
 msgid "Die ganze Spalte wird anklickbar. Buttons und Links darin behalten ihr eigenes Ziel."
+msgstr ""
+
+#: build/blocks/columns/index.js:2
+#: build/blocks/feature-grid/index.js:2
+#: build/blocks/feature/index.js:2
+msgid "Theme normal"
+msgstr ""
+
+#: build/blocks/columns/index.js:2
+#: build/blocks/feature-grid/index.js:2
+#: build/blocks/feature/index.js:2
+msgid "Theme weit"
+msgstr ""
+
+#: build/blocks/columns/index.js:2
+#: build/blocks/feature-grid/index.js:2
+#: build/blocks/feature/index.js:2
+msgid "Für Abschnitte in weiter oder voller Breite: Der Hintergrund bleibt breit, die Spalten werden schmaler."
 msgstr ""
 
 #: build/blocks/columns/index.js:2
@@ -4468,18 +4520,6 @@ msgstr ""
 
 #: build/blocks/columns/index.js:2
 msgid "Wenn der Platz fehlt"
-msgstr ""
-
-#: build/blocks/columns/index.js:2
-msgid "Theme normal"
-msgstr ""
-
-#: build/blocks/columns/index.js:2
-msgid "Theme weit"
-msgstr ""
-
-#: build/blocks/columns/index.js:2
-msgid "Für Abschnitte in weiter oder voller Breite: Der Hintergrund bleibt breit, die Spalten werden schmaler."
 msgstr ""
 
 #: build/blocks/columns/index.js:2
@@ -4735,6 +4775,14 @@ msgstr ""
 msgid "Abstand vertikal"
 msgstr ""
 
+#: build/blocks/feature-grid/index.js:4
+msgid "Alle Zeilen gleich hoch"
+msgstr ""
+
+#: build/blocks/feature/index.js:2
+msgid "Standard (nur mobil untereinander)"
+msgstr ""
+
 #: build/blocks/feature/index.js:2
 #: build/editor/index.js:6
 msgid "Standard (Mitte)"
@@ -4749,7 +4797,11 @@ msgid "Bild rechts"
 msgstr ""
 
 #: build/blocks/feature/index.js:2
-msgid "Tauscht die Spalten auf Desktop und Tablet. Auf Mobilgeräten steht das Bild immer oben."
+msgid "Tauscht die Spalten, wenn sie nebeneinander stehen; mobil bleibt das Bild vorne. Andere Reihenfolge pro Gerät: Spalte → Reihenfolge."
+msgstr ""
+
+#: build/blocks/feature/index.js:2
+msgid "Abstand untereinander"
 msgstr ""
 
 #. translators: %d: heading level
@@ -5765,10 +5817,6 @@ msgstr ""
 
 #: build/blocks/posts/index.js:7
 msgid "Als Zahl"
-msgstr ""
-
-#: build/blocks/posts/index.js:7
-msgid "Reihenfolge"
 msgstr ""
 
 #: build/blocks/posts/index.js:7

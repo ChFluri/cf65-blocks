@@ -1,7 +1,10 @@
 @use "../../styles/column";
+@use "../../styles/content-width" as *;
+@include content-width(".cf65-feature");
 
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 :where(.cf65-feature) {
+	--cf65-gap: initial;
 	--cf65-row: initial;
 	--cf65-row-tablet: initial;
 	--cf65-row-mobile: initial;
@@ -9,6 +12,8 @@
 	flex-wrap: nowrap;
 	gap: 2em;
 	align-items: center;
+	// Untereinander bleiben die Spalten auch mit Mindesthöhe beisammen.
+	align-content: center;
 	box-sizing: border-box;
 }
 

@@ -15,7 +15,11 @@
 		"markupVersion": { "type": "number", "default": 1 },
 		"reversed": { "type": "boolean", "default": false },
 		"gap": { "type": "object" },
-		"verticalAlign": { "type": "object" }
+		"verticalAlign": { "type": "object" },
+		"rowGap": { "type": "object" },
+		"perRow": { "type": "object" },
+		"minHeight": { "type": "object" },
+		"contentWidth": { "type": "object" }
 	},
 	"supports": {
 		"html": false,
@@ -54,6 +58,86 @@
 					"type": "enum",
 					"values": [ "flex-start", "center", "flex-end", "stretch" ],
 					"responsive": true
+				},
+				{
+					"attr": "verticalAlign",
+					"property": "align-content",
+					"type": "enum",
+					"values": [ "flex-start", "center", "flex-end", "stretch" ],
+					"responsive": true
+				},
+				{
+					"attr": "gap",
+					"property": "--cf65-gap",
+					"type": "length",
+					"responsive": true,
+					"template": "%s"
+				},
+				{
+					"attr": "rowGap",
+					"property": "row-gap",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "perRow",
+					"property": "--cf65-row",
+					"type": "enum",
+					"values": [ "1", "2", "3", "4", "5", "6" ],
+					"responsive": true,
+					"deviceVar": true,
+					"template": "calc((100% - (%s - 1)*var(--cf65-gap,2em))/%s)"
+				},
+				{
+					"attr": "perRow",
+					"property": "flex-wrap",
+					"type": "enum",
+					"values": [ "1", "2", "3", "4", "5", "6" ],
+					"responsive": true,
+					"template": "wrap"
+				},
+				{
+					"attr": "minHeight",
+					"property": "min-height",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "stylePaddingInline",
+					"property": "--cf65-pad",
+					"type": "length",
+					"responsive": true,
+					"template": "%s"
+				},
+				{
+					"attr": "stylePaddingLeft",
+					"property": "--cf65-pad-left",
+					"type": "length",
+					"responsive": true,
+					"template": "%s"
+				},
+				{
+					"attr": "stylePaddingRight",
+					"property": "--cf65-pad-right",
+					"type": "length",
+					"responsive": true,
+					"template": "%s"
+				},
+				{
+					"attr": "contentWidth",
+					"property": "padding-left",
+					"type": "length",
+					"responsive": true,
+					"boost": true,
+					"template": "max(var(--cf65-pad-left,var(--cf65-pad,0px)),calc((min(100% + var(--cf65-bleed,0px),var(--cf65-limit,99999px)) - %s)/2))"
+				},
+				{
+					"attr": "contentWidth",
+					"property": "padding-right",
+					"type": "length",
+					"responsive": true,
+					"boost": true,
+					"template": "max(var(--cf65-pad-right,var(--cf65-pad,0px)),calc((min(100% + var(--cf65-bleed,0px),var(--cf65-limit,99999px)) - %s)/2))"
 				}
 			]
 		}

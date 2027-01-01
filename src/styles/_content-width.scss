@@ -1,0 +1,35 @@
+// Inhaltsbreite eines Abschnitts: Innenabstand links und rechts, mindestens
+// der eingestellte (block.json "template"). Volle Breite ragt in Block-Themes
+// um den Rand der Seite hinaus (`--cf65-bleed`).
+// Prozente im Innenabstand zählen vom
+// übergeordneten Bereich; ist der Abschnitt schmaler als dieser, begrenzt
+// `--cf65-limit` sie auf die Breite, die das Theme ihm gibt. Zurückgesetzt
+// für verschachtelte Abschnitte.
+@mixin content-width($block) {
+
+	:where(#{$block}) {
+		--cf65-content-size: var(--wp--style--global--content-size, 900px);
+		--cf65-wide-size: var(--wp--style--global--wide-size, 1200px);
+		--cf65-pad: initial;
+		--cf65-pad-left: initial;
+		--cf65-pad-right: initial;
+		--cf65-bleed: initial;
+		--cf65-limit: initial;
+	}
+
+	:where(.is-layout-constrained > #{$block}) {
+		--cf65-limit: var(--cf65-content-size);
+	}
+
+	:where(.is-layout-constrained > #{$block}.alignwide) {
+		--cf65-limit: var(--cf65-wide-size);
+	}
+
+	:where(.is-layout-constrained > #{$block}.alignfull) {
+		--cf65-limit: initial;
+	}
+
+	:where(.has-global-padding > #{$block}.alignfull) {
+		--cf65-bleed: calc(var(--wp--style--root--padding-left, 0px) + var(--wp--style--root--padding-right, 0px));
+	}
+}

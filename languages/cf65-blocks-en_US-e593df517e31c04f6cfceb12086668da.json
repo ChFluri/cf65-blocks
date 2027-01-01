@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T14:00:00+00:00",
+    "translation-revision-date": "2027-01-01T14:31:23+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/feature\/index.js",
     "domain": "messages",
@@ -55,14 +55,41 @@
             "Unten": [
                 "Bottom"
             ],
+            "Nebeneinander": [
+                "Side by side"
+            ],
+            "Untereinander": [
+                "Stacked"
+            ],
+            "Anordnung": [
+                "Arrangement"
+            ],
             "Abstand": [
                 "Gap"
+            ],
+            "Mindesth\u00f6he": [
+                "Minimum height"
             ],
             "Vertikale Ausrichtung": [
                 "Vertical alignment"
             ],
+            "Maximale Inhaltsbreite": [
+                "Maximum content width"
+            ],
             "Gleich hoch": [
                 "Equal height"
+            ],
+            "Theme normal": [
+                "Theme default"
+            ],
+            "Theme weit": [
+                "Theme wide"
+            ],
+            "F\u00fcr Abschnitte in weiter oder voller Breite: Der Hintergrund bleibt breit, die Spalten werden schmaler.": [
+                "For sections with wide or full width: the background stays wide, the columns become narrower."
+            ],
+            "Standard (nur mobil untereinander)": [
+                "Default (stacked on mobile only)"
             ],
             "Standard (Mitte)": [
                 "Default (middle)"
@@ -73,8 +100,11 @@
             "Bild rechts": [
                 "Image on the right"
             ],
-            "Tauscht die Spalten auf Desktop und Tablet. Auf Mobilger\u00e4ten steht das Bild immer oben.": [
-                "Swaps the columns on desktop and tablet. On mobile devices the image is always on top."
+            "Tauscht die Spalten, wenn sie nebeneinander stehen; mobil bleibt das Bild vorne. Andere Reihenfolge pro Ger\u00e4t: Spalte \u2192 Reihenfolge.": [
+                "Swaps the columns when they are side by side; on mobile the image stays first. For a different order per device: Column \u2192 Order."
+            ],
+            "Abstand untereinander": [
+                "Spacing when stacked"
             ]
         }
     }

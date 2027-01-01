@@ -1,3 +1,6 @@
+@use "../../styles/content-width" as *;
+@include content-width(".cf65-feature-grid");
+
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 // Spaltenzahl über Variablen pro Gerät (block.json "deviceVar"); ohne
 // eigene Angabe: Desktop 3, Tablet wie Desktop (sonst 2), Mobil 1.

@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: English (United States)\n"
 "Last-Translator: cf65\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2027-01-01T14:00:00+00:00\n"
+"PO-Revision-Date: 2027-01-01T14:31:23+00:00\n"
 "POT-Creation-Date: 2026-12-10T10:18:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: cf65 Blocks 1.4.0\n"
@@ -808,13 +808,13 @@ msgstr "CSS per block type was not imported: this requires the “unfiltered_htm
 #: build/blocks/carousel-slide/index.js:1
 #: build/blocks/carousel/index.js:1
 #: build/blocks/column/index.js:2
-#: build/blocks/columns/index.js:1
+#: build/blocks/columns/index.js:2
 #: build/blocks/count-up/index.js:1
 #: build/blocks/countdown/index.js:2
 #: build/blocks/divider/index.js:2
 #: build/blocks/expand/index.js:2
-#: build/blocks/feature-grid/index.js:1
-#: build/blocks/feature/index.js:1
+#: build/blocks/feature-grid/index.js:2
+#: build/blocks/feature/index.js:2
 #: build/blocks/heading/index.js:1
 #: build/blocks/hero/index.js:1
 #: build/blocks/horizontal-scroller/index.js:3
@@ -862,13 +862,13 @@ msgstr "Layout"
 #: build/blocks/carousel-slide/index.js:1
 #: build/blocks/carousel/index.js:1
 #: build/blocks/column/index.js:2
-#: build/blocks/columns/index.js:1
+#: build/blocks/columns/index.js:2
 #: build/blocks/count-up/index.js:1
 #: build/blocks/countdown/index.js:2
 #: build/blocks/divider/index.js:2
 #: build/blocks/expand/index.js:2
-#: build/blocks/feature-grid/index.js:1
-#: build/blocks/feature/index.js:1
+#: build/blocks/feature-grid/index.js:2
+#: build/blocks/feature/index.js:2
 #: build/blocks/heading/index.js:1
 #: build/blocks/hero/index.js:1
 #: build/blocks/horizontal-scroller/index.js:3
@@ -915,13 +915,13 @@ msgstr "Style"
 #: build/blocks/carousel-slide/index.js:1
 #: build/blocks/carousel/index.js:1
 #: build/blocks/column/index.js:2
-#: build/blocks/columns/index.js:1
+#: build/blocks/columns/index.js:2
 #: build/blocks/count-up/index.js:1
 #: build/blocks/countdown/index.js:2
 #: build/blocks/divider/index.js:2
 #: build/blocks/expand/index.js:2
-#: build/blocks/feature-grid/index.js:1
-#: build/blocks/feature/index.js:1
+#: build/blocks/feature-grid/index.js:2
+#: build/blocks/feature/index.js:2
 #: build/blocks/heading/index.js:1
 #: build/blocks/hero/index.js:1
 #: build/blocks/horizontal-scroller/index.js:3
@@ -1929,7 +1929,7 @@ msgstr "Icon size"
 #: build/blocks/call-to-action/index.js:3
 #: build/blocks/card/index.js:3
 #: build/blocks/carousel/index.js:3
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
 #: build/blocks/count-up/index.js:3
 #: build/blocks/countdown/index.js:3
 #: build/blocks/divider/index.js:3
@@ -2535,7 +2535,7 @@ msgstr "Justify"
 #: build/blocks/call-to-action/index.js:3
 #: build/blocks/card/index.js:3
 #: build/blocks/carousel-slide/index.js:2
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
 #: build/blocks/count-up/index.js:3
 #: build/blocks/heading/index.js:3
 #: build/blocks/hero/index.js:3
@@ -2892,7 +2892,7 @@ msgstr "Accent line"
 
 #: build/blocks/blockquote/index.js:3
 #: build/blocks/button/index.js:3
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
 #: build/blocks/divider/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/video-popup/index.js:3
@@ -3030,6 +3030,7 @@ msgstr "Default (side by side)"
 #: build/blocks/button-group/index.js:2
 #: build/blocks/carousel-slide/index.js:2
 #: build/blocks/column/index.js:3
+#: build/blocks/feature/index.js:2
 msgid "Nebeneinander"
 msgstr "Side by side"
 
@@ -3037,6 +3038,7 @@ msgstr "Side by side"
 #: build/blocks/call-to-action/index.js:3
 #: build/blocks/carousel-slide/index.js:2
 #: build/blocks/column/index.js:3
+#: build/blocks/feature/index.js:2
 msgid "Untereinander"
 msgstr "Stacked"
 
@@ -3048,6 +3050,7 @@ msgstr "Button group"
 #: build/blocks/call-to-action/index.js:3
 #: build/blocks/carousel-slide/index.js:2
 #: build/blocks/column/index.js:3
+#: build/blocks/feature/index.js:2
 #: build/blocks/icon-box/index.js:3
 #: build/blocks/social-buttons/index.js:4
 #: build/blocks/tabs/index.js:4
@@ -3925,7 +3928,7 @@ msgid "Abstände & Form"
 msgstr "Spacing & shape"
 
 #: build/blocks/button/index.js:3
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
 #: build/blocks/countdown/index.js:3
 #: build/blocks/hero/index.js:3
 #: build/blocks/icon-button/index.js:3
@@ -3954,7 +3957,7 @@ msgid "Button-Text …"
 msgstr "Button text …"
 
 #: build/blocks/button/index.js:3
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
 #: build/blocks/hero/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/map/index.js:4
@@ -3985,8 +3988,10 @@ msgstr "Blocks, horizontal"
 #: build/blocks/call-to-action/index.js:3
 #: build/blocks/card/index.js:3
 #: build/blocks/carousel-slide/index.js:2
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
 #: build/blocks/columns/index.js:2
+#: build/blocks/feature-grid/index.js:4
+#: build/blocks/feature/index.js:2
 #: build/blocks/hero/index.js:3
 #: build/blocks/icon-box/index.js:3
 #: build/blocks/image-box/index.js:3
@@ -4059,6 +4064,8 @@ msgstr "Linear"
 #: build/blocks/carousel-slide/index.js:2
 #: build/blocks/column/index.js:3
 #: build/blocks/columns/index.js:2
+#: build/blocks/feature-grid/index.js:2
+#: build/blocks/feature/index.js:2
 #: build/blocks/hero/index.js:3
 #: build/blocks/icon-box/index.js:3
 #: build/blocks/image-box/index.js:3
@@ -4201,7 +4208,7 @@ msgid "Die ganze Karte wird anklickbar. Buttons und Links darin behalten ihr eig
 msgstr "The whole card becomes clickable. Buttons and links inside keep their own target."
 
 #: build/blocks/card/index.js:3
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:5
 msgid "Ohne Beschriftung ist der Link für Screenreader nicht verständlich."
@@ -4451,16 +4458,61 @@ msgid "Folie auswählen"
 msgstr "Select slide"
 
 #: build/blocks/column/index.js:3
+msgid "Wie im Editor"
+msgstr "As in the editor"
+
+#: build/blocks/column/index.js:3
+msgid "Zuerst"
+msgstr "First"
+
+#: build/blocks/column/index.js:3
+msgid "Zuletzt"
+msgstr "Last"
+
+#. translators: %s: Platz unter den Spalten, die zuletzt stehen.
+#: build/blocks/column/index.js:4
+#, js-format
+msgid "Zuletzt, an %s. Stelle"
+msgstr "Last, position %s"
+
+#: build/blocks/column/index.js:4
 msgid "Grösse & Lage"
 msgstr "Size & position"
 
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
 msgid "Lage der Spalte"
 msgstr "Column position"
 
-#: build/blocks/column/index.js:3
+#: build/blocks/column/index.js:4
+#: build/blocks/posts/index.js:7
+msgid "Reihenfolge"
+msgstr "Order"
+
+#: build/blocks/column/index.js:4
+msgid "Ändert nur die Darstellung. Tastatur und Screenreader folgen der Reihenfolge im Editor."
+msgstr "Changes the display only. Keyboard and screen readers follow the order in the editor."
+
+#: build/blocks/column/index.js:4
 msgid "Die ganze Spalte wird anklickbar. Buttons und Links darin behalten ihr eigenes Ziel."
 msgstr "The whole column becomes clickable. Buttons and links inside keep their own destination."
+
+#: build/blocks/columns/index.js:2
+#: build/blocks/feature-grid/index.js:2
+#: build/blocks/feature/index.js:2
+msgid "Theme normal"
+msgstr "Theme default"
+
+#: build/blocks/columns/index.js:2
+#: build/blocks/feature-grid/index.js:2
+#: build/blocks/feature/index.js:2
+msgid "Theme weit"
+msgstr "Theme wide"
+
+#: build/blocks/columns/index.js:2
+#: build/blocks/feature-grid/index.js:2
+#: build/blocks/feature/index.js:2
+msgid "Für Abschnitte in weiter oder voller Breite: Der Hintergrund bleibt breit, die Spalten werden schmaler."
+msgstr "For sections with wide or full width: the background stays wide, the columns become narrower."
 
 #: build/blocks/columns/index.js:2
 msgid "Nie umbrechen"
@@ -4469,18 +4521,6 @@ msgstr "Never wrap"
 #: build/blocks/columns/index.js:2
 msgid "Wenn der Platz fehlt"
 msgstr "When space runs out"
-
-#: build/blocks/columns/index.js:2
-msgid "Theme normal"
-msgstr "Theme default"
-
-#: build/blocks/columns/index.js:2
-msgid "Theme weit"
-msgstr "Theme wide"
-
-#: build/blocks/columns/index.js:2
-msgid "Für Abschnitte in weiter oder voller Breite: Der Hintergrund bleibt breit, die Spalten werden schmaler."
-msgstr "For sections with wide or full width: the background stays wide, the columns become narrower."
 
 #: build/blocks/columns/index.js:2
 #: build/blocks/feature-grid/index.js:4
@@ -4735,6 +4775,14 @@ msgstr "Horizontal gap"
 msgid "Abstand vertikal"
 msgstr "Vertical gap"
 
+#: build/blocks/feature-grid/index.js:4
+msgid "Alle Zeilen gleich hoch"
+msgstr "All rows the same height"
+
+#: build/blocks/feature/index.js:2
+msgid "Standard (nur mobil untereinander)"
+msgstr "Default (stacked on mobile only)"
+
 #: build/blocks/feature/index.js:2
 #: build/editor/index.js:6
 msgid "Standard (Mitte)"
@@ -4749,8 +4797,12 @@ msgid "Bild rechts"
 msgstr "Image on the right"
 
 #: build/blocks/feature/index.js:2
-msgid "Tauscht die Spalten auf Desktop und Tablet. Auf Mobilgeräten steht das Bild immer oben."
-msgstr "Swaps the columns on desktop and tablet. On mobile devices the image is always on top."
+msgid "Tauscht die Spalten, wenn sie nebeneinander stehen; mobil bleibt das Bild vorne. Andere Reihenfolge pro Gerät: Spalte → Reihenfolge."
+msgstr "Swaps the columns when they are side by side; on mobile the image stays first. For a different order per device: Column → Order."
+
+#: build/blocks/feature/index.js:2
+msgid "Abstand untereinander"
+msgstr "Spacing when stacked"
 
 #. translators: %d: heading level
 #: build/blocks/heading/index.js:4
@@ -5766,10 +5818,6 @@ msgstr "As text"
 #: build/blocks/posts/index.js:7
 msgid "Als Zahl"
 msgstr "As number"
-
-#: build/blocks/posts/index.js:7
-msgid "Reihenfolge"
-msgstr "Order"
 
 #: build/blocks/posts/index.js:7
 msgid "Absteigend"

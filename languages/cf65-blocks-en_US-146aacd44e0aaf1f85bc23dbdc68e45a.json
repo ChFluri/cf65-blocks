@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T14:00:00+00:00",
+    "translation-revision-date": "2027-01-01T14:31:23+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/posts\/index.js",
     "domain": "messages",
@@ -102,6 +102,9 @@
             ],
             "Darstellung": [
                 "Appearance"
+            ],
+            "Reihenfolge": [
+                "Order"
             ],
             "Spalten": [
                 "Columns"
@@ -225,9 +228,6 @@
             ],
             "Als Zahl": [
                 "As number"
-            ],
-            "Reihenfolge": [
-                "Order"
             ],
             "Absteigend": [
                 "Descending"

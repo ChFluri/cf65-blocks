@@ -7,7 +7,7 @@ import {
 } from '@wordpress/block-editor';
 import { PanelBody } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 
 import ColorPanel from '../../components/color-panel';
 import { verticalIcons } from '../../components/control-icons';
@@ -35,6 +35,22 @@ const SELF_OPTIONS = [
 		value: 'stretch',
 		icon: verticalIcons.stretch,
 	},
+];
+
+const ORDER_OPTIONS = [
+	{ label: __( 'Wie im Editor', 'cf65-blocks' ), value: '' },
+	{ label: __( 'Zuerst', 'cf65-blocks' ), value: '-1' },
+	...Array.from( { length: 12 }, ( _, i ) => ( {
+		label:
+			i === 0
+				? __( 'Zuletzt', 'cf65-blocks' )
+				: sprintf(
+						/* translators: %s: Platz unter den Spalten, die zuletzt stehen. */
+						__( 'Zuletzt, an %s. Stelle', 'cf65-blocks' ),
+						i + 1
+					),
+		value: String( i + 1 ),
+	} ) ),
 ];
 
 export default function Edit( {
@@ -110,6 +126,18 @@ export default function Edit( {
 									) }
 									options={ SELF_OPTIONS }
 								/>
+								<ResponsiveSelect
+									{ ...props }
+									attribute="order"
+									label={ __( 'Reihenfolge', 'cf65-blocks' ) }
+									options={ ORDER_OPTIONS }
+								/>
+								<p className="components-base-control__help">
+									{ __(
+										'Ändert nur die Darstellung. Tastatur und Screenreader folgen der Reihenfolge im Editor.',
+										'cf65-blocks'
+									) }
+								</p>
 							</PanelBody>
 							<InnerBlocksPanel { ...props } />
 							<LinkPanel

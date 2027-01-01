@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T14:00:00+00:00",
+    "translation-revision-date": "2027-01-01T14:31:23+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/column\/index.js",
     "domain": "messages",
@@ -214,11 +214,29 @@
             "Zum Beispiel Buttons in gleich hohen Spalten auf einer Linie.": [
                 "For example, to line up buttons in columns of equal height."
             ],
+            "Wie im Editor": [
+                "As in the editor"
+            ],
+            "Zuerst": [
+                "First"
+            ],
+            "Zuletzt": [
+                "Last"
+            ],
+            "Zuletzt, an %s. Stelle": [
+                "Last, position %s"
+            ],
             "Gr\u00f6sse & Lage": [
                 "Size & position"
             ],
             "Lage der Spalte": [
                 "Column position"
+            ],
+            "Reihenfolge": [
+                "Order"
+            ],
+            "\u00c4ndert nur die Darstellung. Tastatur und Screenreader folgen der Reihenfolge im Editor.": [
+                "Changes the display only. Keyboard and screen readers follow the order in the editor."
             ],
             "Die ganze Spalte wird anklickbar. Buttons und Links darin behalten ihr eigenes Ziel.": [
                 "The whole column becomes clickable. Buttons and links inside keep their own destination."

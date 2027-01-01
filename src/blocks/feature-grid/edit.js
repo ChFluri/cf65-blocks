@@ -3,10 +3,11 @@ import {
 	useBlockProps,
 	useInnerBlocksProps,
 } from '@wordpress/block-editor';
-import { PanelBody } from '@wordpress/components';
+import { PanelBody, ToggleControl } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 
 import { verticalIcons } from '../../components/control-icons';
+import ContentWidth from '../../components/content-width';
 import InspectorTabs from '../../components/inspector-tabs';
 import ResponsiveLength from '../../components/responsive-length';
 import ResponsiveSelect from '../../components/responsive-select';
@@ -110,6 +111,25 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									'cf65-blocks'
 								) }
 								options={ ALIGN_OPTIONS }
+							/>
+							<ToggleControl
+								__nextHasNoMarginBottom
+								label={ __(
+									'Alle Zeilen gleich hoch',
+									'cf65-blocks'
+								) }
+								checked={ attributes.equalRows === '1fr' }
+								onChange={ ( next ) =>
+									setAttributes( {
+										equalRows: next ? '1fr' : undefined,
+									} )
+								}
+							/>
+							<ContentWidth { ...props } />
+							<ResponsiveLength
+								{ ...props }
+								attribute="minHeight"
+								label={ __( 'Mindesthöhe', 'cf65-blocks' ) }
 							/>
 						</PanelBody>
 					}

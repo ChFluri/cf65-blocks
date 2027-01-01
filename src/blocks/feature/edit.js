@@ -9,6 +9,7 @@ import { useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
 import { verticalIcons } from '../../components/control-icons';
+import ContentWidth from '../../components/content-width';
 import InspectorTabs from '../../components/inspector-tabs';
 import ResponsiveLength from '../../components/responsive-length';
 import ResponsiveSelect from '../../components/responsive-select';
@@ -37,6 +38,15 @@ const INITIAL_TEMPLATE = [
 			[ 'cf65/button' ],
 		],
 	],
+];
+
+const STACK_OPTIONS = [
+	{
+		label: __( 'Standard (nur mobil untereinander)', 'cf65-blocks' ),
+		value: '',
+	},
+	{ label: __( 'Nebeneinander', 'cf65-blocks' ), value: '2' },
+	{ label: __( 'Untereinander', 'cf65-blocks' ), value: '1' },
 ];
 
 const ALIGN_OPTIONS = [
@@ -95,7 +105,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								__nextHasNoMarginBottom
 								label={ __( 'Bild rechts', 'cf65-blocks' ) }
 								help={ __(
-									'Tauscht die Spalten auf Desktop und Tablet. Auf Mobilgeräten steht das Bild immer oben.',
+									'Tauscht die Spalten, wenn sie nebeneinander stehen; mobil bleibt das Bild vorne. Andere Reihenfolge pro Gerät: Spalte → Reihenfolge.',
 									'cf65-blocks'
 								) }
 								checked={ attributes.reversed }
@@ -103,10 +113,30 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									setAttributes( { reversed: next } )
 								}
 							/>
+							<ResponsiveSelect
+								{ ...props }
+								attribute="perRow"
+								label={ __( 'Anordnung', 'cf65-blocks' ) }
+								options={ STACK_OPTIONS }
+							/>
 							<ResponsiveLength
 								{ ...props }
 								attribute="gap"
 								label={ __( 'Abstand', 'cf65-blocks' ) }
+							/>
+							<ResponsiveLength
+								{ ...props }
+								attribute="rowGap"
+								label={ __(
+									'Abstand untereinander',
+									'cf65-blocks'
+								) }
+							/>
+							<ContentWidth { ...props } />
+							<ResponsiveLength
+								{ ...props }
+								attribute="minHeight"
+								label={ __( 'Mindesthöhe', 'cf65-blocks' ) }
 							/>
 							<ResponsiveSelect
 								{ ...props }

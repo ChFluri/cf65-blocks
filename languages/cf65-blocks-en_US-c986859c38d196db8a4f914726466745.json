@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T14:00:00+00:00",
+    "translation-revision-date": "2027-01-01T14:31:23+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/columns\/index.js",
     "domain": "messages",
@@ -91,12 +91,6 @@
             "Gleich hoch": [
                 "Equal height"
             ],
-            "Nie umbrechen": [
-                "Never wrap"
-            ],
-            "Wenn der Platz fehlt": [
-                "When space runs out"
-            ],
             "Theme normal": [
                 "Theme default"
             ],
@@ -105,6 +99,12 @@
             ],
             "F\u00fcr Abschnitte in weiter oder voller Breite: Der Hintergrund bleibt breit, die Spalten werden schmaler.": [
                 "For sections with wide or full width: the background stays wide, the columns become narrower."
+            ],
+            "Nie umbrechen": [
+                "Never wrap"
+            ],
+            "Wenn der Platz fehlt": [
+                "When space runs out"
             ],
             "Spalten": [
                 "Columns"
