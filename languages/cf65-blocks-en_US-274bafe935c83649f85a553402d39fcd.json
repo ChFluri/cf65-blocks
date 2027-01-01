@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T10:51:47+00:00",
+    "translation-revision-date": "2027-01-01T11:40:30+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/image\/index.js",
     "domain": "messages",
@@ -130,11 +130,11 @@
             "Blocksatz": [
                 "Justify"
             ],
-            "Ausrichtung": [
-                "Alignment"
-            ],
             "Textausrichtung": [
                 "Text alignment"
+            ],
+            "Ausrichtung": [
+                "Alignment"
             ],
             "100 \u2013 Haarfein": [
                 "100 \u2013 Thin"
@@ -268,6 +268,30 @@
             "Schatten nach innen": [
                 "Inner shadow"
             ],
+            "Durchgezogen": [
+                "Solid"
+            ],
+            "Gestrichelt": [
+                "Dashed"
+            ],
+            "Gepunktet": [
+                "Dotted"
+            ],
+            "Doppelt": [
+                "Double"
+            ],
+            "oben": [
+                "top"
+            ],
+            "rechts": [
+                "right"
+            ],
+            "unten": [
+                "bottom"
+            ],
+            "links": [
+                "left"
+            ],
             "Ecken einzeln einstellen": [
                 "Set corners individually"
             ],
@@ -276,6 +300,21 @@
             ],
             "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
                 "Set together (removes the individual values)"
+            ],
+            "Anheben": [
+                "Lift"
+            ],
+            "Stark anheben": [
+                "Lift more"
+            ],
+            "Absenken": [
+                "Lower"
+            ],
+            "Vergr\u00f6ssern": [
+                "Enlarge"
+            ],
+            "Verkleinern": [
+                "Shrink"
             ],
             "oben links": [
                 "top left"
@@ -364,12 +403,6 @@
             "Fokuspunkt": [
                 "Focal point"
             ],
-            "H\u00f6he": [
-                "Height"
-            ],
-            "Seitenverh\u00e4ltnis": [
-                "Aspect ratio"
-            ],
             "Bildausschnitt & Zoom": [
                 "Crop & zoom"
             ],
@@ -378,15 +411,6 @@
             ],
             "Zoom": [
                 "Zoom"
-            ],
-            "Bildschatten & Filter": [
-                "Image shadow & filter"
-            ],
-            "Bildschatten": [
-                "Image shadow"
-            ],
-            "Filter": [
-                "Filter"
             ],
             "Farbschicht \u00fcber dem Bild": [
                 "Color overlay on the image"
@@ -402,6 +426,21 @@
             ],
             "Mischmodus": [
                 "Blend mode"
+            ],
+            "H\u00f6he": [
+                "Height"
+            ],
+            "Seitenverh\u00e4ltnis": [
+                "Aspect ratio"
+            ],
+            "Bildschatten & Filter": [
+                "Image shadow & filter"
+            ],
+            "Bildschatten": [
+                "Image shadow"
+            ],
+            "Filter": [
+                "Filter"
             ],
             "Bildunterschrift": [
                 "Caption"

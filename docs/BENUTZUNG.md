@@ -803,7 +803,7 @@ Vorschaubild mit Play-Button. Ein Klick öffnet das Video in einem Popup über d
 
 - **YouTube** (`youtube.com/watch?v=…`, `youtu.be/…`, Shorts, Live): abgespielt über `youtube-nocookie.com`. Eine Startzeit in der Adresse (`t=90`, `t=1m30s`) bleibt erhalten.
 - **Vimeo** (`vimeo.com/…`, auch nicht gelistete Videos mit Hash): abgespielt mit `dnt=1` (ohne Tracking).
-- **Video aus der Mediathek** (MP4, WebM …): abgespielt im Browser-Player.
+- **Video aus der Mediathek** (MP4, WebM …): abgespielt im Browser-Player. Es genügt auch die Adresse einer Videodatei aus dem Upload-Ordner dieser Website.
 
 **Datenschutz:** Bis zum Klick gibt es keine Verbindung zu YouTube oder Vimeo, auch nicht im Editor. Das Vorschaubild kommt aus der Mediathek, nicht vom Anbieter. Erst der Klick lädt den Player, beim Schliessen wird er wieder entfernt. Ob dafür ein Hinweis in der Datenschutzerklärung nötig ist, entscheidet die Website.
 
@@ -813,9 +813,17 @@ Vorschaubild mit Play-Button. Ein Klick öffnet das Video in einem Popup über d
 | Layout → Video | Video aus der Mediathek | ersetzt die Adresse |
 | Layout → Video | Beschriftung | für Screenreader, Standard „Video abspielen“; auch Titel des Popups |
 | Layout → Video | Seitenverhältnis | 16:9 (Standard), 21:9, 4:3, 1:1, 9:16; gilt für Vorschau und Popup |
-| Layout → Vorschaubild | Bild wählen, Bild entfernen | ohne Bild: dunkle Fläche mit Play-Button |
-| Style → Grösse & Form | Grösse Play-Button, Eckenradius | Standard `4.5rem` bzw. eckig |
-| Style → Farben | Play-Symbol, Play-Button | Standard weiss auf halbtransparentem Schwarz |
+| Layout → Video | Endlos wiederholen, Vollbild erlauben, Herunterladen anbieten | nur bei Videodateien; die letzten beiden blenden Knöpfe im Player aus (kein Kopierschutz, nicht in jedem Browser) |
+| Layout → Vorschau | Nur Play-Button zeigen | ohne Vorschaubild und ohne Fläche; der Link ist so gross wie der Knopf |
+| Layout → Vorschau | Bild wählen, Bild entfernen | ohne Bild: dunkle Fläche mit Play-Button |
+| Layout → Ausrichtung | Ausrichtung | pro Gerät; wirkt, wenn die Vorschau schmaler als der Block ist, und beim Play-Button allein |
+| Style → Play-Button | Grösse, eigenes Icon, Icon-Grösse, Eckenradius | Standard `4.5rem`, Dreieck, halb so gross wie der Knopf, rund; Grössen pro Gerät |
+| Style → Play-Button | Drehung, Deckkraft des Icons, Hover-Effekt | Standard bei Hover: leicht vergrössern; „Keiner“ schaltet das aus |
+| Style → Farben | Play-Symbol, Play-Button, Fläche der Vorschau | auch bei Hover; Standard weiss auf halbtransparentem Schwarz |
+| Style → Rahmen & Schatten des Play-Buttons | Rahmenstil, -breite, -farbe, Schatten | Farbe und Schatten auch bei Hover |
+| Style → Grösse & Form der Vorschau | Breite, Höhe, Seitenverhältnis, Eckenradius | pro Gerät (ausser Radius); „Original“ zeigt das ganze Bild. Ohne Angabe gilt das Seitenverhältnis des Videos |
+| Style → Bildausschnitt & Zoom, Bildfilter, Farbschicht über dem Bild | wie beim Block *Bild* | Zoom, Filter und Farbschicht auch bei Hover |
+| Style → Rahmen & Schatten der Vorschau | Rahmenstil, -breite, -farbe, Schatten | Farbe und Schatten auch bei Hover |
 
 Das Popup schliesst mit Escape, dem Kreuz oben rechts oder einem Klick neben das Video; danach steht der Fokus wieder auf dem Vorschaubild. Ein Klick mit gedrückter Strg-/Cmd- oder Shift-Taste öffnet das Video wie ein normaler Link beim Anbieter. Ohne JavaScript und bei nicht erkannten Adressen ist der Block ein gewöhnlicher Link auf die Adresse (kein Popup).
 

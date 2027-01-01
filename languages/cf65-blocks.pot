@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-01T10:51:30+00:00\n"
+"POT-Creation-Date: 2027-01-01T11:40:15+00:00\n"
 "Project-Id-Version: cf65 Blocks 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ChFluri/cf65-blocks/issues\n"
 "X-Domain: cf65-blocks\n"
@@ -150,6 +150,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Mehr anzeigen"
 msgstr ""
 
@@ -163,7 +164,7 @@ msgid "Bild"
 msgstr ""
 
 #: includes/Blocks/ImageRenderer.php:110
-#: includes/Blocks/VideoPopupRenderer.php:189
+#: includes/Blocks/VideoPopupRenderer.php:230
 msgid "Schliessen"
 msgstr ""
 
@@ -226,7 +227,7 @@ msgstr ""
 msgid "Inhaltsverzeichnis"
 msgstr ""
 
-#: includes/Blocks/VideoPopupRenderer.php:178
+#: includes/Blocks/VideoPopupRenderer.php:219
 msgid "Video abspielen"
 msgstr ""
 
@@ -827,7 +828,7 @@ msgstr ""
 #: build/blocks/text/index.js:1
 #: build/blocks/timeline-item/index.js:2
 #: build/blocks/timeline/index.js:2
-#: build/blocks/video-popup/index.js:2
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:1
 msgid "Layout"
 msgstr ""
@@ -880,7 +881,7 @@ msgstr ""
 #: build/blocks/text/index.js:1
 #: build/blocks/timeline-item/index.js:2
 #: build/blocks/timeline/index.js:2
-#: build/blocks/video-popup/index.js:2
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:1
 msgid "Style"
 msgstr ""
@@ -933,7 +934,7 @@ msgstr ""
 #: build/blocks/text/index.js:1
 #: build/blocks/timeline-item/index.js:2
 #: build/blocks/timeline/index.js:2
-#: build/blocks/video-popup/index.js:2
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:1
 msgid "Erweitert"
 msgstr ""
@@ -1095,6 +1096,7 @@ msgstr ""
 #: build/blocks/timeline-item/index.js:1
 #: build/blocks/timeline/index.js:1
 #: build/blocks/video-popup/index.js:1
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:1
 #: build/settings/index.js:10
 #: build/settings/index.js:15
@@ -1388,6 +1390,7 @@ msgstr ""
 #: build/blocks/testimonial/index.js:3
 #: build/blocks/text/index.js:3
 #: build/blocks/timeline/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:3
 #: build/editor/index.js:6
 msgid "Desktop"
@@ -1436,6 +1439,7 @@ msgstr ""
 #: build/blocks/testimonial/index.js:3
 #: build/blocks/text/index.js:3
 #: build/blocks/timeline/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:3
 #: build/editor/index.js:6
 msgid "Tablet"
@@ -1484,6 +1488,7 @@ msgstr ""
 #: build/blocks/testimonial/index.js:3
 #: build/blocks/text/index.js:3
 #: build/blocks/timeline/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:3
 #: build/editor/index.js:6
 msgid "Mobil"
@@ -1532,6 +1537,7 @@ msgstr ""
 #: build/blocks/testimonial/index.js:3
 #: build/blocks/text/index.js:3
 #: build/blocks/timeline/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:3
 msgid "Gerät"
 msgstr ""
@@ -1550,6 +1556,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:9
 #: build/settings/index.js:9
 msgid "Solid"
@@ -1563,6 +1570,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:9
 #: build/settings/index.js:9
 msgid "Regular"
@@ -1576,6 +1584,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:9
 #: build/settings/index.js:9
 msgid "Light"
@@ -1589,6 +1598,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:9
 #: build/settings/index.js:9
 msgid "Thin"
@@ -1602,6 +1612,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:9
 #: build/settings/index.js:9
 msgid "Duotone"
@@ -1615,6 +1626,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:9
 #: build/settings/index.js:9
 msgid "Sharp Solid"
@@ -1628,6 +1640,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:9
 #: build/settings/index.js:9
 msgid "Sharp Regular"
@@ -1641,6 +1654,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:9
 #: build/settings/index.js:9
 msgid "Sharp Light"
@@ -1654,6 +1668,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:9
 #: build/settings/index.js:9
 msgid "Sharp Thin"
@@ -1667,6 +1682,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:9
 #: build/settings/index.js:9
 msgid "Sharp Duotone"
@@ -1680,6 +1696,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:9
 #: build/settings/index.js:9
 msgid "Marken"
@@ -1694,6 +1711,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
 msgid "Stil"
 msgstr ""
@@ -1706,6 +1724,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Suchbegriff eingeben (englisch, z. B. „house“)."
 msgstr ""
 
@@ -1717,6 +1736,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Keine Icons in diesem Stil gefunden. Pro-Stile erfordern den passenden Zugang."
 msgstr ""
 
@@ -1728,6 +1748,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Icon wählen"
 msgstr ""
 
@@ -1739,6 +1760,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Icons suchen …"
 msgstr ""
 
@@ -1750,6 +1772,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/settings/index.js:14
 #: build/settings/index.js:17
 msgid "Allgemein"
@@ -1763,6 +1786,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Eigene"
 msgstr ""
 
@@ -1774,6 +1798,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/settings/index.js:14
 msgid "Font Awesome"
 msgstr ""
@@ -1786,6 +1811,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/notification/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Keine Icons gefunden."
 msgstr ""
 
@@ -1839,6 +1865,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/notification/index.js:3
 #: build/blocks/social-buttons/index.js:4
+#: build/blocks/video-popup/index.js:3
 msgid "Icon-Grösse"
 msgstr ""
 
@@ -1945,6 +1972,8 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:1
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
 #: build/editor/index.js:18
 msgid "Keiner"
@@ -1961,6 +1990,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Klein"
 msgstr ""
@@ -1977,6 +2007,7 @@ msgstr ""
 #: build/blocks/posts/index.js:5
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Mittel"
 msgstr ""
@@ -1993,6 +2024,7 @@ msgstr ""
 #: build/blocks/posts/index.js:5
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Gross"
 msgstr ""
@@ -2008,6 +2040,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Schwarzweiss"
 msgstr ""
@@ -2023,6 +2056,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Sepia"
 msgstr ""
@@ -2038,6 +2072,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Heller"
 msgstr ""
@@ -2053,6 +2088,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Dunkler"
 msgstr ""
@@ -2068,6 +2104,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Mehr Kontrast"
 msgstr ""
@@ -2083,6 +2120,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Kräftige Farben"
 msgstr ""
@@ -2098,6 +2136,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Blasse Farben"
 msgstr ""
@@ -2113,6 +2152,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Unscharf"
 msgstr ""
@@ -2128,6 +2168,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Helligkeit"
 msgstr ""
@@ -2143,6 +2184,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Kontrast"
 msgstr ""
@@ -2158,6 +2200,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Sättigung"
 msgstr ""
@@ -2173,6 +2216,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Graustufen"
 msgstr ""
@@ -2188,6 +2232,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Farbton (Grad)"
 msgstr ""
@@ -2203,6 +2248,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Unschärfe (px)"
 msgstr ""
@@ -2242,6 +2288,8 @@ msgstr ""
 #: build/blocks/team-member/index.js:3
 #: build/blocks/testimonial/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:1
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
 #: build/editor/index.js:18
 #: build/editor/index.js:19
@@ -2281,6 +2329,7 @@ msgstr ""
 #: build/blocks/team-member/index.js:3
 #: build/blocks/testimonial/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:19
 msgid "Links"
 msgstr ""
@@ -2296,6 +2345,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Zentriert"
 msgstr ""
 
@@ -2330,6 +2380,7 @@ msgstr ""
 #: build/blocks/team-member/index.js:3
 #: build/blocks/testimonial/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:19
 msgid "Rechts"
 msgstr ""
@@ -2345,25 +2396,8 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Blocksatz"
-msgstr ""
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/countdown/index.js:3
-#: build/blocks/divider/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/price/index.js:3
-#: build/blocks/progress-circle/index.js:3
-#: build/blocks/social-buttons/index.js:4
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-msgid "Ausrichtung"
 msgstr ""
 
 #: build/blocks/blockquote/index.js:3
@@ -2385,7 +2419,27 @@ msgstr ""
 #: build/blocks/team-member/index.js:3
 #: build/blocks/testimonial/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Textausrichtung"
+msgstr ""
+
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/countdown/index.js:3
+#: build/blocks/divider/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/price/index.js:3
+#: build/blocks/progress-circle/index.js:3
+#: build/blocks/social-buttons/index.js:4
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "Ausrichtung"
 msgstr ""
 
 #: build/blocks/blockquote/index.js:3
@@ -2399,6 +2453,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "100 – Haarfein"
 msgstr ""
 
@@ -2413,6 +2468,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "200 – Extraleicht"
 msgstr ""
 
@@ -2427,6 +2483,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "300 – Leicht"
 msgstr ""
 
@@ -2441,6 +2498,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "400 – Normal"
 msgstr ""
 
@@ -2455,6 +2513,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "500 – Medium"
 msgstr ""
 
@@ -2469,6 +2528,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "600 – Halbfett"
 msgstr ""
 
@@ -2483,6 +2543,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "700 – Fett"
 msgstr ""
 
@@ -2497,6 +2558,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "800 – Extrafett"
 msgstr ""
 
@@ -2511,6 +2573,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "900 – Schwarz"
 msgstr ""
 
@@ -2525,6 +2588,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
 msgid "Normal"
 msgstr ""
@@ -2540,6 +2604,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/settings/index.js:17
 msgid "GROSSBUCHSTABEN"
 msgstr ""
@@ -2555,6 +2620,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/settings/index.js:17
 msgid "kleinbuchstaben"
 msgstr ""
@@ -2570,6 +2636,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/settings/index.js:17
 msgid "Wortanfänge Gross"
 msgstr ""
@@ -2585,6 +2652,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Kursiv"
 msgstr ""
 
@@ -2599,6 +2667,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:2
 #: build/settings/index.js:17
 msgid "Keine"
@@ -2615,6 +2684,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Unterstrichen"
 msgstr ""
 
@@ -2629,6 +2699,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Durchgestrichen"
 msgstr ""
 
@@ -2643,6 +2714,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Linie oben"
 msgstr ""
 
@@ -2689,6 +2761,7 @@ msgstr ""
 #: build/blocks/column/index.js:3
 #: build/blocks/divider/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Breite"
 msgstr ""
 
@@ -2844,6 +2917,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Winkel (Grad)"
 msgstr ""
 
@@ -3013,6 +3087,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Eigener Wert"
 msgstr ""
@@ -3027,6 +3102,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Dieser Schatten hat mehrere Lagen (z. B. aus Stackable) und bleibt so. Für die Regler zuerst eine Voreinstellung wählen."
 msgstr ""
@@ -3041,6 +3117,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Schattenfarbe"
 msgstr ""
@@ -3055,6 +3132,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Versatz waagrecht"
 msgstr ""
@@ -3069,6 +3147,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Versatz senkrecht"
 msgstr ""
@@ -3083,6 +3162,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Weichheit"
 msgstr ""
@@ -3097,6 +3177,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Ausdehnung"
 msgstr ""
@@ -3111,6 +3192,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/subtitle/index.js:3
 #: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:18
 msgid "Schatten nach innen"
 msgstr ""
@@ -3132,6 +3214,8 @@ msgstr ""
 #: build/blocks/icon-label/index.js:1
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:1
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:1
 #: build/editor/index.js:18
 msgid "Durchgezogen"
 msgstr ""
@@ -3142,6 +3226,8 @@ msgstr ""
 #: build/blocks/icon-label/index.js:1
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:1
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:1
 #: build/editor/index.js:18
 msgid "Gestrichelt"
 msgstr ""
@@ -3152,6 +3238,8 @@ msgstr ""
 #: build/blocks/icon-label/index.js:1
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:1
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:1
 #: build/editor/index.js:18
 msgid "Gepunktet"
 msgstr ""
@@ -3162,6 +3250,8 @@ msgstr ""
 #: build/blocks/icon-label/index.js:1
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:1
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:1
 #: build/editor/index.js:18
 msgid "Doppelt"
 msgstr ""
@@ -3170,6 +3260,7 @@ msgstr ""
 #: build/blocks/icon-button/index.js:1
 #: build/blocks/icon-label/index.js:1
 #: build/blocks/icon/index.js:1
+#: build/blocks/video-popup/index.js:1
 #: build/editor/index.js:18
 #: build/editor/index.js:19
 msgid "Rahmen"
@@ -3180,6 +3271,8 @@ msgstr ""
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
 msgid "oben"
 msgstr ""
@@ -3189,6 +3282,8 @@ msgstr ""
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
 msgid "rechts"
 msgstr ""
@@ -3198,6 +3293,8 @@ msgstr ""
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
 msgid "unten"
 msgstr ""
@@ -3207,6 +3304,8 @@ msgstr ""
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
 msgid "links"
 msgstr ""
@@ -3217,6 +3316,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
 msgid "Ecken einzeln einstellen"
 msgstr ""
@@ -3227,6 +3327,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
 msgid "Seiten einzeln einstellen"
 msgstr ""
@@ -3237,6 +3338,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
 msgid "Gemeinsam einstellen (entfernt die einzelnen Werte)"
 msgstr ""
@@ -3245,6 +3347,8 @@ msgstr ""
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Anheben"
 msgstr ""
 
@@ -3252,6 +3356,8 @@ msgstr ""
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Stark anheben"
 msgstr ""
 
@@ -3259,6 +3365,8 @@ msgstr ""
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Absenken"
 msgstr ""
 
@@ -3266,6 +3374,8 @@ msgstr ""
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Vergrössern"
 msgstr ""
 
@@ -3273,6 +3383,8 @@ msgstr ""
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Verkleinern"
 msgstr ""
 
@@ -3281,6 +3393,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:19
 msgid "oben links"
 msgstr ""
@@ -3290,6 +3403,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:19
 msgid "oben rechts"
 msgstr ""
@@ -3299,6 +3413,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:19
 msgid "unten rechts"
 msgstr ""
@@ -3308,6 +3423,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:19
 msgid "unten links"
 msgstr ""
@@ -3315,6 +3431,7 @@ msgstr ""
 #: build/blocks/button/index.js:3
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Hover-Effekt"
 msgstr ""
 
@@ -3336,6 +3453,7 @@ msgstr ""
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:19
 msgid "Rahmen & Schatten"
 msgstr ""
@@ -3344,6 +3462,7 @@ msgstr ""
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:19
 msgid "Rahmenbreite"
 msgstr ""
@@ -3352,6 +3471,7 @@ msgstr ""
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:19
 msgid "Rahmenfarbe"
 msgstr ""
@@ -3360,6 +3480,7 @@ msgstr ""
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:19
 msgid "Schatten"
 msgstr ""
@@ -4013,6 +4134,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list/index.js:2
 #: build/blocks/icon/index.js:5
+#: build/blocks/video-popup/index.js:3
 msgid "Drehung (Grad)"
 msgstr ""
 
@@ -4020,13 +4142,13 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list/index.js:2
 #: build/blocks/icon/index.js:5
+#: build/blocks/video-popup/index.js:3
 msgid "Deckkraft des Icons"
 msgstr ""
 
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/social-buttons/index.js:4
-#: build/blocks/video-popup/index.js:3
 msgid "Grösse & Form"
 msgstr ""
 
@@ -4057,6 +4179,7 @@ msgid "Text eingeben …"
 msgstr ""
 
 #: build/blocks/icon-list-item/index.js:1
+#: build/blocks/video-popup/index.js:3
 msgid "Eigenes Icon"
 msgstr ""
 
@@ -4300,86 +4423,150 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/posts/index.js:5
 #: build/blocks/posts/index.js:7
+#: build/blocks/video-popup/index.js:3
 msgid "Original"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Füllen (zuschneiden)"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Einpassen (ganz sichtbar)"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Strecken"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:19
 msgid "Originalgrösse"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Multiplizieren"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Negativ multiplizieren"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Ineinanderkopieren"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Abdunkeln"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Aufhellen"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Farbig abwedeln"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Farbig nachbelichten"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Hartes Licht"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Weiches Licht"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Differenz"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Ausschluss"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Farbton"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
 #: build/settings/index.js:17
 msgid "Farbe"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Luminanz"
 msgstr ""
 
 #: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
 msgid "Fokuspunkt"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "Bildausschnitt & Zoom"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "Einpassung"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/blocks/map/index.js:4
+#: build/blocks/video-popup/index.js:3
+msgid "Zoom"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:19
+msgid "Farbschicht über dem Bild"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:19
+msgid "Farbschicht"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "Zweite Farbe (Verlauf)"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:19
+msgid "Deckkraft der Farbschicht"
+msgstr ""
+
+#: build/blocks/image/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "Mischmodus"
 msgstr ""
 
 #: build/blocks/image/index.js:3
@@ -4387,6 +4574,7 @@ msgstr ""
 #: build/blocks/progress-bar/index.js:3
 #: build/blocks/separator/index.js:5
 #: build/blocks/spacer/index.js:2
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
 msgid "Höhe"
 msgstr ""
@@ -4394,19 +4582,6 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/video-popup/index.js:3
 msgid "Seitenverhältnis"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-msgid "Bildausschnitt & Zoom"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-msgid "Einpassung"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-#: build/blocks/map/index.js:4
-msgid "Zoom"
 msgstr ""
 
 #: build/blocks/image/index.js:3
@@ -4419,30 +4594,8 @@ msgstr ""
 
 #: build/blocks/image/index.js:3
 #: build/blocks/posts/index.js:7
+#: build/blocks/video-popup/index.js:3
 msgid "Filter"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:19
-msgid "Farbschicht über dem Bild"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:19
-msgid "Farbschicht"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-msgid "Zweite Farbe (Verlauf)"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-#: build/editor/index.js:19
-msgid "Deckkraft der Farbschicht"
-msgstr ""
-
-#: build/blocks/image/index.js:3
-msgid "Mischmodus"
 msgstr ""
 
 #: build/blocks/image/index.js:3
@@ -5271,6 +5424,34 @@ msgid "Für Screenreader, z. B. „Video: Rundgang durch die Werkstatt“."
 msgstr ""
 
 #: build/blocks/video-popup/index.js:3
+msgid "Endlos wiederholen"
+msgstr ""
+
+#: build/blocks/video-popup/index.js:3
+msgid "Vollbild erlauben"
+msgstr ""
+
+#: build/blocks/video-popup/index.js:3
+msgid "Herunterladen anbieten"
+msgstr ""
+
+#: build/blocks/video-popup/index.js:3
+msgid "Blendet nur den Knopf im Player aus, kein Kopierschutz. Nicht jeder Browser beachtet das."
+msgstr ""
+
+#: build/blocks/video-popup/index.js:3
+msgid "Vorschau"
+msgstr ""
+
+#: build/blocks/video-popup/index.js:3
+msgid "Nur Play-Button zeigen"
+msgstr ""
+
+#: build/blocks/video-popup/index.js:3
+msgid "Ohne Vorschaubild und ohne Fläche dahinter."
+msgstr ""
+
+#: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:19
 msgid "Bild ersetzen"
 msgstr ""
@@ -5285,7 +5466,15 @@ msgid "Bild entfernen"
 msgstr ""
 
 #: build/blocks/video-popup/index.js:3
+msgid "Play-Button"
+msgstr ""
+
+#: build/blocks/video-popup/index.js:3
 msgid "Grösse Play-Button"
+msgstr ""
+
+#: build/blocks/video-popup/index.js:3
+msgid "Leer: Play-Dreieck."
 msgstr ""
 
 #: build/blocks/video-popup/index.js:3
@@ -5293,7 +5482,23 @@ msgid "Play-Symbol"
 msgstr ""
 
 #: build/blocks/video-popup/index.js:3
-msgid "Play-Button"
+msgid "Fläche der Vorschau"
+msgstr ""
+
+#: build/blocks/video-popup/index.js:3
+msgid "Rahmen & Schatten des Play-Buttons"
+msgstr ""
+
+#: build/blocks/video-popup/index.js:3
+msgid "Grösse & Form der Vorschau"
+msgstr ""
+
+#: build/blocks/video-popup/index.js:3
+msgid "Bildfilter"
+msgstr ""
+
+#: build/blocks/video-popup/index.js:3
+msgid "Rahmen & Schatten der Vorschau"
 msgstr ""
 
 #: build/blocks/video-popup/index.js:3

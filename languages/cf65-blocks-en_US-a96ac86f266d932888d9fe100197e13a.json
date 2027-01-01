@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T10:51:47+00:00",
+    "translation-revision-date": "2027-01-01T11:40:30+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/subtitle\/index.js",
     "domain": "messages",
@@ -130,11 +130,11 @@
             "Blocksatz": [
                 "Justify"
             ],
-            "Ausrichtung": [
-                "Alignment"
-            ],
             "Textausrichtung": [
                 "Text alignment"
+            ],
+            "Ausrichtung": [
+                "Alignment"
             ],
             "100 \u2013 Haarfein": [
                 "100 \u2013 Thin"

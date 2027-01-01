@@ -1634,6 +1634,31 @@ function convertCountUp( block, context ) {
 	};
 }
 
+// * Einstellungen des Bildes, die im Video Popup gleich heissen.
+const VIDEO_IMAGE = [
+	'width',
+	'height',
+	'borderRadius',
+	'borderRadiusTopLeft',
+	'borderRadiusTopRight',
+	'borderRadiusBottomRight',
+	'borderRadiusBottomLeft',
+	'objectFit',
+	'focalX',
+	'focalY',
+	'zoom',
+	'zoomHover',
+	'imageFilter',
+	'imageFilterHover',
+	'overlayColor',
+	'overlayColorHover',
+	'overlayColor2',
+	'overlayAngle',
+	'overlayOpacity',
+	'overlayOpacityHover',
+	'overlayBlend',
+];
+
 function convertVideoPopup( block, context ) {
 	const part = ( name ) => {
 		const raw = block.inner.find(
@@ -1648,41 +1673,93 @@ function convertVideoPopup( block, context ) {
 	if ( ! /^https?:/.test( url ?? '' ) ) {
 		return null;
 	}
-	const attributes = { ...common( block, context ), videoUrl: url };
+	const label = block.root
+		?.querySelector( '[aria-label]' )
+		?.getAttribute( 'aria-label' );
+	block.get( 'ariaLabel' );
+	// `get()` meldet `false` als leer.
+	const off = ( key ) => {
+		block.get( key );
+		return block.attrs[ key ] === false ? false : undefined;
+	};
+	const active = block.attrs.hasBackground;
+	const attributes = {
+		...common( block, context ),
+		...box( block, 'block', active ),
+		...paddingPanels(
+			block,
+			block.sides(
+				'blockPadding',
+				active ? BACKGROUND_PADDING : undefined
+			) ?? {}
+		),
+		videoUrl: url,
+		// „Play Video“ ist die Vorgabe von Stackable, kein eigener Text.
+		label: label && label !== 'Play Video' ? label : undefined,
+		videoLoop: block.get( 'videoLoop' ) === true || undefined,
+		videoDownload: off( 'videoDownload' ),
+		videoFullscreen: off( 'videoFullscreen' ),
+	};
 	const image = part( 'image' );
-	if ( image ) {
-		const { attributes: found } = convertImage( image, {
-			...base( context ),
-			flush: true,
+	const found =
+		image &&
+		convertImage( image, { ...base( context ), flush: true } ).attributes;
+	if ( found?.url ) {
+		Object.assign( attributes, {
+			...pick( found, VIDEO_IMAGE ),
+			imageUrl: found.url,
+			imageId: found.id,
+			previewWidth: found.imageWidth,
+			previewHeight: found.imageHeight,
+			// Stackable zeigt das ganze Bild, nicht einen Ausschnitt in 16:9.
+			previewRatio: { desktop: 'auto' },
+			previewShadow: found.imageShadow,
+			previewShadowHover: found.imageShadowHover,
+			textAlign: found.imageWidth && found.textAlign,
 		} );
-		attributes.imageUrl = found.url;
-		attributes.imageId = found.id;
-		attributes.width = found.width;
-		attributes.height = found.height;
-		attributes.borderRadius =
-			found.borderRadius ?? radius( image, 'block' ).value;
-		report( image, context );
+	} else {
+		// Ohne Bild zeigt Stackable nur den Knopf.
+		attributes.buttonOnly = true;
+		attributes.textAlign = { desktop: 'center' };
 	}
-	if ( ! attributes.imageUrl ) {
-		// Ohne Bild zeigt Stackable nur den Knopf, cf65 sonst eine Fläche.
-		const LINK = '.cf65-video-popup__link';
-		block.css( LINK, 'width', 'var(--cf65-video-play-size)' );
-		block.css( LINK, 'aspect-ratio', '1' );
-		block.css( LINK, 'margin', '0 auto' );
-		block.css( LINK, 'border-radius', '50%' );
-		block.css( LINK, 'background', 'none' );
+	if ( image ) {
+		report( image, context );
 	}
 	const icon = part( 'icon' );
 	if ( icon ) {
-		const shape = iconShape( icon );
-		const size = icon.lengths( 'iconSize' )?.desktop ?? '36px';
-		const space = shape.shapePadding ?? '0';
-		icon.get( 'icon' );
+		const { shapeColor, shapePadding, shapeRadius } = iconShape( icon );
+		const size = icon.lengths( 'iconSize' ) ?? { desktop: '36px' };
+		const space = shapePadding ?? '0';
 		icon.get( 'contentAlign' );
-		const total = add( size, add( space, space ) );
-		attributes.playSize = total.startsWith( 'calc' ) ? size : total;
-		attributes.playColor = icon.color( 'iconColor1' );
-		attributes.playBackground = shape.shapeColor;
+		const total = Object.fromEntries(
+			Object.entries( size ).map( ( [ device, value ] ) => {
+				const sum = add( value, add( space, space ) );
+				return [ device, sum.startsWith( 'calc' ) ? value : sum ];
+			} )
+		);
+		Object.assign( attributes, {
+			icon: iconName( icon, context ),
+			iconSize: size,
+			playSizeResponsive: total,
+			playColor: icon.color( 'iconColor1' ),
+			playColorHover: icon.color( 'iconColor1Hover' ),
+			playBackground: shapeColor ?? 'transparent',
+			playBackgroundHover: icon.color( 'shapeColor1Hover' ),
+			// Ab 50 % ist die Form rund wie ohne Angabe.
+			playRadius:
+				shapeRadius?.endsWith( '%' ) && parseFloat( shapeRadius ) >= 50
+					? undefined
+					: shapeRadius,
+			...Object.fromEntries(
+				Object.entries( iconOutline( icon ) ).map(
+					( [ key, value ] ) => [
+						key.replace( 'shape', 'play' ),
+						value,
+					]
+				)
+			),
+			...iconEffects( icon ),
+		} );
 		report( icon, context );
 	}
 	return { name: 'cf65/video-popup', attributes, inner: [] };

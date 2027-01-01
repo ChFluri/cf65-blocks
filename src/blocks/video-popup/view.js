@@ -2,8 +2,8 @@
  * Frontend (Interactivity API, nur geladen, wenn ein Video Popup auf der
  * Seite ist).
  *
- * Kontext vom Server (VideoPopupRenderer): `{ src, kind, title }` mit der
- * geprüften Player-Adresse. Der Player (iframe bzw. `<video>`) entsteht erst
+ * Kontext vom Server (VideoPopupRenderer): `{ src, kind, title }`, bei
+ * Dateien auch `loop`, `noDownload`, `noFullscreen`, mit der geprüften Player-Adresse. Der Player (iframe bzw. `<video>`) entsteht erst
  * beim Klick und wird beim Schliessen entfernt – vorher und nachher gibt es
  * keine Verbindung zum Anbieter. Der native `<dialog>` hält den Fokus,
  * schliesst mit Escape und gibt den Fokus an den Link zurück.
@@ -30,7 +30,7 @@ function partsOf( element ) {
 /**
  * Player-Element.
  *
- * @param {{src: string, kind: string, title: string}} context Kontext.
+ * @param {Object} context Kontext (siehe oben).
  * @return {HTMLElement|null} iframe oder video; null bei ungültiger Adresse.
  */
 function createPlayer( context ) {
@@ -44,6 +44,14 @@ function createPlayer( context ) {
 		video.controls = true;
 		video.autoplay = true;
 		video.playsInline = true;
+		video.loop = context.loop === true;
+		const hidden = [
+			context.noDownload === true && 'nodownload',
+			context.noFullscreen === true && 'nofullscreen',
+		].filter( Boolean );
+		if ( hidden.length ) {
+			video.setAttribute( 'controlslist', hidden.join( ' ' ) );
+		}
 		return video;
 	}
 	const iframe = document.createElement( 'iframe' );

@@ -754,6 +754,84 @@ describe( 'Spalten', () => {
 		);
 	} );
 
+	it( 'Video Popup: Bild, Play-Button und Optionen', () => {
+		const svg = '<svg viewBox="0 0 30 30"><path d="M1 1"/></svg>';
+		const popup = ( attributes, image, icon, label = 'Play Video' ) =>
+			block(
+				'video-popup',
+				{
+					videoLink: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+					...attributes,
+				},
+				`<div class="stk-block-video-popup"><div aria-label="${ label }">${ block(
+					'icon',
+					{ icon: svg, ...icon }
+				) }${ block( 'image', image ) }</div></div>`
+			);
+		const { blocks, notes } = convert(
+			popup(
+				{ videoLoop: true, videoDownload: false },
+				{
+					imageUrl: 'https://example.org/bild.jpg',
+					imageId: 5,
+					imageWidthAttribute: 900,
+					imageHeightAttribute: 800,
+					imageOverlayColor: '#000000',
+					imageOverlayOpacity: 0.5,
+					imageZoomHover: 1.1,
+				},
+				{
+					iconSize: 28,
+					iconSizeTablet: 20,
+					iconColor1Hover: '#111111',
+					shapeColor1: '#ffb700',
+					shapeColor1Hover: '#222222',
+					shapePadding: 25,
+					shapeBorderRadius: 10,
+				},
+				'Rundgang'
+			) +
+				popup(
+					{},
+					{ imageWidth: 78, imageHeight: 78 },
+					{ shapeBorderRadius: 200 }
+				)
+		);
+		expect( notes ).toEqual( [] );
+		const [ first, second ] = blocks.map( ( item ) => item.attributes );
+		expect( first ).toMatchObject( {
+			label: 'Rundgang',
+			videoLoop: true,
+			videoDownload: false,
+			videoFullscreen: true,
+			buttonOnly: false,
+			imageId: 5,
+			width: 900,
+			previewRatio: { desktop: 'auto' },
+			overlayColor: '#000000',
+			overlayOpacity: '0.5',
+			zoomHover: '1.1',
+			iconSize: { desktop: '28px', tablet: '20px' },
+			playSizeResponsive: { desktop: '78px', tablet: '70px' },
+			playColorHover: '#111111',
+			playBackground: '#ffb700',
+			playBackgroundHover: '#222222',
+			playRadius: '10%',
+		} );
+		expect( first.icon ).toMatch( /^custom-/ );
+		expect( second ).toMatchObject( {
+			label: 'Video abspielen',
+			buttonOnly: true,
+			textAlign: { desktop: 'center' },
+			playSizeResponsive: { desktop: '36px' },
+			playBackground: 'transparent',
+		} );
+		expect( second.playRadius ).toBeUndefined();
+		[ first, second ].forEach( ( { customCss } ) =>
+			expect( customCss ).toBeUndefined()
+		);
+	} );
+
 	it( 'Ausrichtung gilt für die Kindblöcke', () => {
 		const { first } = convert(
 			columns( {}, column( { contentAlign: 'right' }, text() ) )

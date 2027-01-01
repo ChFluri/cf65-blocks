@@ -1,6 +1,21 @@
+@use "../../styles/icon-slot";
+
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 // Vorschau: Bild (oder Fläche) im Seitenverhältnis mit Play-Button in der
-// Mitte. Das Popup (<dialog>) ergänzt der Server.
+// Mitte. Das Popup (<dialog>) ergänzt der Server. Hover-Werte sind eigene
+// Variablen am Link, damit sie nur dort und nicht im ganzen Block wirken.
+@property --cf65-video-ov-now {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: transparent;
+}
+
+@property --cf65-video-ov2-now {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: transparent;
+}
+
 :where(.cf65-video-popup) {
 	--cf65-video-ratio: 16/9;
 	--cf65-video-radius: 0;
@@ -11,46 +26,123 @@
 }
 
 :where(.cf65-video-popup__link) {
+	--cf65-video-zoom-now: var(--cf65-video-zoom, 1);
+	--cf65-video-filter-now: var(--cf65-video-filter, none);
+	--cf65-video-ov-now: var(--cf65-video-ov, transparent);
+	--cf65-video-ov2-now: var(--cf65-video-ov2, var(--cf65-video-ov, transparent));
+	--cf65-video-ov-opacity-now: var(--cf65-video-ov-opacity, 0.5);
 	display: block;
 	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	min-height: var(--cf65-video-play-size);
 	overflow: hidden;
 	aspect-ratio: var(--cf65-video-ratio);
+	// Seiten ohne eigene Rahmenbreite bleiben frei.
+	border: 0 solid;
 	border-radius: var(--cf65-video-radius);
 	background-color: #1e1e1e;
 	color: inherit;
+	transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s, --cf65-video-ov-now 0.3s, --cf65-video-ov2-now 0.3s;
 }
 
-:where(.cf65-video-popup__link) img {
+:where(.cf65-video-popup__link) > img {
 	display: block;
 	width: 100%;
 	height: 100%;
-	object-fit: cover;
+	object-fit: var(--cf65-video-fit, cover);
+	object-position: var(--cf65-video-x, 50%) var(--cf65-video-y, 50%);
+	filter: var(--cf65-video-filter-now);
+	transform: scale(var(--cf65-video-zoom-now));
+	transform-origin: var(--cf65-video-x, 50%) var(--cf65-video-y, 50%);
+	transition: transform 0.3s, filter 0.3s;
+}
+
+// Farbschicht: über dem Bild, unter dem Play-Button.
+.cf65-video-popup__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image: linear-gradient(var(--cf65-video-ov-angle, 180deg), var(--cf65-video-ov-now), var(--cf65-video-ov2-now));
+	mix-blend-mode: var(--cf65-video-ov-blend, normal);
+	opacity: var(--cf65-video-ov-opacity-now);
+	pointer-events: none;
+	transition: opacity 0.3s;
 }
 
 :where(.cf65-video-popup__play) {
 	display: flex;
 	position: absolute;
+	z-index: 1;
 	inset: 0;
+	box-sizing: border-box;
 	margin: auto;
 	align-items: center;
 	justify-content: center;
 	width: var(--cf65-video-play-size);
 	height: var(--cf65-video-play-size);
+	border: 0 solid var(--cf65-video-play-border, currentcolor);
 	border-radius: 50%;
 	color: var(--cf65-video-play);
 	background-color: var(--cf65-video-play-bg);
-	transition: transform 0.2s ease;
+	box-shadow: var(--cf65-video-play-shadow, none);
+	transition: transform 0.2s ease, color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 :where(.cf65-video-popup__play) svg {
-	width: 50%;
-	height: 50%;
+	width: var(--cf65-video-icon-size, 50%);
+	height: var(--cf65-video-icon-size, 50%);
+	opacity: var(--cf65-icon-opacity, 1);
+	rotate: var(--cf65-icon-rotate, none);
+	transition: opacity 0.2s, rotate 0.2s;
+}
+
+:where(.cf65-video-popup__play) > svg {
 	fill: currentcolor;
+}
+
+// Eigenes Icon (Platzhalter, vom Server gefüllt).
+.cf65-video-popup__play .cf65-icon-slot {
+	width: 100%;
+	height: 100%;
+}
+
+.cf65-video-popup__play .cf65-icon-slot .cf65-icon {
+	width: var(--cf65-video-icon-size, 50%);
+	height: var(--cf65-video-icon-size, 50%);
+}
+
+:where(.cf65-video-popup__link):hover,
+:where(.cf65-video-popup__link):focus-visible {
+	--cf65-video-zoom-now: var(--cf65-video-zoom-h, var(--cf65-video-zoom, 1));
+	--cf65-video-filter-now: var(--cf65-video-filter-h, var(--cf65-video-filter, none));
+	--cf65-video-ov-now: var(--cf65-video-ov-h, var(--cf65-video-ov, transparent));
+	--cf65-video-ov2-now: var(--cf65-video-ov2, var(--cf65-video-ov-h, var(--cf65-video-ov, transparent)));
+	--cf65-video-ov-opacity-now: var(--cf65-video-ov-opacity-h, var(--cf65-video-ov-opacity, 0.5));
 }
 
 :where(.cf65-video-popup__link):hover :where(.cf65-video-popup__play),
 :where(.cf65-video-popup__link):focus-visible :where(.cf65-video-popup__play) {
-	transform: scale(1.1);
+	transform: var(--cf65-video-play-hover, scale(1.1));
+}
+
+// Nur der Play-Button: Der Link ist so gross wie der Knopf. Einstellungen der
+// Vorschau bleiben gespeichert, gelten aber nicht (darum die Klassen doppelt).
+.cf65-video-popup.is-button-only.is-button-only .cf65-video-popup__link {
+	width: var(--cf65-video-play-size);
+	height: var(--cf65-video-play-size);
+	overflow: visible;
+	aspect-ratio: auto;
+	border-width: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+
+	&::after {
+		content: none;
+	}
 }
 
 :where(.cf65-video-popup__link):focus-visible {
@@ -60,7 +152,10 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-	:where(.cf65-video-popup__play) {
+	:where(.cf65-video-popup__link, .cf65-video-popup__play),
+	:where(.cf65-video-popup__link) > img,
+	:where(.cf65-video-popup__play) svg,
+	.cf65-video-popup__link::after {
 		transition: none;
 	}
 }
