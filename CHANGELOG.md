@@ -17,6 +17,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Icon-Liste:** nummerierte Liste, Spalten pro Gerät, Trennlinien, Ausrichtung, volle Typografie, Drehung und Deckkraft des Icons; Hover pro Eintrag.
 - **Count Up:** volle Typografie mit Verlauf und Textschatten (Farben auch bei Hover), Hintergrundbild, Dauer ab 0,1 Sekunden.
 - **Video Popup:** nur der Play-Button ohne Fläche, Ausrichtung, Breite, Höhe und Seitenverhältnis der Vorschau pro Gerät, Bildausschnitt, Zoom, Filter und Farbschicht, Rahmen und Schatten, Eckenradius pro Ecke; Play-Button mit eigenem Icon, Grösse pro Gerät, Form, Rahmen, Schatten, Drehung und Hover-Effekt; Farben auch bei Hover. Für Videodateien: endlos wiederholen, Vollbild und Herunterladen ausblenden.
+- **Horizontal Scroller:** mit der Maus ziehen, immer einrasten, Höhe, senkrechte Ausrichtung und Einzug am Anfang; Scrollbalken mit Farben, Höhe und Rundung; Pfeile unten, oben oder links und rechts über dem Inhalt, mit Grösse, Form, Rahmen, Schatten und Hover-Farben, auf Wunsch ein Element pro Klick. Der Editor zeigt die Pfeile in der Vorschau.
 - **Text, Überschrift und Untertitel:** Schriftart, Zeilenhöhe pro Gerät, Buchstabenabstand, Gross-/Kleinschreibung, kursiv, Linie, Textschatten und Farbverlauf (beide auch bei Hover). Beim Umwandeln untereinander bleiben alle Stile erhalten.
 - **Blockbreite** (Tab Layout) für jeden Block: maximale Breite pro Gerät und Lage.
 - **Schatten frei einstellbar** bei allen Blöcken mit Schatten: Farbe, Versatz, Weichheit, Ausdehnung, nach innen; normal und bei Hover. **Filter** beim Bild ebenso: Helligkeit, Kontrast, Sättigung, Graustufen, Sepia, Farbton, Unschärfe.
@@ -33,6 +34,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ### Behoben
 
+- Stackable umwandeln: Der Horizontal Scroller rastet wie in Stackable in der Mitte ein, lässt sich mit der Maus ziehen und zeigt den Scrollbalken nur, wenn er dort eingeschaltet war.
 - Video Popup: Videodateien aus dem Upload-Ordner öffnen sich auch dann im Popup, wenn nur die Adresse gespeichert ist (z. B. aus Stackable umgewandelt).
 - Stackable umwandeln: Ein Video Popup zeigt das ganze Vorschaubild statt eines Ausschnitts in 16:9 und behält Icon, Farbschicht und Beschriftung.
 - Stackable umwandeln: Count Up ohne eigene Dauer zählt wie in Stackable eine Sekunde statt zwei.

@@ -1,7 +1,8 @@
 /**
  * Frontend (Interactivity API, nur geladen, wenn ein Scroller auf der
- * Seite ist). Direktiven setzt der Server (ScrollerRenderer) nur, wenn
- * Pfeile gewünscht sind; Kontext `{ start, end }` am Wrapper.
+ * Seite ist). Direktiven setzt der Server (ScrollerRenderer) nur mit
+ * Pfeilen oder Ziehen mit der Maus; Kontext `{ start, end }` am Wrapper,
+ * dazu `item`, wenn ein Pfeil um ein Element scrollt.
  */
 // Script-Modul von WordPress (extern, nicht gebündelt; siehe view.asset.php).
 // eslint-disable-next-line import/no-extraneous-dependencies
@@ -12,6 +13,7 @@ import {
 	scrollBehavior,
 	scrollEdges,
 } from '../../interactivity/scroll-track';
+import { startDrag } from './drag';
 
 /** Anteil der sichtbaren Breite, um den ein Pfeil scrollt. */
 const STEP = 0.8;
@@ -26,6 +28,24 @@ const trackOf = ( element ) =>
 		?.querySelector( ':scope > .cf65-scroller__track' ) ?? null;
 
 /**
+ * Strecke für einen Klick auf den Pfeil.
+ *
+ * @param {Element} track Spur.
+ * @return {number} Pixel.
+ */
+function distance( track ) {
+	const [ first, second ] = [ ...track.children ].filter(
+		( item ) => item.offsetWidth
+	);
+	return getContext().item && second
+		? Math.abs(
+				second.getBoundingClientRect().left -
+					first.getBoundingClientRect().left
+			)
+		: track.clientWidth * STEP;
+}
+
+/**
  * @param {number} direction -1 zurück, 1 vor.
  */
 function step( direction ) {
@@ -35,7 +55,7 @@ function step( direction ) {
 	}
 	const sign = isRtl( track ) ? -1 : 1;
 	track.scrollBy( {
-		left: direction * sign * track.clientWidth * STEP,
+		left: direction * sign * distance( track ),
 		behavior: scrollBehavior(),
 	} );
 }
@@ -52,6 +72,17 @@ store( 'cf65/scroller', {
 			if ( ! getContext().start ) {
 				step( -1 );
 			}
+		},
+		grab( event ) {
+			startDrag( getElement().ref, event );
+		},
+		/**
+		 * Bilder und Links nicht als Datei ziehen.
+		 *
+		 * @param {DragEvent} event Beginn des Ziehens.
+		 */
+		noDrag( event ) {
+			event.preventDefault();
 		},
 		next() {
 			if ( ! getContext().end ) {

@@ -8,7 +8,9 @@
  *   `role="group"`),
  * - auf Wunsch Pfeile samt Interactivity-Direktiven (Store
  *   `cf65/scroller`, src/blocks/horizontal-scroller/view.js); sie
- *   verschwinden, wenn der Inhalt in den Bereich passt.
+ *   verschwinden, wenn der Inhalt in den Bereich passt,
+ * - auf Wunsch das Ziehen mit der Maus,
+ * - Klassen für die Lage der Pfeile und einen eigenen Scrollbalken.
  *
  * @package Cf65\Blocks
  */
@@ -47,6 +49,26 @@ final class ScrollerRenderer {
 	}
 
 	/**
+	 * Klassen des Wrappers (Spiegel von
+	 * src/blocks/horizontal-scroller/runtime.js).
+	 *
+	 * @param array<mixed> $attributes Attribute.
+	 * @return list<string>
+	 */
+	public static function classes( array $attributes ): array {
+		$classes  = array();
+		$position = $attributes['arrowPosition'] ?? null;
+		if ( true === ( $attributes['showArrows'] ?? false ) && \in_array( $position, array( 'top', 'sides' ), true ) ) {
+			$classes[] = 'has-arrows-' . $position;
+		}
+		$is_set = static fn ( string $name ): bool => '' !== ( $attributes[ $name ] ?? '' );
+		if ( 'none' !== ( $attributes['scrollbar'] ?? null ) && ( $is_set( 'scrollbarSize' ) || $is_set( 'scrollbarRadius' ) ) ) {
+			$classes[] = 'has-scrollbar-style';
+		}
+		return $classes;
+	}
+
+	/**
 	 * Pfeile.
 	 *
 	 * @param string $track ID der Spur.
@@ -81,15 +103,19 @@ final class ScrollerRenderer {
 		}
 		$attributes = null !== $instance ? $instance->attributes : ( \is_array( $block['attrs'] ?? null ) ? $block['attrs'] : array() );
 		$arrows     = true === ( $attributes['showArrows'] ?? false );
+		$drag       = true === ( $attributes['dragScroll'] ?? false );
 		$label      = self::label( $attributes['label'] ?? null );
 
 		$tags = new \WP_HTML_Tag_Processor( $content );
 		if ( ! $tags->next_tag() ) {
 			return $content;
 		}
-		if ( $arrows ) {
+		foreach ( self::classes( $attributes ) as $class_name ) {
+			$tags->add_class( $class_name );
+		}
+		if ( $arrows || $drag ) {
 			$tags->set_attribute( 'data-wp-interactive', self::STORE );
-			$tags->set_attribute( 'data-wp-context', '{"start":true,"end":false}' );
+			$tags->set_attribute( 'data-wp-context', 'item' === ( $attributes['arrowStep'] ?? null ) ? '{"start":true,"end":false,"item":true}' : '{"start":true,"end":false}' );
 			$tags->set_attribute( 'data-wp-class--is-static', 'state.isStatic' );
 			$tags->set_attribute( 'data-wp-init', 'callbacks.update' );
 			$tags->set_attribute( 'data-wp-on-async-window--resize', 'callbacks.update' );
@@ -103,15 +129,22 @@ final class ScrollerRenderer {
 		$tags->set_attribute( 'tabindex', '0' );
 		$tags->set_attribute( 'role', '' !== $label ? 'region' : 'group' );
 		$tags->set_attribute( 'aria-label', '' !== $label ? $label : \__( 'Scrollbarer Bereich', 'cf65-blocks' ) );
-		if ( $arrows ) {
+		if ( $arrows || $drag ) {
 			$tags->set_attribute( 'data-wp-on-async--scroll', 'callbacks.update' );
+		}
+		if ( $drag ) {
+			$tags->add_class( 'is-draggable' );
+			$tags->set_attribute( 'data-wp-on--pointerdown', 'actions.grab' );
+			$tags->set_attribute( 'data-wp-on--dragstart', 'actions.noDrag' );
 		}
 
 		$html = $tags->get_updated_html();
+		if ( $arrows || $drag ) {
+			self::register_state();
+		}
 		if ( ! $arrows ) {
 			return $html;
 		}
-		self::register_state();
 		$position = \strrpos( $html, '</div>' );
 		return false === $position ? $html : \substr_replace( $html, self::arrows( $track ), $position, 0 );
 	}

@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { nearestIndex, offsetTo, scrollEdges } from '../scroll-track';
+import {
+	nearestIndex,
+	offsetTo,
+	scrollEdges,
+	snapDelta,
+} from '../scroll-track';
 
 const rect = ( left, width ) => ( { left, right: left + width } );
 
@@ -28,6 +33,27 @@ describe( 'offsetTo', () => {
 		const item = rect( 600, 400 );
 		expect( offsetTo( track, item ) ).toBe( 500 );
 		expect( offsetTo( track, rect( -300, 400 ), true ) ).toBe( -400 );
+	} );
+} );
+
+describe( 'snapDelta', () => {
+	const track = rect( 0, 400 );
+	const items = [ rect( -130, 200 ), rect( 90, 200 ), rect( 310, 200 ) ];
+
+	it( 'findet den nächsten Rastpunkt', () => {
+		expect( snapDelta( track, items, { align: 'start' } ) ).toBe( 90 );
+		expect( snapDelta( track, items, { align: 'center' } ) ).toBe( -10 );
+		expect(
+			snapDelta( track, items, { align: 'start', padding: 50 } )
+		).toBe( 40 );
+		expect( snapDelta( track, items, { align: 'start', rtl: true } ) ).toBe(
+			-110
+		);
+	} );
+
+	it( 'ohne Einrasten oder Elemente: 0', () => {
+		expect( snapDelta( track, items, { align: 'none' } ) ).toBe( 0 );
+		expect( snapDelta( track, [], { align: 'start' } ) ).toBe( 0 );
 	} );
 } );
 

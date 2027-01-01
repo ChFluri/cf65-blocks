@@ -1099,15 +1099,58 @@ describe( 'Weitere Blöcke', () => {
 		const { first } = convert(
 			block(
 				'horizontal-scroller',
-				{ horizontalScrollerColumnWidth: 170 },
+				{ horizontalScrollerColumnWidth: 170, scrollbarHeight: 1 },
 				`<div>${ column( {}, text() ) }</div>`
 			)
 		);
+		expect( first.attributes ).toMatchObject( {
+			snap: 'center',
+			snapType: 'mandatory',
+			scrollbar: 'none',
+			dragScroll: true,
+		} );
+		expect( first.attributes.scrollbarSize ).toBeUndefined();
+		expect( first.attributes.customCss ).toBeUndefined();
 		expect( first.attributes.itemWidth ).toEqual( { desktop: '170px' } );
 		expect( first.innerBlocks[ 0 ].name ).toBe( 'cf65/columns' );
 		expect( first.innerBlocks[ 0 ].innerBlocks[ 0 ].name ).toBe(
 			'cf65/column'
 		);
+	} );
+} );
+
+describe( 'Horizontal Scroller', () => {
+	it( 'übernimmt Scrollbalken, Höhe, Einzug und Spaltenabstand', () => {
+		const { first, notes } = convert(
+			block(
+				'horizontal-scroller',
+				{
+					columnSpacing: 20,
+					horizontalScrollerHeight: 240,
+					horizontalScrollerLeftOffset: 30,
+					horizontalScrollerLeftOffsetMobile: 10,
+					horizontalScrollerSnap: 'none',
+					showScrollbar: true,
+					scrollbarHeight: 6,
+					scrollbarThumbColor: '#ff0000',
+					scrollbarThumbRadius: 3,
+				},
+				`<div>${ column( {}, text() ) }</div>`
+			)
+		);
+		expect( notes ).toEqual( [] );
+		expect( first.attributes ).toMatchObject( {
+			snap: 'none',
+			trackHeight: { desktop: '240px' },
+			startOffset: { desktop: '30px', mobile: '10px' },
+			scrollbarColor: '#ff0000',
+			scrollbarTrackColor: '#eeeeee',
+			scrollbarSize: '6px',
+			scrollbarRadius: '3px',
+		} );
+		expect( first.attributes.snapType ).toBeUndefined();
+		expect( first.attributes.scrollbar ).toBeUndefined();
+		expect( first.attributes.customCss ).toBeUndefined();
 	} );
 } );
 

@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T11:40:30+00:00",
+    "translation-revision-date": "2027-01-01T11:59:02+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/horizontal-scroller\/index.js",
     "domain": "messages",
@@ -55,17 +55,197 @@
             "Ger\u00e4t": [
                 "Device"
             ],
+            "Icon-Gr\u00f6sse": [
+                "Icon size"
+            ],
             "Farben": [
                 "Colors"
             ],
             "Text": [
                 "Text"
             ],
+            "Keiner": [
+                "None"
+            ],
+            "Klein": [
+                "Small"
+            ],
+            "Mittel": [
+                "Medium"
+            ],
+            "Gross": [
+                "Large"
+            ],
+            "Schwarzweiss": [
+                "Black and white"
+            ],
+            "Sepia": [
+                "Sepia"
+            ],
+            "Heller": [
+                "Brighter"
+            ],
+            "Dunkler": [
+                "Darker"
+            ],
+            "Mehr Kontrast": [
+                "More contrast"
+            ],
+            "Kr\u00e4ftige Farben": [
+                "Vivid colors"
+            ],
+            "Blasse Farben": [
+                "Faded colors"
+            ],
+            "Unscharf": [
+                "Blurred"
+            ],
+            "Helligkeit": [
+                "Brightness"
+            ],
+            "Kontrast": [
+                "Contrast"
+            ],
+            "S\u00e4ttigung": [
+                "Saturation"
+            ],
+            "Graustufen": [
+                "Grayscale"
+            ],
+            "Farbton (Grad)": [
+                "Hue (degrees)"
+            ],
+            "Unsch\u00e4rfe (px)": [
+                "Blur (px)"
+            ],
             "Standard": [
                 "Default"
             ],
+            "Links": [
+                "Left"
+            ],
+            "Zentriert": [
+                "Center"
+            ],
+            "Rechts": [
+                "Right"
+            ],
+            "Gr\u00f6sse": [
+                "Size"
+            ],
+            "Mitte": [
+                "Middle"
+            ],
+            "Oben": [
+                "Top"
+            ],
+            "Unten": [
+                "Bottom"
+            ],
             "Abstand": [
                 "Gap"
+            ],
+            "Eigener Wert": [
+                "Custom value"
+            ],
+            "Dieser Schatten hat mehrere Lagen (z. B. aus Stackable) und bleibt so. F\u00fcr die Regler zuerst eine Voreinstellung w\u00e4hlen.": [
+                "This shadow has several layers (e.g. from Stackable) and stays as it is. To use the sliders, choose a preset first."
+            ],
+            "Schattenfarbe": [
+                "Shadow color"
+            ],
+            "Versatz waagrecht": [
+                "Horizontal offset"
+            ],
+            "Versatz senkrecht": [
+                "Vertical offset"
+            ],
+            "Weichheit": [
+                "Softness"
+            ],
+            "Ausdehnung": [
+                "Spread"
+            ],
+            "Schatten nach innen": [
+                "Inner shadow"
+            ],
+            "Durchgezogen": [
+                "Solid"
+            ],
+            "Gestrichelt": [
+                "Dashed"
+            ],
+            "Gepunktet": [
+                "Dotted"
+            ],
+            "Doppelt": [
+                "Double"
+            ],
+            "Rahmen": [
+                "Border"
+            ],
+            "oben": [
+                "top"
+            ],
+            "rechts": [
+                "right"
+            ],
+            "unten": [
+                "bottom"
+            ],
+            "links": [
+                "left"
+            ],
+            "Ecken einzeln einstellen": [
+                "Set corners individually"
+            ],
+            "Seiten einzeln einstellen": [
+                "Set sides individually"
+            ],
+            "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
+                "Set together (removes the individual values)"
+            ],
+            "Anheben": [
+                "Lift"
+            ],
+            "Stark anheben": [
+                "Lift more"
+            ],
+            "Absenken": [
+                "Lower"
+            ],
+            "Vergr\u00f6ssern": [
+                "Enlarge"
+            ],
+            "Verkleinern": [
+                "Shrink"
+            ],
+            "oben links": [
+                "top left"
+            ],
+            "oben rechts": [
+                "top right"
+            ],
+            "unten rechts": [
+                "bottom right"
+            ],
+            "unten links": [
+                "bottom left"
+            ],
+            "Eckenradius": [
+                "Border radius"
+            ],
+            "Rahmen & Schatten": [
+                "Border & shadow"
+            ],
+            "Rahmenbreite": [
+                "Border width"
+            ],
+            "Rahmenfarbe": [
+                "Border color"
+            ],
+            "Schatten": [
+                "Shadow"
             ],
             "Bezeichnung": [
                 "Label"
@@ -91,26 +271,98 @@
             "Ausgeblendet": [
                 "Hidden"
             ],
+            "Gleiche H\u00f6he": [
+                "Equal height"
+            ],
+            "Unter dem Inhalt": [
+                "Below the content"
+            ],
+            "\u00dcber dem Inhalt": [
+                "Above the content"
+            ],
+            "Links und rechts": [
+                "Left and right"
+            ],
+            "Aussen": [
+                "Outer edges"
+            ],
+            "Fast ganze Breite": [
+                "Almost the full width"
+            ],
+            "Ein Element": [
+                "One item"
+            ],
             "Scroller": [
                 "Scroller"
             ],
             "F\u00fcr Screenreader, z. B. \u201eNeue Produkte\u201c.": [
                 "For screen readers, e.g. \u201cNew products\u201d."
             ],
-            "Erscheinen nur, wenn der Inhalt breiter ist als der Bereich.": [
-                "Only appear when the content is wider than the area."
-            ],
             "Breite je Element": [
                 "Width per element"
             ],
+            "H\u00f6he": [
+                "Height"
+            ],
+            "Ausrichtung senkrecht": [
+                "Vertical alignment"
+            ],
+            "Einzug am Anfang": [
+                "Offset at the start"
+            ],
+            "Bedienung & Pfeile": [
+                "Controls & arrows"
+            ],
             "Einrasten": [
                 "Snapping"
+            ],
+            "Immer einrasten": [
+                "Always snap"
+            ],
+            "Sonst nur, wenn ein Element schon fast an seinem Platz ist.": [
+                "Otherwise only when an item is already close to its position."
+            ],
+            "Mit der Maus ziehen": [
+                "Drag with the mouse"
+            ],
+            "Auf Handy und Tablet geht Wischen immer. Text l\u00e4sst sich dann mit der Maus nicht mehr markieren.": [
+                "Swiping always works on phones and tablets. Text can then no longer be selected with the mouse."
+            ],
+            "Erscheinen nur, wenn der Inhalt breiter ist als der Bereich.": [
+                "Only appear when the content is wider than the area."
+            ],
+            "Lage der Pfeile": [
+                "Arrow position"
+            ],
+            "Ausrichtung der Pfeile": [
+                "Arrow alignment"
+            ],
+            "Ein Klick scrollt um": [
+                "One click scrolls by"
             ],
             "Scrollbalken": [
                 "Scrollbar"
             ],
             "Ohne Scrollbalken und ohne Pfeile ist kaum zu erkennen, dass der Bereich scrollt.": [
                 "Without a scrollbar and without arrows, it is hard to tell that the area scrolls."
+            ],
+            "Balken": [
+                "Bar"
+            ],
+            "Schiene": [
+                "Track"
+            ],
+            "H\u00f6he des Balkens": [
+                "Bar height"
+            ],
+            "Rundung des Balkens": [
+                "Bar radius"
+            ],
+            "Firefox \u00fcbernimmt nur die Farben, Handys zeigen ihren eigenen Balken.": [
+                "Firefox only applies the colors, phones show their own scrollbar."
+            ],
+            "Rahmen & Schatten der Pfeile": [
+                "Arrow border & shadow"
             ]
         }
     }

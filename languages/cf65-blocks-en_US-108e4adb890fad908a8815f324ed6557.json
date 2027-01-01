@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T11:40:30+00:00",
+    "translation-revision-date": "2027-01-01T11:59:02+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/icon-label\/index.js",
     "domain": "messages",
@@ -463,14 +463,14 @@
             "Textschatten": [
                 "Text shadow"
             ],
+            "Ausrichtung senkrecht": [
+                "Vertical alignment"
+            ],
             "Drehung (Grad)": [
                 "Rotation (degrees)"
             ],
             "Deckkraft des Icons": [
                 "Icon opacity"
-            ],
-            "Ausrichtung senkrecht": [
-                "Vertical alignment"
             ],
             "Abstand Icon \u2013 Text": [
                 "Space icon \u2013 text"

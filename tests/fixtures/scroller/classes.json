@@ -1,0 +1,9 @@
+[
+	{"attributes": {}, "classes": []},
+	{"attributes": {"arrowPosition": "sides"}, "classes": []},
+	{"attributes": {"showArrows": true, "arrowPosition": "sides"}, "classes": ["has-arrows-sides"]},
+	{"attributes": {"showArrows": true, "arrowPosition": "x\" y"}, "classes": []},
+	{"attributes": {"showArrows": true, "arrowPosition": "top", "scrollbarSize": "6px"}, "classes": ["has-arrows-top", "has-scrollbar-style"]},
+	{"attributes": {"scrollbarRadius": "3px"}, "classes": ["has-scrollbar-style"]},
+	{"attributes": {"scrollbar": "none", "scrollbarSize": "6px"}, "classes": []}
+]

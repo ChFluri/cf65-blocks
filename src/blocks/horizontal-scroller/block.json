@@ -26,7 +26,45 @@
 		},
 		"arrowColor": { "type": "string" },
 		"arrowBackground": { "type": "string" },
-		"textColor": { "type": "string" }
+		"textColor": { "type": "string" },
+		"dragScroll": { "type": "boolean", "default": false },
+		"arrowPosition": {
+			"type": "string",
+			"enum": [ "top", "sides" ]
+		},
+		"arrowStep": {
+			"type": "string",
+			"enum": [ "item" ]
+		},
+		"snapType": { "type": "string" },
+		"trackHeight": { "type": "object" },
+		"alignItems": { "type": "object" },
+		"startOffset": { "type": "object" },
+		"scrollbarColor": { "type": "string" },
+		"scrollbarColorHover": { "type": "string" },
+		"scrollbarTrackColor": { "type": "string" },
+		"scrollbarSize": { "type": "string" },
+		"scrollbarRadius": { "type": "string" },
+		"arrowColorHover": { "type": "string" },
+		"arrowBackgroundHover": { "type": "string" },
+		"arrowAlign": { "type": "object" },
+		"arrowSize": { "type": "object" },
+		"arrowIconSize": { "type": "object" },
+		"arrowRadius": { "type": "string" },
+		"arrowRadiusTopLeft": { "type": "string" },
+		"arrowRadiusTopRight": { "type": "string" },
+		"arrowRadiusBottomRight": { "type": "string" },
+		"arrowRadiusBottomLeft": { "type": "string" },
+		"arrowBorderWidth": { "type": "object" },
+		"arrowBorderWidthTop": { "type": "object" },
+		"arrowBorderWidthRight": { "type": "object" },
+		"arrowBorderWidthBottom": { "type": "object" },
+		"arrowBorderWidthLeft": { "type": "object" },
+		"arrowBorderStyle": { "type": "string" },
+		"arrowBorderColor": { "type": "string" },
+		"arrowBorderColorHover": { "type": "string" },
+		"arrowShadow": { "type": "string" },
+		"arrowShadowHover": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -44,7 +82,8 @@
 				"padding",
 				"border",
 				"shadow",
-				"backgroundColor"
+				"backgroundColor",
+				"backgroundImage"
 			],
 			"styles": [
 				{
@@ -81,7 +120,219 @@
 					"property": "--cf65-scroller-arrow-bg",
 					"type": "color"
 				},
-				{ "attr": "textColor", "property": "color", "type": "color" }
+				{ "attr": "textColor", "property": "color", "type": "color" },
+				{
+					"attr": "snapType",
+					"property": "--cf65-scroller-snap-type",
+					"type": "enum",
+					"values": [ "mandatory" ]
+				},
+				{
+					"attr": "trackHeight",
+					"property": "height",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-scroller__track"
+				},
+				{
+					"attr": "alignItems",
+					"property": "align-items",
+					"type": "enum",
+					"values": [ "flex-start", "center", "flex-end", "stretch" ],
+					"responsive": true,
+					"selector": " .cf65-scroller__track"
+				},
+				{
+					"attr": "startOffset",
+					"property": "--cf65-scroller-offset",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "scrollbarColor",
+					"property": "--cf65-scroller-thumb",
+					"type": "color",
+					"selector": " .cf65-scroller__track",
+					"with": {
+						"scrollbar-color": "var(--cf65-scroller-thumb,currentcolor) var(--cf65-scroller-rail,transparent)"
+					}
+				},
+				{
+					"attr": "scrollbarColorHover",
+					"property": "--cf65-scroller-thumb",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-scroller__track",
+					"with": {
+						"scrollbar-color": "var(--cf65-scroller-thumb,currentcolor) var(--cf65-scroller-rail,transparent)"
+					}
+				},
+				{
+					"attr": "scrollbarTrackColor",
+					"property": "--cf65-scroller-rail",
+					"type": "color",
+					"selector": " .cf65-scroller__track",
+					"with": {
+						"scrollbar-color": "var(--cf65-scroller-thumb,currentcolor) var(--cf65-scroller-rail,transparent)"
+					}
+				},
+				{
+					"attr": "scrollbarSize",
+					"property": "--cf65-scroller-bar-size",
+					"type": "length"
+				},
+				{
+					"attr": "scrollbarRadius",
+					"property": "--cf65-scroller-bar-radius",
+					"type": "length"
+				},
+				{
+					"attr": "arrowColorHover",
+					"property": "color",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-scroller__arrow"
+				},
+				{
+					"attr": "arrowBackgroundHover",
+					"property": "background-color",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-scroller__arrow"
+				},
+				{
+					"attr": "arrowAlign",
+					"property": "justify-content",
+					"type": "enum",
+					"values": [
+						"flex-start",
+						"center",
+						"flex-end",
+						"space-between"
+					],
+					"responsive": true,
+					"selector": " .cf65-scroller__arrows"
+				},
+				{
+					"attr": "arrowSize",
+					"property": "--cf65-scroller-arrow-size",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "arrowIconSize",
+					"property": "--cf65-scroller-arrow-icon",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "arrowRadius",
+					"property": "border-radius",
+					"type": "length",
+					"selector": " .cf65-scroller__arrow"
+				},
+				{
+					"attr": "arrowRadiusTopLeft",
+					"property": "border-top-left-radius",
+					"type": "length",
+					"selector": " .cf65-scroller__arrow"
+				},
+				{
+					"attr": "arrowRadiusTopRight",
+					"property": "border-top-right-radius",
+					"type": "length",
+					"selector": " .cf65-scroller__arrow"
+				},
+				{
+					"attr": "arrowRadiusBottomRight",
+					"property": "border-bottom-right-radius",
+					"type": "length",
+					"selector": " .cf65-scroller__arrow"
+				},
+				{
+					"attr": "arrowRadiusBottomLeft",
+					"property": "border-bottom-left-radius",
+					"type": "length",
+					"selector": " .cf65-scroller__arrow"
+				},
+				{
+					"attr": "arrowBorderWidth",
+					"property": "border-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-scroller__arrow",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "arrowBorderWidthTop",
+					"property": "border-top-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-scroller__arrow",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "arrowBorderWidthRight",
+					"property": "border-right-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-scroller__arrow",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "arrowBorderWidthBottom",
+					"property": "border-bottom-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-scroller__arrow",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "arrowBorderWidthLeft",
+					"property": "border-left-width",
+					"type": "length",
+					"responsive": true,
+					"selector": " .cf65-scroller__arrow",
+					"with": { "border-style": "solid" }
+				},
+				{
+					"attr": "arrowBorderStyle",
+					"property": "border-style",
+					"type": "enum",
+					"values": [ "none", "solid", "dashed", "dotted", "double" ],
+					"selector": " .cf65-scroller__arrow"
+				},
+				{
+					"attr": "arrowBorderColor",
+					"property": "border-color",
+					"type": "color",
+					"selector": " .cf65-scroller__arrow"
+				},
+				{
+					"attr": "arrowBorderColorHover",
+					"property": "border-color",
+					"type": "color",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-scroller__arrow"
+				},
+				{
+					"attr": "arrowShadow",
+					"property": "box-shadow",
+					"type": "shadow",
+					"selector": " .cf65-scroller__arrow"
+				},
+				{
+					"attr": "arrowShadowHover",
+					"property": "box-shadow",
+					"type": "shadow",
+					"state": "hover",
+					"hoverScope": "selector",
+					"selector": " .cf65-scroller__arrow"
+				}
 			]
 		}
 	},
