@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T14:31:23+00:00",
+    "translation-revision-date": "2027-01-01T14:49:39+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/posts\/index.js",
     "domain": "messages",
@@ -64,6 +64,12 @@
             "%s, Regler": [
                 "%s, slider"
             ],
+            "Mittel": [
+                "Medium"
+            ],
+            "Gross": [
+                "Large"
+            ],
             "Desktop": [
                 "Desktop"
             ],
@@ -84,12 +90,6 @@
             ],
             "Text": [
                 "Text"
-            ],
-            "Mittel": [
-                "Medium"
-            ],
-            "Gross": [
-                "Large"
             ],
             "Abstand": [
                 "Gap"

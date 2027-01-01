@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T14:31:23+00:00",
+    "translation-revision-date": "2027-01-01T14:49:39+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/image\/index.js",
     "domain": "messages",
@@ -45,21 +45,6 @@
             ],
             "%s, Regler": [
                 "%s, slider"
-            ],
-            "Desktop": [
-                "Desktop"
-            ],
-            "Tablet": [
-                "Tablet"
-            ],
-            "Mobil": [
-                "Mobile"
-            ],
-            "Ger\u00e4t": [
-                "Device"
-            ],
-            "Farben": [
-                "Colors"
             ],
             "Keiner": [
                 "None"
@@ -115,6 +100,18 @@
             "Unsch\u00e4rfe (px)": [
                 "Blur (px)"
             ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
             "Standard": [
                 "Default"
             ],
@@ -129,12 +126,6 @@
             ],
             "Blocksatz": [
                 "Justify"
-            ],
-            "Textausrichtung": [
-                "Text alignment"
-            ],
-            "Ausrichtung": [
-                "Alignment"
             ],
             "100 \u2013 Haarfein": [
                 "100 \u2013 Thin"
@@ -189,6 +180,15 @@
             ],
             "Linie oben": [
                 "Overline"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Textausrichtung": [
+                "Text alignment"
+            ],
+            "Ausrichtung": [
+                "Alignment"
             ],
             "Breite": [
                 "Width"

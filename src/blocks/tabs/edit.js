@@ -12,13 +12,20 @@ import {
 	useInnerBlocksProps,
 } from '@wordpress/block-editor';
 import { createBlock } from '@wordpress/blocks';
-import { Button, PanelBody, SelectControl } from '@wordpress/components';
+import {
+	Button,
+	PanelBody,
+	SelectControl,
+	ToggleControl,
+} from '@wordpress/components';
 import { useDispatch, useSelect } from '@wordpress/data';
 import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 
 import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
+import { WEIGHT_OPTIONS } from '../../components/text-style-panels';
+import LengthControl from '../../components/length-control';
 import ResponsiveLength from '../../components/responsive-length';
 import { TitleLevelControl } from '../../components/title-level';
 import { withPanels } from '../../extensions/panels/definitions';
@@ -185,6 +192,33 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									setAttributes( { titleLevel: next } )
 								}
 							/>
+							<ToggleControl
+								__nextHasNoMarginBottom
+								label={ __(
+									'Reiter füllen die ganze Breite',
+									'cf65-blocks'
+								) }
+								help={ __(
+									'Gilt für Reiter oben.',
+									'cf65-blocks'
+								) }
+								checked={ attributes.tabFill === '1 1 0%' }
+								onChange={ ( next ) =>
+									setAttributes( {
+										tabFill: next ? '1 1 0%' : undefined,
+									} )
+								}
+							/>
+							<LengthControl
+								label={ __(
+									'Eckenradius der Reiter',
+									'cf65-blocks'
+								) }
+								value={ attributes.tabRadius }
+								onChange={ ( next ) =>
+									setAttributes( { tabRadius: next } )
+								}
+							/>
 							<ResponsiveLength
 								{ ...props }
 								attribute="tabGap"
@@ -212,42 +246,88 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						</PanelBody>
 					}
 					style={
-						<ColorPanel
-							title={ __( 'Farben', 'cf65-blocks' ) }
-							colorSettings={ [
-								color(
-									'tabColor',
-									__( 'Reiter', 'cf65-blocks' )
-								),
-								color(
-									'tabBackground',
-									__( 'Reiter-Hintergrund', 'cf65-blocks' )
-								),
-								color(
-									'activeColor',
-									__( 'Aktiver Reiter', 'cf65-blocks' )
-								),
-								color(
-									'activeBackground',
-									__(
-										'Aktiver Reiter, Hintergrund',
+						<>
+							<PanelBody
+								title={ __(
+									'Schrift der Reiter',
+									'cf65-blocks'
+								) }
+							>
+								<ResponsiveLength
+									{ ...props }
+									attribute="tabSize"
+									label={ __(
+										'Schriftgrösse',
 										'cf65-blocks'
-									)
-								),
-								color(
-									'indicatorColor',
-									__( 'Markierung aktiv', 'cf65-blocks' )
-								),
-								color(
-									'borderColor',
-									__( 'Linie', 'cf65-blocks' )
-								),
-								color(
-									'textColor',
-									__( 'Text', 'cf65-blocks' )
-								),
-							] }
-						/>
+									) }
+								/>
+								<SelectControl
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+									label={ __(
+										'Schriftstärke',
+										'cf65-blocks'
+									) }
+									value={ attributes.tabWeight ?? '' }
+									options={ WEIGHT_OPTIONS }
+									onChange={ ( next ) =>
+										setAttributes( {
+											tabWeight: next || undefined,
+										} )
+									}
+								/>
+							</PanelBody>
+							<ColorPanel
+								title={ __( 'Farben', 'cf65-blocks' ) }
+								colorSettings={ [
+									color(
+										'tabColor',
+										__( 'Reiter', 'cf65-blocks' )
+									),
+									color(
+										'tabBackground',
+										__(
+											'Reiter-Hintergrund',
+											'cf65-blocks'
+										)
+									),
+									color(
+										'tabHoverColor',
+										__( 'Reiter (Hover)', 'cf65-blocks' )
+									),
+									color(
+										'tabHoverBackground',
+										__(
+											'Reiter-Hintergrund (Hover)',
+											'cf65-blocks'
+										)
+									),
+									color(
+										'activeColor',
+										__( 'Aktiver Reiter', 'cf65-blocks' )
+									),
+									color(
+										'activeBackground',
+										__(
+											'Aktiver Reiter, Hintergrund',
+											'cf65-blocks'
+										)
+									),
+									color(
+										'indicatorColor',
+										__( 'Markierung aktiv', 'cf65-blocks' )
+									),
+									color(
+										'borderColor',
+										__( 'Linie', 'cf65-blocks' )
+									),
+									color(
+										'textColor',
+										__( 'Text', 'cf65-blocks' )
+									),
+								] }
+							/>
+						</>
 					}
 				/>
 			</InspectorControls>

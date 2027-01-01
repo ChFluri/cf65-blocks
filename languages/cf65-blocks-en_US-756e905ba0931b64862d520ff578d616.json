@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T14:31:23+00:00",
+    "translation-revision-date": "2027-01-01T14:49:39+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/countdown\/index.js",
     "domain": "messages",
@@ -86,12 +86,6 @@
             "Ger\u00e4t": [
                 "Device"
             ],
-            "Farben": [
-                "Colors"
-            ],
-            "Text": [
-                "Text"
-            ],
             "Standard": [
                 "Default"
             ],
@@ -100,6 +94,12 @@
             ],
             "Rechts": [
                 "Right"
+            ],
+            "Farben": [
+                "Colors"
+            ],
+            "Text": [
+                "Text"
             ],
             "Ausrichtung": [
                 "Alignment"

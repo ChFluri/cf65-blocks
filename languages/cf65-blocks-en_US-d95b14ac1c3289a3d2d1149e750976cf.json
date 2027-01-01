@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T14:31:23+00:00",
+    "translation-revision-date": "2027-01-01T14:49:39+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/carousel\/index.js",
     "domain": "messages",
@@ -55,6 +55,60 @@
             "%s, Regler": [
                 "%s, slider"
             ],
+            "Keiner": [
+                "None"
+            ],
+            "Klein": [
+                "Small"
+            ],
+            "Mittel": [
+                "Medium"
+            ],
+            "Gross": [
+                "Large"
+            ],
+            "Schwarzweiss": [
+                "Black and white"
+            ],
+            "Sepia": [
+                "Sepia"
+            ],
+            "Heller": [
+                "Brighter"
+            ],
+            "Dunkler": [
+                "Darker"
+            ],
+            "Mehr Kontrast": [
+                "More contrast"
+            ],
+            "Kr\u00e4ftige Farben": [
+                "Vivid colors"
+            ],
+            "Blasse Farben": [
+                "Faded colors"
+            ],
+            "Unscharf": [
+                "Blurred"
+            ],
+            "Helligkeit": [
+                "Brightness"
+            ],
+            "Kontrast": [
+                "Contrast"
+            ],
+            "S\u00e4ttigung": [
+                "Saturation"
+            ],
+            "Graustufen": [
+                "Grayscale"
+            ],
+            "Farbton (Grad)": [
+                "Hue (degrees)"
+            ],
+            "Unsch\u00e4rfe (px)": [
+                "Blur (px)"
+            ],
             "Desktop": [
                 "Desktop"
             ],
@@ -66,6 +120,18 @@
             ],
             "Ger\u00e4t": [
                 "Device"
+            ],
+            "Standard": [
+                "Default"
+            ],
+            "Links": [
+                "Left"
+            ],
+            "Zentriert": [
+                "Center"
+            ],
+            "Rechts": [
+                "Right"
             ],
             "Solid": [
                 "Solid"
@@ -135,72 +201,6 @@
             ],
             "Text": [
                 "Text"
-            ],
-            "Keiner": [
-                "None"
-            ],
-            "Klein": [
-                "Small"
-            ],
-            "Mittel": [
-                "Medium"
-            ],
-            "Gross": [
-                "Large"
-            ],
-            "Schwarzweiss": [
-                "Black and white"
-            ],
-            "Sepia": [
-                "Sepia"
-            ],
-            "Heller": [
-                "Brighter"
-            ],
-            "Dunkler": [
-                "Darker"
-            ],
-            "Mehr Kontrast": [
-                "More contrast"
-            ],
-            "Kr\u00e4ftige Farben": [
-                "Vivid colors"
-            ],
-            "Blasse Farben": [
-                "Faded colors"
-            ],
-            "Unscharf": [
-                "Blurred"
-            ],
-            "Helligkeit": [
-                "Brightness"
-            ],
-            "Kontrast": [
-                "Contrast"
-            ],
-            "S\u00e4ttigung": [
-                "Saturation"
-            ],
-            "Graustufen": [
-                "Grayscale"
-            ],
-            "Farbton (Grad)": [
-                "Hue (degrees)"
-            ],
-            "Unsch\u00e4rfe (px)": [
-                "Blur (px)"
-            ],
-            "Standard": [
-                "Default"
-            ],
-            "Links": [
-                "Left"
-            ],
-            "Zentriert": [
-                "Center"
-            ],
-            "Rechts": [
-                "Right"
             ],
             "Ausrichtung": [
                 "Alignment"

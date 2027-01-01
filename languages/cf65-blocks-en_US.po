@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: English (United States)\n"
 "Last-Translator: cf65\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2027-01-01T14:31:23+00:00\n"
+"PO-Revision-Date: 2027-01-01T14:49:39+00:00\n"
 "POT-Creation-Date: 2026-12-10T10:18:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: cf65 Blocks 1.4.0\n"
@@ -1377,6 +1377,395 @@ msgstr "%s, slider"
 
 #: build/blocks/accordion/index.js:3
 #: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:1
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:1
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:1
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:1
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:6
+#: build/editor/index.js:16
+msgid "Keiner"
+msgstr "None"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Klein"
+msgstr "Small"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:5
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Mittel"
+msgstr "Medium"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/posts/index.js:5
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Gross"
+msgstr "Large"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Schwarzweiss"
+msgstr "Black and white"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Sepia"
+msgstr "Sepia"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Heller"
+msgstr "Brighter"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Dunkler"
+msgstr "Darker"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Mehr Kontrast"
+msgstr "More contrast"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Kräftige Farben"
+msgstr "Vivid colors"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Blasse Farben"
+msgstr "Faded colors"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Unscharf"
+msgstr "Blurred"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Helligkeit"
+msgstr "Brightness"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Kontrast"
+msgstr "Contrast"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:3
+#: build/blocks/image-box/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Sättigung"
+msgstr "Saturation"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Graustufen"
+msgstr "Grayscale"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Farbton (Grad)"
+msgstr "Hue (degrees)"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Unschärfe (px)"
+msgstr "Blur (px)"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
 #: build/blocks/button-group/index.js:2
 #: build/blocks/button/index.js:3
 #: build/blocks/call-to-action/index.js:3
@@ -1573,6 +1962,490 @@ msgstr "Mobile"
 #: build/editor/index.js:3
 msgid "Gerät"
 msgstr "Device"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button-group/index.js:1
+#: build/blocks/button/index.js:3
+#: build/blocks/call-to-action/index.js:2
+#: build/blocks/card/index.js:2
+#: build/blocks/carousel-slide/index.js:1
+#: build/blocks/carousel/index.js:1
+#: build/blocks/carousel/index.js:3
+#: build/blocks/column/index.js:2
+#: build/blocks/columns/index.js:2
+#: build/blocks/count-up/index.js:1
+#: build/blocks/count-up/index.js:3
+#: build/blocks/countdown/index.js:3
+#: build/blocks/divider/index.js:3
+#: build/blocks/expand/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:1
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:1
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-box/index.js:2
+#: build/blocks/icon-button/index.js:1
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:1
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:1
+#: build/blocks/icon/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image-box/index.js:2
+#: build/blocks/image-box/index.js:3
+#: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:2
+#: build/blocks/price/index.js:2
+#: build/blocks/pricing-box/index.js:2
+#: build/blocks/social-buttons/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/tabs/index.js:4
+#: build/blocks/team-member/index.js:2
+#: build/blocks/testimonial/index.js:2
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:1
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:6
+#: build/editor/index.js:16
+#: build/settings/index.js:15
+msgid "Standard"
+msgstr "Default"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button-group/index.js:1
+#: build/blocks/button/index.js:3
+#: build/blocks/call-to-action/index.js:2
+#: build/blocks/card/index.js:2
+#: build/blocks/carousel-slide/index.js:1
+#: build/blocks/carousel-slide/index.js:2
+#: build/blocks/carousel/index.js:3
+#: build/blocks/column/index.js:2
+#: build/blocks/column/index.js:3
+#: build/blocks/columns/index.js:2
+#: build/blocks/count-up/index.js:1
+#: build/blocks/count-up/index.js:3
+#: build/blocks/countdown/index.js:3
+#: build/blocks/divider/index.js:3
+#: build/blocks/expand/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-box/index.js:2
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image-box/index.js:2
+#: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:2
+#: build/blocks/price/index.js:2
+#: build/blocks/pricing-box/index.js:2
+#: build/blocks/progress-circle/index.js:3
+#: build/blocks/social-buttons/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/table-of-contents/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/team-member/index.js:2
+#: build/blocks/testimonial/index.js:2
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Links"
+msgstr "Left"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/carousel/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "Zentriert"
+msgstr "Center"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button-group/index.js:1
+#: build/blocks/button/index.js:3
+#: build/blocks/call-to-action/index.js:2
+#: build/blocks/card/index.js:2
+#: build/blocks/carousel-slide/index.js:1
+#: build/blocks/carousel-slide/index.js:2
+#: build/blocks/carousel/index.js:3
+#: build/blocks/column/index.js:2
+#: build/blocks/column/index.js:3
+#: build/blocks/columns/index.js:2
+#: build/blocks/count-up/index.js:1
+#: build/blocks/count-up/index.js:3
+#: build/blocks/countdown/index.js:3
+#: build/blocks/divider/index.js:3
+#: build/blocks/expand/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/hero/index.js:3
+#: build/blocks/horizontal-scroller/index.js:3
+#: build/blocks/icon-box/index.js:2
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image-box/index.js:2
+#: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:2
+#: build/blocks/price/index.js:2
+#: build/blocks/pricing-box/index.js:2
+#: build/blocks/progress-circle/index.js:3
+#: build/blocks/social-buttons/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/team-member/index.js:2
+#: build/blocks/testimonial/index.js:2
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:16
+msgid "Rechts"
+msgstr "Right"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "Blocksatz"
+msgstr "Justify"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "100 – Haarfein"
+msgstr "100 – Thin"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "200 – Extraleicht"
+msgstr "200 – Extra light"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "300 – Leicht"
+msgstr "300 – Light"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "400 – Normal"
+msgstr "400 – Normal"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "500 – Medium"
+msgstr "500 – Medium"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "600 – Halbfett"
+msgstr "600 – Semibold"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "700 – Fett"
+msgstr "700 – Bold"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "800 – Extrafett"
+msgstr "800 – Extra bold"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "900 – Schwarz"
+msgstr "900 – Black"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:6
+msgid "Normal"
+msgstr "Normal"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/settings/index.js:15
+msgid "GROSSBUCHSTABEN"
+msgstr "UPPERCASE"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/settings/index.js:15
+msgid "kleinbuchstaben"
+msgstr "lowercase"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/settings/index.js:15
+msgid "Wortanfänge Gross"
+msgstr "Capitalize Words"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "Kursiv"
+msgstr "Italic"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+#: build/editor/index.js:2
+#: build/settings/index.js:15
+msgid "Keine"
+msgstr "None"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "Unterstrichen"
+msgstr "Underline"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "Durchgestrichen"
+msgstr "Strikethrough"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-button/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/icon/index.js:5
+#: build/blocks/image/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:3
+#: build/blocks/text/index.js:3
+#: build/blocks/video-popup/index.js:3
+msgid "Linie oben"
+msgstr "Overline"
 
 #: build/blocks/accordion/index.js:3
 #: build/blocks/posts/index.js:3
@@ -1895,6 +2768,10 @@ msgid "Dreht sich beim Öffnen um 180°."
 msgstr "Rotates by 180° when opened."
 
 #: build/blocks/accordion/index.js:3
+msgid "Icon vor dem Titel"
+msgstr "Icon before the title"
+
+#: build/blocks/accordion/index.js:3
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/table-of-contents/index.js:3
 #: build/blocks/timeline/index.js:3
@@ -1922,6 +2799,37 @@ msgstr "Content padding"
 #: build/blocks/video-popup/index.js:3
 msgid "Icon-Grösse"
 msgstr "Icon size"
+
+#: build/blocks/accordion/index.js:3
+msgid "Titel der Einträge"
+msgstr "Item titles"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/blockquote/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/number-box/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:5
+#: build/blocks/text/index.js:3
+msgid "Schriftgrösse"
+msgstr "Font size"
+
+#: build/blocks/accordion/index.js:3
+#: build/blocks/button/index.js:3
+#: build/blocks/count-up/index.js:3
+#: build/blocks/heading/index.js:3
+#: build/blocks/icon-label/index.js:3
+#: build/blocks/icon-list/index.js:3
+#: build/blocks/subtitle/index.js:3
+#: build/blocks/tabs/index.js:5
+#: build/blocks/text/index.js:3
+#: build/settings/index.js:15
+msgid "Schriftstärke"
+msgstr "Font weight"
 
 #: build/blocks/accordion/index.js:3
 #: build/blocks/blockquote/index.js:3
@@ -1972,12 +2880,24 @@ msgid "Titel-Hintergrund"
 msgstr "Title background"
 
 #: build/blocks/accordion/index.js:3
+msgid "Titel (Hover)"
+msgstr "Title (hover)"
+
+#: build/blocks/accordion/index.js:3
+msgid "Titel-Hintergrund (Hover)"
+msgstr "Title background (hover)"
+
+#: build/blocks/accordion/index.js:3
 msgid "Titel (geöffnet)"
 msgstr "Title (open)"
 
 #: build/blocks/accordion/index.js:3
 msgid "Titel-Hintergrund (geöffnet)"
 msgstr "Title background (open)"
+
+#: build/blocks/accordion/index.js:3
+msgid "Icon (geöffnet)"
+msgstr "Icon (open)"
 
 #: build/blocks/accordion/index.js:3
 msgid "Trennlinie"
@@ -2014,521 +2934,6 @@ msgstr "Divider line"
 #: build/settings/index.js:15
 msgid "Text"
 msgstr "Text"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:1
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:1
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:1
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:1
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:1
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:1
-#: build/blocks/icon/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:1
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:6
-#: build/editor/index.js:16
-msgid "Keiner"
-msgstr "None"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Klein"
-msgstr "Small"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/posts/index.js:5
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Mittel"
-msgstr "Medium"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/posts/index.js:5
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Gross"
-msgstr "Large"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Schwarzweiss"
-msgstr "Black and white"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Sepia"
-msgstr "Sepia"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Heller"
-msgstr "Brighter"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Dunkler"
-msgstr "Darker"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Mehr Kontrast"
-msgstr "More contrast"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Kräftige Farben"
-msgstr "Vivid colors"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Blasse Farben"
-msgstr "Faded colors"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Unscharf"
-msgstr "Blurred"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Helligkeit"
-msgstr "Brightness"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Kontrast"
-msgstr "Contrast"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:3
-#: build/blocks/image-box/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Sättigung"
-msgstr "Saturation"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Graustufen"
-msgstr "Grayscale"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Farbton (Grad)"
-msgstr "Hue (degrees)"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Unschärfe (px)"
-msgstr "Blur (px)"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button-group/index.js:1
-#: build/blocks/button/index.js:3
-#: build/blocks/call-to-action/index.js:2
-#: build/blocks/card/index.js:2
-#: build/blocks/carousel-slide/index.js:1
-#: build/blocks/carousel/index.js:1
-#: build/blocks/carousel/index.js:3
-#: build/blocks/column/index.js:2
-#: build/blocks/columns/index.js:2
-#: build/blocks/count-up/index.js:1
-#: build/blocks/count-up/index.js:3
-#: build/blocks/countdown/index.js:3
-#: build/blocks/divider/index.js:3
-#: build/blocks/expand/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:1
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:1
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-box/index.js:2
-#: build/blocks/icon-button/index.js:1
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:1
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:1
-#: build/blocks/icon/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image-box/index.js:2
-#: build/blocks/image-box/index.js:3
-#: build/blocks/image/index.js:3
-#: build/blocks/number-box/index.js:2
-#: build/blocks/price/index.js:2
-#: build/blocks/pricing-box/index.js:2
-#: build/blocks/social-buttons/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/tabs/index.js:4
-#: build/blocks/team-member/index.js:2
-#: build/blocks/testimonial/index.js:2
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:1
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:6
-#: build/editor/index.js:16
-#: build/settings/index.js:15
-msgid "Standard"
-msgstr "Default"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button-group/index.js:1
-#: build/blocks/button/index.js:3
-#: build/blocks/call-to-action/index.js:2
-#: build/blocks/card/index.js:2
-#: build/blocks/carousel-slide/index.js:1
-#: build/blocks/carousel-slide/index.js:2
-#: build/blocks/carousel/index.js:3
-#: build/blocks/column/index.js:2
-#: build/blocks/column/index.js:3
-#: build/blocks/columns/index.js:2
-#: build/blocks/count-up/index.js:1
-#: build/blocks/count-up/index.js:3
-#: build/blocks/countdown/index.js:3
-#: build/blocks/divider/index.js:3
-#: build/blocks/expand/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-box/index.js:2
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image-box/index.js:2
-#: build/blocks/image/index.js:3
-#: build/blocks/number-box/index.js:2
-#: build/blocks/price/index.js:2
-#: build/blocks/pricing-box/index.js:2
-#: build/blocks/progress-circle/index.js:3
-#: build/blocks/social-buttons/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/table-of-contents/index.js:3
-#: build/blocks/team-member/index.js:2
-#: build/blocks/testimonial/index.js:2
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Links"
-msgstr "Left"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/carousel/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-msgid "Zentriert"
-msgstr "Center"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button-group/index.js:1
-#: build/blocks/button/index.js:3
-#: build/blocks/call-to-action/index.js:2
-#: build/blocks/card/index.js:2
-#: build/blocks/carousel-slide/index.js:1
-#: build/blocks/carousel-slide/index.js:2
-#: build/blocks/carousel/index.js:3
-#: build/blocks/column/index.js:2
-#: build/blocks/column/index.js:3
-#: build/blocks/columns/index.js:2
-#: build/blocks/count-up/index.js:1
-#: build/blocks/count-up/index.js:3
-#: build/blocks/countdown/index.js:3
-#: build/blocks/divider/index.js:3
-#: build/blocks/expand/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/hero/index.js:3
-#: build/blocks/horizontal-scroller/index.js:3
-#: build/blocks/icon-box/index.js:2
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image-box/index.js:2
-#: build/blocks/image/index.js:3
-#: build/blocks/number-box/index.js:2
-#: build/blocks/price/index.js:2
-#: build/blocks/pricing-box/index.js:2
-#: build/blocks/progress-circle/index.js:3
-#: build/blocks/social-buttons/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/team-member/index.js:2
-#: build/blocks/testimonial/index.js:2
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:16
-msgid "Rechts"
-msgstr "Right"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-msgid "Blocksatz"
-msgstr "Justify"
 
 #: build/blocks/blockquote/index.js:3
 #: build/blocks/button/index.js:3
@@ -2578,282 +2983,6 @@ msgstr "Alignment"
 #: build/blocks/button/index.js:3
 #: build/blocks/count-up/index.js:3
 #: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-msgid "100 – Haarfein"
-msgstr "100 – Thin"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-msgid "200 – Extraleicht"
-msgstr "200 – Extra light"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-msgid "300 – Leicht"
-msgstr "300 – Light"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-msgid "400 – Normal"
-msgstr "400 – Normal"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-msgid "500 – Medium"
-msgstr "500 – Medium"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-msgid "600 – Halbfett"
-msgstr "600 – Semibold"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-msgid "700 – Fett"
-msgstr "700 – Bold"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-msgid "800 – Extrafett"
-msgstr "800 – Extra bold"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-msgid "900 – Schwarz"
-msgstr "900 – Black"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:6
-msgid "Normal"
-msgstr "Normal"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/settings/index.js:15
-msgid "GROSSBUCHSTABEN"
-msgstr "UPPERCASE"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/settings/index.js:15
-msgid "kleinbuchstaben"
-msgstr "lowercase"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/settings/index.js:15
-msgid "Wortanfänge Gross"
-msgstr "Capitalize Words"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-msgid "Kursiv"
-msgstr "Italic"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-#: build/editor/index.js:2
-#: build/settings/index.js:15
-msgid "Keine"
-msgstr "None"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-msgid "Unterstrichen"
-msgstr "Underline"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-msgid "Durchgestrichen"
-msgstr "Strikethrough"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-button/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/icon/index.js:5
-#: build/blocks/image/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/blocks/video-popup/index.js:3
-msgid "Linie oben"
-msgstr "Overline"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/subtitle/index.js:3
@@ -2861,18 +2990,6 @@ msgstr "Overline"
 #: build/settings/index.js:15
 msgid "Typografie"
 msgstr "Typography"
-
-#: build/blocks/blockquote/index.js:3
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/number-box/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-msgid "Schriftgrösse"
-msgstr "Font size"
 
 #: build/blocks/blockquote/index.js:3
 #: build/blocks/carousel/index.js:3
@@ -3534,17 +3651,6 @@ msgstr "Spread"
 #: build/editor/index.js:16
 msgid "Schatten nach innen"
 msgstr "Inner shadow"
-
-#: build/blocks/button/index.js:3
-#: build/blocks/count-up/index.js:3
-#: build/blocks/heading/index.js:3
-#: build/blocks/icon-label/index.js:3
-#: build/blocks/icon-list/index.js:3
-#: build/blocks/subtitle/index.js:3
-#: build/blocks/text/index.js:3
-#: build/settings/index.js:15
-msgid "Schriftstärke"
-msgstr "Font weight"
 
 #: build/blocks/button/index.js:3
 #: build/blocks/carousel/index.js:1
@@ -6165,6 +6271,18 @@ msgid "Ausrichtung der Reiter"
 msgstr "Tab alignment"
 
 #: build/blocks/tabs/index.js:5
+msgid "Reiter füllen die ganze Breite"
+msgstr "Tabs fill the full width"
+
+#: build/blocks/tabs/index.js:5
+msgid "Gilt für Reiter oben."
+msgstr "Applies to tabs at the top."
+
+#: build/blocks/tabs/index.js:5
+msgid "Eckenradius der Reiter"
+msgstr "Tab corner radius"
+
+#: build/blocks/tabs/index.js:5
 msgid "Abstand zwischen Reitern"
 msgstr "Space between tabs"
 
@@ -6173,12 +6291,24 @@ msgid "Innenabstand Reiter"
 msgstr "Tab padding"
 
 #: build/blocks/tabs/index.js:5
+msgid "Schrift der Reiter"
+msgstr "Tab typography"
+
+#: build/blocks/tabs/index.js:5
 msgid "Reiter"
 msgstr "Tab"
 
 #: build/blocks/tabs/index.js:5
 msgid "Reiter-Hintergrund"
 msgstr "Tab background"
+
+#: build/blocks/tabs/index.js:5
+msgid "Reiter (Hover)"
+msgstr "Tab (hover)"
+
+#: build/blocks/tabs/index.js:5
+msgid "Reiter-Hintergrund (Hover)"
+msgstr "Tab background (hover)"
 
 #: build/blocks/tabs/index.js:5
 msgid "Aktiver Reiter"

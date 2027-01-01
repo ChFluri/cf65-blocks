@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T14:31:23+00:00",
+    "translation-revision-date": "2027-01-01T14:49:39+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -48,54 +48,6 @@
             ],
             "%s, Regler": [
                 "%s, slider"
-            ],
-            "Desktop": [
-                "Desktop"
-            ],
-            "Tablet": [
-                "Tablet"
-            ],
-            "Mobil": [
-                "Mobile"
-            ],
-            "Ger\u00e4t": [
-                "Device"
-            ],
-            "Solid": [
-                "Solid"
-            ],
-            "Regular": [
-                "Regular"
-            ],
-            "Light": [
-                "Light"
-            ],
-            "Thin": [
-                "Thin"
-            ],
-            "Duotone": [
-                "Duotone"
-            ],
-            "Sharp Solid": [
-                "Sharp Solid"
-            ],
-            "Sharp Regular": [
-                "Sharp Regular"
-            ],
-            "Sharp Light": [
-                "Sharp Light"
-            ],
-            "Sharp Thin": [
-                "Sharp Thin"
-            ],
-            "Sharp Duotone": [
-                "Sharp Duotone"
-            ],
-            "Marken": [
-                "Brands"
-            ],
-            "Stil": [
-                "Style"
             ],
             "Keiner": [
                 "None"
@@ -151,6 +103,18 @@
             "Unsch\u00e4rfe (px)": [
                 "Blur (px)"
             ],
+            "Desktop": [
+                "Desktop"
+            ],
+            "Tablet": [
+                "Tablet"
+            ],
+            "Mobil": [
+                "Mobile"
+            ],
+            "Ger\u00e4t": [
+                "Device"
+            ],
             "Standard": [
                 "Default"
             ],
@@ -165,6 +129,42 @@
             ],
             "Keine": [
                 "None"
+            ],
+            "Solid": [
+                "Solid"
+            ],
+            "Regular": [
+                "Regular"
+            ],
+            "Light": [
+                "Light"
+            ],
+            "Thin": [
+                "Thin"
+            ],
+            "Duotone": [
+                "Duotone"
+            ],
+            "Sharp Solid": [
+                "Sharp Solid"
+            ],
+            "Sharp Regular": [
+                "Sharp Regular"
+            ],
+            "Sharp Light": [
+                "Sharp Light"
+            ],
+            "Sharp Thin": [
+                "Sharp Thin"
+            ],
+            "Sharp Duotone": [
+                "Sharp Duotone"
+            ],
+            "Marken": [
+                "Brands"
+            ],
+            "Stil": [
+                "Style"
             ],
             "Gr\u00f6sse": [
                 "Size"

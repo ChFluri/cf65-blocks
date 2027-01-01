@@ -34,7 +34,13 @@
 		"activeBackground": { "type": "string" },
 		"indicatorColor": { "type": "string" },
 		"borderColor": { "type": "string" },
-		"textColor": { "type": "string" }
+		"textColor": { "type": "string" },
+		"tabSize": { "type": "object" },
+		"tabWeight": { "type": "string" },
+		"tabHoverColor": { "type": "string" },
+		"tabHoverBackground": { "type": "string" },
+		"tabRadius": { "type": "string" },
+		"tabFill": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -109,7 +115,50 @@
 					"property": "--cf65-tabs-border",
 					"type": "color"
 				},
-				{ "attr": "textColor", "property": "color", "type": "color" }
+				{ "attr": "textColor", "property": "color", "type": "color" },
+				{
+					"attr": "tabSize",
+					"property": "--cf65-tabs-size",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "tabWeight",
+					"property": "--cf65-tabs-weight",
+					"type": "enum",
+					"values": [
+						"100",
+						"200",
+						"300",
+						"400",
+						"500",
+						"600",
+						"700",
+						"800",
+						"900"
+					]
+				},
+				{
+					"attr": "tabHoverColor",
+					"property": "--cf65-tabs-hover-color",
+					"type": "color"
+				},
+				{
+					"attr": "tabHoverBackground",
+					"property": "--cf65-tabs-hover-bg",
+					"type": "color"
+				},
+				{
+					"attr": "tabRadius",
+					"property": "--cf65-tabs-radius",
+					"type": "length"
+				},
+				{
+					"attr": "tabFill",
+					"property": "--cf65-tabs-fill",
+					"type": "enum",
+					"values": [ "1 1 0%" ]
+				}
 			]
 		}
 	},

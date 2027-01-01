@@ -3,11 +3,12 @@ import {
 	useBlockProps,
 	useInnerBlocksProps,
 } from '@wordpress/block-editor';
-import { PanelBody, ToggleControl } from '@wordpress/components';
+import { PanelBody, ToggleControl, SelectControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
+import { WEIGHT_OPTIONS } from '../../components/text-style-panels';
 import ResponsiveLength from '../../components/responsive-length';
 import { TitleLevelControl } from '../../components/title-level';
 import { withPanels } from '../../extensions/panels/definitions';
@@ -84,6 +85,19 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									setAttributes( { icon: next } )
 								}
 							/>
+							<ToggleControl
+								__nextHasNoMarginBottom
+								label={ __(
+									'Icon vor dem Titel',
+									'cf65-blocks'
+								) }
+								checked={ attributes.iconSide === '-1' }
+								onChange={ ( next ) =>
+									setAttributes( {
+										iconSide: next ? '-1' : undefined,
+									} )
+								}
+							/>
 							<ResponsiveLength
 								{ ...props }
 								attribute="gap"
@@ -116,42 +130,89 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						</PanelBody>
 					}
 					style={
-						<ColorPanel
-							title={ __( 'Farben', 'cf65-blocks' ) }
-							colorSettings={ [
-								color(
-									'titleColor',
-									__( 'Titel', 'cf65-blocks' )
-								),
-								color(
-									'titleBackground',
-									__( 'Titel-Hintergrund', 'cf65-blocks' )
-								),
-								color(
-									'titleOpenColor',
-									__( 'Titel (geöffnet)', 'cf65-blocks' )
-								),
-								color(
-									'titleOpenBackground',
-									__(
-										'Titel-Hintergrund (geöffnet)',
+						<>
+							<PanelBody
+								title={ __(
+									'Titel der Einträge',
+									'cf65-blocks'
+								) }
+							>
+								<ResponsiveLength
+									{ ...props }
+									attribute="titleSize"
+									label={ __(
+										'Schriftgrösse',
 										'cf65-blocks'
-									)
-								),
-								color(
-									'iconColor',
-									__( 'Icon', 'cf65-blocks' )
-								),
-								color(
-									'dividerColor',
-									__( 'Trennlinie', 'cf65-blocks' )
-								),
-								color(
-									'textColor',
-									__( 'Text', 'cf65-blocks' )
-								),
-							] }
-						/>
+									) }
+								/>
+								<SelectControl
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+									label={ __(
+										'Schriftstärke',
+										'cf65-blocks'
+									) }
+									value={ attributes.titleWeight ?? '' }
+									options={ WEIGHT_OPTIONS }
+									onChange={ ( next ) =>
+										setAttributes( {
+											titleWeight: next || undefined,
+										} )
+									}
+								/>
+							</PanelBody>
+							<ColorPanel
+								title={ __( 'Farben', 'cf65-blocks' ) }
+								colorSettings={ [
+									color(
+										'titleColor',
+										__( 'Titel', 'cf65-blocks' )
+									),
+									color(
+										'titleBackground',
+										__( 'Titel-Hintergrund', 'cf65-blocks' )
+									),
+									color(
+										'titleHoverColor',
+										__( 'Titel (Hover)', 'cf65-blocks' )
+									),
+									color(
+										'titleHoverBackground',
+										__(
+											'Titel-Hintergrund (Hover)',
+											'cf65-blocks'
+										)
+									),
+									color(
+										'titleOpenColor',
+										__( 'Titel (geöffnet)', 'cf65-blocks' )
+									),
+									color(
+										'titleOpenBackground',
+										__(
+											'Titel-Hintergrund (geöffnet)',
+											'cf65-blocks'
+										)
+									),
+									color(
+										'iconColor',
+										__( 'Icon', 'cf65-blocks' )
+									),
+									color(
+										'iconOpenColor',
+										__( 'Icon (geöffnet)', 'cf65-blocks' )
+									),
+									color(
+										'dividerColor',
+										__( 'Trennlinie', 'cf65-blocks' )
+									),
+									color(
+										'textColor',
+										__( 'Text', 'cf65-blocks' )
+									),
+								] }
+							/>
+						</>
 					}
 				/>
 			</InspectorControls>
