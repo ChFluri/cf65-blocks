@@ -14,17 +14,31 @@ import { parse as parseRaw } from '@wordpress/block-serialization-default-parser
 import { RawHTML } from '@wordpress/element';
 
 import { generateUniqueId } from '../extensions/unique-id';
-import { convertStackable, PREFIX } from './stackable';
+import { convertGreenshift, PREFIX as GREENSHIFT } from './greenshift';
+import { convertStackable, PREFIX as STACKABLE } from './stackable';
+
+/** Plugins, deren Blöcke sich umwandeln lassen. */
+const PREFIXES = [ STACKABLE, GREENSHIFT ];
+
+/**
+ * @param {string|null|undefined} name Blockname.
+ * @return {boolean} Ob der Block umgewandelt werden kann.
+ */
+const isForeign = ( name ) =>
+	PREFIXES.some( ( prefix ) => name?.startsWith( prefix ) );
 
 /** Icon-Name zu einem SVG: gleicher Inhalt, gleicher Name. */
-const ICON_PREFIX = 'custom-stackable-';
+const ICON_PREFIXES = {
+	[ STACKABLE ]: 'custom-stackable-',
+	[ GREENSHIFT ]: 'custom-greenshift-',
+};
 
 /**
  * @param {string} markup Gespeichertes Markup.
- * @return {boolean} Ob Stackable-Blöcke enthalten sind.
+ * @return {boolean} Ob Blöcke von Stackable oder Greenshift enthalten sind.
  */
-export const hasStackable = ( markup ) =>
-	markup.includes( `<!-- wp:${ PREFIX }` );
+export const hasForeign = ( markup ) =>
+	PREFIXES.some( ( prefix ) => markup.includes( `<!-- wp:${ prefix }` ) );
 
 /**
  * Kurze, stabile Kennung (FNV-1a mit zwei Startwerten).
@@ -102,8 +116,8 @@ function toBlocks( node ) {
 }
 
 /** Textblöcke, die ohne Text nichts anzeigen. */
-const TEXT_BLOCKS = [ 'text', 'heading', 'subtitle' ].map(
-	( name ) => PREFIX + name
+const TEXT_BLOCKS = [ 'text', 'heading', 'subtitle' ].flatMap( ( name ) =>
+	PREFIXES.map( ( prefix ) => prefix + name )
 );
 
 /**
@@ -120,7 +134,7 @@ function visibleText( html ) {
 }
 
 /**
- * Ob alle Stackable-Blöcke leere Textblöcke sind, z. B. Überreste in einem
+ * Ob alle Blöcke, die umgewandelt werden, leere Textblöcke sind, z. B. Überreste in einem
  * Post-Typ, dessen Editor-Inhalt nie angezeigt wird.
  *
  * @param {Object[]} blocks Geparste Blöcke.
@@ -128,17 +142,37 @@ function visibleText( html ) {
  */
 const isEmptyContent = ( blocks ) =>
 	blocks.every( ( { blockName, innerBlocks = [], innerHTML } ) =>
-		blockName?.startsWith( PREFIX )
+		isForeign( blockName )
 			? TEXT_BLOCKS.includes( blockName ) && ! visibleText( innerHTML )
 			: isEmptyContent( innerBlocks )
 	);
 
 /**
+ * Teilt die Blöcke der obersten Ebene in Abschnitte pro Plugin.
+ *
+ * @param {Object[]} raw Geparste Blöcke.
+ * @return {{prefix: string, blocks: Object[]}[]} Abschnitte.
+ */
+function runs( raw ) {
+	const contains = ( { blockName, innerBlocks = [] } ) =>
+		blockName?.startsWith( GREENSHIFT ) || innerBlocks.some( contains );
+	const result = [];
+	for ( const block of raw ) {
+		const prefix = contains( block ) ? GREENSHIFT : STACKABLE;
+		if ( result.at( -1 )?.prefix !== prefix ) {
+			result.push( { prefix, blocks: [] } );
+		}
+		result.at( -1 ).blocks.push( block );
+	}
+	return result;
+}
+
+/**
  * @param {string} markup  Gespeichertes Markup.
  * @param {string} [theme] Kürzel des Themes der Website.
  * @return {{nodes: Object[], notes: Object[], icons: Object<string, string>, count: number, empty: boolean}}
- * Knoten, Hinweise, benötigte Icons (Name → SVG), Anzahl Stackable-Blöcke,
- * die ersetzt werden, und ob sie alle ohne sichtbaren Inhalt sind.
+ * Knoten, Hinweise, benötigte Icons (Name → SVG), Anzahl Blöcke, die
+ * ersetzt werden, und ob sie alle ohne sichtbaren Inhalt sind.
  */
 export function analyse(
 	markup,
@@ -148,20 +182,26 @@ export function analyse(
 	const raw = parseRaw( markup ).filter(
 		( block ) => block.blockName || block.innerHTML.trim()
 	);
-	const { nodes, notes } = convertStackable(
-		raw,
-		( svg ) => {
-			const name = ICON_PREFIX + hash( svg );
-			icons[ name ] = svg;
-			return name;
-		},
-		theme
-	);
+	const register = ( prefix ) => ( svg ) => {
+		const name = ICON_PREFIXES[ prefix ] + hash( svg );
+		icons[ name ] = svg;
+		return name;
+	};
+	const nodes = [];
+	const notes = [];
+	for ( const { prefix, blocks } of runs( raw ) ) {
+		const result =
+			prefix === GREENSHIFT
+				? convertGreenshift( blocks, register( prefix ), theme )
+				: convertStackable( blocks, register( prefix ), theme );
+		nodes.push( ...result.nodes );
+		notes.push( ...result.notes );
+	}
 	const total = ( list ) =>
 		list.reduce(
 			( sum, block ) =>
 				sum +
-				( block.blockName?.startsWith( PREFIX ) ? 1 : 0 ) +
+				( isForeign( block.blockName ) ? 1 : 0 ) +
 				total( block.innerBlocks ?? [] ),
 			0
 		);

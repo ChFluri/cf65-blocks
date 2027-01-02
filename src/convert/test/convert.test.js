@@ -10,13 +10,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { convertCss } from '../../advanced/custom-css';
 import { registerDefinitions } from '../../blocks/definitions';
-import {
-	analyse,
-	buildBlocks,
-	buildMarkup,
-	hash,
-	hasStackable,
-} from '../build';
+import { analyse, buildBlocks, buildMarkup, hash, hasForeign } from '../build';
 import { add, color, length } from '../values';
 
 const { getBlockType, parse, registerBlockType, serialize } = blocksApi;
@@ -1489,7 +1483,7 @@ describe( 'Was nicht umgewandelt wird', () => {
 			columns( {}, column( {}, shortcode + text() ) )
 		);
 		expect( markup ).toContain( shortcode );
-		expect( hasStackable( markup ) ).toBe( false );
+		expect( hasForeign( markup ) ).toBe( false );
 		expect( count ).toBe( 3 );
 	} );
 
@@ -1577,7 +1571,7 @@ describe( 'Sammelumwandlung ohne Editor', () => {
 		for ( const part of [ ...foreign, inside ] ) {
 			expect( markup ).toContain( part );
 		}
-		expect( hasStackable( markup ) ).toBe( false );
+		expect( hasForeign( markup ) ).toBe( false );
 		expect( markup ).not.toContain( 'cf65-convert' );
 		const ids = [ ...markup.matchAll( /"uniqueId":"([a-z0-9]{8})"/g ) ].map(
 			( match ) => match[ 1 ]
@@ -3035,5 +3029,229 @@ describe( 'Treue zum Original', () => {
 		expect(
 			list( '<style>.stk-1 li{margin-bottom:16px !important}</style>' )
 		).toEqual( { desktop: '36px' } );
+	} );
+} );
+
+describe( 'Greenshift', () => {
+	const gs = ( name, attributes, html = '' ) =>
+		`<!-- wp:greenshift-blocks/${ name } ${ JSON.stringify(
+			attributes
+		) } -->${ html }<!-- /wp:greenshift-blocks/${ name } -->`;
+	const heading = ( attributes = {}, content = 'Titel' ) =>
+		gs(
+			'heading',
+			attributes,
+			`<h2 class="gspb_heading">${ content }</h2>`
+		);
+	const col = ( attributes, ...inner ) =>
+		gs( 'row-column', attributes, `<div>${ inner.join( '' ) }</div>` );
+	const row = ( attributes, ...inner ) =>
+		gs(
+			'row',
+			attributes,
+			`<div><div class="gspb_row__content">${ inner.join( '' ) }</div></div>`
+		);
+	const SVG =
+		'<svg viewBox="0 0 24 24" width="15" height="15"><path d="M1 1h8v8H1z"></path></svg>';
+
+	it( 'wird erkannt und gezählt, auch neben Stackable', () => {
+		const markup = heading() + text();
+		expect( hasForeign( markup ) ).toBe( true );
+		const { count, blocks } = convert( markup );
+		expect( count ).toBe( 2 );
+		expect( blocks.map( ( { name } ) => name ) ).toEqual( [
+			'cf65/heading',
+			'cf65/text',
+		] );
+	} );
+
+	it( 'Zeile und Spalten mit Werten pro Gerät', () => {
+		const { first, notes } = convert(
+			row(
+				{},
+				col(
+					{
+						width: '6',
+						spacing: {
+							padding: {
+								values: {
+									top: [ '40px', null, null, '20px' ],
+								},
+							},
+						},
+					},
+					heading( { typography: { size: [ '40px', '30px' ] } } )
+				),
+				col( { width: '6' }, heading() )
+			)
+		);
+		expect( notes ).toEqual( [] );
+		expect( first.name ).toBe( 'cf65/columns' );
+		expect( first.innerBlocks ).toHaveLength( 2 );
+		const [ one ] = first.innerBlocks;
+		expect( one.attributes.paddingTop ).toEqual( {
+			desktop: '40px',
+			mobile: '20px',
+		} );
+		expect( one.innerBlocks[ 0 ].attributes ).toMatchObject( {
+			content: 'Titel',
+			fontSize: { desktop: '40px', tablet: '30px' },
+		} );
+	} );
+
+	it( 'Button: Breite am Link, Icon in der Grösse des SVG', () => {
+		const { first, icons } = convert(
+			gs(
+				'buttonbox',
+				{
+					buttonContent: 'Los',
+					blockWidth: {
+						widthType: 'custom',
+						customWidth: { value: [ '100%' ] },
+					},
+					enableIcon: true,
+					iconRight: true,
+					iconBox_icon: { iconSize: [ null, '12px' ] },
+				},
+				`<div><a class="gspb-buttonbox" href="/ziel"><span class="gspb-buttonbox-title">Los</span><span class="gspb-buttonbox-icon">${ SVG }</span></a></div>`
+			)
+		);
+		expect( first.name ).toBe( 'cf65/button' );
+		expect( first.attributes ).toMatchObject( {
+			content: 'Los',
+			url: '/ziel',
+			width: { desktop: '100%' },
+			iconPosition: 'row-reverse',
+			iconSize: { desktop: '15px', tablet: '12px' },
+		} );
+		expect( first.attributes.customCss ?? '' ).not.toContain( 'width' );
+		expect( Object.keys( icons )[ 0 ] ).toMatch( /^custom-greenshift-/ );
+	} );
+
+	it( 'Icon: Höhe 0 heisst nicht gesetzt', () => {
+		const { first, notes } = convert(
+			gs(
+				'iconbox',
+				{ iconBox_icon: { iconSize: [ '50px' ], iconSizeY: [ 0 ] } },
+				`<div>${ SVG }</div>`
+			)
+		);
+		expect( first.attributes.size ).toEqual( { desktop: '50px' } );
+		expect( first.attributes.customCss ).toBeUndefined();
+		expect( notes ).toEqual( [] );
+	} );
+
+	it( 'Icon: zu aufwendige Zeichnung wird zum Bild', () => {
+		const { first } = convert(
+			gs(
+				'iconbox',
+				{
+					iconBox_icon: {
+						icon: { image: { id: 7, url: '/bild.svg' } },
+					},
+				},
+				`<div><svg viewBox="0 0 9 9"><path d="M${ '1 1'.repeat(
+					7000
+				) }"></path></svg></div>`
+			)
+		);
+		expect( first.name ).toBe( 'cf65/image' );
+		expect( first.attributes.url ).toBe( '/bild.svg' );
+	} );
+
+	const list = ( attributes ) =>
+		gs(
+			'iconlist',
+			{
+				iconsList: [ { content: 'A' }, { content: 'B' } ],
+				...attributes,
+			},
+			`<div>${ [ 'A', 'B' ]
+				.map(
+					( item ) =>
+						`<div class="gspb_iconsList__item">${ SVG }<span class="gspb_iconsList__item__text">${ item }</span></div>`
+				)
+				.join( '' ) }</div>`
+		);
+	const below = ( value ) => ( {
+		margin: { values: { bottom: [ value ] } },
+	} );
+
+	it( 'Icon-Liste: Abstand unter dem letzten Eintrag', () => {
+		const { first } = convert( list( { spacingList: below( '10px' ) } ) );
+		expect(
+			first.innerBlocks.map( ( b ) => b.attributes.content )
+		).toEqual( [ 'A', 'B' ] );
+		expect( first.attributes.gap ).toEqual( { desktop: '10px' } );
+		expect( first.attributes.styleMarginBottom ).toEqual( {
+			desktop: '10px',
+		} );
+		// Ränder fallen zusammen: Der grössere gilt.
+		expect(
+			convert(
+				list( {
+					spacingList: below( '10px' ),
+					spacing: below( '30px' ),
+				} )
+			).first.attributes.styleMarginBottom
+		).toEqual( { desktop: '30px' } );
+	} );
+
+	it( 'Fortschritt: Zeilenhöhe ist Schriftgrösse plus 8px', () => {
+		const { first } = convert(
+			gs( 'progressbar', {
+				title: 'Web',
+				progress: 65,
+				fontsize: [ 16 ],
+			} )
+		);
+		expect( first.attributes ).toMatchObject( {
+			label: 'Web',
+			value: 65,
+			labelSize: { desktop: '16px' },
+			labelLineHeight: { desktop: '1.5' },
+		} );
+	} );
+
+	it( 'Accordion mit Einträgen', () => {
+		const { first } = convert(
+			gs(
+				'accordion',
+				{ togglefirst: true },
+				`<div>${ gs(
+					'accordionitem',
+					{ title: 'Frage', open: true },
+					`<div>${ heading( {}, 'Antwort' ) }</div>`
+				) }</div>`
+			)
+		);
+		expect( first.name ).toBe( 'cf65/accordion' );
+		expect( first.innerBlocks[ 0 ].attributes ).toMatchObject( {
+			title: 'Frage',
+			open: true,
+		} );
+		expect( first.innerBlocks[ 0 ].innerBlocks[ 0 ].name ).toBe(
+			'cf65/heading'
+		);
+	} );
+
+	it( 'Zähler mit Beschriftung', () => {
+		const { first } = convert(
+			gs( 'counter', { end: 20, postfix: '+', label: 'Jahre' } )
+		);
+		const inner = first.innerBlocks[ 0 ].innerBlocks;
+		expect( inner.map( ( { name } ) => name ) ).toEqual( [
+			'cf65/count-up',
+			'cf65/text',
+		] );
+		expect( inner[ 0 ].attributes.number ).toBe( '20+' );
+	} );
+
+	it( 'Unbekanntes bleibt und wird gemeldet', () => {
+		const markup = gs( 'unbekannt', { id: 'gsbp-1' }, '<div>X</div>' );
+		const { count, notes, nodes } = analyse( markup );
+		expect( count ).toBe( 0 );
+		expect( notes ).toHaveLength( 1 );
+		expect( buildMarkup( nodes ) ).toBe( markup );
 	} );
 } );

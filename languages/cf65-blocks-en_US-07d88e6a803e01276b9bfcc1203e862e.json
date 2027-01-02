@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-02T11:49:09+00:00",
+    "translation-revision-date": "2027-01-02T12:21:20+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -1096,15 +1096,15 @@
             "%1$s: Einstellung \u201e%2$s\u201c wird nicht \u00fcbernommen.": [
                 "%1$s: the setting \u201c%2$s\u201d is not carried over."
             ],
-            "Stackable-Bl\u00f6cke umwandeln": [
-                "Convert Stackable blocks"
+            "In cf65-Bl\u00f6cke umwandeln": [
+                "Convert to cf65 blocks"
             ],
-            "%d Stackable-Block wird durch cf65-Bl\u00f6cke ersetzt.": [
-                "%d Stackable block will be replaced with cf65 blocks.",
-                "%d Stackable blocks will be replaced with cf65 blocks."
+            "%d Block wird durch cf65-Bl\u00f6cke ersetzt.": [
+                "%d block will be replaced with cf65 blocks.",
+                "%d blocks will be replaced with cf65 blocks."
             ],
-            "Dieser Inhalt enth\u00e4lt keine Stackable-Bl\u00f6cke, die sich umwandeln lassen.": [
-                "This content has no Stackable blocks that can be converted."
+            "Dieser Inhalt enth\u00e4lt keine Bl\u00f6cke von Stackable oder Greenshift, die sich umwandeln lassen.": [
+                "This content has no Stackable or Greenshift blocks that can be converted."
             ],
             "Mit deinem Konto geht beim Speichern eigenes CSS verloren, das f\u00fcr einen Teil der Gestaltung n\u00f6tig ist. Am besten wandelt ein Administrator diesen Inhalt um.": [
                 "With your account, custom CSS that part of the design needs is lost when saving. It is best if an administrator converts this content."
@@ -1118,9 +1118,9 @@
             "Abbrechen": [
                 "Cancel"
             ],
-            "%d Stackable-Block umgewandelt. Bitte pr\u00fcfen und speichern.": [
-                "%d Stackable block converted. Please check and save.",
-                "%d Stackable blocks converted. Please check and save."
+            "%d Block umgewandelt. Bitte pr\u00fcfen und speichern.": [
+                "%d block converted. Please check and save.",
+                "%d blocks converted. Please check and save."
             ],
             "Umwandeln": [
                 "Convert"

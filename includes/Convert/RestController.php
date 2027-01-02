@@ -1,6 +1,6 @@
 <?php
 /**
- * Sammelumwandlung: Inhalte mit Stackable-Blöcken finden, lesen, ersetzen und
+ * Sammelumwandlung: Inhalte mit Blöcken von Stackable oder Greenshift finden, lesen, ersetzen und
  * zurücksetzen (Tab „Umwandeln“ der Einstellungsseite). Umgewandelt wird im
  * Browser (`src/convert`), der Server speichert nur.
  *
@@ -30,7 +30,8 @@ final class RestController {
 	/** Inhalt vor der Umwandlung: `{content, hash}` (hash = umgewandelter Stand). */
 	public const BACKUP_META = '_cf65_blocks_convert_backup';
 
-	private const MARKER = '<!-- wp:stackable/';
+	/** Anfang der Blöcke, die sich umwandeln lassen (siehe `src/convert/build.js`). */
+	private const MARKERS = array( '<!-- wp:stackable/', '<!-- wp:greenshift-blocks/' );
 
 	private const MAX_POSTS = 1000;
 
@@ -132,20 +133,40 @@ final class RestController {
 	}
 
 	/**
-	 * Inhalte mit Stackable-Blöcken und bereits umgewandelte.
+	 * Ob Blöcke enthalten sind, die sich umwandeln lassen.
+	 *
+	 * @param string $content Inhalt.
+	 */
+	public static function has_foreign( string $content ): bool {
+		foreach ( self::MARKERS as $marker ) {
+			if ( \str_contains( $content, $marker ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Inhalte mit umwandelbaren Blöcken und bereits umgewandelte.
 	 */
 	public function index(): \WP_REST_Response {
 		global $wpdb;
 
 		$skipped = \implode( ',', \array_fill( 0, \count( self::SKIPPED_STATUS ), '%s' ) );
+		$matches = \implode( ' OR ', \array_fill( 0, \count( self::MARKERS ), 'p.post_content LIKE %s' ) );
 		$sql     = "SELECT p.ID FROM {$wpdb->posts} p WHERE p.post_type <> 'revision' AND p.post_status NOT IN ($skipped)
-			AND ( p.post_content LIKE %s OR EXISTS ( SELECT 1 FROM {$wpdb->postmeta} m WHERE m.post_id = p.ID AND m.meta_key = %s ) )
+			AND ( $matches OR EXISTS ( SELECT 1 FROM {$wpdb->postmeta} m WHERE m.post_id = p.ID AND m.meta_key = %s ) )
 			ORDER BY p.post_type, p.post_title, p.ID LIMIT %d";
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL -- Suche im Inhalt gibt es nicht als API; Platzhalter kommen aus der Konstante.
 		$ids = $wpdb->get_col(
 			(string) $wpdb->prepare(
 				$sql,
-				array( ...self::SKIPPED_STATUS, '%' . $wpdb->esc_like( self::MARKER ) . '%', self::BACKUP_META, self::MAX_POSTS )
+				array(
+					...self::SKIPPED_STATUS,
+					...\array_map( static fn( string $marker ): string => '%' . $wpdb->esc_like( $marker ) . '%', self::MARKERS ),
+					self::BACKUP_META,
+					self::MAX_POSTS,
+				)
 			)
 		);
 		// phpcs:enable
@@ -162,7 +183,7 @@ final class RestController {
 				'items'   => $list,
 				'canSave' => \current_user_can( 'unfiltered_html' ),
 				// Block-Widgets liegen in einer Option, nicht in einem Inhalt.
-				'widgets' => \str_contains( (string) \wp_json_encode( \get_option( 'widget_block', array() ), JSON_UNESCAPED_SLASHES ), 'wp:stackable/' ),
+				'widgets' => self::has_foreign( (string) \wp_json_encode( \get_option( 'widget_block', array() ), JSON_UNESCAPED_SLASHES ) ),
 			)
 		);
 	}
@@ -314,7 +335,7 @@ final class RestController {
 	 * Zeile der Liste.
 	 *
 	 * @param \WP_Post $post Inhalt.
-	 * @return array{id: int, title: string, type: string, status: string, edit: string, view: string, stackable: bool, converted: bool}
+	 * @return array{id: int, title: string, type: string, status: string, edit: string, view: string, foreign: bool, converted: bool}
 	 */
 	private static function describe( \WP_Post $post ): array {
 		$type   = \get_post_type_object( $post->post_type );
@@ -326,7 +347,7 @@ final class RestController {
 			'status'    => 'publish' !== $post->post_status && null !== $status && \is_string( $status->label ) ? $status->label : '',
 			'edit'      => (string) \get_edit_post_link( $post->ID, 'raw' ),
 			'view'      => \is_post_type_viewable( $post->post_type ) ? (string) \get_permalink( $post ) : '',
-			'stackable' => \str_contains( $post->post_content, self::MARKER ),
+			'foreign'   => self::has_foreign( $post->post_content ),
 			'converted' => \is_array( \get_post_meta( $post->ID, self::BACKUP_META, true ) ),
 		);
 	}

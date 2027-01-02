@@ -17,10 +17,21 @@ const stackable = ( content ) => `<!-- wp:paragraph -->
 <!-- /wp:stackable/column --></div></div>
 <!-- /wp:stackable/columns -->`;
 
+// Zeile mit Spalte und Überschrift aus Greenshift.
+const greenshift = (
+	content
+) => `<!-- wp:greenshift-blocks/row {"id":"gsbp-1"} -->
+<div class="wp-block-greenshift-blocks-row gspb_row"><div class="gspb_row__content"><!-- wp:greenshift-blocks/row-column {"id":"gsbp-2","width":"12"} -->
+<div class="wp-block-greenshift-blocks-row-column gspb_row__col--12"><!-- wp:greenshift-blocks/heading {"id":"gsbp-3","headingTag":"h3","headingContent":"${ content }","typography":{"color":"#ff0000"}} -->
+<h3 class="gspb_heading">${ content }</h3>
+<!-- /wp:greenshift-blocks/heading --></div>
+<!-- /wp:greenshift-blocks/row-column --></div></div>
+<!-- /wp:greenshift-blocks/row -->`;
+
 // Jeder Inhalt braucht mehrere Anfragen nacheinander.
 const SLOW = { timeout: 30000 };
 
-test.describe( 'Stackable-Blöcke gesammelt umwandeln', () => {
+test.describe( 'Blöcke gesammelt umwandeln', () => {
 	const created = [];
 
 	test.afterAll( async ( { requestUtils } ) => {
@@ -64,7 +75,7 @@ test.describe( 'Stackable-Blöcke gesammelt umwandeln', () => {
 		const row = ( title ) =>
 			page.getByRole( 'row' ).filter( { hasText: title } );
 		for ( const title of titles ) {
-			await expect( row( title ) ).toContainText( '3 Stackable', SLOW );
+			await expect( row( title ) ).toContainText( '3 Blöcke', SLOW );
 		}
 		// C abwählen; ohne bestätigte Sicherung bleibt der Knopf gesperrt.
 		await row( 'Sammel C' ).getByRole( 'checkbox' ).uncheck();
@@ -89,7 +100,7 @@ test.describe( 'Stackable-Blöcke gesammelt umwandeln', () => {
 		await row( 'Sammel A' )
 			.getByRole( 'button', { name: 'Zurücksetzen' } )
 			.click();
-		await expect( row( 'Sammel A' ) ).toContainText( '3 Stackable', SLOW );
+		await expect( row( 'Sammel A' ) ).toContainText( '3 Blöcke', SLOW );
 		expect( await raw( requestUtils, a ) ).toBe( original );
 
 		// Frontend und Editor.
@@ -114,6 +125,39 @@ test.describe( 'Stackable-Blöcke gesammelt umwandeln', () => {
 			'cf65/column',
 			'cf65/heading',
 		] );
+	} );
+
+	test( 'Greenshift: gefunden, umgewandelt, im Editor gültig', async ( {
+		admin,
+		page,
+		requestUtils,
+	} ) => {
+		const { id } = await requestUtils.rest( {
+			path: '/wp/v2/pages',
+			method: 'POST',
+			data: {
+				title: 'Sammel Greenshift',
+				status: 'publish',
+				content: greenshift( 'Grün' ),
+			},
+		} );
+		created.push( [ 'pages', id ] );
+		await admin.visitAdminPage( 'options-general.php', 'page=cf65-blocks' );
+		await page.getByRole( 'tab', { name: 'Umwandeln' } ).click();
+		const row = page
+			.getByRole( 'row' )
+			.filter( { hasText: 'Sammel Greenshift' } );
+		await expect( row ).toContainText( '3 Blöcke', SLOW );
+		await page.getByLabel( /Sicherung der Website/ ).check();
+		await page.getByRole( 'button', { name: /umwandeln$/ } ).click();
+		await expect( row ).toContainText( 'Umgewandelt', SLOW );
+		expect( await raw( requestUtils, [ 'pages', id ] ) ).not.toContain(
+			'greenshift'
+		);
+		await page.goto( `/?page_id=${ id }` );
+		await expect(
+			page.locator( 'h3.cf65-heading', { hasText: 'Grün' } )
+		).toHaveCSS( 'color', 'rgb(255, 0, 0)' );
 	} );
 
 	test( 'Gruppen nach Art, leere Überreste nicht vorausgewählt', async ( {
@@ -143,7 +187,7 @@ test.describe( 'Stackable-Blöcke gesammelt umwandeln', () => {
 			hasText: 'Gruppe Voll',
 		} );
 		await expect( empty ).toContainText( 'nur leere Blöcke', SLOW );
-		await expect( full ).toContainText( '3 Stackable', SLOW );
+		await expect( full ).toContainText( '3 Blöcke', SLOW );
 		await expect( full.getByRole( 'checkbox' ) ).toBeChecked( SLOW );
 		await expect( empty.getByRole( 'checkbox' ) ).not.toBeChecked();
 

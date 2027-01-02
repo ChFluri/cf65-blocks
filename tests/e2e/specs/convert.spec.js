@@ -34,7 +34,9 @@ const openDialog = async ( page ) => {
 		.getByRole( 'region', { name: /top bar/i } )
 		.getByRole( 'button', { name: 'Options', exact: true } )
 		.click();
-	const item = page.getByRole( 'menuitem', { name: /Stackable/ } );
+	const item = page.getByRole( 'menuitem', {
+		name: 'In cf65-Blöcke umwandeln',
+	} );
 	const panels = page.getByRole( 'menuitem', { name: 'Panels' } );
 	await expect( item.or( panels ).first() ).toBeVisible();
 	// Ab WP 7.2 liegen Einträge von Plugins in einem Untermenü.
@@ -94,7 +96,9 @@ test.describe( 'Stackable-Blöcke umwandeln', () => {
 		await admin.editPost( post.id );
 
 		await openDialog( page );
-		const dialog = page.getByRole( 'dialog', { name: /Stackable/ } );
+		const dialog = page.getByRole( 'dialog', {
+			name: 'In cf65-Blöcke umwandeln',
+		} );
 		await expect( dialog ).toContainText( '4 ' );
 		await dialog.locator( 'button.is-primary' ).click();
 		await expect( dialog ).toBeHidden();
@@ -147,7 +151,9 @@ test.describe( 'Stackable-Blöcke umwandeln', () => {
 		} );
 		await admin.editPost( linked.id );
 		await openDialog( page );
-		const dialog = page.getByRole( 'dialog', { name: /Stackable/ } );
+		const dialog = page.getByRole( 'dialog', {
+			name: 'In cf65-Blöcke umwandeln',
+		} );
 		await dialog.locator( 'button.is-primary' ).click();
 		await expect( dialog ).toBeHidden();
 		await page.evaluate( () =>
