@@ -27,6 +27,7 @@ export const ELEMENTS = [
 	'date',
 	'author',
 	'terms',
+	'comments',
 	'excerpt',
 	'button',
 ];

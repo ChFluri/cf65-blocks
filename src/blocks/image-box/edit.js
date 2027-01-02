@@ -3,13 +3,14 @@ import {
 	useBlockProps,
 	useInnerBlocksProps,
 } from '@wordpress/block-editor';
-import { PanelBody } from '@wordpress/components';
+import { PanelBody, ToggleControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 import ColorPanel from '../../components/color-panel';
 import ContentControls from '../../components/content-controls';
 import { OverlayPanel } from '../../components/image-panels';
 import InspectorTabs from '../../components/inspector-tabs';
+import LengthControl from '../../components/length-control';
 import LinkPanel from '../../components/link-panel';
 import { TEXT_ALIGN_OPTIONS, VERTICAL_OPTIONS } from '../../components/options';
 import ResponsiveLength from '../../components/responsive-length';
@@ -88,6 +89,63 @@ export default function Edit( {
 									height={ false }
 									last={ false }
 								/>
+							</PanelBody>
+							<PanelBody
+								title={ __(
+									'Erst bei Hover zeigen',
+									'cf65-blocks'
+								) }
+								initialOpen={ false }
+							>
+								<ToggleControl
+									__nextHasNoMarginBottom
+									label={ __(
+										'Überschriften',
+										'cf65-blocks'
+									) }
+									checked={ attributes.revealTitle === '0' }
+									onChange={ ( next ) =>
+										setAttributes( {
+											revealTitle: next ? '0' : undefined,
+										} )
+									}
+								/>
+								<ToggleControl
+									__nextHasNoMarginBottom
+									label={ __(
+										'Übrige Blöcke',
+										'cf65-blocks'
+									) }
+									checked={ attributes.revealContent === '0' }
+									onChange={ ( next ) =>
+										setAttributes( {
+											revealContent: next
+												? '0'
+												: undefined,
+										} )
+									}
+								/>
+								{ ( attributes.revealTitle ||
+									attributes.revealContent ) && (
+									<LengthControl
+										label={ __(
+											'Verschiebung beim Einblenden',
+											'cf65-blocks'
+										) }
+										value={ attributes.revealShift }
+										onChange={ ( next ) =>
+											setAttributes( {
+												revealShift: next,
+											} )
+										}
+									/>
+								) }
+								<p className="components-base-control__help">
+									{ __(
+										'Im Editor, auf Geräten ohne Maus und beim Bedienen mit der Tastatur ist der Inhalt immer sichtbar.',
+										'cf65-blocks'
+									) }
+								</p>
 							</PanelBody>
 							<LinkPanel
 								{ ...props }

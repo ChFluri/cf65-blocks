@@ -144,6 +144,7 @@ import mapDeprecated from './map/deprecated';
 import mapSave from './map/save';
 import countdownMetadata from './countdown/block.json';
 import tocMetadata from './table-of-contents/block.json';
+import postsMetadata from './posts/block.json';
 import { withPanels } from '../extensions/panels/definitions';
 
 const DEFINITIONS = [
@@ -379,13 +380,16 @@ export const BLOCK_DEFINITIONS = DEFINITIONS.map( ( definition ) => ( {
 
 /**
  * Dynamische Blöcke, die beim Umwandeln entstehen. Sie speichern kein HTML
- * und haben deshalb keine Fixture.
+ * und haben deshalb keine Fixture. Umgewandelte Beiträge haben kein
+ * Item-Template, also auch keine Innenblöcke.
  */
-const DYNAMIC = [ countdownMetadata, tocMetadata ].map( ( metadata ) => ( {
-	metadata: withPanels( metadata ),
-	save: () => null,
-	deprecated: [],
-} ) );
+const DYNAMIC = [ countdownMetadata, tocMetadata, postsMetadata ].map(
+	( metadata ) => ( {
+		metadata: withPanels( metadata ),
+		save: () => null,
+		deprecated: [],
+	} )
+);
 
 /**
  * Registriert alle Blöcke mit Dummy-Edit (idempotent).

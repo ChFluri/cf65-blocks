@@ -5,6 +5,15 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ## [Unreleased]
 
+### Hinzugefügt
+
+- **Mehr anzeigen:** Der erste Block kann ein Kurztext sein, der nach dem Aufklappen dem langen Inhalt Platz macht.
+- **Bild-Box:** Überschriften oder übrige Blöcke erst bei Hover zeigen, auf Wunsch mit Verschiebung.
+- **Zahlen-Box:** Form hinter der Zahl mit Grösse, Lage, Farbe, Eckenradius, Rahmen und Schatten.
+- **Trenner:** weite und volle Breite; neue Formen Mulde, Kerbe und Gerade, auch für *Formen am Rand*.
+- **Beiträge:** Anzahl Kommentare als Element, Höhe des Bildes pro Gerät, eigener Abstand der Zeilen, weite und volle Breite.
+- **Stackable umwandeln:** kennt neu die Blöcke *Expand*, *Image Box*, *Number Box*, *Separator* und *Posts*.
+
 ## [1.5.0] – 2027-01-02
 
 ### Hinzugefügt

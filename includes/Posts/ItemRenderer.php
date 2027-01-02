@@ -2,9 +2,9 @@
 /**
  * Ein Eintrag des Posts-Blocks in einem festen Layout (Karte, Liste).
  *
- * Die Elemente (Bild, Titel, Datum, Autor, Begriffe, Auszug, Button)
- * erscheinen in der gewählten Reihenfolge. Datum, Autor und Begriffe
- * direkt hintereinander bilden eine Meta-Zeile. Das Bild ist dekorativ
+ * Die Elemente (Bild, Titel, Datum, Autor, Begriffe, Kommentare, Auszug, Button)
+ * erscheinen in der gewählten Reihenfolge. Datum, Autor, Begriffe
+ * und Kommentare direkt hintereinander bilden eine Meta-Zeile. Das Bild ist dekorativ
  * und nicht fokussierbar (der Titel trägt den Link), der Button nennt für
  * Screenreader den Titel.
  *
@@ -20,11 +20,11 @@ namespace Cf65\Blocks\Posts;
  */
 final class ItemRenderer {
 
-	public const ELEMENTS = array( 'image', 'title', 'date', 'author', 'terms', 'excerpt', 'button' );
+	public const ELEMENTS = array( 'image', 'title', 'date', 'author', 'terms', 'comments', 'excerpt', 'button' );
 
 	public const DEFAULT_ELEMENTS = array( 'image', 'title', 'date', 'excerpt', 'button' );
 
-	private const META = array( 'date', 'author', 'terms' );
+	private const META = array( 'date', 'author', 'terms', 'comments' );
 
 	private const IMAGE_SIZES = array( 'thumbnail', 'medium', 'medium_large', 'large', 'full' );
 
@@ -193,7 +193,7 @@ final class ItemRenderer {
 	}
 
 	/**
-	 * Meta-Zeile (Datum, Autor, Begriffe).
+	 * Meta-Zeile (Datum, Autor, Begriffe, Kommentare).
 	 *
 	 * @param array    $group Elemente.
 	 * @param \WP_Post $post  Beitrag.
@@ -215,6 +215,12 @@ final class ItemRenderer {
 				if ( '' !== $terms ) {
 					$parts[] = '<span class="cf65-posts__terms">' . $terms . '</span>';
 				}
+			} elseif ( 'comments' === $element ) {
+				$count   = (int) \get_comments_number( $post );
+				$parts[] = '<span class="cf65-posts__comments">' . \esc_html(
+					/* translators: %s: Anzahl Kommentare. */
+					\sprintf( \_n( '%s Kommentar', '%s Kommentare', $count, 'cf65-blocks' ), \number_format_i18n( $count ) )
+				) . '</span>';
 			}
 		}
 		return array() !== $parts

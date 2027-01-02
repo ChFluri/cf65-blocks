@@ -26,7 +26,8 @@
 		"buttonLineHeight": { "type": "object" },
 		"buttonSpacing": { "type": "string" },
 		"buttonTransform": { "type": "string" },
-		"buttonStyle": { "type": "string" }
+		"buttonStyle": { "type": "string" },
+		"teaser": { "type": "boolean", "default": false }
 	},
 	"supports": {
 		"html": false,

@@ -7,11 +7,15 @@ import {
 import { PanelBody, ToggleControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
-import ColorPanel from '../../components/color-panel';
+import { BorderShadowPanel, CornersControl } from '../../components/box-panels';
+import ColorPanel, { ColorField } from '../../components/color-panel';
 import ContentControls from '../../components/content-controls';
 import InspectorTabs from '../../components/inspector-tabs';
 import LinkPanel from '../../components/link-panel';
-import { TEXT_ALIGN_OPTIONS } from '../../components/options';
+import {
+	HORIZONTAL_OPTIONS,
+	TEXT_ALIGN_OPTIONS,
+} from '../../components/options';
 import ResponsiveLength from '../../components/responsive-length';
 import ResponsiveSelect from '../../components/responsive-select';
 import { PartTypographyPanel } from '../../components/text-style-panels';
@@ -103,6 +107,51 @@ export default function Edit( {
 								title={ __( 'Zahl', 'cf65-blocks' ) }
 								part="number"
 								lineHeight={ 1.1 }
+							/>
+							<PanelBody
+								title={ __(
+									'Form hinter der Zahl',
+									'cf65-blocks'
+								) }
+								initialOpen={ false }
+							>
+								<ResponsiveLength
+									{ ...props }
+									attribute="shapeSize"
+									label={ __( 'Grösse', 'cf65-blocks' ) }
+								/>
+								<ColorField
+									label={ __( 'Farbe', 'cf65-blocks' ) }
+									value={ attributes.shapeColor }
+									onChange={ ( next ) =>
+										setAttributes( { shapeColor: next } )
+									}
+									hover={ {
+										value: attributes.shapeColorHover,
+										onChange: ( next ) =>
+											setAttributes( {
+												shapeColorHover: next,
+											} ),
+									} }
+								/>
+								<CornersControl
+									{ ...props }
+									attribute="shapeRadius"
+								/>
+								<ResponsiveSelect
+									{ ...props }
+									attribute="shapeAlign"
+									label={ __( 'Lage', 'cf65-blocks' ) }
+									options={ HORIZONTAL_OPTIONS }
+								/>
+							</PanelBody>
+							<BorderShadowPanel
+								{ ...props }
+								prefix="shape"
+								title={ __(
+									'Form: Rahmen & Schatten',
+									'cf65-blocks'
+								) }
 							/>
 							<ColorPanel
 								title={ __( 'Farben', 'cf65-blocks' ) }

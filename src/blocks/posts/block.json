@@ -73,6 +73,8 @@
 		},
 		"columns": { "type": "object" },
 		"gap": { "type": "object" },
+		"rowGap": { "type": "object" },
+		"imageHeight": { "type": "object" },
 		"imageRatio": {
 			"type": "string",
 			"enum": [ "16/9", "3/2", "4/3", "1/1", "auto" ]
@@ -137,6 +139,7 @@
 		"html": false,
 		"anchor": true,
 		"className": true,
+		"align": [ "wide", "full" ],
 		"cf65": {
 			"selectors": {
 				"Beitrag": ".cf65-posts__item",
@@ -164,6 +167,8 @@
 					"type": "length",
 					"responsive": true
 				},
+				{ "attr": "rowGap", "property": "row-gap", "type": "length", "responsive": true, "selector": " > .cf65-posts__grid" },
+				{ "attr": "imageHeight", "property": "height", "type": "length", "responsive": true, "selector": " .cf65-posts__image img", "with": { "aspect-ratio": "auto" } },
 				{
 					"attr": "imageRatio",
 					"property": "--cf65-posts-ratio",

@@ -3694,6 +3694,808 @@ function convertScroller( block, context ) {
 	};
 }
 
+/* ------------- Mehr anzeigen, Bild-Box, Zahlen-Box, Trenner, Beiträge */
+
+/**
+ * Fläche für Blöcke, die nur Rahmen, Schatten und eine Hintergrundfarbe
+ * kennen. Bild und Verlauf werden gemeldet.
+ *
+ * @param {Reader}  block   Block.
+ * @param {Context} context Umgebung.
+ * @param {RegExp}  allowed Attribute, die der Block kennt.
+ * @return {Object} Attribute.
+ */
+function plainSurface( block, context, allowed ) {
+	const active = block.attrs.hasBackground;
+	const all = box( block, 'block', active );
+	const attributes = Object.fromEntries(
+		Object.entries( all ).filter( ( [ key ] ) => allowed.test( key ) )
+	);
+	const ignored = Object.keys( all ).some(
+		( key ) => ! allowed.test( key ) && key !== 'styleOverflow'
+	);
+	lost(
+		block,
+		context,
+		{ ignored: ignored || undefined },
+		[ 'ignored' ],
+		'Background'
+	);
+	return {
+		...attributes,
+		...paddingPanels(
+			block,
+			block.sides(
+				'blockPadding',
+				active ? BACKGROUND_PADDING : undefined
+			)
+		),
+	};
+}
+
+const START_END = { left: 'start', center: 'center', right: 'end' };
+
+/**
+ * Expand: kurzer und langer Text mit je einem Button. Der kurze Text wird
+ * zum ersten Block, der nach dem Aufklappen verschwindet.
+ *
+ * @param {Reader}  block   Expand.
+ * @param {Context} context Umgebung.
+ * @return {Object|null} Knoten.
+ */
+function convertExpand( block, context ) {
+	const part = ( role, name ) => {
+		const raw = block.inner.find(
+			( { blockName, attrs } ) =>
+				blockName === PREFIX + name &&
+				String( attrs?.className ).includes(
+					`stk-block-expand__${ role }`
+				)
+		);
+		if ( ! raw ) {
+			return undefined;
+		}
+		// ARIA-Attribute für das Skript von Stackable.
+		const { customAttributes, ...attrs } = raw.attrs;
+		return { ...raw, attrs };
+	};
+	const [ short, more ] = [ 'short-text', 'more-text' ].map( ( role ) =>
+		part( role, 'text' )
+	);
+	const [ show, hide ] = [ 'show-button', 'hide-button' ].map( ( role ) => {
+		const raw = part( role, 'button' );
+		return raw && new Reader( raw );
+	} );
+	if ( block.inner.length !== 4 || ! short || ! more || ! show || ! hide ) {
+		return null;
+	}
+	block.get( 'customAttributes' );
+	const align = block.choice( 'contentAlign', TEXT_ALIGN ) ?? context.align;
+	const label = ( button ) =>
+		button.find( '.stk-button__inner-text' )?.textContent.trim() ||
+		undefined;
+
+	[ 'url', 'text', 'newTab', 'linkUrl', 'icon' ].forEach( ( key ) =>
+		show.get( key )
+	);
+	const type = partTypography( show, context, '', 'button' );
+	const buttonAlign = show.choice( 'contentAlign', TEXT_ALIGN ) ?? align;
+	if ( ! /\bis-style-link\b/.test( show.attrs.className ) ) {
+		// Der Button von cf65 ist ein Textlink ohne Fläche.
+		context.notes.push( {
+			block: show.name,
+			type: 'attribute',
+			value: 'buttonBackgroundColor',
+		} );
+	}
+	reportPart( show, context );
+
+	return {
+		name: 'cf65/expand',
+		attributes: {
+			...common( block, context ),
+			...plainSurface(
+				block,
+				context,
+				/^style(?:Border.*|Shadow.*|BackgroundColor(?:Hover)?)$/
+			),
+			teaser: true,
+			moreLabel: label( show ),
+			lessLabel: label( hide ),
+			buttonAlign: START_END[ buttonAlign?.desktop ],
+			buttonColor: type.color,
+			buttonHoverColor: type.hover,
+			...type.styles,
+		},
+		inner: [ short, more ].map( ( raw ) =>
+			convertBlock( raw, { ...base( context ), align, flush: true } )
+		),
+	};
+}
+
+/**
+ * Blöcke der Bild-Box, die erst bei Hover erscheinen: Deckkraft und
+ * Verschiebung stehen in Stackable an jedem Block, bei uns an der Box.
+ *
+ * @param {Object[]} list    Blöcke über dem Bild.
+ * @param {Context}  context Umgebung.
+ * @return {{list: Object[], attributes: Object}} Blöcke ohne diese Angaben und Attribute der Box.
+ */
+function hoverReveal( list, context ) {
+	const states = { revealTitle: [], revealContent: [] };
+	let shift;
+	const next = list.map( ( raw ) => {
+		const { opacity, opacityParentHover, transform, ...attrs } =
+			raw.attrs ?? {};
+		const heading = raw.blockName === `${ PREFIX }heading`;
+		const hidden =
+			! isEmpty( opacity ) &&
+			Number( opacity ) === 0 &&
+			Number( opacityParentHover ) > 0;
+		states[ heading ? 'revealTitle' : 'revealContent' ].push( hidden );
+		if ( ! hidden ) {
+			return raw;
+		}
+		shift ??= TRANSFORM_HOVER.exec( transform ?? '' )?.[ 2 ];
+		delete attrs.transformParentHover;
+		return { ...raw, attrs };
+	} );
+	const attributes = {};
+	for ( const [ key, hidden ] of Object.entries( states ) ) {
+		if ( hidden.includes( true ) ) {
+			attributes[ key ] = '0';
+		}
+	}
+	if ( new Set( states.revealContent ).size > 1 ) {
+		// Ein Teil ist in Stackable immer sichtbar.
+		context.notes.push( {
+			block: `${ PREFIX }image-box`,
+			type: 'attribute',
+			value: 'opacityParentHover',
+		} );
+	}
+	if ( shift ) {
+		attributes.revealShift = shift;
+	}
+	return { list: next, attributes };
+}
+
+/**
+ * Farbschicht der Bild-Box, normal und beim Überfahren der Box.
+ *
+ * @param {Reader} image   Bild.
+ * @param {Object} picture Umgewandeltes Bild.
+ * @return {Object} Attribute.
+ */
+function boxOverlay( image, picture ) {
+	const hover =
+		image.color( 'imageOverlayColorParentHover' ) ??
+		picture.overlayColorHover;
+	const own = image.get( 'imageOverlayOpacityParentHover' );
+	const opacityHover =
+		own === undefined ? picture.overlayOpacityHover : String( own );
+	if ( picture.overlayColor ) {
+		return {
+			...pick( picture, [
+				'overlayColor',
+				'overlayColor2',
+				'overlayAngle',
+				'overlayOpacity',
+				'overlayBlend',
+			] ),
+			overlayColorHover: hover,
+			overlayOpacityHover: opacityHover,
+		};
+	}
+	const opacity = image.get( 'imageOverlayOpacity' );
+	return {
+		overlayColor: hover,
+		overlayOpacity: '0',
+		overlayOpacityHover:
+			hover && ( opacityHover ?? String( opacity ?? 0.3 ) ),
+		overlayBlend: picture.overlayBlend,
+	};
+}
+
+/**
+ * Image Box: In Stackable liegen Bild und Spalte übereinander. Bei uns ist
+ * das Bild der Hintergrund der Box.
+ *
+ * @param {Reader}  block   Image Box.
+ * @param {Context} context Umgebung.
+ * @return {Object|null} Knoten.
+ */
+function convertImageBox( block, context ) {
+	const [ imageRaw, columnRaw ] = block.inner;
+	if (
+		block.inner.length !== 2 ||
+		imageRaw.blockName !== `${ PREFIX }image` ||
+		columnRaw.blockName !== `${ PREFIX }column`
+	) {
+		return null;
+	}
+	// Vorgabe von Stackable, im Inhalt deshalb nicht gespeichert.
+	block.attrs.contentAlign ??= 'center';
+	const align = block.choice( 'contentAlign', TEXT_ALIGN );
+
+	const image = new Reader( imageRaw );
+	const { attributes: picture } = convertImage( image, {
+		...base( context ),
+		flush: true,
+	} );
+	const overlay = boxOverlay( image, picture );
+	if ( picture.imageWidth?.desktop === '100%' ) {
+		delete picture.imageWidth;
+	}
+	for ( const [ key, name ] of Object.entries( {
+		imageAlt: 'alt',
+		imageZoom: 'zoom',
+		imageZoomHover: 'zoomHover',
+		imageFilter: 'imageFilter',
+		imageFilterHover: 'imageFilterHover',
+		imageWidth: 'imageWidth',
+		imageHasLightbox: 'lightbox',
+	} ) ) {
+		lost( image, context, picture, [ name ], key );
+	}
+	reportPart( image, context );
+
+	const reveal = hoverReveal( columnRaw.innerBlocks ?? [], context );
+	const column = new Reader( { ...columnRaw, innerBlocks: reveal.list } );
+	column.get( 'templateLock' );
+	column.get( 'columnSpacing' );
+	const vertical = column.choice( 'containerVerticalAlign', VERTICAL_ALIGN );
+	const { attributes: area, inner } = columnNode( column, {
+		...base( context ),
+		align,
+	} );
+	lost(
+		column,
+		context,
+		area,
+		[
+			'backgroundColor',
+			'styleBackgroundImage',
+			'styleShadow',
+			'styleBorderStyle',
+			'linkUrl',
+		],
+		'Column'
+	);
+	reportPart( column, context );
+
+	// Der Hintergrund der Box liegt in Stackable hinter dem Bild.
+	const frame = Object.fromEntries(
+		Object.entries( box( block, 'block', false ) ).filter( ( [ key ] ) =>
+			/^style(?:Border|Shadow|Overflow)/.test( key )
+		)
+	);
+	const rounded = Object.keys( frame ).some( ( key ) =>
+		key.startsWith( 'styleBorderRadius' )
+	);
+	const link = block.find( '.stk-block-link' );
+	const linked = linkAttributes( block, link, context );
+	const justify = Object.values( area.justifyContent ?? {} ).every(
+		( value ) => VERTICAL_ALIGN[ value ]
+	)
+		? area.justifyContent
+		: undefined;
+	return {
+		name: 'cf65/image-box',
+		attributes: {
+			...common( block, context ),
+			...( ! rounded &&
+				Object.fromEntries(
+					[
+						'',
+						'TopLeft',
+						'TopRight',
+						'BottomRight',
+						'BottomLeft',
+					].map( ( corner ) => [
+						`styleBorderRadius${ corner }`,
+						picture[ `borderRadius${ corner }` ],
+					] )
+				) ),
+			styleShadow: picture.imageShadow,
+			styleShadowHover: picture.imageShadowHover,
+			...frame,
+			styleBackgroundImage: picture.url && {
+				url: picture.url,
+				...( picture.id && { id: picture.id } ),
+			},
+			styleBackgroundFocusX: picture.focalX,
+			styleBackgroundFocusY: picture.focalY,
+			styleBackgroundRepeat: 'no-repeat',
+			minHeight: picture.imageHeight ?? { desktop: '350px' },
+			verticalAlign: vertical ?? justify ?? { desktop: 'center' },
+			textAlign: align,
+			// Die Blöcke bringen ihre Abstände aus Stackable mit.
+			gap: { desktop: '0' },
+			stylePaddingBlock:
+				area.padding ??
+				( area.paddingTop ? undefined : { desktop: '0' } ),
+			stylePaddingInline:
+				area.padding ??
+				( area.paddingTop ? undefined : { desktop: '0' } ),
+			stylePaddingTop: area.paddingTop,
+			stylePaddingRight: area.paddingRight,
+			stylePaddingBottom: area.paddingBottom,
+			stylePaddingLeft: area.paddingLeft,
+			...overlay,
+			...reveal.attributes,
+			...linked,
+			linkLabel: linked.linkUrl && linkLabel( link, inner ),
+		},
+		inner,
+	};
+}
+
+/**
+ * Number Box: in Stackable nur eine Zahl, ab Werk in einem Kreis.
+ *
+ * @param {Reader}  block   Number Box.
+ * @param {Context} context Umgebung.
+ * @return {Object} Knoten.
+ */
+function convertNumberBox( block, context ) {
+	const align = block.choice( 'contentAlign', TEXT_ALIGN ) ?? context.align;
+	const active = block.attrs.hasBackground;
+	block.get( 'hasShape' );
+	block.get( 'text' );
+	const hasShape = block.attrs.hasShape !== false;
+	const type = partTypography( block, context, '', 'number' );
+	const shape = {};
+	const size = block.lengths( 'shapeSize' );
+	const look = box( block, 'shape', hasShape );
+	if ( hasShape ) {
+		for ( const [ key, value ] of Object.entries( look ) ) {
+			const name = key
+				.replace( /^styleBorderRadius/, 'shapeRadius' )
+				.replace( /^styleBackgroundColor(?=$|Hover)/, 'shapeColor' )
+				.replace( /^style(?=Border|Shadow)/, 'shape' );
+			if ( name.startsWith( 'shape' ) ) {
+				shape[ name ] =
+					name === 'shapeBorderWidth' ? { desktop: value } : value;
+			} else if ( name !== 'styleOverflow' ) {
+				lost( block, context, look, [ key ], key );
+			}
+		}
+		shape.shapeSize = size ?? { desktop: '96px' };
+		shape.shapeColor ??= '#008de4';
+		if (
+			! Object.keys( shape ).some( ( k ) => /^shapeRadius/.test( k ) )
+		) {
+			shape.shapeRadius = '50%';
+		}
+		shape.shapeAlign = Object.fromEntries(
+			Object.entries( align ?? { desktop: 'left' } ).map(
+				( [ device, value ] ) => [ device, JUSTIFY[ value ] ]
+			)
+		);
+	}
+	return {
+		name: 'cf65/number-box',
+		attributes: {
+			...common( block, context ),
+			...box( block, 'block', active ),
+			...paddingPanels(
+				block,
+				block.sides(
+					'blockPadding',
+					active ? BACKGROUND_PADDING : undefined
+				)
+			),
+			number:
+				block.find( '.stk-block-number-box__text' )?.innerHTML.trim() ??
+				'',
+			textAlign: align ?? { desktop: 'left' },
+			...type.styles,
+			numberSize: type.styles.numberSize ?? { desktop: '56px' },
+			numberColor: type.color ?? ( hasShape ? '#ffffff' : undefined ),
+			numberColorHover: type.hover,
+			...shape,
+		},
+		inner: [],
+	};
+}
+
+/**
+ * Formen von Stackable → ähnlichste Form von cf65: Name, waagrecht
+ * gespiegelt, ob der Unterschied kaum auffällt.
+ */
+const SEPARATORS = {
+	'curve-1': [ 'curve', false, true ],
+	'curve-1-inverted': [ 'valley', false, true ],
+	'curve-2': [ 'curve', false ],
+	'curve-2-inverted': [ 'valley', false ],
+	'curve-3': [ 'valley', false, true ],
+	'curve-3-inverted': [ 'curve', false, true ],
+	'rounded-1': [ 'slant', false ],
+	'rounded-1-inverted': [ 'slant', true ],
+	'rounded-2': [ 'straight', false ],
+	'rounded-2-inverted': [ 'straight', false ],
+	'rounded-3': [ 'curve', false ],
+	'rounded-3-inverted': [ 'valley', false ],
+	'slant-1': [ 'slant', false, true ],
+	'slant-1-inverted': [ 'slant', true, true ],
+	'slant-2': [ 'notch', false, true ],
+	'slant-2-inverted': [ 'triangle', false, true ],
+	'straight-1': [ 'straight', false, true ],
+	'straight-1-inverted': [ 'straight', false, true ],
+	'wave-1': [ 'wave', true ],
+	'wave-1-inverted': [ 'wave', false ],
+	'wave-2': [ 'wave', true ],
+	'wave-2-inverted': [ 'wave', false ],
+	'wave-3': [ 'wave', true ],
+	'wave-3-inverted': [ 'wave', false ],
+	'wave-4': [ 'waves', true ],
+	'wave-4-inverted': [ 'waves', false ],
+};
+
+/**
+ * Trenner mit der ähnlichsten Form.
+ *
+ * @param {Reader}  block   Separator.
+ * @param {Context} context Umgebung.
+ * @return {Object} Knoten.
+ */
+function convertSeparator( block, context ) {
+	const note = ( value ) =>
+		context.notes.push( { block: block.name, type: 'attribute', value } );
+	const stored = block.get( 'separatorDesign' ) ?? 'wave-1';
+	const inverted = block.get( 'separatorInverted' ) === true;
+	const name = stored + ( inverted ? '-inverted' : '' );
+	const [ design, mirrored, close ] = Object.hasOwn( SEPARATORS, name )
+		? SEPARATORS[ name ]
+		: [ 'wave', false ];
+	if ( ! close ) {
+		note( 'separatorDesign' );
+	}
+	for ( const layer of [ 2, 3 ] ) {
+		const keys = Object.keys( block.attrs ).filter( ( key ) =>
+			key.toLowerCase().startsWith( `separatorlayer${ layer }` )
+		);
+		keys.forEach( ( key ) => block.get( key ) );
+		if (
+			keys.some(
+				( key ) => key.endsWith( 'Show' ) && block.attrs[ key ] === true
+			)
+		) {
+			note( `separatorLayer${ layer }` );
+		}
+	}
+	block.get( 'separatorShow' );
+	const width = Number( block.get( 'separatorWidth' ) );
+	const front = block.get( 'separatorBringToFront' ) === true;
+	const link = block.find( '.stk-block-link' )?.getAttribute( 'href' );
+	if ( link ) {
+		context.notes.push( { block: block.name, type: 'link', value: link } );
+	}
+	const attributes = {
+		...common( block, context ),
+		...Object.fromEntries(
+			Object.entries(
+				plainSurface(
+					block,
+					context,
+					/^styleBackgroundColor(?:Hover)?$/
+				)
+			).filter( ( [ key ] ) => ! key.startsWith( 'stylePadding' ) )
+		),
+		align: [ 'wide', 'full' ].find(
+			( value ) => value === ( block.attrs.align ?? 'full' )
+		),
+		design,
+		flipX:
+			( block.get( 'separatorFlipHorizontally' ) === true ) !== mirrored,
+		flipY: block.get( 'separatorFlipVertically' ) === true,
+		height: block.lengths( 'separatorHeight' ) ?? { desktop: '248px' },
+		shapeWidth:
+			width > 0 && width !== 1
+				? { desktop: `${ Math.round( width * 100 ) }%` }
+				: undefined,
+		color: block.color( 'separatorColor' ) ?? '#ffffff',
+	};
+	if ( front ) {
+		attributes.styleZIndex ??= { desktop: '6' };
+	}
+	return { name: 'cf65/separator', attributes, inner: [] };
+}
+
+/** Teile eines Beitrags ohne Angabe, in der Reihenfolge von Stackable. */
+const POST_ORDER = [
+	'category',
+	'featured-image',
+	'title',
+	'meta',
+	'excerpt',
+	'readmore',
+];
+
+const POST_RATIOS = [ '16/9', '3/2', '4/3', '1/1', 'auto' ];
+const POST_IMAGE_SIZES = [
+	'thumbnail',
+	'medium',
+	'medium_large',
+	'large',
+	'full',
+];
+
+/**
+ * @param {unknown} value IDs als Text („1, 2“) oder Liste.
+ * @return {number[]|undefined} IDs.
+ */
+function idList( value ) {
+	const ids = (
+		Array.isArray( value ) ? value : String( value ?? '' ).split( ',' )
+	)
+		.map( Number )
+		.filter( ( id ) => Number.isInteger( id ) && id > 0 );
+	return ids.length ? ids : undefined;
+}
+
+/**
+ * Abfrage der Beiträge.
+ *
+ * @param {Reader}              block Posts.
+ * @param {(v: string) => void} note  Meldet eine Einstellung.
+ * @return {Object} Attribute.
+ */
+function postsQuery( block, note ) {
+	const orderBy = block.get( 'orderBy' ) ?? 'date';
+	const known = [
+		'date',
+		'modified',
+		'title',
+		'menu_order',
+		'rand',
+		'comment_count',
+	].includes( orderBy );
+	if ( ! known ) {
+		note( 'orderBy' );
+	}
+	const taxonomy = block.get( 'taxonomyType' ) ?? 'category';
+	const terms = idList( block.get( 'taxonomy' ) );
+	const excluded = block.get( 'taxonomyFilterType' ) === '__not_in';
+	if ( terms && excluded ) {
+		note( 'taxonomyFilterType' );
+	}
+	const count = Number( block.get( 'numberOfItems' ) ?? 6 );
+	const offset = Number( block.get( 'postOffset' ) ?? 0 );
+	if ( count > 50 ) {
+		note( 'numberOfItems' );
+	}
+	block.get( 'stkQueryId' );
+	return {
+		postType: block.get( 'type' ) ?? 'post',
+		perPage: Math.min( 50, Math.max( 1, Math.round( count ) || 6 ) ),
+		offset: offset > 0 ? Math.round( offset ) : undefined,
+		orderBy: known ? orderBy : 'date',
+		order: block.get( 'order' ) === 'asc' ? 'asc' : 'desc',
+		taxQuery: terms && ! excluded ? { [ taxonomy ]: terms } : undefined,
+		include: idList( block.get( 'postInclude' ) ),
+		exclude: idList( block.get( 'postExclude' ) ),
+		// Bei cf65 ab Werk an, bei Stackable aus.
+		excludeCurrent: block.get( 'excludeCurrentPost' ) === true,
+	};
+}
+
+/**
+ * Teile eines Beitrags und ihre Reihenfolge.
+ *
+ * @param {Reader}  block Posts.
+ * @param {boolean} list  Ob das Bild neben dem Text steht.
+ * @return {string[]} Elemente.
+ */
+function postsElements( block, list ) {
+	const order = block.get( 'contentOrder' );
+	const parts = Array.isArray( order ) ? order : POST_ORDER;
+	const shown = ( key, element ) =>
+		isOn( block, `${ key }Show` ) ? [ element ] : [];
+	const meta = [
+		...shown( 'author', 'author' ),
+		...shown( 'date', 'date' ),
+		...shown( 'comments', 'comments' ),
+	];
+	const elements = {
+		'featured-image': shown( 'image', 'image' ),
+		title: shown( 'title', 'title' ),
+		category: shown( 'category', 'terms' ),
+		meta: isOn( block, 'metaShow' ) ? meta : [],
+		excerpt: shown( 'excerpt', 'excerpt' ),
+		readmore: shown( 'readmore', 'button' ),
+	};
+	return [
+		...new Set( [
+			...( list ? elements[ 'featured-image' ] : [] ),
+			...parts.flatMap( ( part ) => elements[ part ] ?? [] ),
+		] ),
+	];
+}
+
+/**
+ * Posts: Beiträge als Karten oder Liste. Die Bauweisen der Pro-Version
+ * werden auf diese beiden zurückgeführt.
+ *
+ * @param {Reader}  block   Posts.
+ * @param {Context} context Umgebung.
+ * @return {Object} Knoten.
+ */
+function convertPosts( block, context ) {
+	const note = ( value ) =>
+		context.notes.push( { block: block.name, type: 'attribute', value } );
+	const design =
+		/(?:^|\s)is-style-([a-z0-9-]+)/.exec(
+			block.attrs.className ?? ''
+		)?.[ 1 ] ?? 'default';
+	const list = /^(?:list|horizontal)/.test( design );
+	if ( ! [ 'default', 'list' ].includes( design ) ) {
+		note( `is-style-${ design }` );
+	}
+
+	const container = Boolean( block.attrs.hasContainer );
+	const look = box( block, 'container', container );
+	const padding = uniform(
+		block.sides(
+			'containerPadding',
+			container ? CONTAINER_PADDING : undefined
+		)
+	);
+	if ( container && padding === null ) {
+		note( 'containerPadding' );
+	}
+	lost(
+		block,
+		context,
+		look,
+		[
+			'styleBackgroundImage',
+			'styleBackgroundColor2',
+			'styleBorderWidthTop',
+			'styleBorderRadiusTopLeft',
+		],
+		'Container'
+	);
+
+	const type = Object.fromEntries(
+		[
+			[ 'title', 'title' ],
+			[ 'meta', 'meta' ],
+			[ 'excerpt', 'excerpt' ],
+			[ 'readmore', 'button' ],
+		].map( ( [ from, to ] ) => [
+			to,
+			partTypography( block, context, from, to ),
+		] )
+	);
+	const level = /^h([2-6])$/.exec( block.get( 'titleTextTag' ) ?? 'h3' );
+	if ( ! level ) {
+		note( 'titleTextTag' );
+	}
+
+	// Ein gemeinsamer Abstand statt einem pro Teil.
+	const spacings = [
+		'image',
+		'title',
+		'category',
+		'meta',
+		'excerpt',
+		'readmore',
+	]
+		.map( ( key ) => block.lengths( `${ key }Spacing` ) )
+		.filter( Boolean );
+	if ( new Set( spacings.map( ( v ) => JSON.stringify( v ) ) ).size > 1 ) {
+		note( 'titleSpacing' );
+	}
+
+	const width = block.lengths( 'imageWidth', 'px' );
+	if ( list && width && width.desktop !== '35%' ) {
+		note( 'imageWidth' );
+	}
+	const size = block.get( 'imageSize' ) ?? 'full';
+	if ( ! POST_IMAGE_SIZES.includes( size ) ) {
+		note( 'imageSize' );
+	}
+	const ratio = String( block.get( 'imageAspectRatio' ) ?? 'auto' ).replace(
+		/\s/g,
+		''
+	);
+	if ( ! POST_RATIOS.includes( ratio ) ) {
+		note( 'imageAspectRatio' );
+	}
+	if ( ! isOn( block, 'imageHasLink' ) ) {
+		note( 'imageHasLink' );
+	}
+	const corners = radius( block, 'image' );
+	lost( block, context, corners, [ 'corners' ], 'imageBorderRadius' );
+	const zoom = block.get( 'imageZoomHover' );
+	if ( block.attrs.taxonomyTypeToDisplay === 'category' ) {
+		block.get( 'taxonomyTypeToDisplay' );
+	}
+	if ( block.attrs.metaSeparator === 'dot' ) {
+		block.get( 'metaSeparator' );
+	}
+	if (
+		block.inner.some( ( raw ) => raw.blockName.endsWith( 'load-more' ) )
+	) {
+		note( 'load-more' );
+	}
+
+	const align = block.choice( 'contentAlign', TEXT_ALIGN ) ?? context.align;
+	const columns = block.each( 'columns', ( value ) =>
+		[ '1', '2', '3', '4', '5', '6' ].find(
+			( count ) => count === String( value )
+		)
+	);
+	const words = Number( block.get( 'excerptLength' ) ?? 55 );
+	return {
+		name: 'cf65/posts',
+		attributes: {
+			...common( block, context ),
+			...plainSurface(
+				block,
+				context,
+				/^styleBackgroundColor(?:Hover)?$/
+			),
+			align: [ 'wide', 'full' ].find(
+				( value ) => value === block.attrs.align
+			),
+			...postsQuery( block, note ),
+			layout: list ? 'list' : 'card',
+			elements: postsElements( block, list ),
+			titleLevel: level ? Number( level[ 1 ] ) : 3,
+			excerptLength: Math.min( 100, Math.max( 5, words || 55 ) ),
+			imageSize: POST_IMAGE_SIZES.includes( size ) ? size : 'large',
+			buttonText: block.get( 'readmoreText' ),
+			pagination: block.inner.length ? 'numbers' : undefined,
+			columns: { ...columns, desktop: columns?.desktop ?? '2' },
+			gap: block.lengths( 'columnGap' ) ?? { desktop: '24px' },
+			rowGap:
+				block.lengths( 'rowGap' ) ??
+				( container ? undefined : { desktop: '32px' } ),
+			contentGap: spacings[ 0 ] ?? BLOCK_MARGIN,
+			textAlign:
+				align &&
+				Object.fromEntries(
+					Object.entries( align ).map( ( [ device, value ] ) => [
+						device,
+						START_END[ value ],
+					] )
+				),
+			imageRatio: POST_RATIOS.includes( ratio ) ? ratio : 'auto',
+			imageHeight: block.lengths( 'imageHeight' ),
+			imageRadius: corners.value,
+			imageZoomHover: Number( zoom ) >= 1 ? String( zoom ) : undefined,
+			...( container && {
+				itemPadding: padding ?? undefined,
+				itemBackground: look.styleBackgroundColor ?? '#ffffff',
+				itemBackgroundHover: look.styleBackgroundColorHover,
+				itemRadius: look.styleBorderRadius,
+				itemBorderWidth: look.styleBorderWidth,
+				itemBorderColor: look.styleBorderColor,
+				itemShadow:
+					look.styleShadow ??
+					( block.attrs.containerShadow === 'none'
+						? undefined
+						: '0px 4px 24px #0000000a' ),
+				itemShadowHover: look.styleShadowHover,
+			} ),
+			...type.title.styles,
+			...type.meta.styles,
+			...type.excerpt.styles,
+			...type.button.styles,
+			titleColor: type.title.color,
+			titleColorHover: type.title.hover,
+			metaColor: type.meta.color,
+			textColor: type.excerpt.color,
+			buttonColor: type.button.color,
+			buttonColorHover: type.button.hover,
+		},
+		inner: [],
+	};
+}
+
 const CONVERTERS = {
 	columns: convertColumns,
 	feature: convertColumns,
@@ -3733,6 +4535,11 @@ const CONVERTERS = {
 	'video-popup': convertVideoPopup,
 	carousel: convertCarousel,
 	'horizontal-scroller': convertScroller,
+	expand: convertExpand,
+	'image-box': convertImageBox,
+	'number-box': convertNumberBox,
+	separator: convertSeparator,
+	posts: convertPosts,
 };
 
 // * Meldet gesetzte Attribute, die nicht übertragen wurden.

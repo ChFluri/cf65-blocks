@@ -94,14 +94,21 @@ final class ExpandRenderer {
 		$tags->set_attribute( 'data-wp-context', '{"expanded":false,"short":false}' );
 		$tags->set_attribute( 'data-wp-class--is-expanded', 'context.expanded' );
 		$tags->set_attribute( 'data-wp-class--is-short', 'context.short' );
-		$tags->set_attribute( 'data-wp-init', 'callbacks.measure' );
+		$teaser = true === ( $attributes['teaser'] ?? null );
+		if ( $teaser ) {
+			$tags->add_class( 'is-teaser' );
+		} else {
+			$tags->set_attribute( 'data-wp-init', 'callbacks.measure' );
+		}
 		if ( ! $tags->next_tag( array( 'class_name' => 'cf65-expand__content' ) ) ) {
 			return $content;
 		}
 		$id = $tags->get_attribute( 'id' );
 		$id = \is_string( $id ) && '' !== $id ? $id : \wp_unique_id( 'cf65-expand-' );
 		$tags->set_attribute( 'id', $id );
-		$tags->set_attribute( 'data-wp-on--focusin', 'actions.expand' );
+		if ( ! $teaser ) {
+			$tags->set_attribute( 'data-wp-on--focusin', 'actions.expand' );
+		}
 
 		$html     = $tags->get_updated_html();
 		$position = (int) \strrpos( $html, '</div>' );

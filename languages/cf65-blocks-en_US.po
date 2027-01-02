@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: English (United States)\n"
 "Last-Translator: cf65\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2027-01-02T08:04:54+00:00\n"
+"PO-Revision-Date: 2027-01-02T10:13:47+00:00\n"
 "POT-Creation-Date: 2026-12-10T10:18:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: cf65 Blocks 1.5.0\n"
@@ -152,11 +152,11 @@ msgstr "Expired."
 msgid "Countdown bis %s"
 msgstr "Countdown to %s"
 
-#: includes/Blocks/ExpandRenderer.php:109
+#: includes/Blocks/ExpandRenderer.php:116
 msgid "Weniger anzeigen"
 msgstr "Show less"
 
-#: includes/Blocks/ExpandRenderer.php:111
+#: includes/Blocks/ExpandRenderer.php:118
 #: build/blocks/accordion/index.js:3
 #: build/blocks/button/index.js:3
 #: build/blocks/carousel/index.js:3
@@ -735,6 +735,14 @@ msgstr "Sections made of cf65 blocks."
 #: build/blocks/posts/index.js:7
 msgid "Weiterlesen"
 msgstr "Read more"
+
+#. translators: %s: Anzahl Kommentare.
+#: includes/Posts/ItemRenderer.php:222
+#, php-format
+msgid "%s Kommentar"
+msgid_plural "%s Kommentare"
+msgstr[0] "%s comment"
+msgstr[1] "%s comments"
 
 #: includes/Posts/Pagination.php:105
 msgid "Vorherige Seite"
@@ -1405,6 +1413,7 @@ msgstr "%s, slider"
 #: build/blocks/image/index.js:3
 #: build/blocks/map/index.js:3
 #: build/blocks/notification/index.js:3
+#: build/blocks/number-box/index.js:1
 #: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/progress-bar/index.js:3
@@ -2208,7 +2217,7 @@ msgstr "Device"
 #: build/blocks/image/index.js:3
 #: build/blocks/map/index.js:3
 #: build/blocks/notification/index.js:3
-#: build/blocks/number-box/index.js:2
+#: build/blocks/number-box/index.js:1
 #: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/posts/index.js:7
@@ -2263,7 +2272,6 @@ msgstr "Default"
 #: build/blocks/image/index.js:3
 #: build/blocks/map/index.js:3
 #: build/blocks/notification/index.js:3
-#: build/blocks/number-box/index.js:2
 #: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/posts/index.js:7
@@ -2343,7 +2351,6 @@ msgstr "Center"
 #: build/blocks/image/index.js:3
 #: build/blocks/map/index.js:3
 #: build/blocks/notification/index.js:3
-#: build/blocks/number-box/index.js:2
 #: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/posts/index.js:7
@@ -3581,7 +3588,7 @@ msgstr "Add source …"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/image-box/index.js:2
 #: build/blocks/notification/index.js:3
-#: build/blocks/number-box/index.js:2
+#: build/blocks/number-box/index.js:3
 #: build/blocks/price/index.js:2
 #: build/blocks/pricing-box/index.js:2
 #: build/blocks/progress-circle/index.js:3
@@ -3611,7 +3618,7 @@ msgstr "Middle"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/image-box/index.js:2
-#: build/blocks/number-box/index.js:2
+#: build/blocks/number-box/index.js:3
 #: build/blocks/price/index.js:2
 #: build/blocks/pricing-box/index.js:2
 #: build/blocks/team-member/index.js:2
@@ -3639,7 +3646,7 @@ msgstr "Top"
 #: build/blocks/icon/index.js:5
 #: build/blocks/image-box/index.js:2
 #: build/blocks/notification/index.js:3
-#: build/blocks/number-box/index.js:2
+#: build/blocks/number-box/index.js:3
 #: build/blocks/price/index.js:2
 #: build/blocks/pricing-box/index.js:2
 #: build/blocks/team-member/index.js:2
@@ -3661,7 +3668,7 @@ msgstr "Bottom"
 #: build/blocks/hero/index.js:3
 #: build/blocks/icon-box/index.js:2
 #: build/blocks/image-box/index.js:2
-#: build/blocks/number-box/index.js:2
+#: build/blocks/number-box/index.js:3
 #: build/blocks/price/index.js:2
 #: build/blocks/pricing-box/index.js:2
 #: build/blocks/team-member/index.js:2
@@ -4056,6 +4063,7 @@ msgstr "Describes the target, e.g. “To the contact form”. Required for acces
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/map/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/subtitle/index.js:3
@@ -4076,6 +4084,7 @@ msgstr "Custom value"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/subtitle/index.js:3
@@ -4096,6 +4105,7 @@ msgstr "This shadow has several layers (e.g. from Stackable) and stays as it is.
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/subtitle/index.js:3
@@ -4116,6 +4126,7 @@ msgstr "Shadow color"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/subtitle/index.js:3
@@ -4136,6 +4147,7 @@ msgstr "Horizontal offset"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/subtitle/index.js:3
@@ -4156,6 +4168,7 @@ msgstr "Vertical offset"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/subtitle/index.js:3
@@ -4176,6 +4189,7 @@ msgstr "Softness"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/subtitle/index.js:3
@@ -4196,6 +4210,7 @@ msgstr "Spread"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/subtitle/index.js:3
@@ -4226,6 +4241,7 @@ msgstr "Typography"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:1
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:1
 #: build/blocks/social-buttons/index.js:1
 #: build/blocks/video-popup/index.js:1
 #: build/editor/index.js:16
@@ -4242,6 +4258,7 @@ msgstr "Solid"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:1
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:1
 #: build/blocks/social-buttons/index.js:1
 #: build/blocks/video-popup/index.js:1
 #: build/editor/index.js:16
@@ -4258,6 +4275,7 @@ msgstr "Dashed"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:1
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:1
 #: build/blocks/social-buttons/index.js:1
 #: build/blocks/video-popup/index.js:1
 #: build/editor/index.js:16
@@ -4274,6 +4292,7 @@ msgstr "Dotted"
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:1
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:1
 #: build/blocks/social-buttons/index.js:1
 #: build/blocks/video-popup/index.js:1
 #: build/editor/index.js:16
@@ -4287,6 +4306,7 @@ msgstr "Double"
 #: build/blocks/icon-button/index.js:1
 #: build/blocks/icon-label/index.js:1
 #: build/blocks/icon/index.js:1
+#: build/blocks/number-box/index.js:1
 #: build/blocks/social-buttons/index.js:1
 #: build/blocks/video-popup/index.js:1
 #: build/editor/index.js:16
@@ -4302,6 +4322,7 @@ msgstr "Border"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
@@ -4317,6 +4338,7 @@ msgstr "top"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
@@ -4332,6 +4354,7 @@ msgstr "right"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
@@ -4347,6 +4370,7 @@ msgstr "bottom"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
@@ -4362,6 +4386,7 @@ msgstr "left"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
@@ -4377,6 +4402,7 @@ msgstr "Set corners individually"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
@@ -4392,6 +4418,7 @@ msgstr "Set sides individually"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
@@ -4406,6 +4433,7 @@ msgstr "Set together (removes the individual values)"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 msgid "Anheben"
@@ -4419,6 +4447,7 @@ msgstr "Lift"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 msgid "Stark anheben"
@@ -4432,6 +4461,7 @@ msgstr "Lift more"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 msgid "Absenken"
@@ -4445,6 +4475,7 @@ msgstr "Lower"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 msgid "Vergrössern"
@@ -4458,6 +4489,7 @@ msgstr "Enlarge"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 msgid "Verkleinern"
@@ -4471,6 +4503,7 @@ msgstr "Shrink"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:16
@@ -4485,6 +4518,7 @@ msgstr "top left"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:16
@@ -4499,6 +4533,7 @@ msgstr "top right"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:16
@@ -4513,6 +4548,7 @@ msgstr "bottom right"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:16
@@ -4536,6 +4572,7 @@ msgstr "Hover effect"
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:7
 #: build/blocks/progress-bar/index.js:3
 #: build/blocks/social-buttons/index.js:3
@@ -4551,6 +4588,7 @@ msgstr "Border radius"
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:16
@@ -4565,6 +4603,7 @@ msgstr "Border & shadow"
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:7
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
@@ -4579,6 +4618,7 @@ msgstr "Border width"
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:16
@@ -4592,6 +4632,7 @@ msgstr "Border color"
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:7
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
@@ -5123,6 +5164,7 @@ msgstr "An icon pointing right; it is mirrored for “back”."
 #: build/blocks/divider/index.js:3
 #: build/blocks/horizontal-scroller/index.js:3
 #: build/blocks/icon/index.js:5
+#: build/blocks/number-box/index.js:3
 #: build/blocks/price/index.js:3
 #: build/blocks/progress-circle/index.js:3
 #: build/blocks/spacer/index.js:2
@@ -5258,6 +5300,7 @@ msgid "Umbruch"
 msgstr "Wrapping"
 
 #: build/blocks/columns/index.js:2
+#: build/blocks/posts/index.js:7
 msgid "Abstand der Zeilen"
 msgstr "Row spacing"
 
@@ -5404,6 +5447,14 @@ msgstr "Shape"
 #: build/blocks/divider/index.js:3
 msgid "Stärke"
 msgstr "Thickness"
+
+#: build/blocks/expand/index.js:3
+msgid "Erster Block ist der Kurztext"
+msgstr "First block is the short text"
+
+#: build/blocks/expand/index.js:3
+msgid "Zugeklappt ist nur der erste Block sichtbar, aufgeklappt alle anderen."
+msgstr "Collapsed, only the first block is visible; expanded, all the others."
 
 #: build/blocks/expand/index.js:3
 msgid "Sichtbare Höhe (gekürzt)"
@@ -5646,6 +5697,7 @@ msgstr "Hue"
 #: build/blocks/hero/index.js:3
 #: build/blocks/image-box/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
 #: build/editor/index.js:16
@@ -5777,6 +5829,7 @@ msgstr "Width per element"
 #: build/blocks/horizontal-scroller/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/map/index.js:4
+#: build/blocks/posts/index.js:7
 #: build/blocks/progress-bar/index.js:3
 #: build/blocks/separator/index.js:5
 #: build/blocks/spacer/index.js:2
@@ -6039,6 +6092,25 @@ msgstr "Book"
 msgid "Pyramiden"
 msgstr "Pyramids"
 
+#: build/blocks/icon/index.js:3
+#: build/blocks/separator/index.js:2
+#: build/editor/index.js:3
+msgid "Mulde"
+msgstr "Valley"
+
+#: build/blocks/icon/index.js:3
+#: build/blocks/separator/index.js:2
+#: build/editor/index.js:3
+msgid "Kerbe"
+msgstr "Notch"
+
+#: build/blocks/icon/index.js:3
+#: build/blocks/progress-circle/index.js:3
+#: build/blocks/separator/index.js:2
+#: build/editor/index.js:3
+msgid "Gerade"
+msgstr "Straight"
+
 #. translators: %d: Nummer der Form.
 #: build/blocks/icon/index.js:5
 #: build/blocks/separator/index.js:4
@@ -6104,6 +6176,26 @@ msgstr "Gradients"
 #: build/blocks/image-box/index.js:3
 msgid "Bild-Box"
 msgstr "Image Box"
+
+#: build/blocks/image-box/index.js:3
+msgid "Erst bei Hover zeigen"
+msgstr "Show only on hover"
+
+#: build/blocks/image-box/index.js:3
+msgid "Überschriften"
+msgstr "Headings"
+
+#: build/blocks/image-box/index.js:3
+msgid "Übrige Blöcke"
+msgstr "Other blocks"
+
+#: build/blocks/image-box/index.js:3
+msgid "Verschiebung beim Einblenden"
+msgstr "Offset when fading in"
+
+#: build/blocks/image-box/index.js:3
+msgid "Im Editor, auf Geräten ohne Maus und beim Bedienen mit der Tastatur ist der Inhalt immer sichtbar."
+msgstr "In the editor, on devices without a mouse and when using the keyboard, the content is always visible."
 
 #: build/blocks/image/index.js:3
 #: build/blocks/posts/index.js:7
@@ -6379,6 +6471,18 @@ msgid "Zählt beim Sichtbarwerden von 0 auf die Zahl hoch (nur auf der Website, 
 msgstr "Counts up from 0 to the number when it becomes visible (only on the website, not with “Reduce motion”)."
 
 #: build/blocks/number-box/index.js:3
+msgid "Form hinter der Zahl"
+msgstr "Shape behind the number"
+
+#: build/blocks/number-box/index.js:3
+msgid "Lage"
+msgstr "Position"
+
+#: build/blocks/number-box/index.js:3
+msgid "Form: Rahmen & Schatten"
+msgstr "Shape: Border & shadow"
+
+#: build/blocks/number-box/index.js:3
 msgid "z. B. 250+"
 msgstr "e.g. 250+"
 
@@ -6390,6 +6494,11 @@ msgstr "Author"
 #: build/blocks/posts/index.js:3
 msgid "Kategorien"
 msgstr "Categories"
+
+#: build/blocks/posts/index.js:3
+#: build/blocks/posts/index.js:7
+msgid "Anzahl Kommentare"
+msgstr "Number of comments"
 
 #: build/blocks/posts/index.js:3
 msgid "Liste (Bild links)"
@@ -6479,10 +6588,6 @@ msgstr "Last modified"
 #: build/blocks/posts/index.js:7
 msgid "Reihenfolge (Seiten)"
 msgstr "Order (pages)"
-
-#: build/blocks/posts/index.js:7
-msgid "Anzahl Kommentare"
-msgstr "Number of comments"
 
 #: build/blocks/posts/index.js:7
 msgid "Zufällig"
@@ -6771,10 +6876,6 @@ msgstr "Bar background"
 #: build/blocks/progress-bar/index.js:3
 msgid "Zweite Füllfarbe (Verlauf)"
 msgstr "Second fill color (gradient)"
-
-#: build/blocks/progress-circle/index.js:3
-msgid "Gerade"
-msgstr "Straight"
 
 #: build/blocks/progress-circle/index.js:3
 msgid "Fortschrittskreis"

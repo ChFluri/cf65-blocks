@@ -29,6 +29,9 @@
 		"contentWidth": { "type": "object" },
 		"contentPosition": { "type": "string" },
 		"textColorHover": { "type": "string" },
+		"revealTitle": { "type": "string" },
+		"revealContent": { "type": "string" },
+		"revealShift": { "type": "string" },
 		"linkUrl": { "type": "string" },
 		"linkNewTab": { "type": "boolean", "default": false },
 		"linkLabel": { "type": "string" },
@@ -172,7 +175,10 @@
 					"property": "color",
 					"type": "color",
 					"state": "hover"
-				}
+				},
+				{ "attr": "revealTitle", "property": "--cf65-reveal-title", "type": "enum", "values": [ "0" ] },
+				{ "attr": "revealContent", "property": "--cf65-reveal-content", "type": "enum", "values": [ "0" ] },
+				{ "attr": "revealShift", "property": "--cf65-reveal-shift", "type": "length", "template": "%s" }
 			],
 			"urls": { "linkUrl": "link" },
 			"dynamic": {

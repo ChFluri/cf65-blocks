@@ -68,7 +68,8 @@ export function ContentPanel( props ) {
  * @param {(attrs: Object) => void} props.setAttributes Setter.
  * @return {Element} Panel.
  */
-export function ImagePanel( { attributes, setAttributes } ) {
+export function ImagePanel( props ) {
+	const { attributes, setAttributes } = props;
 	return (
 		<PanelBody title={ __( 'Bild', 'cf65-blocks' ) } initialOpen={ false }>
 			<SelectControl
@@ -80,6 +81,11 @@ export function ImagePanel( { attributes, setAttributes } ) {
 				onChange={ ( next ) =>
 					setAttributes( { imageRatio: next || undefined } )
 				}
+			/>
+			<ResponsiveLength
+				{ ...props }
+				attribute="imageHeight"
+				label={ __( 'Höhe', 'cf65-blocks' ) }
 			/>
 			<LengthControl
 				label={ __( 'Eckenradius', 'cf65-blocks' ) }

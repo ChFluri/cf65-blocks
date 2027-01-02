@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-02T08:04:54+00:00",
+    "translation-revision-date": "2027-01-02T10:13:47+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/image-box\/index.js",
     "domain": "messages",
@@ -252,6 +252,21 @@
             ],
             "Bild-Box": [
                 "Image Box"
+            ],
+            "Erst bei Hover zeigen": [
+                "Show only on hover"
+            ],
+            "\u00dcberschriften": [
+                "Headings"
+            ],
+            "\u00dcbrige Bl\u00f6cke": [
+                "Other blocks"
+            ],
+            "Verschiebung beim Einblenden": [
+                "Offset when fading in"
+            ],
+            "Im Editor, auf Ger\u00e4ten ohne Maus und beim Bedienen mit der Tastatur ist der Inhalt immer sichtbar.": [
+                "In the editor, on devices without a mouse and when using the keyboard, the content is always visible."
             ]
         }
     }
