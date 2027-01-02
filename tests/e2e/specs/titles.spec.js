@@ -39,6 +39,69 @@ test.describe( 'Accordion und Tabs: Titel', () => {
 		}
 	} );
 
+	test( 'Blocksy: Text in Boxen ohne Rand des Themes, eigener Rand gilt', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		const text = ( uniqueId, attributes = {} ) =>
+			`<!-- wp:cf65/text ${ JSON.stringify( {
+				uniqueId,
+				content: 'Text',
+				...attributes,
+			} ) } -->\n<p class="wp-block-cf65-text cf65-block cf65-text cf65-${ uniqueId }">Text</p>\n<!-- /wp:cf65/text -->`;
+		( { id } = await requestUtils.createPage( {
+			title: 'Box',
+			status: 'publish',
+			content: `<!-- wp:cf65/card {"uniqueId":"rand0001"} -->
+<div class="wp-block-cf65-card cf65-block cf65-card cf65-rand0001">${ text(
+				'rand0002'
+			) }
+
+${ text( 'rand0003', { styleMarginBottom: { desktop: '33px' } } ) }</div>
+<!-- /wp:cf65/card -->
+
+<!-- wp:cf65/count-up {"uniqueId":"rand0004","number":"12"} -->
+<p class="wp-block-cf65-count-up cf65-block cf65-count-up cf65-rand0004">12</p>
+<!-- /wp:cf65/count-up -->
+
+${ text( 'rand0005' ) }`,
+		} ) );
+		await page.goto( `/?page_id=${ id }` );
+		// Die Regeln aus Blocksy.
+		await page.addStyleTag( {
+			content:
+				':root { --theme-content-spacing: 24px } p { margin: 0; font: inherit } p { margin-block-end: var(--theme-content-spacing) }',
+		} );
+		const margin = ( key, value ) =>
+			expect( page.locator( `.cf65-${ key }` ) ).toHaveCSS(
+				'margin-bottom',
+				value
+			);
+		await margin( 'rand0002', '0px' );
+		await margin( 'rand0003', '33px' );
+		// Ausserhalb einer Box bleibt die Vorgabe des Themes unverändert (den
+		// Rand selbst bestimmt dort das Layout des Inhalts).
+		const spacing = ( key ) =>
+			page
+				.locator( `.cf65-${ key }` )
+				.evaluate( ( el ) =>
+					window
+						.getComputedStyle( el )
+						.getPropertyValue( '--theme-content-spacing' )
+				);
+		expect( await spacing( 'rand0005' ) ).toBe( '24px' );
+		expect( await spacing( 'rand0002' ) ).toBe( '0' );
+		const size = await page
+			.locator( '.cf65-rand0004' )
+			.evaluate( ( el ) => [
+				parseFloat( window.getComputedStyle( el ).fontSize ),
+				parseFloat(
+					window.getComputedStyle( el.parentElement ).fontSize
+				),
+			] );
+		expect( size[ 0 ] ).toBeCloseTo( size[ 1 ] * 3, 0 );
+	} );
+
 	test( 'Regeln des Themes für Überschriften und Buttons gelten nicht', async ( {
 		page,
 		requestUtils,

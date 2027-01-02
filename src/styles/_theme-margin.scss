@@ -1,0 +1,20 @@
+// Blocksy gibt Absätzen und Überschriften einen Rand nach unten, der gegen
+// Spezifität 0 gewinnt. In Boxen regelt der Block die Abstände. Blocksy liest
+// den Rand aus zwei Variablen; 0 schaltet ihn ab, ohne dass eingestellte
+// Ränder oder eigenes CSS des Inhalts verlieren. Nur auf dem Text selbst,
+// damit Blöcke weiter innen den Rand behalten.
+// $subtitle: Rand unter einem Untertitel (wie in Themes ohne eigenen Rand).
+@mixin no-theme-margin($content, $subtitle: 0.5em) {
+
+	:where(#{$content} > :is(p, h1, h2, h3, h4, h5, h6)) {
+		--theme-content-spacing: 0;
+		--has-theme-content-spacing: 0;
+	}
+
+	@if $subtitle != 0 {
+
+		:where(#{$content} > .cf65-subtitle) {
+			--theme-content-spacing: #{$subtitle};
+		}
+	}
+}

@@ -1,3 +1,5 @@
+@use "../../styles/theme-margin" as *;
+
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 // Die Variablen werden pro Tabs-Block gesetzt, damit verschachtelte sie
 // nicht erben. Reiterleiste (.cf65-tabs__list) und ARIA-Rollen ergänzt der
@@ -92,6 +94,8 @@
 :where(.cf65-tab__content) > * {
 	margin-block: 0;
 }
+
+@include no-theme-margin(".cf65-tab__content", 0);
 
 // Mit Reiterleiste: Überschriften im Panel ausblenden (der Reiter ersetzt
 // sie). Ohne JavaScript: Reiterleiste weg, alle Abschnitte sichtbar.

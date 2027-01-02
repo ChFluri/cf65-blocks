@@ -33,6 +33,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Maximale Breite:** Blöcke ragen im Theme Blocksy auf schmalen Fenstern nicht mehr an den Rand.
 - **Accordion:** Titel haben im Theme Blocksy keinen zusätzlichen Rand nach unten mehr.
 - **Tabs, Landkarte, Zahlen-Box:** Im Theme Blocksy fehlten Innenabstand und Markierung der Tabs, der Rahmen von *Karte laden* und die grosse Schrift der Zahl.
+- **Abstände in Boxen:** Im Theme Blocksy stand unter Titeln und Texten in Karten, Boxen, Hero, Accordion, Tabs, Zeitleiste und Beiträgen zusätzlicher Leerraum. Jetzt gilt nur der Abstand des Blocks; selbst eingestellte Aussenabstände bleiben. **Bestehende Seiten mit Blocksy werden dadurch etwas kompakter.**
+- **Count Up, Untertitel, Testimonial:** Schriftgrösse und -stärke gelten auch im Theme Blocksy.
 - **Video Popup:** Das Vorschaubild behält auch in Themes mit eigenen Regeln für Bilder seine Höhe.
 - **Abstand der Zeilen** gilt auch, wenn nur der allgemeine Abstand pro Gerät gesetzt ist.
 

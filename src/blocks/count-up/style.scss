@@ -1,7 +1,8 @@
 @use "../../styles/reveal";
 
-// Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
-:where(.cf65-count-up) {
+// `html body`: Themes wie Blocksy setzen die Schrift aller Absätze zurück
+// (`p { font: inherit }`). Instanz-Stile gewinnen trotzdem immer.
+html body :where(.cf65-count-up) {
 	box-sizing: border-box;
 	font-size: 3em;
 	font-weight: 700;
@@ -13,7 +14,7 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-	:where(.cf65-count-up) {
+	html body :where(.cf65-count-up) {
 		transition: none;
 	}
 }
