@@ -9,8 +9,8 @@ import {
 } from '../shapes';
 
 describe( 'Formen-Bibliothek', () => {
-	it( 'enthält zwölf Divider- und zwölf Blob-Formen', () => {
-		expect( DIVIDER_OPTIONS ).toHaveLength( 12 );
+	it( 'enthält fünfzehn Divider- und zwölf Blob-Formen', () => {
+		expect( DIVIDER_OPTIONS ).toHaveLength( 15 );
 		expect( BLOB_OPTIONS ).toHaveLength( 12 );
 		expect( DIVIDER_OPTIONS[ 0 ] ).toEqual( {
 			value: 'wave',

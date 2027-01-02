@@ -43,7 +43,9 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 	const css = useBlockCss( uniqueId, STYLE_MAP, attributes );
 	const blockProps = useBlockProps( {
-		className: `${ blockClassName( 'expand', uniqueId ) } is-editor`,
+		className: `${ blockClassName( 'expand', uniqueId ) } is-editor${
+			attributes.teaser ? ' is-teaser' : ''
+		}`,
 	} );
 	const innerBlocksProps = useInnerBlocksProps(
 		{ className: CONTENT_CLASS },
@@ -59,14 +61,31 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						<PanelBody
 							title={ __( 'Mehr anzeigen', 'cf65-blocks' ) }
 						>
-							<ResponsiveLength
-								{ ...props }
-								attribute="collapsedHeight"
+							<ToggleControl
+								__nextHasNoMarginBottom
 								label={ __(
-									'Sichtbare Höhe (gekürzt)',
+									'Erster Block ist der Kurztext',
 									'cf65-blocks'
 								) }
+								help={ __(
+									'Zugeklappt ist nur der erste Block sichtbar, aufgeklappt alle anderen.',
+									'cf65-blocks'
+								) }
+								checked={ !! attributes.teaser }
+								onChange={ ( next ) =>
+									setAttributes( { teaser: next } )
+								}
 							/>
+							{ ! attributes.teaser && (
+								<ResponsiveLength
+									{ ...props }
+									attribute="collapsedHeight"
+									label={ __(
+										'Sichtbare Höhe (gekürzt)',
+										'cf65-blocks'
+									) }
+								/>
+							) }
 							<TextControl
 								__nextHasNoMarginBottom
 								__next40pxDefaultSize

@@ -2203,4 +2203,304 @@ describe( 'Accordion, Tabs, Zeitleiste und kleine Blöcke', () => {
 			type: 'unsupported',
 		} );
 	} );
+
+	it( 'Expand: Kurztext verschwindet nach dem Aufklappen', () => {
+		const part = ( role, attributes, content ) =>
+			text(
+				{
+					className: `stk-block-expand__${ role }`,
+					customAttributes: [ [ 'aria-hidden', 'false' ] ],
+					...attributes,
+				},
+				content
+			);
+		const button = ( role, attributes, label ) =>
+			block(
+				'button',
+				{
+					className: `is-style-link stk-block-expand__${ role }`,
+					customAttributes: [ [ 'role', 'button' ] ],
+					...attributes,
+				},
+				`<div class="stk-block"><a class="stk-link stk-button" href="#"><span class="stk-button__inner-text">${ label }</span></a></div>`
+			);
+		const expand = ( className ) =>
+			convert(
+				block(
+					'expand',
+					{ contentAlign: 'center' },
+					`<div class="stk-block-expand"><div>${ [
+						part( 'short-text', {}, 'Kurz' ),
+						button(
+							'show-button',
+							{
+								textColor1: '#ff0000',
+								fontSize: 20,
+								...( className && { className } ),
+							},
+							'Mehr'
+						),
+						part( 'more-text', { textColor1: '#00ff00' }, 'Lang' ),
+						button( 'hide-button', {}, 'Weniger' ),
+					].join( '' ) }</div></div>`
+				)
+			);
+		const { first, notes } = expand();
+		expect( notes ).toEqual( [] );
+		expect( first ).toMatchObject( {
+			name: 'cf65/expand',
+			attributes: {
+				teaser: true,
+				moreLabel: 'Mehr',
+				lessLabel: 'Weniger',
+				buttonAlign: 'center',
+				buttonColor: '#ff0000',
+				buttonSize: { desktop: '20px' },
+			},
+			innerBlocks: [
+				{ name: 'cf65/text', attributes: { content: 'Kurz' } },
+				{
+					name: 'cf65/text',
+					attributes: {
+						textColor: '#00ff00',
+						textAlign: { desktop: 'center' },
+					},
+				},
+			],
+		} );
+		expect( first.innerBlocks ).toHaveLength( 2 );
+		expect( expand( 'stk-block-expand__show-button' ).notes ).toEqual( [
+			{
+				block: 'stackable/button',
+				type: 'attribute',
+				value: 'buttonBackgroundColor',
+			},
+		] );
+		expect(
+			convert( block( 'expand', {}, `<div>${ text() }</div>` ) ).notes
+		).toEqual( [ { block: 'stackable/expand', type: 'unsupported' } ] );
+	} );
+
+	it( 'Image Box: Bild als Hintergrund, Inhalt erst bei Hover', () => {
+		const title = block(
+			'heading',
+			{ textColor1: '#FFFFFF' },
+			'<div class="stk-block"><h4 class="stk-block-heading__text">Titel</h4></div>'
+		);
+		const { first, notes } = convert(
+			block(
+				'image-box',
+				{ className: 'is-style-default' },
+				`<div class="stk-block-image-box"><div>${ [
+					block(
+						'image',
+						{
+							imageId: 7,
+							imageUrl: 'https://example.org/a.jpg',
+							imageHeight: 350,
+							imageOverlayColorParentHover: '#000000B3',
+						},
+						'<div class="stk-block"><img src="https://example.org/a.jpg"/></div>'
+					),
+					column(
+						{ templateLock: false, blockVerticalAlign: 'center' },
+						title +
+							text( {
+								opacity: 0,
+								opacityParentHover: 1,
+								transform: 'translateY(-24px)',
+								transformParentHover: 'translateY(0px)',
+							} )
+					),
+				].join(
+					''
+				) }</div><a class="stk-block-link" href="/ziel"></a></div>`
+			)
+		);
+		expect( notes ).toEqual( [] );
+		expect( first ).toMatchObject( {
+			name: 'cf65/image-box',
+			attributes: {
+				styleBackgroundImage: {
+					url: 'https://example.org/a.jpg',
+					id: 7,
+				},
+				minHeight: { desktop: '350px' },
+				verticalAlign: { desktop: 'center' },
+				textAlign: { desktop: 'center' },
+				overlayColor: '#000000B3',
+				overlayOpacity: '0',
+				overlayOpacityHover: '0.3',
+				revealContent: '0',
+				revealShift: '-24px',
+				linkUrl: '/ziel',
+				linkLabel: 'Titel',
+			},
+			innerBlocks: [ { name: 'cf65/heading' }, { name: 'cf65/text' } ],
+		} );
+		expect( first.attributes.revealTitle ).toBeUndefined();
+		expect( first.innerBlocks[ 1 ].attributes ).not.toHaveProperty(
+			'styleOpacity'
+		);
+		expect(
+			convert( block( 'image-box', {}, `<div>${ text() }</div>` ) ).notes
+		).toEqual( [ { block: 'stackable/image-box', type: 'unsupported' } ] );
+	} );
+
+	it( 'Number Box: Zahl im Kreis', () => {
+		const number = ( attributes ) =>
+			convert(
+				block(
+					'number-box',
+					attributes,
+					'<div class="stk-block-number-box"><div><span class="stk-block-number-box__text">3</span></div></div>'
+				)
+			);
+		const { first, notes } = number( {
+			contentAlign: 'center',
+			shapeBackgroundColor: '#ff0000',
+			shapeSize: 120,
+			shapeBorderType: 'dashed',
+			shapeBorderColor: '#00ff00',
+			fontSize: 40,
+		} );
+		expect( notes ).toEqual( [] );
+		expect( first ).toMatchObject( {
+			name: 'cf65/number-box',
+			attributes: {
+				number: '3',
+				numberSize: { desktop: '40px' },
+				numberColor: '#ffffff',
+				shapeSize: { desktop: '120px' },
+				shapeColor: '#ff0000',
+				shapeRadius: '50%',
+				shapeAlign: { desktop: 'center' },
+				shapeBorderStyle: 'dashed',
+				shapeBorderWidth: { desktop: '1px' },
+				shapeBorderColor: '#00ff00',
+			},
+		} );
+		const plain = number( { hasShape: false } ).first.attributes;
+		expect( plain.shapeSize ).toBeUndefined();
+		expect( plain.numberColor ).toBeUndefined();
+	} );
+
+	it( 'Separator: ähnlichste Form, gespiegelt, volle Breite', () => {
+		const separator = ( attributes ) =>
+			convert(
+				block(
+					'separator',
+					attributes,
+					'<div class="stk-block-separator"><div class="stk-block-separator__inner"></div></div>'
+				)
+			);
+		const { first, notes } = separator( {
+			separatorDesign: 'slant-1',
+			separatorInverted: true,
+			separatorFlipVertically: true,
+			separatorHeight: 120,
+			separatorWidth: 1.5,
+			separatorColor: '#ff0000',
+		} );
+		expect( notes ).toEqual( [] );
+		expect( first ).toMatchObject( {
+			name: 'cf65/separator',
+			attributes: {
+				align: 'full',
+				design: 'slant',
+				flipX: true,
+				flipY: true,
+				height: { desktop: '120px' },
+				shapeWidth: { desktop: '150%' },
+				color: '#ff0000',
+			},
+		} );
+		expect(
+			separator( {
+				separatorLayer2Show: true,
+				separatorLayer2Color: '#f00',
+			} ).notes.map( ( { value } ) => value )
+		).toEqual( [ 'separatorDesign', 'separatorLayer2' ] );
+	} );
+
+	it( 'Posts: Abfrage, Teile und Gestaltung', () => {
+		const posts = ( attributes, inner = '' ) =>
+			convert(
+				block(
+					'posts',
+					attributes,
+					`<div class="stk-block-posts"><div>!#title!#</div>${ inner }</div>`
+				)
+			);
+		const plain = posts( {} );
+		expect( plain.notes ).toEqual( [] );
+		expect( plain.first ).toMatchObject( {
+			name: 'cf65/posts',
+			attributes: {
+				layout: 'card',
+				perPage: 6,
+				excludeCurrent: false,
+				elements: [
+					'terms',
+					'image',
+					'title',
+					'author',
+					'date',
+					'comments',
+					'excerpt',
+					'button',
+				],
+				columns: { desktop: '2' },
+				excerptLength: 55,
+			},
+		} );
+		const { first, notes } = posts( {
+			className: 'is-style-list',
+			type: 'page',
+			numberOfItems: 4,
+			orderBy: 'title',
+			order: 'asc',
+			taxonomyType: 'topic',
+			taxonomy: '3,5',
+			postExclude: '9',
+			contentOrder: [ 'title', 'meta', 'excerpt' ],
+			commentsShow: false,
+			authorShow: false,
+			imageWidth: 35,
+			imageWidthUnit: '%',
+			imageHeight: 200,
+			hasContainer: true,
+			containerBackgroundColor: '#eeeeee',
+			titleTextTag: 'h4',
+			titleFontSize: 22,
+			titleTextColor1: '#ff0000',
+			readmoreText: 'Mehr',
+		} );
+		expect( notes ).toEqual( [] );
+		expect( first.attributes ).toMatchObject( {
+			layout: 'list',
+			postType: 'page',
+			perPage: 4,
+			orderBy: 'title',
+			order: 'asc',
+			taxQuery: { topic: [ 3, 5 ] },
+			exclude: [ 9 ],
+			elements: [ 'image', 'title', 'date', 'excerpt' ],
+			imageHeight: { desktop: '200px' },
+			itemBackground: '#eeeeee',
+			itemPadding: { desktop: '32px', mobile: '24px' },
+			titleLevel: 4,
+			titleSize: { desktop: '22px' },
+			titleColor: '#ff0000',
+			buttonText: 'Mehr',
+		} );
+		const other = posts(
+			{ taxonomy: '3', taxonomyFilterType: '__not_in' },
+			block( 'pagination', {}, '<div></div>' )
+		);
+		expect( other.first.attributes.pagination ).toBe( 'numbers' );
+		expect( other.notes.map( ( { value } ) => value ) ).toEqual( [
+			'taxonomyFilterType',
+		] );
+	} );
 } );

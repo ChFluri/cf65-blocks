@@ -347,8 +347,9 @@ Dekorative Form als Übergang zwischen Abschnitten, z. B. unten an einem farbige
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Layout → Form | Form | Welle, Kurve, Schräge, Dreieck, Wellen, Berge, Zickzack, Pfeil, Wolken, Schwung, Buch, Pyramiden |
+| Layout → Form | Form | Welle, Kurve, Schräge, Dreieck, Wellen, Berge, Zickzack, Pfeil, Wolken, Schwung, Buch, Pyramiden, Mulde, Kerbe, Gerade |
 | Layout → Form | Höhe | responsiv; Standard `80px` |
+| Werkzeugleiste | Breite | weit oder volle Breite |
 | Layout → Form | Breite der Form | responsiv; z. B. `200%`, die Form wird am Rand abgeschnitten |
 | Layout → Form | Horizontal / Vertikal spiegeln | vertikal gespiegelt passt die Form an den oberen Rand eines Abschnitts |
 | Style → Farben | Form | Standard: Textfarbe |
@@ -605,6 +606,7 @@ Kachel mit Text auf einem Bild, z. B. für Projekte oder Kategorien. Vorlage: Ü
 |---|---|---|
 | Layout → Bild-Box | Mindesthöhe | responsiv, Standard `300px` |
 | Layout → Bild-Box | Inhalt vertikal, Textausrichtung, Abstand | Standard: unten links |
+| Layout → Erst bei Hover zeigen | Überschriften, Übrige Blöcke, Verschiebung beim Einblenden | der Inhalt blendet ein, sobald die Maus auf der Box ist; im Editor, auf Geräten ohne Maus und beim Bedienen mit der Tastatur immer sichtbar |
 | Style → Farben | Text | Standard weiss |
 | Style → Farbschicht über dem Bild | Farbschicht, zweite Farbe mit Winkel, Deckkraft, Mischmodus | Standard schwarz mit 40 %; Farbe und Deckkraft auch bei Hover, sanft überblendet (nicht bei „Bewegung reduzieren“) |
 
@@ -619,6 +621,8 @@ Kennzahl wie „250+“ oder „98 %“ mit Titel und Text. Die Zahl wird direkt
 | Layout → Zahlen-Box | Hochzählen | zählt beim Sichtbarwerden in 1,5 s von 0 hoch; nur auf der Website, nicht bei „Bewegung reduzieren“ |
 | Layout → Zahlen-Box | Abstand, Textausrichtung | responsiv |
 | Style → Zahl | Schriftgrösse, Schriftstärke, Schriftart, Zeilenhöhe, Buchstabenabstand, Gross-/Kleinschreibung, Schriftstil | Grösse und Zeilenhöhe responsiv; Standard `3em`, fett |
+| Style → Form hinter der Zahl | Grösse, Farbe, Eckenradius, Lage | Grösse und Lage responsiv, Farbe auch bei Hover; für einen Kreis Grösse setzen und Eckenradius `50%` |
+| Style → Form: Rahmen & Schatten | Rahmen (auch pro Seite), Schatten | Rahmenfarbe und Schatten auch bei Hover |
 | Style → Farben | Zahl, Text | beide auch bei Hover |
 
 Beim Hochzählen wird die erste Zahl im Text animiert, Text davor und danach bleibt stehen. Das Format bleibt erhalten: `1'250`, `1.250`, `4,5` und `19.90` erscheinen am Ende genau wie eingegeben. Ein einzelnes `.` oder `,` gefolgt von genau drei Ziffern gilt als Tausendertrennzeichen.
@@ -742,7 +746,8 @@ Kürzt langen Inhalt auf eine einstellbare Höhe und blendet unten aus. Der Butt
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
-| Layout → Mehr anzeigen | Sichtbare Höhe (gekürzt) | responsiv, Standard `10em`; im Editor als gestrichelte Linie markiert |
+| Layout → Mehr anzeigen | Erster Block ist der Kurztext | zugeklappt ist nur der erste Block sichtbar, aufgeklappt alle anderen; ohne JavaScript stehen alle Blöcke da |
+| Layout → Mehr anzeigen | Sichtbare Höhe (gekürzt) | ohne Kurztext; responsiv, Standard `10em`; im Editor als gestrichelte Linie markiert |
 | Layout → Mehr anzeigen | Text zum Aufklappen | Standard „Mehr anzeigen“ |
 | Layout → Mehr anzeigen | Wieder zuklappen erlauben, Text zum Zuklappen | Standard an, „Weniger anzeigen“; aus = Button verschwindet nach dem Aufklappen |
 | Layout → Mehr anzeigen | Ausrichtung des Buttons | links, Mitte, rechts |
@@ -954,7 +959,7 @@ Zeigt Beiträge, Seiten oder eigene Inhaltstypen (auch aus ACF oder Pods) als Ra
 - **Liste:** Bild links, Text rechts (ab Tablet; mobil untereinander). Meist mit 1 Spalte.
 - **Eigenes Item-Template:** Sie gestalten einen Eintrag mit beliebigen Blöcken, der für jeden Beitrag wiederholt wird. Beim ersten Mal stehen Vorlagen zur Wahl („Karte“, „Titel, Datum, Auszug“, „Nur Titel und Link“). Werte des jeweiligen Beitrags kommen über *Dynamischer Wert* (Quelle „Aktueller Beitrag“, siehe [3.20](#320-dynamische-werte)): Platzhalter im Text (Titel, Datum, Auszug), Beitragsbild beim Bild, Link zum Beitrag beim Button. Im Editor ist der erste Eintrag bearbeitbar, die anderen sind Vorschauen. Ein Klick auf eine Vorschau macht sie bearbeitbar. Text-Platzhalter zeigen im Editor ihre Bezeichnung („Titel“), auf der Website den Wert.
 
-Bei Karte und Liste wählen Sie unter *Elemente und Reihenfolge* aus Beitragsbild, Titel, Datum, Autor, Kategorien, Auszug und Button und ordnen sie mit den Pfeilen. Datum, Autor und Kategorien direkt hintereinander erscheinen in einer Zeile. Das Bild ist nicht fokussierbar, weil der Titel schon zum Beitrag verlinkt. Der Button heisst für Screenreader „Weiterlesen: <Titel>“.
+Bei Karte und Liste wählen Sie unter *Elemente und Reihenfolge* aus Beitragsbild, Titel, Datum, Autor, Kategorien, Anzahl Kommentare, Auszug und Button und ordnen sie mit den Pfeilen. Datum, Autor, Kategorien und Kommentare direkt hintereinander erscheinen in einer Zeile. Das Bild ist nicht fokussierbar, weil der Titel schon zum Beitrag verlinkt. Der Button heisst für Screenreader „Weiterlesen: <Titel>“.
 
 | Ort | Einstellung | Hinweis |
 |---|---|---|
@@ -971,10 +976,11 @@ Bei Karte und Liste wählen Sie unter *Elemente und Reihenfolge* aus Beitragsbil
 | Layout → Filter | Aktuellen Beitrag ausschliessen | Standard an (z. B. „Weitere Beiträge“ unter einem Beitrag) |
 | Layout → Darstellung | Elemente, Überschrift-Ebene der Titel, Länge des Auszugs, Bildgrösse, Button-Text | nur Karte und Liste; Auszug 5–100 Wörter, Standard 20 |
 | Layout → Darstellung | Text ohne Beiträge | Standard „Keine Beiträge gefunden.“; leer: Block erscheint gar nicht |
-| Layout → Darstellung | Spalten, Abstand | responsiv; Standard Desktop 3, Tablet 2, Mobil 1 |
+| Werkzeugleiste | Breite | weit oder volle Breite |
+| Layout → Darstellung | Spalten, Abstand, Abstand der Zeilen | responsiv; Standard Desktop 3, Tablet 2, Mobil 1 |
 | Layout → Ausrichtung | Textausrichtung, Abstand der Elemente | responsiv; nur Karte und Liste |
 | Style → Einträge | Innenabstand, Eckenradius, Rahmenbreite, Schatten | pro Eintrag; Schatten auch bei Hover |
-| Style → Bild | Bildformat, Eckenradius, Zoom bei Hover | 16:9 (Standard), 3:2, 4:3, 1:1, Original; ohne eigenen Radius gilt der des Eintrags |
+| Style → Bild | Bildformat, Höhe, Eckenradius, Zoom bei Hover | Höhe responsiv, ersetzt das Bildformat; 16:9 (Standard), 3:2, 4:3, 1:1, Original; ohne eigenen Radius gilt der des Eintrags |
 | Style → Titel, Datum/Autor, Auszug, Button-Schrift | Typografie | Grösse und Zeilenhöhe pro Gerät, Stärke, Schriftart, Buchstabenabstand, Gross-/Kleinschreibung, Stil |
 | Style → Button | Innenabstand, Eckenradius, Rahmenbreite | mit Hintergrund oder Rahmen gilt ohne Angabe ein passender Innenabstand |
 | Style → Farben | Eintrag (Hintergrund, Rahmen), Titel, Datum/Autor, Text, Button/Seitenzahlen, Button (Hintergrund, Rahmen) | Eintrag, Titel und Button auch bei Hover |
@@ -1177,7 +1183,7 @@ Abschnitts-Blöcke erhalten im Tab **Style** den Bereich **Formen am Rand**: **H
 
 | Einstellung pro Lage | Hinweis |
 |---|---|
-| Form | Welle, Kurve, Schräge, Dreieck, Wellen, Berge, Zickzack, Pfeil, Wolken, Schwung, Buch, Pyramiden (dieselben Formen wie beim [Trenner](#38-trenner-cf65separator)) |
+| Form | Welle, Kurve, Schräge, Dreieck, Wellen, Berge, Zickzack, Pfeil, Wolken, Schwung, Buch, Pyramiden, Mulde, Kerbe, Gerade (dieselben Formen wie beim [Trenner](#38-trenner-cf65separator)) |
 | Farbe | meist die Hintergrundfarbe des angrenzenden Abschnitts; ohne Farbe weiss |
 | Deckkraft | 0–1 |
 | Höhe | responsiv; Standard `80px` |
@@ -1449,6 +1455,11 @@ So wird nur der geöffnete Inhalt umgewandelt. Stackable erst entfernen, wenn al
 | Map | Karte von OpenStreetMap, wenn Koordinaten gespeichert sind; nur mit Adresse unverändert |
 | Count Up, Video Popup | Count Up, Video Popup |
 | Carousel, Horizontal Scroller | Carousel, Horizontal Scroller |
+| Expand | Mehr anzeigen mit Kurztext |
+| Image Box | Bild-Box; ohne eigene Höhe mit `350px` Mindesthöhe |
+| Number Box | Zahlen-Box mit Form |
+| Separator | Trenner mit der ähnlichsten Form; weitere Lagen entfallen |
+| Posts | Beiträge als Karte oder Liste |
 
 - **Übrige Blöcke** (andere Stackable-Blöcke, Shortcodes, Blöcke anderer Plugins) bleiben unverändert, auch innerhalb von Spalten.
 - **Werte ohne cf65-Einstellung**, z. B. ungleiche Spaltenbreiten mit Umbruch, stehen danach unter *Erweitert → Eigenes CSS*. Das braucht beim Speichern die Berechtigung `unfiltered_html`; der Dialog warnt, wenn sie fehlt.

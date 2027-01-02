@@ -52,6 +52,17 @@
 		mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent);
 	}
 
+	// Kurztext: nur der erste Block, nach dem Aufklappen alle anderen.
+	:where(.cf65-expand.is-teaser[data-wp-interactive]:not(.is-expanded)) > :where(.cf65-expand__content) {
+		max-height: none;
+		mask-image: none;
+	}
+
+	.cf65-expand.is-teaser[data-wp-interactive]:not(.is-expanded) > .cf65-expand__content > :not(:first-child),
+	.cf65-expand.is-teaser.is-expanded > .cf65-expand__content > :first-child {
+		display: none;
+	}
+
 	// Inhalt passt in die Höhe: weder Ausblendung noch Button.
 	:where(.cf65-expand.is-short) > :where(.cf65-expand__content) {
 		mask-image: none;
@@ -70,7 +81,7 @@
 }
 
 // Editor: Markierung der Kürzung, Button nur als Vorschau.
-:where(.cf65-expand.is-editor) > :where(.cf65-expand__content) {
+:where(.cf65-expand.is-editor:not(.is-teaser)) > :where(.cf65-expand__content) {
 	background-image: linear-gradient(to right, currentcolor 50%, transparent 50%);
 	background-repeat: repeat-x;
 	background-position: 0 var(--cf65-expand-height);

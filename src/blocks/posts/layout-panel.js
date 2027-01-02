@@ -24,6 +24,7 @@ const LABELS = {
 	date: __( 'Datum', 'cf65-blocks' ),
 	author: __( 'Autor', 'cf65-blocks' ),
 	terms: __( 'Kategorien', 'cf65-blocks' ),
+	comments: __( 'Anzahl Kommentare', 'cf65-blocks' ),
 	excerpt: __( 'Auszug', 'cf65-blocks' ),
 	button: __( 'Button', 'cf65-blocks' ),
 };
@@ -229,6 +230,11 @@ export default function LayoutPanel( { attributes, setAttributes } ) {
 				{ ...props }
 				attribute="gap"
 				label={ __( 'Abstand', 'cf65-blocks' ) }
+			/>
+			<ResponsiveLength
+				{ ...props }
+				attribute="rowGap"
+				label={ __( 'Abstand der Zeilen', 'cf65-blocks' ) }
 			/>
 		</PanelBody>
 	);

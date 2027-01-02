@@ -81,7 +81,7 @@ final class DividersTest extends TestCase {
 	}
 
 	public function test_shape_library(): void {
-		self::assertCount( 12, Shapes::dividers() );
+		self::assertCount( 15, Shapes::dividers() );
 		self::assertCount( 12, Shapes::blobs() );
 		self::assertSame( 'wave', \array_key_first( Shapes::dividers() ) );
 		self::assertSame( Shapes::dividers(), SeparatorRenderer::shapes(), 'Trenner und Divider teilen die Formen' );

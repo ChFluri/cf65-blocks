@@ -44,6 +44,9 @@ const LABELS = {
 	swoosh: __( 'Schwung', 'cf65-blocks' ),
 	book: __( 'Buch', 'cf65-blocks' ),
 	pyramids: __( 'Pyramiden', 'cf65-blocks' ),
+	valley: __( 'Mulde', 'cf65-blocks' ),
+	notch: __( 'Kerbe', 'cf65-blocks' ),
+	straight: __( 'Gerade', 'cf65-blocks' ),
 };
 
 /** Auswahl der Divider-Formen. */

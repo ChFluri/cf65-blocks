@@ -276,6 +276,10 @@ final class PostsTest extends TestCase {
 			array( array( 'image' ), array( 'title' ), array( 'date', 'author' ), array( 'excerpt' ), array( 'terms' ) ),
 			ItemRenderer::groups( array( 'image', 'title', 'date', 'author', 'excerpt', 'terms' ) )
 		);
+		self::assertSame(
+			array( array( 'comments', 'date' ), array( 'title' ) ),
+			ItemRenderer::groups( array( 'comments', 'date', 'title' ) )
+		);
 		self::assertSame( 3, ItemRenderer::title_level( 9 ) );
 		self::assertSame( 2, ItemRenderer::title_level( 2 ) );
 		self::assertSame( 'medium_large', ItemRenderer::image_size( 'huge' ) );

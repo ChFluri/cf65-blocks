@@ -10,6 +10,9 @@
 	--cf65-overlay-angle: 180deg;
 	--cf65-overlay-image: none;
 	--cf65-overlay-blend: normal;
+	--cf65-reveal-title: 1;
+	--cf65-reveal-content: 1;
+	--cf65-reveal-shift: 0px;
 	position: relative;
 	isolation: isolate;
 	display: flex;
@@ -46,7 +49,30 @@
 	margin-block: 0;
 }
 
+// Inhalt erst bei Hover: nur mit Maus, sonst wäre er auf dem Handy nie
+// sichtbar. Im Editor immer sichtbar, damit er bearbeitet werden kann.
+@media (hover: hover) {
+
+	:where(.cf65-image-box:not(.block-editor-block-list__block)) > :where(:not(.cf65-box__link)) {
+		transition: opacity 0.32s ease, translate 0.32s ease;
+	}
+
+	:where(.cf65-image-box:not(.block-editor-block-list__block, :hover, :focus-within)) > :where(.cf65-heading) {
+		opacity: var(--cf65-reveal-title);
+		translate: 0 calc((1 - var(--cf65-reveal-title)) * var(--cf65-reveal-shift));
+	}
+
+	:where(.cf65-image-box:not(.block-editor-block-list__block, :hover, :focus-within)) > :where(:not(.cf65-box__link, .cf65-heading)) {
+		opacity: var(--cf65-reveal-content);
+		translate: 0 calc((1 - var(--cf65-reveal-content)) * var(--cf65-reveal-shift));
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
+
+	:where(.cf65-image-box:not(.block-editor-block-list__block)) > :where(:not(.cf65-box__link)) {
+		transition: none;
+	}
 
 	:where(.cf65-image-box)::before {
 		transition: none;

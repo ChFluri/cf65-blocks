@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-02T08:04:37+00:00\n"
+"POT-Creation-Date: 2027-01-02T10:13:31+00:00\n"
 "Project-Id-Version: cf65 Blocks 1.5.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ChFluri/cf65-blocks/issues\n"
 "X-Domain: cf65-blocks\n"
@@ -152,11 +152,11 @@ msgstr ""
 msgid "Countdown bis %s"
 msgstr ""
 
-#: includes/Blocks/ExpandRenderer.php:109
+#: includes/Blocks/ExpandRenderer.php:116
 msgid "Weniger anzeigen"
 msgstr ""
 
-#: includes/Blocks/ExpandRenderer.php:111
+#: includes/Blocks/ExpandRenderer.php:118
 #: build/blocks/accordion/index.js:3
 #: build/blocks/button/index.js:3
 #: build/blocks/carousel/index.js:3
@@ -735,6 +735,14 @@ msgstr ""
 #: build/blocks/posts/index.js:7
 msgid "Weiterlesen"
 msgstr ""
+
+#. translators: %s: Anzahl Kommentare.
+#: includes/Posts/ItemRenderer.php:222
+#, php-format
+msgid "%s Kommentar"
+msgid_plural "%s Kommentare"
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/Posts/Pagination.php:105
 msgid "Vorherige Seite"
@@ -1405,6 +1413,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/map/index.js:3
 #: build/blocks/notification/index.js:3
+#: build/blocks/number-box/index.js:1
 #: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/progress-bar/index.js:3
@@ -2208,7 +2217,7 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/map/index.js:3
 #: build/blocks/notification/index.js:3
-#: build/blocks/number-box/index.js:2
+#: build/blocks/number-box/index.js:1
 #: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/posts/index.js:7
@@ -2263,7 +2272,6 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/map/index.js:3
 #: build/blocks/notification/index.js:3
-#: build/blocks/number-box/index.js:2
 #: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/posts/index.js:7
@@ -2343,7 +2351,6 @@ msgstr ""
 #: build/blocks/image/index.js:3
 #: build/blocks/map/index.js:3
 #: build/blocks/notification/index.js:3
-#: build/blocks/number-box/index.js:2
 #: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/posts/index.js:7
@@ -3581,7 +3588,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/image-box/index.js:2
 #: build/blocks/notification/index.js:3
-#: build/blocks/number-box/index.js:2
+#: build/blocks/number-box/index.js:3
 #: build/blocks/price/index.js:2
 #: build/blocks/pricing-box/index.js:2
 #: build/blocks/progress-circle/index.js:3
@@ -3611,7 +3618,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:5
 #: build/blocks/image-box/index.js:2
-#: build/blocks/number-box/index.js:2
+#: build/blocks/number-box/index.js:3
 #: build/blocks/price/index.js:2
 #: build/blocks/pricing-box/index.js:2
 #: build/blocks/team-member/index.js:2
@@ -3639,7 +3646,7 @@ msgstr ""
 #: build/blocks/icon/index.js:5
 #: build/blocks/image-box/index.js:2
 #: build/blocks/notification/index.js:3
-#: build/blocks/number-box/index.js:2
+#: build/blocks/number-box/index.js:3
 #: build/blocks/price/index.js:2
 #: build/blocks/pricing-box/index.js:2
 #: build/blocks/team-member/index.js:2
@@ -3661,7 +3668,7 @@ msgstr ""
 #: build/blocks/hero/index.js:3
 #: build/blocks/icon-box/index.js:2
 #: build/blocks/image-box/index.js:2
-#: build/blocks/number-box/index.js:2
+#: build/blocks/number-box/index.js:3
 #: build/blocks/price/index.js:2
 #: build/blocks/pricing-box/index.js:2
 #: build/blocks/team-member/index.js:2
@@ -4056,6 +4063,7 @@ msgstr ""
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/map/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/subtitle/index.js:3
@@ -4076,6 +4084,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/subtitle/index.js:3
@@ -4096,6 +4105,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/subtitle/index.js:3
@@ -4116,6 +4126,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/subtitle/index.js:3
@@ -4136,6 +4147,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/subtitle/index.js:3
@@ -4156,6 +4168,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/subtitle/index.js:3
@@ -4176,6 +4189,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/subtitle/index.js:3
@@ -4196,6 +4210,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/subtitle/index.js:3
@@ -4226,6 +4241,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:1
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:1
 #: build/blocks/social-buttons/index.js:1
 #: build/blocks/video-popup/index.js:1
 #: build/editor/index.js:16
@@ -4242,6 +4258,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:1
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:1
 #: build/blocks/social-buttons/index.js:1
 #: build/blocks/video-popup/index.js:1
 #: build/editor/index.js:16
@@ -4258,6 +4275,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:1
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:1
 #: build/blocks/social-buttons/index.js:1
 #: build/blocks/video-popup/index.js:1
 #: build/editor/index.js:16
@@ -4274,6 +4292,7 @@ msgstr ""
 #: build/blocks/icon-list/index.js:3
 #: build/blocks/icon/index.js:1
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:1
 #: build/blocks/social-buttons/index.js:1
 #: build/blocks/video-popup/index.js:1
 #: build/editor/index.js:16
@@ -4287,6 +4306,7 @@ msgstr ""
 #: build/blocks/icon-button/index.js:1
 #: build/blocks/icon-label/index.js:1
 #: build/blocks/icon/index.js:1
+#: build/blocks/number-box/index.js:1
 #: build/blocks/social-buttons/index.js:1
 #: build/blocks/video-popup/index.js:1
 #: build/editor/index.js:16
@@ -4302,6 +4322,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
@@ -4317,6 +4338,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
@@ -4332,6 +4354,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
@@ -4347,6 +4370,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
@@ -4362,6 +4386,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
@@ -4377,6 +4402,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
@@ -4392,6 +4418,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
@@ -4406,6 +4433,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 msgid "Anheben"
@@ -4419,6 +4447,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 msgid "Stark anheben"
@@ -4432,6 +4461,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 msgid "Absenken"
@@ -4445,6 +4475,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 msgid "Vergrössern"
@@ -4458,6 +4489,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 msgid "Verkleinern"
@@ -4471,6 +4503,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:16
@@ -4485,6 +4518,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:16
@@ -4499,6 +4533,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:16
@@ -4513,6 +4548,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:16
@@ -4536,6 +4572,7 @@ msgstr ""
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:7
 #: build/blocks/progress-bar/index.js:3
 #: build/blocks/social-buttons/index.js:3
@@ -4551,6 +4588,7 @@ msgstr ""
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:16
@@ -4565,6 +4603,7 @@ msgstr ""
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:7
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
@@ -4579,6 +4618,7 @@ msgstr ""
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:16
@@ -4592,6 +4632,7 @@ msgstr ""
 #: build/blocks/icon-button/index.js:3
 #: build/blocks/icon-label/index.js:3
 #: build/blocks/icon/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/posts/index.js:7
 #: build/blocks/social-buttons/index.js:3
 #: build/blocks/video-popup/index.js:3
@@ -5123,6 +5164,7 @@ msgstr ""
 #: build/blocks/divider/index.js:3
 #: build/blocks/horizontal-scroller/index.js:3
 #: build/blocks/icon/index.js:5
+#: build/blocks/number-box/index.js:3
 #: build/blocks/price/index.js:3
 #: build/blocks/progress-circle/index.js:3
 #: build/blocks/spacer/index.js:2
@@ -5258,6 +5300,7 @@ msgid "Umbruch"
 msgstr ""
 
 #: build/blocks/columns/index.js:2
+#: build/blocks/posts/index.js:7
 msgid "Abstand der Zeilen"
 msgstr ""
 
@@ -5403,6 +5446,14 @@ msgstr ""
 
 #: build/blocks/divider/index.js:3
 msgid "Stärke"
+msgstr ""
+
+#: build/blocks/expand/index.js:3
+msgid "Erster Block ist der Kurztext"
+msgstr ""
+
+#: build/blocks/expand/index.js:3
+msgid "Zugeklappt ist nur der erste Block sichtbar, aufgeklappt alle anderen."
 msgstr ""
 
 #: build/blocks/expand/index.js:3
@@ -5646,6 +5697,7 @@ msgstr ""
 #: build/blocks/hero/index.js:3
 #: build/blocks/image-box/index.js:3
 #: build/blocks/image/index.js:3
+#: build/blocks/number-box/index.js:3
 #: build/blocks/video-popup/index.js:3
 #: build/editor/index.js:6
 #: build/editor/index.js:16
@@ -5777,6 +5829,7 @@ msgstr ""
 #: build/blocks/horizontal-scroller/index.js:3
 #: build/blocks/image/index.js:3
 #: build/blocks/map/index.js:4
+#: build/blocks/posts/index.js:7
 #: build/blocks/progress-bar/index.js:3
 #: build/blocks/separator/index.js:5
 #: build/blocks/spacer/index.js:2
@@ -6039,6 +6092,25 @@ msgstr ""
 msgid "Pyramiden"
 msgstr ""
 
+#: build/blocks/icon/index.js:3
+#: build/blocks/separator/index.js:2
+#: build/editor/index.js:3
+msgid "Mulde"
+msgstr ""
+
+#: build/blocks/icon/index.js:3
+#: build/blocks/separator/index.js:2
+#: build/editor/index.js:3
+msgid "Kerbe"
+msgstr ""
+
+#: build/blocks/icon/index.js:3
+#: build/blocks/progress-circle/index.js:3
+#: build/blocks/separator/index.js:2
+#: build/editor/index.js:3
+msgid "Gerade"
+msgstr ""
+
 #. translators: %d: Nummer der Form.
 #: build/blocks/icon/index.js:5
 #: build/blocks/separator/index.js:4
@@ -6103,6 +6175,26 @@ msgstr ""
 
 #: build/blocks/image-box/index.js:3
 msgid "Bild-Box"
+msgstr ""
+
+#: build/blocks/image-box/index.js:3
+msgid "Erst bei Hover zeigen"
+msgstr ""
+
+#: build/blocks/image-box/index.js:3
+msgid "Überschriften"
+msgstr ""
+
+#: build/blocks/image-box/index.js:3
+msgid "Übrige Blöcke"
+msgstr ""
+
+#: build/blocks/image-box/index.js:3
+msgid "Verschiebung beim Einblenden"
+msgstr ""
+
+#: build/blocks/image-box/index.js:3
+msgid "Im Editor, auf Geräten ohne Maus und beim Bedienen mit der Tastatur ist der Inhalt immer sichtbar."
 msgstr ""
 
 #: build/blocks/image/index.js:3
@@ -6379,6 +6471,18 @@ msgid "Zählt beim Sichtbarwerden von 0 auf die Zahl hoch (nur auf der Website, 
 msgstr ""
 
 #: build/blocks/number-box/index.js:3
+msgid "Form hinter der Zahl"
+msgstr ""
+
+#: build/blocks/number-box/index.js:3
+msgid "Lage"
+msgstr ""
+
+#: build/blocks/number-box/index.js:3
+msgid "Form: Rahmen & Schatten"
+msgstr ""
+
+#: build/blocks/number-box/index.js:3
 msgid "z. B. 250+"
 msgstr ""
 
@@ -6389,6 +6493,11 @@ msgstr ""
 
 #: build/blocks/posts/index.js:3
 msgid "Kategorien"
+msgstr ""
+
+#: build/blocks/posts/index.js:3
+#: build/blocks/posts/index.js:7
+msgid "Anzahl Kommentare"
 msgstr ""
 
 #: build/blocks/posts/index.js:3
@@ -6478,10 +6587,6 @@ msgstr ""
 
 #: build/blocks/posts/index.js:7
 msgid "Reihenfolge (Seiten)"
-msgstr ""
-
-#: build/blocks/posts/index.js:7
-msgid "Anzahl Kommentare"
 msgstr ""
 
 #: build/blocks/posts/index.js:7
@@ -6770,10 +6875,6 @@ msgstr ""
 
 #: build/blocks/progress-bar/index.js:3
 msgid "Zweite Füllfarbe (Verlauf)"
-msgstr ""
-
-#: build/blocks/progress-circle/index.js:3
-msgid "Gerade"
 msgstr ""
 
 #: build/blocks/progress-circle/index.js:3

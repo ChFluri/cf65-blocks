@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-02T08:04:54+00:00",
+    "translation-revision-date": "2027-01-02T10:13:47+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/expand\/index.js",
     "domain": "messages",
@@ -213,6 +213,12 @@
             ],
             "Mitte": [
                 "Middle"
+            ],
+            "Erster Block ist der Kurztext": [
+                "First block is the short text"
+            ],
+            "Zugeklappt ist nur der erste Block sichtbar, aufgeklappt alle anderen.": [
+                "Collapsed, only the first block is visible; expanded, all the others."
             ],
             "Sichtbare H\u00f6he (gek\u00fcrzt)": [
                 "Visible height (collapsed)"
