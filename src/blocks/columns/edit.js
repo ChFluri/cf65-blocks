@@ -5,7 +5,7 @@ import {
 	useInnerBlocksProps,
 } from '@wordpress/block-editor';
 import { createBlock } from '@wordpress/blocks';
-import { PanelBody, RangeControl } from '@wordpress/components';
+import { PanelBody, RangeControl, ToggleControl } from '@wordpress/components';
 import { useDispatch, useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
@@ -163,6 +163,25 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									'Abstand der Zeilen',
 									'cf65-blocks'
 								) }
+							/>
+							<ToggleControl
+								__nextHasNoMarginBottom
+								label={ __(
+									'Abstand in die Breiten einrechnen',
+									'cf65-blocks'
+								) }
+								help={ __(
+									'Zwei halbe Spalten passen dann samt Abstand in eine Zeile.',
+									'cf65-blocks'
+								) }
+								checked={ attributes.gapMode === 'include' }
+								onChange={ ( checked ) =>
+									setAttributes( {
+										gapMode: checked
+											? 'include'
+											: undefined,
+									} )
+								}
 							/>
 							<ContentWidth { ...props } />
 							<ResponsiveLength

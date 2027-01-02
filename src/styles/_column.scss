@@ -11,11 +11,15 @@
 // `--cf65-row`: Breite bei „Spalten pro Zeile“, vom Container gesetzt. Die
 // Breite der Spalte auf demselben Gerät hat Vorrang.
 
+// `--cf65-split`: Abstand, der in die Breiten zählt. Jede Spalte gibt ihn ganz
+// ab, der Rest (einmal der Abstand) verteilt sich gleichmässig zurück.
+
 :where(.cf65-column) {
 	--cf65-width: initial;
 	--cf65-width-tablet: initial;
 	--cf65-width-mobile: initial;
-	flex: 1 1 var(--cf65-width, var(--cf65-row, 0%));
+	--cf65-basis: var(--cf65-width, var(--cf65-row, 0%));
+	flex: 1 1 calc(var(--cf65-basis) - var(--cf65-split, 0px));
 	min-width: 0;
 	max-width: var(--cf65-width, var(--cf65-row, none));
 	box-sizing: border-box;
@@ -26,7 +30,7 @@
 @media (max-width: 1024px) {
 
 	:where(.cf65-column) {
-		flex-basis: var(--cf65-width-tablet, var(--cf65-row-tablet, var(--cf65-width, var(--cf65-row, 0%))));
+		--cf65-basis: var(--cf65-width-tablet, var(--cf65-row-tablet, var(--cf65-width, var(--cf65-row, 0%))));
 		max-width: var(--cf65-width-tablet, var(--cf65-row-tablet, var(--cf65-width, var(--cf65-row, none))));
 	}
 }
@@ -34,7 +38,7 @@
 @media (max-width: 767px) {
 
 	:where(.cf65-column) {
-		flex-basis: var(--cf65-width-mobile, var(--cf65-row-mobile, 100%));
+		--cf65-basis: var(--cf65-width-mobile, var(--cf65-row-mobile, 100%));
 		max-width: var(--cf65-width-mobile, var(--cf65-row-mobile, none));
 	}
 }

@@ -62,11 +62,12 @@ const columns = ( attributes, ...inner ) =>
 /**
  * Wandelt um und prüft, was immer gelten muss.
  *
- * @param {string} markup Markup.
+ * @param {string} markup  Markup.
+ * @param {string} [theme] Theme der Website.
  * @return {{blocks: Object[], first: Object, notes: Object[], markup: string}} Ergebnis.
  */
-function convert( markup ) {
-	const result = analyse( markup );
+function convert( markup, theme ) {
+	const result = analyse( markup, theme );
 	const blocks = buildBlocks( result.nodes );
 	const check = ( list ) =>
 		list.forEach( ( { name, attributes, innerBlocks } ) => {
@@ -412,9 +413,54 @@ describe( 'Spalten', () => {
 			tablet: 'nowrap',
 			mobile: 'wrap',
 		} );
-		expect( first.innerBlocks[ 1 ].attributes.customCss ).toContain(
-			'flex-basis: calc(60% - '
+		expect( first.attributes.gapMode ).toBe( 'include' );
+		expect( first.innerBlocks[ 1 ].attributes.customCss ).toBeUndefined();
+	} );
+
+	it( 'Abstand zählt in ungleiche Breiten, Rand der Spalten auch aussen', () => {
+		const NONE = { top: 0, right: 0, bottom: 0, left: 0 };
+		const two = [ column( {}, text() ), column( {}, text() ) ];
+		const pair = ( gap, a, b ) =>
+			convert(
+				columns(
+					{ columnGap: gap },
+					column( { columnWidth: a, columnSpacing: NONE }, text() ),
+					column( { columnWidth: b, columnSpacing: NONE }, text() )
+				)
+			).first.attributes.gapMode;
+		expect( pair( 300, 40, 60 ) ).toBe( 'include' );
+		expect( pair( 300, 50, 50 ) ).toBeUndefined();
+		expect( pair( 0, 40, 60 ) ).toBeUndefined();
+
+		const { first } = convert( columns( {}, ...two ) );
+		expect( first.attributes ).toMatchObject( {
+			gap: { desktop: '24px', mobile: '16px' },
+			stylePaddingBlock: { desktop: '12px', mobile: '8px' },
+			stylePaddingInline: { desktop: '12px', mobile: '8px' },
+		} );
+		// Mit begrenzter Inhaltsbreite zählt der Rand zum Inhalt.
+		const full = convert( columns( { align: 'full' }, ...two ) ).first;
+		expect( full.attributes.stylePaddingInline ).toBeUndefined();
+		expect( full.innerBlocks[ 0 ].attributes.padding ).toEqual( {
+			desktop: '12px',
+			mobile: '8px',
+		} );
+	} );
+
+	it( 'eigener Rand der Spalte oben und unten bleibt', () => {
+		const { first } = convert(
+			columns(
+				{},
+				column( { blockMargin: { top: '', bottom: -90 } }, text() ),
+				column( {}, text() )
+			)
 		);
+		expect( first.innerBlocks[ 0 ].attributes.styleMarginBottom ).toEqual( {
+			desktop: '-90px',
+		} );
+		expect(
+			first.innerBlocks[ 1 ].attributes.styleMarginBottom
+		).toBeUndefined();
 	} );
 
 	it( 'Link der Spalte wird übernommen, Beschriftung aus dem Text', () => {
@@ -1706,7 +1752,8 @@ describe( 'Feature und Reihenfolge der Spalten', () => {
 		expect( first.attributes ).toMatchObject( {
 			styleBackgroundColor: '#123456',
 			styleShadow: '0px 4px 24px #0000000a',
-			stylePaddingBlock: { desktop: '32px', mobile: '24px' },
+			// Samt dem Rand der Spalten (12px, mobil 8px).
+			stylePaddingBlock: { desktop: '44px', mobile: '32px' },
 		} );
 		expect(
 			feature( { hasContainer: true } ).first.attributes
@@ -2642,5 +2689,351 @@ describe( 'Accordion, Tabs, Zeitleiste und kleine Blöcke', () => {
 		expect( other.notes.map( ( { value } ) => value ) ).toEqual( [
 			'taxonomyFilterType',
 		] );
+	} );
+} );
+
+describe( 'Treue zum Original', () => {
+	const SVG = ( fill ) =>
+		`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><path d="M0 0h9v9z" ${ fill }/></svg>`;
+	const button = ( attributes ) =>
+		block(
+			'button',
+			attributes,
+			'<div class="stk-block"><a class="stk-button" href="/a/"><span class="stk-button__inner-text">Los</span></a></div>'
+		);
+	const group = ( attributes, ...inner ) =>
+		block( 'button-group', attributes, `<div>${ inner.join( '' ) }</div>` );
+
+	it( 'Abstandhalter ohne Rand, Linie mit Rand und Innenabstand', () => {
+		const { first } = convert( block( 'spacer', { height: 80 } ) );
+		expect( first.attributes.styleMarginBottom ).toEqual( {
+			desktop: '0',
+		} );
+		const divider = block( 'divider', {
+			blockPadding: { top: 80, bottom: 10 },
+			blockMargin: { bottom: 0 },
+		} );
+		const { blocks } = convert(
+			[ divider, columns( {}, column( {}, divider ) ) ].join( '' )
+		);
+		const margins = ( { attributes } ) => [
+			attributes.styleMarginTop?.desktop,
+			attributes.styleMarginBottom?.desktop,
+		];
+		// Oben fällt der Rand der Linie mit dem des Nachbarn zusammen.
+		expect( margins( blocks[ 0 ] ) ).toEqual( [ '80px', '10px' ] );
+		expect(
+			margins( blocks[ 1 ].innerBlocks[ 0 ].innerBlocks[ 0 ] )
+		).toEqual( [ '88px', '18px' ] );
+	} );
+
+	it( 'Verlauf mit Lagen liegt über dem Bild', () => {
+		const { first, notes } = convert(
+			columns(
+				{
+					hasBackground: true,
+					blockBackgroundColorType: 'gradient',
+					blockBackgroundColor: '#111111',
+					blockBackgroundColor2: 'transparent',
+					blockBackgroundGradientDirection: 0,
+					blockBackgroundGradientLocation1: 30,
+					blockBackgroundMediaUrl: 'https://example.org/bild.jpg',
+					blockBackgroundTintStrength: 10,
+				},
+				column( {}, text() )
+			)
+		);
+		expect( notes ).toEqual( [] );
+		expect( first.attributes ).toMatchObject( {
+			styleOverlayColor: '#111111',
+			styleOverlayColor2: 'transparent',
+			styleOverlayOpacity: '1',
+		} );
+		expect( first.attributes.customCss ).toContain(
+			'linear-gradient(0deg, #111111 30%, transparent 100%)'
+		);
+	} );
+
+	it( 'Icon: Farbe aus dem SVG und Schatten der Form', () => {
+		const icon = ( attributes ) =>
+			convert(
+				block(
+					'icon',
+					attributes,
+					'<div class="stk-block"><span class="stk--svg-wrapper"></span></div>'
+				)
+			).first.attributes;
+		expect( icon( { icon: SVG( 'style="fill:#ec6a2b"' ) } ).color ).toBe(
+			'#ec6a2b'
+		);
+		expect( icon( { icon: SVG( 'fill="currentColor"' ) } ).color ).toBe(
+			'#a6a6a6'
+		);
+		expect(
+			icon( { icon: SVG( 'fill="#fff"' ), iconColor1: '#123456' } ).color
+		).toBe( '#123456' );
+		expect(
+			icon( {
+				icon: SVG( '' ),
+				shapeColor1: '#eeeeee',
+				blockShadow: '7px 7px 0px 0px #000000',
+			} ).shapeShadow
+		).toBe( '7px 7px 0px 0px #000000' );
+	} );
+
+	it( 'Button: Rahmen zählt zum Innenabstand, volle Breite in der Gruppe', () => {
+		const { attributes } = convert(
+			button( {
+				buttonPadding: { left: 45, right: 45 },
+				buttonBorderType: 'solid',
+				buttonBorderWidth: { top: 2, right: 2, bottom: 2, left: 2 },
+			} )
+		).first;
+		expect( attributes ).toMatchObject( {
+			paddingBlock: { desktop: '10px' },
+			paddingInline: { desktop: '43px' },
+			borderWidth: { desktop: '2px' },
+		} );
+		const wide = convert( group( {}, button( { buttonFullWidth: true } ) ) )
+			.first.innerBlocks[ 0 ].attributes;
+		expect( wide.width ).toEqual( { desktop: '100%' } );
+		expect( wide.customCss ).toContain( 'flex-basis: 100%' );
+	} );
+
+	it( 'Blocksy gibt Buttons eigene Vorgaben', () => {
+		const markup = group( {}, button( {} ) );
+		const plain = convert( markup ).first;
+		const themed = convert( markup, 'blocksy' ).first;
+		expect( plain.attributes.gap ).toEqual( { desktop: '12px' } );
+		expect( plain.innerBlocks[ 0 ].attributes.borderRadius ).toBe( '0' );
+		expect( themed.attributes.gap ).toEqual( { desktop: '24px' } );
+		expect( themed.innerBlocks[ 0 ].attributes ).toMatchObject( {
+			borderRadius: '3px',
+			fontSize: { desktop: '15px' },
+		} );
+	} );
+
+	it( 'Untertitel bleibt in gewöhnlicher Schrift', () => {
+		const { attributes } = convert(
+			block(
+				'subtitle',
+				{},
+				'<div class="stk-block"><p class="stk-block-subtitle__text">Neu</p></div>'
+			)
+		).first;
+		expect( attributes ).toMatchObject( {
+			textTransform: 'none',
+			letterSpacing: '0',
+		} );
+	} );
+
+	it( 'Zeilen haben ohne Angabe keinen Abstand', () => {
+		const NONE = { top: 0, right: 0, bottom: 0, left: 0 };
+		const plain = column( { columnSpacing: NONE }, text() );
+		const { attributes } = convert(
+			columns( { columnGap: 60 }, plain, plain )
+		).first;
+		expect( attributes ).toMatchObject( {
+			gap: { desktop: '60px' },
+			rowGap: { desktop: '0' },
+		} );
+	} );
+
+	it( 'Rahmen um das Bild umgibt die Bild-Box', () => {
+		const { attributes } = convert(
+			block(
+				'image-box',
+				{},
+				`<div>${ block(
+					'image',
+					{
+						imageUrl: 'https://example.org/bild.jpg',
+						imageHeight: 600,
+						blockBorderType: 'solid',
+						blockBorderColor: '#ffffff',
+						blockBorderWidth: {
+							top: 7,
+							right: 7,
+							bottom: 7,
+							left: 7,
+						},
+					},
+					'<div class="stk-block"><figure><img src="https://example.org/bild.jpg"/></figure></div>'
+				) }${ column(
+					{
+						containerPadding: {
+							top: 40,
+							right: 40,
+							bottom: 40,
+							left: 40,
+						},
+					},
+					text()
+				) }</div>`
+			)
+		).first;
+		expect( attributes ).toMatchObject( {
+			styleBorderStyle: 'solid',
+			styleBorderWidth: '7px',
+			minHeight: { desktop: '614px' },
+			stylePaddingBlock: { desktop: '33px' },
+		} );
+	} );
+
+	it( 'Button im Stil „Link“ ist nur Text', () => {
+		const markup = button( { className: 'is-style-link' } );
+		expect( convert( markup ).first.attributes ).toMatchObject( {
+			backgroundColor: 'transparent',
+			textColor: 'currentcolor',
+			paddingBlock: { desktop: '0' },
+			paddingInline: { desktop: '0' },
+		} );
+		expect( convert( markup, 'blocksy' ).first.attributes.textColor ).toBe(
+			'var(--theme-link-initial-color)'
+		);
+	} );
+
+	it( 'Linie über und unter der Überschrift wird zur Trennlinie', () => {
+		const heading = block(
+			'heading',
+			{
+				showTopLine: true,
+				topLineColor: '#a0876e',
+				topLineMargin: 20,
+				topLineAlign: 'center',
+				showBottomLine: true,
+				blockMargin: { top: 5, bottom: 30 },
+			},
+			'<div class="stk-block"><h2 class="stk-block-heading__text">Titel</h2></div>'
+		);
+		const { blocks, notes, count } = convert( heading );
+		expect( notes ).toEqual( [] );
+		expect( count ).toBe( 1 );
+		expect( blocks.map( ( { name } ) => name ) ).toEqual( [
+			'cf65/divider',
+			'cf65/heading',
+			'cf65/divider',
+		] );
+		expect( blocks[ 0 ].attributes ).toMatchObject( {
+			thickness: '4px',
+			color: '#a0876e',
+			width: { desktop: '100px' },
+			align: { desktop: 'auto' },
+			styleMarginTop: { desktop: '5px' },
+			styleMarginBottom: { desktop: '20px' },
+		} );
+		expect( blocks[ 1 ].attributes ).toMatchObject( {
+			styleMarginTop: { desktop: '0' },
+			styleMarginBottom: { desktop: '0' },
+		} );
+		expect( blocks[ 2 ].attributes ).toMatchObject( {
+			styleMarginTop: { desktop: '0' },
+			styleMarginBottom: { desktop: '30px' },
+		} );
+	} );
+
+	it( 'Icon mit Text behält in Blocksy die Schrift der Überschrift', () => {
+		const label = block(
+			'icon-label',
+			{},
+			`<div>${ block(
+				'icon',
+				{ icon: SVG( '' ) },
+				'<div class="stk-block"></div>'
+			) }${ block(
+				'heading',
+				{ textTag: 'h4', fontSizeTablet: 20 },
+				'<div class="stk-block"><h4 class="stk-block-heading__text">A</h4></div>'
+			) }</div>`
+		);
+		expect( convert( label, 'blocksy' ).first.attributes ).toMatchObject( {
+			fontSize: { desktop: '25px', tablet: '20px' },
+			fontWeight: '700',
+		} );
+		expect( convert( label ).first.attributes.fontWeight ).toBeUndefined();
+	} );
+
+	it( 'Schrift über 50px ist auf Tablet und Handy begrenzt', () => {
+		const size = ( attributes ) =>
+			convert( text( attributes ) ).first.attributes.fontSize;
+		expect( size( { fontSize: 80 } ) ).toEqual( {
+			desktop: '80px',
+			tablet: '50px',
+		} );
+		expect( size( { fontSize: 80, fontSizeTablet: 60 } ) ).toEqual( {
+			desktop: '80px',
+			tablet: '60px',
+		} );
+		expect( size( { fontSize: 50 } ) ).toEqual( { desktop: '50px' } );
+	} );
+
+	it( 'Text der Icon-Box ist unter dem Titel eingerückt', () => {
+		const box = ( className ) =>
+			convert(
+				block(
+					'icon-box',
+					{},
+					`<div><div class="${ className }">${ text() }</div></div>`
+				)
+			).first.innerBlocks[ 0 ].attributes.stylePaddingLeft;
+		expect( box( 'stk-block-icon-box__content' ) ).toEqual( {
+			desktop: '64px',
+		} );
+		expect( box( 'stk-block-content' ) ).toBeUndefined();
+	} );
+
+	it( 'Bild-Box ohne Höhe zeigt das ganze Bild', () => {
+		const { attributes } = convert(
+			block(
+				'image-box',
+				{},
+				`<div>${ block(
+					'image',
+					{
+						imageUrl: 'https://example.org/bild.jpg',
+						imageWidthAttribute: 900,
+						imageHeightAttribute: 600,
+					},
+					'<div class="stk-block"><figure><img src="https://example.org/bild.jpg"/></figure></div>'
+				) }${ column( {}, text() ) }</div>`
+			)
+		).first;
+		expect( attributes.minHeight ).toEqual( { desktop: '0' } );
+		expect( attributes.customCss ).toContain( 'aspect-ratio: 900 / 600' );
+	} );
+
+	it( 'Spalten bleiben trotz verschiedener Innenabstände gleich breit', () => {
+		const padded = { blockPadding: { left: 30, right: 30 } };
+		const { first } = convert(
+			columns( {}, column( {}, text() ), column( padded, text() ) )
+		);
+		expect( first.attributes.gapMode ).toBe( 'include' );
+		expect(
+			first.innerBlocks.map( ( { attributes } ) => attributes.width )
+		).toEqual( [ { desktop: '50%' }, { desktop: '50%' } ] );
+		const same = convert(
+			columns( {}, column( padded, text() ), column( padded, text() ) )
+		).first;
+		expect( same.attributes.gapMode ).toBeUndefined();
+		expect( same.innerBlocks[ 0 ].attributes.width ).toBeUndefined();
+	} );
+
+	it( 'Ältere Icon-Liste: Abstand auch nach dem letzten Eintrag', () => {
+		const list = ( style ) =>
+			convert(
+				block(
+					'icon-list',
+					{ rowGap: 16, blockMargin: { bottom: 20 } },
+					`<div class="stk-block">${ style }${ block(
+						'icon-list-item',
+						{},
+						'<li><span class="stk-block-icon-list-item__text">A</span></li>'
+					) }</div>`
+				)
+			).first.attributes.styleMarginBottom;
+		expect( list( '' ) ).toEqual( { desktop: '20px' } );
+		expect(
+			list( '<style>.stk-1 li{margin-bottom:16px !important}</style>' )
+		).toEqual( { desktop: '36px' } );
 	} );
 } );

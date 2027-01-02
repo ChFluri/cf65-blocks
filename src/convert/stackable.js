@@ -89,11 +89,14 @@ const CONTENT_WIDTHS = {
 
 /**
  * @typedef {Object} Context
- * @property {Object[]} notes   Hinweise für den Benutzer.
- * @property {Map}      icons   SVG → Icon-Name.
- * @property {Object}   [align] Geerbte Textausrichtung.
- * @property {boolean}  [last]  Letzter Block im Elternblock (kein Abstand unten).
- * @property {boolean}  [flush] Abstände regelt der Elternblock.
+ * @property {Object[]} notes       Hinweise für den Benutzer.
+ * @property {Map}      icons       SVG → Icon-Name.
+ * @property {Object}   [align]     Geerbte Textausrichtung.
+ * @property {boolean}  [last]      Letzter Block im Elternblock (kein Abstand unten).
+ * @property {boolean}  [flush]     Abstände regelt der Elternblock.
+ * @property {boolean}  [ownMargin] Mit `flush`: eigene Abstände gelten trotzdem.
+ * @property {boolean}  [blocksy]   Das Theme ist Blocksy; es gibt Stackable eigene Vorgaben.
+ * @property {boolean}  [flow]      Oberste Ebene: Abstände fallen zusammen.
  */
 
 // * Attribute ohne Wert weglassen.
@@ -213,7 +216,11 @@ function common( block, context ) {
 		if ( side === 'top' && context.text && ! theme ) {
 			values.desktop ??= '0';
 		}
-		if ( context.flush && ( side === 'top' || side === 'bottom' ) ) {
+		if (
+			context.flush &&
+			! context.ownMargin &&
+			( side === 'top' || side === 'bottom' )
+		) {
 			// Icon mit Text, Popup, Button-Gruppe: Stackable setzt 0.
 			continue;
 		}
@@ -221,9 +228,7 @@ function common( block, context ) {
 		if ( ! Object.keys( set ).length ) {
 			continue;
 		}
-		if ( ! context.noMargin || block.attrs.blockMargin ) {
-			attributes[ `styleMargin${ capital( side ) }` ] = set;
-		}
+		attributes[ `styleMargin${ capital( side ) }` ] = set;
 	}
 
 	const width = block.lengths( 'blockWidth' );
@@ -699,6 +704,13 @@ function backgroundAttributes( block, prefix ) {
 						: opacity( strengthHover ),
 			} )
 		);
+		if ( old?.places && second ) {
+			block.css(
+				'&::before',
+				'background-image',
+				`linear-gradient(${ old.angle }, ${ first } ${ old.places[ 0 ] }, ${ second } ${ old.places[ 1 ] })`
+			);
+		}
 	}
 	return attributes;
 }
@@ -936,22 +948,23 @@ const children = ( list, context ) =>
 	);
 
 // * Umgebung ohne Angaben, die nur für einen Block gelten.
-const base = ( { notes, icons, align } ) => ( {
+const base = ( { notes, icons, align, blocksy } ) => ( {
 	notes,
 	icons,
 	align,
+	blocksy,
 } );
 
 /* ---------------------------------------------------------------- Spalten */
 
 /**
  * Breiten der Spalten. Ergeben sie mehr als 100 %, brechen die Spalten um:
- * gleiche Breiten werden „Spalten pro Zeile“, bei ungleichen braucht der
- * Anteil am Abstand eigenes CSS.
+ * gleiche Breiten werden „Spalten pro Zeile“, bei ungleichen zählt der
+ * Abstand in die Breiten.
  *
  * @param {Reader[]} columns Spalten.
  * @param {string}   gap     Abstand der Spalten.
- * @return {{widths: Object[], perRow?: Object, wrap?: Object}} Breite pro Spalte und Umbruch pro Gerät.
+ * @return {{widths: Object[], perRow?: Object, wrap?: Object, gapMode?: string}} Breite pro Spalte, Umbruch pro Gerät und ob der Abstand in die Breiten zählt.
  */
 function columnWidths( columns, gap ) {
 	const own = columns.map( ( column ) =>
@@ -964,6 +977,7 @@ function columnWidths( columns, gap ) {
 		value?.endsWith( '%' ) ? parseFloat( value ) : undefined;
 	let current = columns.map( () => undefined );
 	let state;
+	let include = false;
 	for ( const device of DEVICES ) {
 		const mobile = device === 'mobile';
 		current = own.map( ( width, i ) =>
@@ -991,16 +1005,18 @@ function columnWidths( columns, gap ) {
 				state = 'wrap';
 				continue;
 			}
-			current.forEach( ( value, i ) => {
-				const share = percent( value );
-				if ( share && share < 100 && gap !== '0' ) {
-					const part =
-						Math.round( ( 1 - share / 100 ) * 1000 ) / 1000;
-					const basis = `calc(${ value } - ${ gap } * ${ part })`;
-					columns[ i ].css( '&', 'flex-basis', basis, device );
-					columns[ i ].css( '&', 'max-width', basis, device );
-				}
-			} );
+			include ||= gap !== '0' && shares.some( ( share ) => share < 100 );
+		} else if ( ! mobile && current.every( percent ) ) {
+			// Stackable zieht jeder Spalte gleich viel Abstand ab, ohne
+			// diese Angabe verteilt er sich nach der Breite.
+			const offset = Math.max(
+				...shares.map( ( share ) =>
+					Math.abs( share / 100 - 1 / columns.length )
+				)
+			);
+			include ||=
+				offset * ( columns.length - 1 ) * ( parseFloat( gap ) || 0 ) >
+				2;
 		}
 		// Ohne Angabe bricht nur die mobile Ansicht um.
 		const wanted = wraps || mobile ? 'wrap' : 'nowrap';
@@ -1015,6 +1031,7 @@ function columnWidths( columns, gap ) {
 		widths: widths.map( filled ),
 		perRow: filled( perRow ),
 		wrap: filled( wrap ),
+		gapMode: include ? 'include' : undefined,
 	};
 }
 
@@ -1107,8 +1124,14 @@ function convertColumns( block, context ) {
 	);
 	// Hintergrund oder Rahmen der Spalte reichen bei Stackable bis an die
 	// Nachbarspalte: Der Rand liegt innen. Sonst ist er der Spaltenabstand.
+	// Mit begrenzter Inhaltsbreite zählt er zum Inhalt.
+	const { align, limit } = alignment( block );
 	const inside = columns.some(
 		( { attrs }, i ) =>
+			( limit &&
+				! [ undefined, '0' ].includes(
+					uniform( spacing[ i ] )?.desktop
+				) ) ||
 			attrs.hasBackground ||
 			! isEmpty( attrs.blockBorderType ) ||
 			uniform( spacing[ i ] )?.desktop !==
@@ -1129,17 +1152,26 @@ function convertColumns( block, context ) {
 		}
 	}
 	const ownRowGap = block.lengths( 'rowGap' );
-	const { widths, perRow, wrap } = columnWidths( columns, gap.desktop );
-	const rowGap =
-		ownRowGap &&
-		Object.fromEntries(
-			Object.entries( ownRowGap ).map( ( [ device, value ] ) => [
-				device,
-				add( value, between[ device ] ),
-			] )
-		);
-
-	const { align, limit } = alignment( block );
+	const { widths, perRow, wrap, gapMode } = columnWidths(
+		columns,
+		gap.desktop
+	);
+	// Ohne Angabe liegt zwischen den Zeilen nur der Rand der Spalten.
+	const plainRows = own && Object.values( own ).some( ( v ) => v !== '0' );
+	const rowGap = ! ownRowGap
+		? ( plainRows || undefined ) &&
+			Object.fromEntries(
+				Object.keys( gap ).map( ( device ) => [
+					device,
+					between[ device ],
+				] )
+			)
+		: Object.fromEntries(
+				Object.entries( ownRowGap ).map( ( [ device, value ] ) => [
+					device,
+					add( value, between[ device ] ),
+				] )
+			);
 
 	// Nur das Feature hat einen Container um die Spalten.
 	const container = Boolean(
@@ -1155,6 +1187,10 @@ function convertColumns( block, context ) {
 			padding,
 			block.sides( 'containerPadding', CONTAINER_PADDING )
 		);
+	}
+	if ( ! inside && Object.values( margin ).some( ( v ) => v !== '0' ) ) {
+		// Der Rand der Spalten gilt auch aussen.
+		padding = addSides( padding, spacing[ 0 ] );
 	}
 	let overlaps = false;
 	// Überlappt der Abschnitt den vorherigen, muss er darüber liegen.
@@ -1197,6 +1233,7 @@ function convertColumns( block, context ) {
 		justifyContent: block.choice( 'columnJustify', JUSTIFY_CONTENT ),
 		perRow,
 		wrap,
+		gapMode,
 	};
 	if ( overlaps ) {
 		attributes.stylePosition ??= { desktop: 'relative' };
@@ -1208,6 +1245,34 @@ function convertColumns( block, context ) {
 			spacing: inside ? spacing[ i ] : undefined,
 		} )
 	);
+	// Ohne Breite wächst eine Spalte um ihren Innenabstand.
+	const sideways = nodes.map( ( { attributes: attrs } ) =>
+		JSON.stringify( [
+			attrs.padding,
+			attrs.paddingLeft,
+			attrs.paddingRight,
+			attrs.borderWidth,
+		] )
+	);
+	if (
+		! perRow?.desktop &&
+		! wrap?.desktop &&
+		sideways.some( ( value ) => value !== sideways[ 0 ] )
+	) {
+		if ( widths.every( ( width ) => ! width ) ) {
+			const share = `${ Math.round( 10000 / nodes.length ) / 100 }%`;
+			nodes.forEach( ( node ) => {
+				node.attributes.width = { desktop: share };
+			} );
+		}
+		if (
+			nodes.every( ( node ) =>
+				node.attributes.width?.desktop?.endsWith( '%' )
+			)
+		) {
+			attributes.gapMode = 'include';
+		}
+	}
 	return { name: 'cf65/columns', attributes, inner: nodes };
 }
 
@@ -1252,7 +1317,14 @@ function columnNode( column, context, { width, spacing } = {} ) {
 		layout.innerDirection = 'row';
 		layout.innerGap = gap ?? BLOCK_MARGIN;
 		layout.alignItems = vertical;
-		layout.justifyContent = { desktop: 'space-evenly', ...justify };
+		const byText = column.each( 'contentAlign', ( value ) =>
+			Object.hasOwn( JUSTIFY, value ) ? JUSTIFY[ value ] : undefined
+		);
+		layout.justifyContent = {
+			desktop: 'space-evenly',
+			...byText,
+			...justify,
+		};
 	} else if ( vertical || block ) {
 		layout.justifyContent = vertical ?? block;
 		layout.alignItems = justify;
@@ -1291,7 +1363,7 @@ function columnNode( column, context, { width, spacing } = {} ) {
 		...common( column, {
 			...base( context ),
 			flush: true,
-			noMargin: true,
+			ownMargin: true,
 		} ),
 		...rest,
 		...layout,
@@ -1496,6 +1568,36 @@ const convertBox =
  * @param {Context} context Umgebung.
  * @return {Object|null} Knoten.
  */
+/** Einzug der Blöcke unter „Icon mit Text“, fest in Stackable. */
+const ICON_BOX_INDENT = { desktop: '64px' };
+
+/** Übliche Blöcke der Icon-Box mit Innenabstand; bei anderen gilt der Rand. */
+const PADDED = [ 'cf65/text', 'cf65/heading', 'cf65/subtitle' ];
+
+function convertIconBox( block, context ) {
+	const node = convertBox( 'cf65/icon-box', { container: false } )(
+		block,
+		context
+	);
+	if ( ! block.find( '.stk-block-icon-box__content' ) ) {
+		return node;
+	}
+	for ( const { name, attributes } of node.inner ) {
+		if (
+			! name ||
+			name === 'cf65/icon-label' ||
+			attributes.stylePaddingInline ||
+			attributes.stylePaddingLeft
+		) {
+			continue;
+		}
+		const padded = PADDED.includes( name );
+		attributes[ padded ? 'stylePaddingLeft' : 'styleMarginLeft' ] ??=
+			ICON_BOX_INDENT;
+	}
+	return node;
+}
+
 function convertPrice( block, context ) {
 	if (
 		block.inner.length !== 3 ||
@@ -2003,7 +2105,7 @@ function mergeSiblings( nodes ) {
 				.sort( ( [ a ], [ b ] ) => a.localeCompare( b ) )
 		);
 	const result = [];
-	for ( const node of nodes ) {
+	for ( const node of nodes.flatMap( ( item ) => item.list ?? item ) ) {
 		const last = result.at( -1 );
 		if (
 			last &&
@@ -2097,6 +2199,13 @@ function convertDivider( block, context ) {
 	)?.[ 1 ];
 	const dots = style === 'dots' || style === 'asterisks';
 	const height = block.lengths( 'height' );
+	// Die Trennlinie hat keinen Innenabstand, und der Browser gibt der Linie
+	// von Stackable einen Rand von 0,5em.
+	let space = block.sides( 'blockPadding' );
+	if ( ! dots && ! context.flow ) {
+		space = addSides( { desktop: { top: '8px', bottom: '8px' } }, space );
+	}
+	moveToMargin( block, space, context );
 	let thickness = '1px';
 	if ( dots ) {
 		thickness = '8px';
@@ -2805,7 +2914,7 @@ function typography( block ) {
 	const gradient = block.get( 'textColorType' ) === 'gradient';
 	const angle = Number( block.get( 'textGradientDirection' ) );
 	return {
-		fontSize: block.lengths( 'fontSize' ),
+		fontSize: textSize( block ),
 		fontWeight: fontWeight( block ),
 		textColor: block.color( 'textColor1' ) ?? fallback,
 		textColorHover: block.color( 'textColor1Hover' ),
@@ -2864,9 +2973,56 @@ function convertText( block, context ) {
 	return { name, attributes, inner: [] };
 }
 
+/**
+ * Schriftgrösse. Über 50px begrenzt Stackable sie auf Tablet und Handy auf
+ * diesen Wert, solange dort keine eigene steht.
+ *
+ * @param {Reader} block Block.
+ * @return {Object|undefined} Grösse pro Gerät.
+ */
+function textSize( block ) {
+	const size = block.lengths( 'fontSize' );
+	return ! size?.tablet &&
+		/px$/.test( size?.desktop ?? '' ) &&
+		parseFloat( size.desktop ) > 50
+		? { desktop: size.desktop, tablet: '50px', ...size }
+		: size;
+}
+
+/** Schriftgrössen der Überschriften in Blocksy. */
+const BLOCKSY_SIZES = { h1: 40, h2: 35, h3: 30, h4: 25, h5: 20, h6: 16 };
+
+/**
+ * Schrift einer Überschrift, die in cf65 kein eigenes Element mehr ist und die
+ * Gestaltung des Themes deshalb verliert.
+ *
+ * @param {{attrs: Object}} block   Überschrift.
+ * @param {Context}         context Umgebung.
+ * @return {Object} Attribute; leer bei anderen Themes.
+ */
+function themeHeading( block, context ) {
+	const size = BLOCKSY_SIZES[ block.attrs.textTag ?? 'h4' ];
+	return context.blocksy && size
+		? {
+				fontSize: { desktop: `${ size }px` },
+				fontWeight: '700',
+				lineHeight: { desktop: '1.5' },
+			}
+		: {};
+}
+
 function convertSubtitle( block, context ) {
 	const node = convertText( block, context );
-	return { ...node, name: 'cf65/subtitle' };
+	// Unser Untertitel hat eigene Vorgaben, der von Stackable nicht.
+	return {
+		...node,
+		name: 'cf65/subtitle',
+		attributes: {
+			...node.attributes,
+			textTransform: node.attributes.textTransform ?? 'none',
+			letterSpacing: node.attributes.letterSpacing ?? '0',
+		},
+	};
 }
 
 /**
@@ -2936,21 +3092,71 @@ function buttonBox( block, target, ghost = false ) {
 	};
 }
 
+const hasRadius = ( block ) =>
+	! isEmpty( block.attrs.buttonBorderRadius2 ) ||
+	length( block.attrs.buttonBorderRadius ) !== undefined;
+
+/**
+ * Stackable zeichnet den Rahmen in den Button hinein, bei uns liegt er aussen
+ * um den Innenabstand.
+ *
+ * @param {Object}           padding Seiten pro Gerät.
+ * @param {Object|undefined} border  Rahmenbreite pro Gerät.
+ * @return {Object} Innenabstand ohne den Rahmen.
+ */
+function withoutBorder( padding, border ) {
+	const width = parseFloat( border?.desktop );
+	if ( ! width || Object.keys( border ).length > 1 ) {
+		return padding;
+	}
+	const inner = ( value ) =>
+		/^[0-9.]+px$/.test( value )
+			? length( Math.max( parseFloat( value ) - width, 0 ) )
+			: value;
+	return Object.fromEntries(
+		Object.entries( padding ).map( ( [ device, sides ] ) => [
+			device,
+			Object.fromEntries(
+				Object.entries( sides ).map( ( [ side, value ] ) => [
+					side,
+					inner( value ),
+				] )
+			),
+		] )
+	);
+}
+
 function convertButton( block, context ) {
 	const themeColor = classColor( block );
 	const link = block.find( 'a.stk-button, a.stk-link, button.stk-button' );
 	const text = block.find( '.stk-button__inner-text' );
 	const ghost = /\bis-style-ghost\b/.test( block.attrs.className ?? '' );
+	const isLink = /\bis-style-link\b/.test( block.attrs.className ?? '' );
 
 	const LINK = '.cf65-button__link';
 	const background = block.color( 'buttonBackgroundColor' );
-	const padding = block.sides( 'buttonPadding' ) ?? {
-		desktop: { top: '12px', right: '16px', bottom: '12px', left: '16px' },
+	const own = block.sides( 'buttonPadding' );
+	const padding = {
+		...own,
+		// Seiten ohne Angabe haben die Vorgabe von Stackable.
+		desktop: {
+			top: '12px',
+			right: '16px',
+			bottom: '12px',
+			left: '16px',
+			...compact( own?.desktop ?? {} ),
+		},
 	};
 	block.get( 'blockPadding' );
+	const frame = buttonBox( block, LINK, ghost );
+	if ( context.blocksy && ! hasRadius( block ) ) {
+		frame.borderRadius = '3px';
+	}
 	// Farben des Icons im Button: ohne Icon wirkungslos.
-	const iconColor = block.color( 'iconColor1' );
-	const iconColorHover = block.color( 'iconColor1Hover' );
+	const colors = {
+		iconColor: block.color( 'iconColor1' ),
+		iconColorHover: block.color( 'iconColor1Hover' ),
+	};
 	const icon = block.get( 'icon' ) ? iconName( block, context ) : undefined;
 	if ( block.get( 'icon' ) && ! icon ) {
 		context.notes.push( { block: block.name, type: 'buttonIcon' } );
@@ -2958,8 +3164,10 @@ function convertButton( block, context ) {
 	const iconRight = block.get( 'iconPosition' ) === 'right';
 	const iconSize = block.lengths( 'iconSize' );
 	const iconGap = length( block.get( 'iconGap' ) );
-	const fullWidth =
-		! context.inGroup && block.get( 'buttonFullWidth' ) === true;
+	const fullWidth = block.get( 'buttonFullWidth' ) === true;
+	if ( fullWidth && context.inGroup ) {
+		block.css( '&', 'flex-basis', '100%' );
+	}
 	[ 'url', 'text', 'newTab', 'linkUrl' ].forEach( ( key ) =>
 		block.get( key )
 	);
@@ -2973,7 +3181,9 @@ function convertButton( block, context ) {
 		textAlign: context.inGroup
 			? undefined
 			: ( block.choice( 'contentAlign', TEXT_ALIGN ) ?? context.align ),
-		fontSize: block.lengths( 'fontSize' ),
+		fontSize:
+			block.lengths( 'fontSize' ) ??
+			( context.blocksy ? { desktop: '15px' } : undefined ),
 		fontWeight: fontWeight( block ),
 		textTransform: block.clean(
 			'textTransform',
@@ -2981,16 +3191,20 @@ function convertButton( block, context ) {
 				( value ) => value === block.get( 'textTransform' )
 			)
 		),
-		...axisValues( block, padding, 'padding', LINK ),
-		...buttonBox( block, LINK, ghost ),
+		...axisValues(
+			block,
+			withoutBorder( padding, frame.borderWidth ),
+			'padding',
+			LINK
+		),
+		...frame,
 		width: fullWidth ? { desktop: '100%' } : undefined,
 		...( icon && {
 			icon,
 			iconPosition: iconRight ? 'row-reverse' : undefined,
 			iconSize,
 			iconGap,
-			iconColor,
-			iconColorHover,
+			...colors,
 		} ),
 		textColor:
 			block.color( 'textColor1' ) ??
@@ -2998,37 +3212,66 @@ function convertButton( block, context ) {
 			( ghost ? background : undefined ),
 		textColorHover: block.color( 'textColor1Hover' ),
 	};
+	if ( isLink ) {
+		// Stil „Link“: nur Text in der Farbe der Links, ohne Fläche.
+		Object.assign( attributes, {
+			paddingBlock: { desktop: '0' },
+			paddingInline: { desktop: '0' },
+			backgroundColor: 'transparent',
+			backgroundColorHover: undefined,
+			backgroundColor2: undefined,
+			textColor:
+				attributes.textColor ??
+				( context.blocksy
+					? 'var(--theme-link-initial-color)'
+					: 'currentcolor' ),
+		} );
+	}
 	return { name: 'cf65/button', attributes, inner: [] };
+}
+
+/**
+ * Zählt einen Innenabstand zum Aussenabstand des Blocks.
+ *
+ * @param {Reader}           block   Block.
+ * @param {Object|undefined} padding Seiten pro Gerät.
+ * @param {Context}          context Umgebung.
+ */
+function moveToMargin( block, padding, context ) {
+	if ( ! padding ) {
+		return;
+	}
+	const margin = block.sides( 'blockMargin' );
+	const own = { ...block.attrs };
+	DEVICES.forEach( ( device ) => {
+		const values = addSides( margin, padding )[ device ];
+		if ( values ) {
+			own[ deviceKey( 'blockMargin', device ) ] = {
+				...values,
+				// Der Abstand unten hat sonst einen Standardwert.
+				bottom:
+					margin?.[ device ]?.bottom === undefined &&
+					! context.last &&
+					! context.flush
+						? add(
+								BLOCK_MARGIN[ device ] ?? BLOCK_MARGIN.desktop,
+								padding[ device ]?.bottom
+							)
+						: values.bottom,
+			};
+		}
+	} );
+	block.attrs = own;
 }
 
 function convertButtonGroup( block, context ) {
 	const align = block.choice( 'contentAlign', TEXT_ALIGN ) ?? context.align;
-	const gap = block.lengths( 'columnGap' ) ?? { desktop: '12px' };
+	const standard = { desktop: context.blocksy ? '24px' : '12px' };
+	const gap = block.lengths( 'columnGap' ) ?? standard;
 	// Ohne Hintergrund wirkt der Innenabstand wie ein Aussenabstand.
 	const padding = block.sides( 'blockPadding' );
-	if ( padding && ! block.attrs.hasBackground ) {
-		const margin = block.sides( 'blockMargin' );
-		const own = { ...block.attrs };
-		DEVICES.forEach( ( device ) => {
-			const values = addSides( margin, padding )[ device ];
-			if ( values ) {
-				own[ deviceKey( 'blockMargin', device ) ] = {
-					...values,
-					// Der Abstand unten hat sonst einen Standardwert.
-					bottom:
-						margin?.[ device ]?.bottom === undefined &&
-						! context.last &&
-						! context.flush
-							? add(
-									BLOCK_MARGIN[ device ] ??
-										BLOCK_MARGIN.desktop,
-									padding[ device ]?.bottom
-								)
-							: values.bottom,
-				};
-			}
-		} );
-		block.attrs = own;
+	if ( ! block.attrs.hasBackground ) {
+		moveToMargin( block, padding, context );
 	}
 	const justify =
 		align &&
@@ -3043,7 +3286,9 @@ function convertButtonGroup( block, context ) {
 		attributes: {
 			...common( block, context ),
 			gap,
-			rowGap: block.lengths( 'rowGap' ),
+			rowGap:
+				block.lengths( 'rowGap' ) ??
+				( gap === standard ? undefined : standard ),
 			justify,
 		},
 		inner: children( block.inner, {
@@ -3198,6 +3443,28 @@ function iconName( block, context ) {
 			? stored
 			: block.find( '.stk--inner-svg > svg:last-of-type' )?.outerHTML;
 	return svg ? context.icons( svg ) : undefined;
+}
+
+/**
+ * Farbe des Icons. Ohne Angabe zeigt Stackable die Farbe aus dem SVG, unsere
+ * eigenen Icons sind einfarbig und brauchen sie als Einstellung.
+ *
+ * @param {Reader} block Icon.
+ * @return {string} Farbe.
+ */
+function iconColor( block ) {
+	const svg = String(
+		block.attrs.icon ??
+			block.find( '.stk--inner-svg > svg:last-of-type' )?.outerHTML ??
+			''
+	);
+	const fills = [ ...svg.matchAll( /\bfill\s*[:=]\s*["']?([^"';>]+)/g ) ]
+		.map( ( [ , value ] ) => color( value.trim() ) )
+		.filter(
+			( value ) =>
+				value && ! /^(?:currentcolor|transparent)$/i.test( value )
+		);
+	return block.color( 'iconColor1' ) ?? fills[ 0 ] ?? '#a6a6a6';
 }
 
 // * Fläche hinter einem Icon.
@@ -3447,6 +3714,12 @@ function convertIconButton( block, context ) {
 }
 
 function convertIcon( block, context ) {
+	// Die Form füllt den Block, sein Schatten liegt deshalb um sie.
+	const shadows = ! isEmpty( block.attrs.shapeColor1 ) && {
+		shapeShadow: sanitizeShadow( block.get( 'blockShadow' ) ) ?? undefined,
+		shapeShadowHover:
+			sanitizeShadow( block.get( 'blockShadowHover' ) ) ?? undefined,
+	};
 	return {
 		name: 'cf65/icon',
 		attributes: {
@@ -3456,9 +3729,10 @@ function convertIcon( block, context ) {
 			textAlign:
 				block.choice( 'contentAlign', TEXT_ALIGN ) ?? context.align,
 			size: block.lengths( 'iconSize' ) ?? { desktop: '36px' },
-			color: block.color( 'iconColor1' ) ?? '#a6a6a6',
+			color: iconColor( block ),
 			colorHover: block.color( 'iconColor1Hover' ),
 			...iconShape( block ),
+			...shadows,
 			shapeColorHover: block.color( 'shapeColor1Hover' ),
 			iconGradient: iconGradient( block ),
 			...iconOutline( block ),
@@ -3532,6 +3806,7 @@ function convertIconLabel( block, context ) {
 		'content',
 		...TEXT_STYLES,
 	] );
+	const look = themeHeading( label, context );
 	if ( label.customCss ) {
 		// Feste Zeilenhöhe oder Buchstabenabstand pro Gerät.
 		context.notes.push( {
@@ -3563,14 +3838,18 @@ function convertIconLabel( block, context ) {
 					] )
 				),
 			iconSize: icon.lengths( 'iconSize' ) ?? { desktop: '36px' },
-			iconColor: icon.color( 'iconColor1' ) ?? '#a6a6a6',
+			iconColor: iconColor( icon ),
 			iconColorHover: icon.color( 'iconColor1Hover' ),
 			...iconShape( icon ),
 			shapeColorHover: icon.color( 'shapeColor1Hover' ),
 			...iconOutline( icon ),
 			...iconEffects( icon ),
 			...linkAttributes( icon, icon.find( 'a[href]' ), context ),
-			...style,
+			...look,
+			...compact( style ),
+			...( look.fontSize && {
+				fontSize: { ...look.fontSize, ...style.fontSize },
+			} ),
 		},
 		inner: [],
 	};
@@ -3639,10 +3918,27 @@ function convertIconList( block, context ) {
 	}
 	const { iconRotate, iconRotateHover, iconOpacity, iconOpacityHover } =
 		iconEffects( block );
+	const shared = common( block, context );
+	// Ältere Stackable-Listen haben den Abstand auch nach dem letzten Eintrag.
+	if (
+		/\bli\s*\{[^}]*margin-bottom/.test( block.html ) &&
+		gap.desktop !== '0'
+	) {
+		const own = shared.styleMarginBottom ?? {};
+		let [ below, extra ] = [ '0', '0' ];
+		shared.styleMarginBottom = {};
+		for ( const device of DEVICES ) {
+			below = own[ device ] ?? below;
+			extra = gap[ device ] ?? extra;
+			if ( own[ device ] || gap[ device ] ) {
+				shared.styleMarginBottom[ device ] = add( below, extra );
+			}
+		}
+	}
 	return {
 		name: 'cf65/icon-list',
 		attributes: {
-			...common( block, context ),
+			...shared,
 			...box( block, 'block', block.attrs.hasBackground ),
 			...paddingPanels(
 				block,
@@ -3729,6 +4025,8 @@ function convertSpacer( block, context ) {
 		name: 'cf65/spacer',
 		attributes: {
 			...common( block, { ...context, flush: true } ),
+			// Der Rand, den das Theme jedem Block gibt, gilt dort nicht.
+			styleMarginBottom: context.flush ? undefined : { desktop: '0' },
 			styleBackgroundColor: block.attrs.hasBackground
 				? block.color( 'blockBackgroundColor' )
 				: undefined,
@@ -4273,6 +4571,28 @@ function convertImageBox( block, context ) {
 	);
 	reportPart( column, context );
 
+	// Ein Rahmen um das Bild liegt in Stackable um die ganze Box, die um ihn
+	// höher wird; der Text steht trotzdem gleich weit vom Rand.
+	const edge = parseFloat( picture.styleBorderWidth );
+	const framed = edge > 0 && isEmpty( block.attrs.blockBorderType );
+	// Ohne Höhe zeigt Stackable das ganze Bild.
+	const [ across, down ] = [ 'Width', 'Height' ].map( ( key ) =>
+		Number( image.attrs[ `image${ key }Attribute` ] )
+	);
+	const whole = ! picture.imageHeight && across > 0 && down > 0;
+	if ( whole ) {
+		block.css( '&', 'aspect-ratio', `${ across } / ${ down }` );
+	}
+	const plus = ( values, size ) =>
+		framed && values
+			? Object.fromEntries(
+					Object.entries( values ).map( ( [ device, value ] ) => {
+						const sum = add( value, length( size ) );
+						return [ device, /^-/.test( sum ) ? '0' : sum ];
+					} )
+				)
+			: values;
+
 	// Der Hintergrund der Box liegt in Stackable hinter dem Bild.
 	const frame = Object.fromEntries(
 		Object.entries( box( block, 'block', false ) ).filter( ( [ key ] ) =>
@@ -4314,6 +4634,12 @@ function convertImageBox( block, context ) {
 				'imageFilter',
 				'imageFilterHover',
 			] ),
+			...( framed &&
+				pick( picture, [
+					'styleBorderStyle',
+					'styleBorderColor',
+					'styleBorderWidth',
+				] ) ),
 			...frame,
 			styleBackgroundImage: picture.url && {
 				url: picture.url,
@@ -4322,21 +4648,24 @@ function convertImageBox( block, context ) {
 			styleBackgroundFocusX: picture.focalX,
 			styleBackgroundFocusY: picture.focalY,
 			styleBackgroundRepeat: 'no-repeat',
-			minHeight: picture.imageHeight ?? { desktop: '350px' },
+			minHeight: plus(
+				picture.imageHeight ?? { desktop: whole ? '0' : '350px' },
+				2 * edge
+			),
 			verticalAlign: vertical ?? justify ?? { desktop: 'center' },
 			textAlign: align,
 			// Die Blöcke bringen ihre Abstände aus Stackable mit.
 			gap: { desktop: '0' },
 			stylePaddingBlock:
-				area.padding ??
+				plus( area.padding, -edge ) ??
 				( area.paddingTop ? undefined : { desktop: '0' } ),
 			stylePaddingInline:
-				area.padding ??
+				plus( area.padding, -edge ) ??
 				( area.paddingTop ? undefined : { desktop: '0' } ),
-			stylePaddingTop: area.paddingTop,
-			stylePaddingRight: area.paddingRight,
-			stylePaddingBottom: area.paddingBottom,
-			stylePaddingLeft: area.paddingLeft,
+			stylePaddingTop: plus( area.paddingTop, -edge ),
+			stylePaddingRight: plus( area.paddingRight, -edge ),
+			stylePaddingBottom: plus( area.paddingBottom, -edge ),
+			stylePaddingLeft: plus( area.paddingLeft, -edge ),
 			...overlay,
 			...reveal.attributes,
 			...linked,
@@ -4818,7 +5147,7 @@ const CONVERTERS = {
 	card: convertCard,
 	hero: convertHero,
 	'call-to-action': convertBox( 'cf65/call-to-action', { align: true } ),
-	'icon-box': convertBox( 'cf65/icon-box', { container: false } ),
+	'icon-box': convertIconBox,
 	'pricing-box': convertBox( 'cf65/pricing-box', { border: true } ),
 	// Unsere Blöcke geben Foto und Raster vor, die Karte nicht.
 	'team-member': convertBox( 'cf65/card' ),
@@ -4857,6 +5186,42 @@ const CONVERTERS = {
 	posts: convertPosts,
 };
 
+/**
+ * Linie über oder unter einer Überschrift als eigene Trennlinie. Der
+ * Aussenabstand auf dieser Seite geht von der Überschrift auf die Linie über.
+ *
+ * @param {Reader}         block      Überschrift.
+ * @param {Object}         attributes Attribute der Überschrift.
+ * @param {'top'|'bottom'} side       Seite.
+ * @return {Object[]} Knoten, leer ohne Linie.
+ */
+function headingLine( block, attributes, side ) {
+	const name = ( key ) => `${ side }Line${ key }`;
+	if ( block.get( `show${ capital( name( '' ) ) }` ) !== true ) {
+		return [];
+	}
+	const [ outer, inner ] = [ 'top', 'bottom' ]
+		.sort( ( a ) => ( a === side ? -1 : 1 ) )
+		.map( ( key ) => `styleMargin${ capital( key ) }` );
+	const gap = block.lengths( name( 'Margin' ) ) ?? { desktop: '0' };
+	const line = {
+		name: 'cf65/divider',
+		attributes: compact( {
+			thickness: block.lengths( name( 'Height' ) )?.desktop ?? '4px',
+			color: block.color( name( 'Color' ) ) ?? '#000000',
+			width: block.lengths( name( 'Width' ) ) ?? { desktop: '100px' },
+			align: block.choice( name( 'Align' ), DIVIDER_ALIGN ) ?? {
+				desktop: '0 auto',
+			},
+			[ outer ]: attributes[ outer ] ?? { desktop: '0' },
+			[ inner ]: gap,
+		} ),
+		inner: [],
+	};
+	attributes[ outer ] = { desktop: '0' };
+	return [ line ];
+}
+
 // * Meldet gesetzte Attribute, die nicht übertragen wurden.
 function report( block, context ) {
 	for ( const key of block.unused ) {
@@ -4893,6 +5258,7 @@ function convertBlock( raw, context ) {
 						convertBlock( inner, {
 							...base( context ),
 							align: undefined,
+							single: true,
 						} )
 					),
 				}
@@ -4911,21 +5277,45 @@ function convertBlock( raw, context ) {
 		context.notes.push( { block: raw.blockName, type: 'unsupported' } );
 		return { raw };
 	}
-	return finish( block, node.name, node.attributes, node.inner, context );
+	// Zwischen fremden Blöcken ist kein Platz für weitere.
+	const lines =
+		node.name === 'cf65/heading' && ! context.single
+			? [ 'top', 'bottom' ].map( ( side ) =>
+					headingLine( block, node.attributes, side )
+				)
+			: [ [], [] ];
+	const result = finish(
+		block,
+		node.name,
+		node.attributes,
+		node.inner,
+		context
+	);
+	return lines.flat().length
+		? { list: [ ...lines[ 0 ], result, ...lines[ 1 ] ] }
+		: result;
 }
 
 /**
  * Wandelt alle Stackable-Blöcke einer Liste um.
  *
- * @param {Object[]}                blocks Geparste Blöcke.
- * @param {(svg: string) => string} icons  Liefert den Icon-Namen zu einem SVG.
+ * @param {Object[]}                blocks  Geparste Blöcke.
+ * @param {(svg: string) => string} icons   Liefert den Icon-Namen zu einem SVG.
+ * @param {string}                  [theme] Kürzel des Themes der Website.
  * @return {{nodes: Object[], notes: Object[]}} Knoten und Hinweise.
  */
-export function convertStackable( blocks, icons ) {
+export function convertStackable( blocks, icons, theme ) {
 	const notes = [];
 	return {
 		nodes: mergeSiblings(
-			blocks.map( ( raw ) => convertBlock( raw, { notes, icons } ) )
+			blocks.map( ( raw ) =>
+				convertBlock( raw, {
+					notes,
+					icons,
+					blocksy: theme === 'blocksy',
+					flow: true,
+				} )
+			)
 		),
 		notes,
 	};

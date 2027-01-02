@@ -1,5 +1,10 @@
 @use "../../styles/icon-slot";
 
+// Kleine Icons sollen nicht so hoch wie eine Textzeile sein.
+:where(.cf65-icon) {
+	line-height: 0;
+}
+
 // Die Icon-Farbe steht am Block; die Link-Farbe des Themes darf nicht gewinnen.
 .cf65-icon .cf65-icon__link.cf65-icon__link {
 	color: inherit;

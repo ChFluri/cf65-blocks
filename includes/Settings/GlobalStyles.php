@@ -37,6 +37,13 @@ final class GlobalStyles {
 	private const MAX_COLORS = 50;
 
 	/**
+	 * Blocksy begrenzt den Inhalt auf einen Teil des Fensters. Blöcke mit
+	 * maximaler Breite füllen deshalb nur diesen Teil (`styleMaxWidth`).
+	 */
+	public const FILL = ':where([class*="wp-block-cf65-"]){--cf65-fill:initial}'
+		. ':where(.is-layout-constrained>[class*="wp-block-cf65-"]:not(.alignwide,.alignfull)){--cf65-fill:var(--theme-block-width)}';
+
+	/**
 	 * Helle und dunkle Grundfarbe für Vorlagen (Patterns), passend zum Theme:
 	 * zuerst die Theme-Farben `base`/`contrast` (z. B. Twenty Twenty-Five),
 	 * sonst die Palette von Blocksy, sonst Weiss bzw. Dunkelgrau.
@@ -226,7 +233,7 @@ final class GlobalStyles {
 	 */
 	public function register_style(): void {
 		\wp_register_style( self::HANDLE, false, array(), VERSION );
-		\wp_add_inline_style( self::HANDLE, self::THEME_COLORS . self::css( \get_option( self::OPTION, array() ) ) );
+		\wp_add_inline_style( self::HANDLE, self::THEME_COLORS . self::FILL . self::css( \get_option( self::OPTION, array() ) ) );
 	}
 
 	/**

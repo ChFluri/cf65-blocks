@@ -35,6 +35,11 @@
 	overflow-wrap: break-word;
 }
 
+// Neben anderen Blöcken füllt die Box nicht die Höhe der ganzen Spalte.
+:where(.cf65-image-box:not(:only-child)) {
+	height: auto;
+}
+
 :where(.cf65-image-box)::before {
 	content: "";
 	position: absolute;

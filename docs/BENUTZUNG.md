@@ -288,6 +288,7 @@ Neu eingefügt enthält *Spalten* zwei leere Spalten.
 | Layout → Spalten | Spalten pro Zeile | responsiv, 1–6; weitere Spalten rutschen in die nächste Zeile, der Abstand ist eingerechnet. Z. B. Tablet *2*, Mobil *1*. Eine Breite, die eine Spalte auf demselben Gerät hat, geht vor |
 | Layout → Spalten | Umbruch | responsiv; für Spalten mit eigener Breite: *Wenn der Platz fehlt* oder *Nie umbrechen* (auf dem Handy bleiben sie dann nebeneinander). Ohne Angabe brechen Spalten nur mobil um |
 | Layout → Spalten | Abstand | responsiv; Standard `2em` |
+| Layout → Spalten | Abstand in die Breiten einrechnen | für Spalten mit eigener Breite: `50%` + `50%` passen dann samt Abstand in eine Zeile, und ungleiche Spalten geben gleich viel Platz für den Abstand ab |
 | Layout → Spalten | Abstand der Zeilen | responsiv; zwischen umbrochenen oder gestapelten Spalten, ohne Angabe wie *Abstand* |
 | Layout → Spalten | Maximale Inhaltsbreite | responsiv; für Abschnitte in weiter oder voller Breite: Der Hintergrund bleibt breit, die Spalten sind zusammen höchstens so breit und stehen in der Mitte. *Theme normal* und *Theme weit* übernehmen die Breiten des Themes. Der Innenabstand links und rechts bleibt das Minimum |
 | Layout → Spalten | Vertikale Ausrichtung | responsiv; Oben, Mitte, Unten, Gleich hoch |
@@ -318,7 +319,7 @@ Verhalten der Breiten:
 
 - Spalten ohne Breite teilen sich den restlichen Platz gleichmässig.
 - Tablet übernimmt die Desktop-Breite, solange keine Tablet-Breite gesetzt ist.
-- **Mobil werden die Spalten untereinander gestapelt** (je 100 % breit), solange keine mobile Breite gesetzt ist. Mobil dürfen die Spalten umbrechen, und der Abstand zählt mit: `50%` + `50%` + Abstand `2em` stapelt trotzdem. Für zwei Spalten auf dem Handy im Container *Spalten pro Zeile* bei Mobil auf *2* stellen.
+- **Mobil werden die Spalten untereinander gestapelt** (je 100 % breit), solange keine mobile Breite gesetzt ist. Mobil dürfen die Spalten umbrechen, und der Abstand zählt mit: `50%` + `50%` + Abstand `2em` stapelt trotzdem, ausser *Abstand in die Breiten einrechnen* ist an. Für zwei Spalten auf dem Handy im Container *Spalten pro Zeile* bei Mobil auf *2* stellen.
 - Auf Desktop und Tablet brechen Spalten nur um, wenn *Spalten pro Zeile* oder *Umbruch* gesetzt ist; sonst werden Breiten über 100 % proportional gestaucht.
 - Breiten verschachtelter Spalten wirken nur auf ihre eigene Ebene.
 
@@ -1468,14 +1469,15 @@ So wird nur der geöffnete Inhalt umgewandelt. Stackable erst entfernen, wenn al
 | Count Up, Video Popup | Count Up, Video Popup |
 | Carousel, Horizontal Scroller | Carousel, Horizontal Scroller |
 | Expand | Mehr anzeigen mit Kurztext |
-| Image Box | Bild-Box; ohne eigene Höhe mit `350px` Mindesthöhe |
+| Image Box | Bild-Box; ohne eigene Höhe zeigt sie das ganze Bild |
 | Number Box | Zahlen-Box mit Form |
 | Separator | Trenner mit der ähnlichsten Form; weitere Lagen entfallen |
 | Posts | Beiträge als Karte oder Liste |
 
 - **Übrige Blöcke** (andere Stackable-Blöcke, Shortcodes, Blöcke anderer Plugins) bleiben unverändert, auch innerhalb von Spalten.
-- **Werte ohne cf65-Einstellung**, z. B. ungleiche Spaltenbreiten mit Umbruch, stehen danach unter *Erweitert → Eigenes CSS*. Das braucht beim Speichern die Berechtigung `unfiltered_html`; der Dialog warnt, wenn sie fehlt.
+- **Werte ohne cf65-Einstellung**, z. B. Verläufe mit eigenen Haltepunkten, stehen danach unter *Erweitert → Eigenes CSS*. Das braucht beim Speichern die Berechtigung `unfiltered_html`; der Dialog warnt, wenn sie fehlt.
 - **Icons** werden als eigene Icons gespeichert (Name `custom-stackable-…`), gleiche Icons nur einmal. Neue Icons speichern dürfen nur Administratoren. Sie zählen zur Höchstzahl von 200.
+- **Theme Blocksy:** Grössen von Titeln und Buttons, die Stackable vom Theme übernimmt, werden beim Umwandeln eingetragen. Deshalb mit dem Theme umwandeln, mit dem die Seite gestaltet ist.
 - **Farben des Themes** bleiben verknüpft. Design-Vorgaben von Stackable werden durch ihren Wert ersetzt.
 - **Links** von Spalten, Bildern und Icons stehen danach unter *Layout → Link*. Spalten erhalten als Beschriftung für Screenreader die erste Überschrift, sonst den ersten Text.
 - **Hover der Box:** Farben, Deckkraft und Verschiebungen, die in Stackable auf die übergeordnete Box reagieren, tun das auch danach (*Erweitert → Hover*). Ein Block hat dann nur noch diesen einen Hover; ein zusätzlicher eigener entfällt und wird gemeldet.

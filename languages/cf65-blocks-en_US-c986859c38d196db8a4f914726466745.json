@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-02T10:31:55+00:00",
+    "translation-revision-date": "2027-01-02T11:49:09+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/columns\/index.js",
     "domain": "messages",
@@ -123,6 +123,12 @@
             ],
             "Umbruch": [
                 "Wrapping"
+            ],
+            "Abstand in die Breiten einrechnen": [
+                "Include the gap in the widths"
+            ],
+            "Zwei halbe Spalten passen dann samt Abstand in eine Zeile.": [
+                "Two half columns then fit in one row, including the gap."
             ],
             "Waagrechte Ausrichtung": [
                 "Horizontal alignment"
