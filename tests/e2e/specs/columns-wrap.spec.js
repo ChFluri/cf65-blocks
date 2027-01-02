@@ -240,8 +240,10 @@ test.describe( 'Spalten: Umbruch, Hover und Rahmen', () => {
 				expect( b.width ).toBeCloseTo( a.width, 0 );
 				expect( b.x + b.width ).toBeCloseTo( box.x + box.width, 0 );
 				expect( b.x - a.x - a.width ).toBeCloseTo( 40, 0 );
-				expect( c.width ).toBeCloseTo( a.width, 0 );
+				// Allein in der Zeile: höchstens die eingestellte Breite.
+				expect( c.width ).toBeCloseTo( box.width / 2, 0 );
 				expect( c.x ).toBeCloseTo( a.x, 0 );
+				expect( c.y ).toBeGreaterThan( a.y );
 			}
 			const layer = await page
 				.locator( '.cf65-w0600005' )

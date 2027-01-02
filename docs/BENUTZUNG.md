@@ -288,7 +288,7 @@ Neu eingefügt enthält *Spalten* zwei leere Spalten.
 | Layout → Spalten | Spalten pro Zeile | responsiv, 1–6; weitere Spalten rutschen in die nächste Zeile, der Abstand ist eingerechnet. Z. B. Tablet *2*, Mobil *1*. Eine Breite, die eine Spalte auf demselben Gerät hat, geht vor |
 | Layout → Spalten | Umbruch | responsiv; für Spalten mit eigener Breite: *Wenn der Platz fehlt* oder *Nie umbrechen* (auf dem Handy bleiben sie dann nebeneinander). Ohne Angabe brechen Spalten nur mobil um |
 | Layout → Spalten | Abstand | responsiv; Standard `2em` |
-| Layout → Spalten | Abstand in die Breiten einrechnen | für Spalten mit eigener Breite: `50%` + `50%` passen dann samt Abstand in eine Zeile, und ungleiche Spalten geben gleich viel Platz für den Abstand ab |
+| Layout → Spalten | Abstand in die Breiten einrechnen | für Spalten mit eigener Breite: `50%` + `50%` passen dann samt Abstand in eine Zeile, und ungleiche Spalten geben gleich viel Platz für den Abstand ab. Eine Spalte allein in der letzten Zeile ist etwas breiter; für gleich breite Spalten deshalb besser *Spalten pro Zeile* |
 | Layout → Spalten | Abstand der Zeilen | responsiv; zwischen umbrochenen oder gestapelten Spalten, ohne Angabe wie *Abstand* |
 | Layout → Spalten | Maximale Inhaltsbreite | responsiv; für Abschnitte in weiter oder voller Breite: Der Hintergrund bleibt breit, die Spalten sind zusammen höchstens so breit und stehen in der Mitte. *Theme normal* und *Theme weit* übernehmen die Breiten des Themes. Der Innenabstand links und rechts bleibt das Minimum |
 | Layout → Spalten | Vertikale Ausrichtung | responsiv; Oben, Mitte, Unten, Gleich hoch |
