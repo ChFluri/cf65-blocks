@@ -3,10 +3,13 @@ import {
 	useBlockProps,
 	useInnerBlocksProps,
 } from '@wordpress/block-editor';
+import { PanelBody } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
+import ResponsiveLength from '../../components/responsive-length';
+import { AlignmentPanel } from '../../components/text-style-panels';
 import { withPanels } from '../../extensions/panels/definitions';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
 import useBlockCss from '../../styles/use-block-css';
@@ -35,10 +38,29 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		templateLock: false,
 	} );
 
+	const props = { attributes, setAttributes };
+
 	return (
 		<>
 			<InspectorControls>
 				<InspectorTabs
+					layout={
+						<>
+							<AlignmentPanel { ...props } justify={ false } />
+							<PanelBody
+								title={ __( 'Anordnung', 'cf65-blocks' ) }
+							>
+								<ResponsiveLength
+									{ ...props }
+									attribute="gap"
+									label={ __(
+										'Abstand der Blöcke',
+										'cf65-blocks'
+									) }
+								/>
+							</PanelBody>
+						</>
+					}
 					style={
 						<ColorPanel
 							title={ __( 'Farben', 'cf65-blocks' ) }
@@ -51,6 +73,23 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									value: attributes.markerColor,
 									onChange: ( next ) =>
 										setAttributes( { markerColor: next } ),
+								},
+								{
+									label: __(
+										'Rahmen des Punkts',
+										'cf65-blocks'
+									),
+									value: attributes.markerBorderColor,
+									onChange: ( next ) =>
+										setAttributes( {
+											markerBorderColor: next,
+										} ),
+								},
+								{
+									label: __( 'Text', 'cf65-blocks' ),
+									value: attributes.textColor,
+									onChange: ( next ) =>
+										setAttributes( { textColor: next } ),
 								},
 							] }
 						/>

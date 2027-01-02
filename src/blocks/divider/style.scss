@@ -7,3 +7,40 @@
 	border: 0;
 	border-top: 1px solid currentcolor;
 }
+
+// Formen statt Linie (Klasse aus save()). Drei Klassen: gewinnt gegen die
+// Linienstärke der Instanz, die hier die Grösse der Form ist.
+.cf65-block.cf65-divider:is(.is-design-bar, .is-design-dots, .is-design-asterisks) {
+	border-top-style: none;
+	border-top-width: 0;
+}
+
+:where(.cf65-divider.is-design-bar) {
+	height: var(--cf65-divider-size, 7px);
+	border-radius: 999px;
+	background-color: var(--cf65-divider-color, currentcolor);
+}
+
+:where(.cf65-divider.is-design-dots) {
+	--cf65-divider-dot: radial-gradient(circle closest-side, var(--cf65-divider-color, currentcolor) calc(100% - 0.5px), transparent);
+	width: 10%;
+	min-width: calc(5 * var(--cf65-divider-size, 8px));
+	height: var(--cf65-divider-size, 8px);
+	background: var(--cf65-divider-dot) left, var(--cf65-divider-dot) center, var(--cf65-divider-dot) right;
+	background-size: var(--cf65-divider-size, 8px) 100%;
+	background-repeat: no-repeat;
+}
+
+:where(.cf65-divider.is-design-asterisks) {
+	width: 10%;
+	min-width: calc(5 * var(--cf65-divider-size, 8px));
+	height: var(--cf65-divider-size, 8px);
+	color: var(--cf65-divider-color, currentcolor);
+	font: calc(1.8 * var(--cf65-divider-size, 8px)) / 1 georgia, times, serif;
+	text-align: justify;
+	text-align-last: justify;
+}
+
+:where(.cf65-divider.is-design-asterisks)::before {
+	content: "* * *";
+}

@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T18:18:23+00:00",
+    "translation-revision-date": "2027-01-01T18:34:41+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -313,6 +313,9 @@
             "Deckkraft": [
                 "Opacity"
             ],
+            "Form": [
+                "Shape"
+            ],
             "Standard (Mitte)": [
                 "Default (middle)"
             ],
@@ -429,9 +432,6 @@
             ],
             "Blob %d": [
                 "Blob %d"
-            ],
-            "Form": [
-                "Shape"
             ],
             "Fokuspunkt": [
                 "Focal point"

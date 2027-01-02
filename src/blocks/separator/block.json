@@ -16,7 +16,8 @@
 		"flipX": { "type": "boolean", "default": false },
 		"flipY": { "type": "boolean", "default": false },
 		"height": { "type": "object" },
-		"color": { "type": "string" }
+		"color": { "type": "string" },
+		"shapeWidth": { "type": "object" }
 	},
 	"supports": {
 		"html": false,
@@ -39,7 +40,8 @@
 					"property": "fill",
 					"type": "color",
 					"selector": " svg"
-				}
+				},
+				{ "attr": "shapeWidth", "property": "width", "type": "length", "responsive": true, "selector": " svg", "with": { "position": "relative", "left": "50%", "translate": "-50%" } }
 			]
 		}
 	},

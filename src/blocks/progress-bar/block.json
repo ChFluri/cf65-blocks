@@ -22,7 +22,25 @@
 		"gap": { "type": "object" },
 		"fillColor": { "type": "string" },
 		"trackColor": { "type": "string" },
-		"textColor": { "type": "string" }
+		"textColor": { "type": "string" },
+		"labelSize": { "type": "object" },
+		"labelWeight": { "type": "string" },
+		"labelFont": { "type": "string" },
+		"labelLineHeight": { "type": "object" },
+		"labelSpacing": { "type": "string" },
+		"labelTransform": { "type": "string" },
+		"labelStyle": { "type": "string" },
+		"valueSize": { "type": "object" },
+		"valueWeight": { "type": "string" },
+		"valueFont": { "type": "string" },
+		"valueLineHeight": { "type": "object" },
+		"valueSpacing": { "type": "string" },
+		"valueTransform": { "type": "string" },
+		"valueStyle": { "type": "string" },
+		"fillColor2": { "type": "string" },
+		"fillColor2Hover": { "type": "string" },
+		"fillAngle": { "type": "string" },
+		"valueColor": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -72,7 +90,25 @@
 					"property": "--cf65-progress-track",
 					"type": "color"
 				},
-				{ "attr": "textColor", "property": "color", "type": "color" }
+				{ "attr": "textColor", "property": "color", "type": "color" },
+				{ "attr": "labelSize", "property": "font-size", "type": "length", "responsive": true, "selector": " .cf65-progress-bar__label" },
+				{ "attr": "labelWeight", "property": "font-weight", "type": "enum", "values": [ "100", "200", "300", "400", "500", "600", "700", "800", "900" ], "selector": " .cf65-progress-bar__label" },
+				{ "attr": "labelFont", "property": "font-family", "type": "font", "selector": " .cf65-progress-bar__label" },
+				{ "attr": "labelLineHeight", "property": "line-height", "type": "number", "responsive": true, "selector": " .cf65-progress-bar__label" },
+				{ "attr": "labelSpacing", "property": "letter-spacing", "type": "length", "selector": " .cf65-progress-bar__label" },
+				{ "attr": "labelTransform", "property": "text-transform", "type": "enum", "values": [ "none", "uppercase", "lowercase", "capitalize" ], "selector": " .cf65-progress-bar__label" },
+				{ "attr": "labelStyle", "property": "font-style", "type": "enum", "values": [ "normal", "italic" ], "selector": " .cf65-progress-bar__label" },
+				{ "attr": "valueSize", "property": "font-size", "type": "length", "responsive": true, "selector": " .cf65-progress-bar__value" },
+				{ "attr": "valueWeight", "property": "font-weight", "type": "enum", "values": [ "100", "200", "300", "400", "500", "600", "700", "800", "900" ], "selector": " .cf65-progress-bar__value" },
+				{ "attr": "valueFont", "property": "font-family", "type": "font", "selector": " .cf65-progress-bar__value" },
+				{ "attr": "valueLineHeight", "property": "line-height", "type": "number", "responsive": true, "selector": " .cf65-progress-bar__value" },
+				{ "attr": "valueSpacing", "property": "letter-spacing", "type": "length", "selector": " .cf65-progress-bar__value" },
+				{ "attr": "valueTransform", "property": "text-transform", "type": "enum", "values": [ "none", "uppercase", "lowercase", "capitalize" ], "selector": " .cf65-progress-bar__value" },
+				{ "attr": "valueStyle", "property": "font-style", "type": "enum", "values": [ "normal", "italic" ], "selector": " .cf65-progress-bar__value" },
+				{ "attr": "fillColor2", "property": "background-image", "type": "color", "selector": " .cf65-progress-bar__fill", "template": "linear-gradient(var(--cf65-progress-angle,90deg),var(--cf65-progress-fill),%s)" },
+				{ "attr": "fillColor2Hover", "property": "background-image", "type": "color", "selector": " .cf65-progress-bar__fill", "template": "linear-gradient(var(--cf65-progress-angle,90deg),var(--cf65-progress-fill),%s)", "state": "hover" },
+				{ "attr": "fillAngle", "property": "--cf65-progress-angle", "type": "angle" },
+				{ "attr": "valueColor", "property": "color", "type": "color", "selector": " .cf65-progress-bar__value" }
 			]
 		}
 	},

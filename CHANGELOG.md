@@ -29,6 +29,11 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Beiträge:** volle Typografie für Titel, Datum/Autor, Auszug und Button; Einträge mit Rahmenbreite und Schatten, Farben auch bei Hover; Textausrichtung und Abstand der Elemente pro Gerät; eigener Eckenradius und Zoom bei Hover für das Bild; Button mit Hintergrund, Rahmen, Innenabstand und Eckenradius.
 - **Social Buttons:** untereinander statt nebeneinander (pro Gerät), Rahmen, Schatten, Eckenradius pro Ecke und Hover-Effekt.
 - **Landkarte:** volle Typografie für Adresse und Knopf, Farben des Knopfs (auch bei Hover) und des Links, Filter für die Kartenbilder, z. B. Graustufen.
+- **Trennlinie:** neue Formen Balken, Punkte und Sternchen.
+- **Trenner:** Breite der Form pro Gerät.
+- **Fortschrittsbalken und -kreis:** volle Typografie für Bezeichnung und Prozentzahl; beim Balken Verlauf der Füllung und eigene Farbe der Prozentzahl.
+- **Hinweis:** senkrechte Ausrichtung, Abstand, Textausrichtung, Grösse und Farbe des Schliessen-Buttons.
+- **Zeitleiste:** Verlauf der Linie, Form, Rahmen und Lage der Punkte, Abstand zur Linie; pro Eintrag Ausrichtung, Abstand der Blöcke, Textfarbe und Rahmen des Punkts.
 - **Accordion:** Schriftgrösse und -stärke der Titel, Farben bei Hover, Icon vor dem Titel, eigene Icon-Farbe für geöffnete Einträge.
 - **Tabs:** Schriftgrösse und -stärke der Reiter, Farben bei Hover, Eckenradius, Reiter über die ganze Breite.
 - **Hintergrund für Abschnitte und Boxen:** Verlauf, anderes Hintergrundbild auf Tablet und Handy, Fokuspunkt und eigene Bildbreite pro Gerät, beim Scrollen stehen bleiben, Mischmodus. Die Farbschicht kann neu ein Verlauf sein und reagiert bei Hover.

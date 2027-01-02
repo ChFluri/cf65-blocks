@@ -12,7 +12,11 @@
 	"attributes": {
 		"uniqueId": { "type": "string" },
 		"markupVersion": { "type": "number", "default": 1 },
-		"markerColor": { "type": "string" }
+		"markerColor": { "type": "string" },
+		"markerBorderColor": { "type": "string" },
+		"gap": { "type": "object" },
+		"textAlign": { "type": "object" },
+		"textColor": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -30,7 +34,11 @@
 					"attr": "markerColor",
 					"property": "--cf65-timeline-marker-color",
 					"type": "color"
-				}
+				},
+				{ "attr": "markerBorderColor", "property": "--cf65-timeline-marker-border-color", "type": "color" },
+				{ "attr": "gap", "property": "gap", "type": "length", "responsive": true },
+				{ "attr": "textAlign", "property": "text-align", "type": "enum", "values": [ "left", "center", "right" ], "responsive": true },
+				{ "attr": "textColor", "property": "color", "type": "color" }
 			]
 		}
 	},

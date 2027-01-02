@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T18:18:23+00:00",
+    "translation-revision-date": "2027-01-01T18:34:41+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/horizontal-scroller\/index.js",
     "domain": "messages",
@@ -277,6 +277,9 @@
             "Rahmen & Schatten der Pfeile": [
                 "Arrow border & shadow"
             ],
+            "Balken": [
+                "Bar"
+            ],
             "Am Anfang": [
                 "At the start"
             ],
@@ -348,9 +351,6 @@
             ],
             "Ohne Scrollbalken und ohne Pfeile ist kaum zu erkennen, dass der Bereich scrollt.": [
                 "Without a scrollbar and without arrows, it is hard to tell that the area scrolls."
-            ],
-            "Balken": [
-                "Bar"
             ],
             "Schiene": [
                 "Track"

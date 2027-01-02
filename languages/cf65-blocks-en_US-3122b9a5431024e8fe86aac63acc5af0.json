@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T18:18:23+00:00",
+    "translation-revision-date": "2027-01-01T18:34:41+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/timeline\/index.js",
     "domain": "messages",
@@ -85,6 +85,9 @@
             "\u201eAbwechselnd\u201c gilt ab Tablet-Breite; auf Mobilger\u00e4ten stehen alle Eintr\u00e4ge rechts der Linie.": [
                 "\u201cAlternating\u201d applies from tablet width up; on mobile devices all items are to the right of the line."
             ],
+            "Abstand zur Linie": [
+                "Distance to the line"
+            ],
             "Linie und Punkte": [
                 "Line and dots"
             ],
@@ -93,6 +96,21 @@
             ],
             "Punktgr\u00f6sse": [
                 "Dot size"
+            ],
+            "Eckenradius der Punkte": [
+                "Marker border radius"
+            ],
+            "Rahmenbreite der Punkte": [
+                "Marker border width"
+            ],
+            "Abstand der Punkte von oben": [
+                "Marker distance from the top"
+            ],
+            "Zweite Linienfarbe (Verlauf)": [
+                "Second line color (gradient)"
+            ],
+            "Rahmen der Punkte": [
+                "Marker border"
             ]
         }
     }

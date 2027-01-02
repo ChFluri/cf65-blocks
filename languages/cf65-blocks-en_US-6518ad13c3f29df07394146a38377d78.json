@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-01T18:18:23+00:00",
+    "translation-revision-date": "2027-01-01T18:34:41+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/divider\/index.js",
     "domain": "messages",
@@ -91,11 +91,23 @@
             "Doppelt": [
                 "Double"
             ],
+            "Punkte": [
+                "Dots"
+            ],
             "Gr\u00f6sse": [
                 "Size"
             ],
             "Linie": [
                 "Line"
+            ],
+            "Balken": [
+                "Bar"
+            ],
+            "Sternchen": [
+                "Asterisks"
+            ],
+            "Form": [
+                "Shape"
             ],
             "St\u00e4rke": [
                 "Thickness"

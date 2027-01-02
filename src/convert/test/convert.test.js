@@ -1990,8 +1990,38 @@ describe( 'Accordion, Tabs, Zeitleiste und kleine Blöcke', () => {
 			align: { desktop: 'auto' },
 		} );
 		const dots = divider( { className: 'is-style-dots' } );
-		expect( dots.first.attributes.lineStyle ).toBe( 'dotted' );
-		expect( dots.notes ).toHaveLength( 1 );
+		expect( dots.first.attributes ).toMatchObject( {
+			design: 'dots',
+			thickness: '8px',
+			width: { desktop: '10%' },
+		} );
+		expect( dots.notes ).toHaveLength( 0 );
+	} );
+
+	it( 'Fortschritt: Verlauf und Schrift', () => {
+		const { first, notes } = convert(
+			block(
+				'progress-bar',
+				{
+					progressColorType: 'gradient',
+					progressColor1: '#ff0000',
+					progressColor2: '#0000ff',
+					progressColorGradientDirection: 45,
+					fontSize: 20,
+					textTransform: 'uppercase',
+				},
+				'<div><span class="stk-progress-bar__text">PHP</span></div>'
+			)
+		);
+		expect( first.attributes ).toMatchObject( {
+			fillColor: '#ff0000',
+			fillColor2: '#0000ff',
+			fillAngle: '45deg',
+			labelSize: { desktop: '20px' },
+			valueSize: { desktop: '20px' },
+			labelTransform: 'uppercase',
+		} );
+		expect( notes ).toHaveLength( 0 );
 	} );
 
 	it( 'Fortschritt: Balken und Kreis, dynamischer Wert bleibt', () => {
