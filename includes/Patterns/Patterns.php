@@ -28,10 +28,14 @@ final class Patterns {
 	/** Präfix der Pattern-Namen. */
 	public const PREFIX = 'cf65-blocks/';
 
+	/** Platzhalter in den Dateien für die Adresse der Beispielbilder (siehe src/patterns/all-blocks.js). */
+	public const ASSETS = 'https://cf65-blocks.invalid/example/';
+
 	/**
-	 * @param string $dir Verzeichnis mit den Pattern-Dateien.
+	 * @param string $dir    Verzeichnis mit den Pattern-Dateien.
+	 * @param string $assets Adresse der Beispielbilder, mit Schrägstrich am Ende.
 	 */
-	public function __construct( private readonly string $dir ) {}
+	public function __construct( private readonly string $dir, private readonly string $assets = self::ASSETS ) {}
 
 	/**
 	 * Hooks registrieren.
@@ -47,6 +51,11 @@ final class Patterns {
 	 */
 	public static function definitions(): array {
 		return array(
+			'all-blocks'     => array(
+				'title'       => \__( 'Beispielseite mit allen Blöcken', 'cf65-blocks' ),
+				'description' => \__( 'Ganze Seite zum Ausprobieren: jeder Block einmal, nach Themen geordnet.', 'cf65-blocks' ),
+				'keywords'    => array( \__( 'Beispiel', 'cf65-blocks' ), \__( 'Übersicht', 'cf65-blocks' ), 'demo' ),
+			),
 			'hero'           => array(
 				'title'       => \__( 'Hero mit Überschrift und Button', 'cf65-blocks' ),
 				'description' => \__( 'Grosser Einstieg über die ganze Breite mit Untertitel, Überschrift, Text und Button.', 'cf65-blocks' ),
@@ -172,7 +181,7 @@ final class Patterns {
 		foreach ( $files as $file ) {
 			if ( \is_readable( $file ) ) {
 				$content = (string) \file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Plugin-Datei.
-				return '' === \trim( $content ) ? null : $content;
+				return '' === \trim( $content ) ? null : \str_replace( self::ASSETS, $this->assets, $content );
 			}
 		}
 		return null;

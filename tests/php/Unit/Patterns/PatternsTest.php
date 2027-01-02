@@ -34,7 +34,7 @@ final class PatternsTest extends TestCase {
 		\sort( $slugs );
 
 		self::assertSame( $slugs, $files );
-		self::assertCount( 12, $slugs );
+		self::assertCount( 13, $slugs );
 	}
 
 	public function test_registers_category_and_all_patterns(): void {
@@ -49,16 +49,28 @@ final class PatternsTest extends TestCase {
 
 		( new Patterns( self::DIR ) )->register();
 
-		self::assertCount( 12, $patterns );
+		self::assertCount( 13, $patterns );
 		$hero = $patterns['cf65-blocks/hero'];
 		self::assertSame( array( Patterns::CATEGORY ), $hero['categories'] );
 		self::assertStringStartsWith( '<!-- wp:cf65/hero ', $hero['content'] );
 		self::assertNotSame( '', $hero['title'] );
-		foreach ( $patterns as $args ) {
+		foreach ( $patterns as $name => $args ) {
 			// Nur cf65-Blöcke.
 			\preg_match_all( '/<!-- wp:([a-z0-9-]+\/[a-z0-9-]+)/', $args['content'], $matches );
 			self::assertSame( array( 'cf65' ), \array_values( \array_unique( \array_map( static fn ( string $name ): string => \strtok( $name, '/' ), $matches[1] ) ) ) );
-			self::assertStringNotContainsString( '<img', $args['content'] );
+			if ( 'cf65-blocks/all-blocks' !== $name ) {
+				self::assertStringNotContainsString( '<img', $args['content'] );
+			}
+		}
+	}
+
+	public function test_example_images_use_given_address_and_exist(): void {
+		$content = (string) ( new Patterns( self::DIR, 'https://example.org/bilder/' ) )->content( 'all-blocks' );
+
+		self::assertStringNotContainsString( Patterns::ASSETS, $content );
+		self::assertGreaterThan( 0, \preg_match_all( '#https://example\.org/bilder/([a-z]+\.svg)#', $content, $matches ) );
+		foreach ( \array_unique( $matches[1] ) as $file ) {
+			self::assertFileExists( self::DIR . '/../assets/example/' . $file );
 		}
 	}
 

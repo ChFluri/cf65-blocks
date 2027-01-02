@@ -18,9 +18,12 @@ const SLUGS = readdirSync( DIR )
 	.filter( ( file ) => file.endsWith( '.html' ) )
 	.map( ( file ) => file.slice( 0, -5 ) )
 	.sort();
-const CONTENT = SLUGS.map( ( slug ) =>
-	readFileSync( join( DIR, `${ slug }.html` ), 'utf8' ).trim()
-).join( '\n\n' );
+// Die Beispielseite hat einen eigenen Test.
+const CONTENT = SLUGS.filter( ( slug ) => slug !== 'all-blocks' )
+	.map( ( slug ) =>
+		readFileSync( join( DIR, `${ slug }.html` ), 'utf8' ).trim()
+	)
+	.join( '\n\n' );
 
 const CONTRIBUTOR = {
 	username: 'cf65-pattern-contributor',
@@ -87,7 +90,8 @@ test.describe( 'Block-Patterns', () => {
 		);
 		expect( result.category ).toBe( true );
 		expect( result.invalid ).toEqual( [] );
-		expect( result.count ).toBe( SLUGS.length );
+		// Die Beispielseite besteht aus mehreren Blöcken.
+		expect( result.count ).toBeGreaterThan( SLUGS.length );
 
 		// Pattern-Auswahl im Inserter zeigt die Kategorie.
 		await page
@@ -159,6 +163,56 @@ test.describe( 'Block-Patterns', () => {
 			return list;
 		}, raw );
 		expect( invalid ).toEqual( [] );
+	} );
+
+	test( 'Beispielseite: jeder Block erscheint, Bilder laden, kein Überlauf', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		const patterns = await requestUtils.rest( {
+			path: '/wp/v2/block-patterns/patterns',
+		} );
+		const { content } = patterns.find(
+			( { name } ) => name === 'cf65-blocks/all-blocks'
+		);
+		expect( content ).not.toContain( '.invalid/' );
+		const { id } = await requestUtils.createPost( {
+			title: 'Beispielseite',
+			status: 'publish',
+			content,
+		} );
+		const errors = [];
+		page.on( 'pageerror', ( error ) => errors.push( error.message ) );
+		await page.goto( `/?p=${ id }` );
+
+		const names = new Set(
+			[ ...content.matchAll( /<!-- wp:cf65\/([a-z-]+)/g ) ].map(
+				( match ) => match[ 1 ]
+			)
+		);
+		for ( const name of names ) {
+			await expect(
+				page.locator( `.wp-block-cf65-${ name }` ).first(),
+				name
+			).toBeAttached();
+		}
+		// Verzögert geladene Bilder einmal ins Bild holen.
+		for ( const image of await page
+			.locator( '.entry-content img, .cf65-block img' )
+			.all() ) {
+			await image.scrollIntoViewIfNeeded();
+			await expect
+				.poll( () => image.evaluate( ( el ) => el.naturalWidth ) )
+				.toBeGreaterThan( 0 );
+		}
+		expect(
+			await page.evaluate(
+				() =>
+					document.documentElement.scrollWidth -
+					document.documentElement.clientWidth
+			)
+		).toBe( 0 );
+		expect( errors ).toEqual( [] );
 	} );
 
 	test( 'Frontend zeigt alle Abschnitte', async ( {

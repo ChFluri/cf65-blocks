@@ -36,7 +36,9 @@
 	font-weight: 600;
 }
 
-:where(.cf65-map__load) {
+// Mit Klasse statt `:where()`: Themes wie Blocksy setzen Abstand, Rahmen
+// und Schrift aller Buttons zurück.
+.cf65-map__load {
 	display: inline-flex;
 	align-items: center;
 	padding: 0.6em 1.4em;
@@ -53,7 +55,7 @@
 	outline-offset: 2px;
 }
 
-:where(.cf65-map__load[aria-busy="true"]) {
+.cf65-map__load:where([aria-busy="true"]) {
 	opacity: 0.6;
 	cursor: progress;
 }
