@@ -1,4 +1,5 @@
 @use "../../styles/block-link" as *;
+@use "../../styles/theme-margin" as *;
 
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 // Die Variablen werden pro Hero gesetzt, damit verschachtelte sie nicht erben.
@@ -53,6 +54,8 @@
 :where(.cf65-hero__inner) > * {
 	margin-block: 0;
 }
+
+@include no-theme-margin(".cf65-hero__inner");
 
 @media (prefers-reduced-motion: reduce) {
 

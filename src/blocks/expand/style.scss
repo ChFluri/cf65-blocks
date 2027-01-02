@@ -1,3 +1,5 @@
+@use "../../styles/theme-margin" as *;
+
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 // Gekürzt wird nur mit Plugin (Direktiven vom Server) und aktivem
 // JavaScript; sonst ist der ganze Inhalt sichtbar.
@@ -23,6 +25,8 @@
 :where(.cf65-expand__content) > * {
 	margin-block: 0;
 }
+
+@include no-theme-margin(".cf65-expand__content");
 
 :where(.cf65-expand__toggle) {
 	padding: 0;

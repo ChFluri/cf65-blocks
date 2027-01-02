@@ -1,4 +1,5 @@
 @use "../../styles/box" as *;
+@use "../../styles/theme-margin" as *;
 
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 :where(.cf65-call-to-action) {
@@ -17,6 +18,8 @@
 :where(.cf65-call-to-action) > * {
 	margin-block: 0;
 }
+
+@include no-theme-margin(".cf65-call-to-action");
 
 // „Button rechts daneben“ ab Tablet: Buttons in der rechten Spalte über
 // alle Zeilen, übriger Inhalt links. Ohne Zeilenabstand im Raster (leere
@@ -37,11 +40,11 @@
 		grid-column: 1;
 	}
 
-	:where(.cf65-call-to-action.is-layout-inline) > * + * {
+	html body :where(.cf65-call-to-action.is-layout-inline) > * + * {
 		margin-block-start: var(--cf65-cta-gap);
 	}
 
-	:where(.cf65-call-to-action.is-layout-inline) > :is(.cf65-button, .cf65-icon-button) {
+	html body :where(.cf65-call-to-action.is-layout-inline) > :is(.cf65-button, .cf65-icon-button) {
 		grid-column: 2;
 		grid-row: 1 / span 20;
 		align-self: center;

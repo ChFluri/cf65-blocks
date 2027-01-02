@@ -1,9 +1,12 @@
 @use "../../styles/box" as *;
+@use "../../styles/theme-margin" as *;
 
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 // Raster mit zwei Spalten: Zitat-Icon und Text über die ganze Breite; ab dem
 // ersten Bild (Foto) steht das Foto links, Name und Funktion rechts daneben.
 // Abstände als margin-top (row-gap würde Name und Funktion trennen).
+// `html body`: gewinnt gegen Themes, die Ränder und Schrift aller Absätze
+// zurücksetzen (Blocksy), aber nicht gegen Instanz-Stile.
 // Die Variablen werden pro Box gesetzt, damit verschachtelte sie nicht erben.
 :where(.cf65-testimonial) {
 	--cf65-box-across: normal;
@@ -26,12 +29,14 @@
 	margin-block: 0;
 }
 
-:where(.cf65-testimonial) > * + * {
+@include no-theme-margin(".cf65-testimonial", 0);
+
+html body :where(.cf65-testimonial) > * + * {
 	margin-block-start: var(--cf65-box-gap);
 }
 
 // Zitattext etwas grösser.
-:where(.cf65-testimonial > .cf65-text) {
+html body :where(.cf65-testimonial > .cf65-text) {
 	font-size: 1.125em;
 }
 
@@ -60,17 +65,17 @@
 }
 
 // Name und Funktion rechts vom Foto, eng untereinander.
-:where(.cf65-testimonial > .cf65-image:first-of-type ~ *) {
+html body :where(.cf65-testimonial > .cf65-image:first-of-type ~ *) {
 	grid-column: 2;
 	align-self: end;
 	font-size: 1em;
 }
 
-:where(.cf65-testimonial > .cf65-image:first-of-type + *) {
+html body :where(.cf65-testimonial > .cf65-image:first-of-type + *) {
 	font-weight: 600;
 }
 
-:where(.cf65-testimonial > .cf65-image:first-of-type ~ * + *) {
+html body :where(.cf65-testimonial > .cf65-image:first-of-type ~ * + *) {
 	align-self: start;
 	margin-block-start: 0.15em;
 	font-size: 0.875em;

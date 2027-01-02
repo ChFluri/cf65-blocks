@@ -1,4 +1,5 @@
 @use "../../styles/block-link" as *;
+@use "../../styles/theme-margin" as *;
 
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 // Volle Höhe, damit Karten im Raster gleich hoch sind. Der Innenabstand
@@ -24,6 +25,8 @@
 :where(.cf65-card) > * {
 	margin-block: 0;
 }
+
+@include no-theme-margin(".cf65-card");
 
 @media (prefers-reduced-motion: reduce) {
 

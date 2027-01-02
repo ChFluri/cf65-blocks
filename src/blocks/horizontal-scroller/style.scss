@@ -1,3 +1,5 @@
+@use "../../styles/theme-margin" as *;
+
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 // Jedes Kind der Spur ist ein Element der Reihe. Die Pfeile
 // (.cf65-scroller__arrows) ergänzt der Server nur auf Wunsch; ohne
@@ -45,6 +47,8 @@
 	margin-block: 0;
 	scroll-snap-align: var(--cf65-scroller-snap);
 }
+
+@include no-theme-margin(".cf65-scroller__track");
 
 .cf65-scroller__track.is-dragging {
 	scroll-snap-type: none;

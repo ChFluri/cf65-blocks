@@ -1,3 +1,5 @@
+@use "../../styles/theme-margin" as *;
+
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 // Die Spur scrollt waagrecht und rastet je Folie ein – auch ohne
 // JavaScript. Pfeile, Punkte und Pause (.cf65-carousel__controls) ergänzt
@@ -81,6 +83,8 @@
 :where(.cf65-carousel-slide) > * {
 	margin-block: 0;
 }
+
+@include no-theme-margin(".cf65-carousel-slide");
 
 // Überblenden: Die Folien liegen aufeinander, das Skript zeigt eine. Ohne
 // JavaScript bleibt die scrollbare Reihe.

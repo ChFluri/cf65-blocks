@@ -9,8 +9,9 @@
 		transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
 	}
 
-	// Der Link zählt nicht als erster Block.
-	:where(#{$block} > .cf65-box__link + *) {
+	// Der Link zählt nicht als erster Block. `html body` wie bei den Regeln
+	// für `margin-block-start` in den Boxen.
+	html body :where(#{$block} > .cf65-box__link + *) {
 		margin-block-start: 0;
 	}
 

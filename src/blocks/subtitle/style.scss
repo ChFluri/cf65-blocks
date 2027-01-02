@@ -1,8 +1,13 @@
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 :where(.cf65-subtitle) {
 	margin-bottom: 0.5em;
-	font-size: 0.875em;
-	font-weight: 600;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
+}
+
+// `html body`: Themes wie Blocksy setzen die Schrift aller Absätze zurück
+// (`p { font: inherit }`). Instanz-Stile gewinnen trotzdem immer.
+html body :where(.cf65-subtitle) {
+	font-size: 0.875em;
+	font-weight: 600;
 }

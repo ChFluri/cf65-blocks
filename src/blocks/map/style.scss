@@ -1,3 +1,5 @@
+@use "../../styles/theme-margin" as *;
+
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 // Platzhalter in Kartenhöhe; nach „Karte laden“ ersetzt ihn die
 // Kartenfläche (.cf65-map__canvas, vom Server ergänzt, Leaflet).
@@ -30,6 +32,8 @@
 :where(.cf65-map__placeholder) > * {
 	margin: 0;
 }
+
+@include no-theme-margin(".cf65-map__placeholder", 0);
 
 :where(.cf65-map__address) {
 	white-space: pre-line;

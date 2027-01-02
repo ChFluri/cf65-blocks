@@ -1,3 +1,5 @@
+@use "../../styles/theme-margin" as *;
+
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 // Linie als ::before der Zeitleiste, Punkte als ::before der Einträge.
 // Masse: Punkt M, Linie L, Abstand Linie → Eintrag G. Linienmitte und
@@ -47,6 +49,8 @@
 :where(.cf65-timeline-item) > * {
 	margin-block: 0;
 }
+
+@include no-theme-margin(".cf65-timeline-item", 0);
 
 :where(.cf65-timeline-item)::before {
 	content: "";
