@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-02T10:13:47+00:00",
+    "translation-revision-date": "2027-01-02T10:31:55+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/image-box\/index.js",
     "domain": "messages",
@@ -43,8 +43,59 @@
             "%s, Regler": [
                 "%s, slider"
             ],
+            "Keiner": [
+                "None"
+            ],
+            "Klein": [
+                "Small"
+            ],
+            "Mittel": [
+                "Medium"
+            ],
+            "Gross": [
+                "Large"
+            ],
+            "Schwarzweiss": [
+                "Black and white"
+            ],
+            "Sepia": [
+                "Sepia"
+            ],
+            "Heller": [
+                "Brighter"
+            ],
+            "Dunkler": [
+                "Darker"
+            ],
+            "Mehr Kontrast": [
+                "More contrast"
+            ],
+            "Kr\u00e4ftige Farben": [
+                "Vivid colors"
+            ],
+            "Blasse Farben": [
+                "Faded colors"
+            ],
+            "Unscharf": [
+                "Blurred"
+            ],
+            "Helligkeit": [
+                "Brightness"
+            ],
+            "Kontrast": [
+                "Contrast"
+            ],
             "S\u00e4ttigung": [
                 "Saturation"
+            ],
+            "Graustufen": [
+                "Grayscale"
+            ],
+            "Farbton (Grad)": [
+                "Hue (degrees)"
+            ],
+            "Unsch\u00e4rfe (px)": [
+                "Blur (px)"
             ],
             "Desktop": [
                 "Desktop"
@@ -138,6 +189,9 @@
             ],
             "Beschreibt das Ziel, z. B. \u201eZum Kontaktformular\u201c. Pflicht f\u00fcr Barrierefreiheit.": [
                 "Describes the target, e.g. \u201cTo the contact form\u201d. Required for accessibility."
+            ],
+            "Eigener Wert": [
+                "Custom value"
             ],
             "Bl\u00f6cke waagrecht": [
                 "Blocks, horizontal"
@@ -267,6 +321,15 @@
             ],
             "Im Editor, auf Ger\u00e4ten ohne Maus und beim Bedienen mit der Tastatur ist der Inhalt immer sichtbar.": [
                 "In the editor, on devices without a mouse and when using the keyboard, the content is always visible."
+            ],
+            "Zoom & Filter": [
+                "Zoom & filter"
+            ],
+            "Zoom": [
+                "Zoom"
+            ],
+            "Filter": [
+                "Filter"
             ]
         }
     }

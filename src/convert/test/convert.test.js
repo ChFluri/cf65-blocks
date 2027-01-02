@@ -2423,6 +2423,146 @@ describe( 'Accordion, Tabs, Zeitleiste und kleine Blöcke', () => {
 		).toEqual( [ 'separatorDesign', 'separatorLayer2' ] );
 	} );
 
+	it( 'Hover der übergeordneten Box', () => {
+		const { inner, notes } = ( () => {
+			const result = convert(
+				columns(
+					{},
+					column(
+						{},
+						text( {
+							textColor1: '#111111',
+							textColor1ParentHover: '#ffffff',
+							opacity: 0.5,
+							opacityParentHover: 1,
+							transform: 'translateY(32px) scale(0.9)',
+							transformParentHover: 'translateY(0px)',
+						} ) +
+							text( {
+								positionNum: { top: 10 },
+								positionNumHover: { top: -5 },
+							} ) +
+							// Gleicher Wert wie normal: wirkungslos.
+							text( {
+								textColor1: '#111111',
+								textColor1Hover: '#222222',
+								textColor1ParentHover: '#111111',
+							} ) +
+							// Eigener Hover-Wert neben dem der Box.
+							text( {
+								textColor1Hover: '#222222',
+								textColor1ParentHover: '#333333',
+							} )
+					)
+				)
+			);
+			return {
+				inner: result.first.innerBlocks[ 0 ].innerBlocks.map(
+					( { attributes } ) => attributes
+				),
+				notes: result.notes,
+			};
+		} )();
+		expect( inner[ 0 ] ).toMatchObject( {
+			styleHoverParent: true,
+			textColor: '#111111',
+			textColorHover: '#ffffff',
+			styleOpacity: '0.5',
+			styleOpacityHover: '1',
+			styleTranslateY: { desktop: '32px' },
+			styleScale: { desktop: '0.9' },
+			styleTranslateYHover: '0px',
+		} );
+		expect( inner[ 1 ].styleTranslateYHover ).toBe( '-15px' );
+		expect( inner[ 1 ].styleHoverParent ).toBeUndefined();
+		expect( inner[ 2 ].styleHoverParent ).toBeUndefined();
+		expect( inner[ 2 ].textColorHover ).toBe( '#222222' );
+		expect( inner[ 3 ].textColorHover ).toBe( '#333333' );
+		expect( notes ).toEqual( [
+			{
+				block: 'stackable/text',
+				type: 'attribute',
+				value: 'textColor1Hover',
+			},
+		] );
+	} );
+
+	it( 'Angaben älterer Versionen: Verlauf, Icon-Liste, Farbklasse', () => {
+		const gradient = ( attributes ) =>
+			convert(
+				columns(
+					{
+						hasBackground: true,
+						blockBackgroundColorType: 'gradient',
+						blockBackgroundColor: '#ffffff',
+						blockBackgroundColor2: '#000000',
+						...attributes,
+					},
+					column( {}, text() )
+				)
+			);
+		expect( gradient( {} ).first.attributes ).toMatchObject( {
+			styleBackgroundColor: '#ffffff',
+			styleBackgroundColor2: '#000000',
+			styleBackgroundAngle: '90deg',
+		} );
+		const split = gradient( {
+			blockBackgroundGradientDirection: 180,
+			blockBackgroundGradientLocation1: 50,
+			blockBackgroundGradientLocation2: 50,
+		} );
+		expect( split.notes ).toEqual( [] );
+		expect( split.first.attributes.customCss ).toContain(
+			'linear-gradient(180deg, #ffffff 50%, #000000 50%)'
+		);
+
+		const { first, notes } = convert(
+			block(
+				'icon-list',
+				{ iconSize: 1.5, iconVerticalAlignment: 'baseline' },
+				'<div class="stk-block"><ul><li>Eins</li><li><strong>Zwei</strong></li></ul></div>'
+			)
+		);
+		expect( notes ).toEqual( [] );
+		expect( first.attributes ).toMatchObject( {
+			iconSize: { desktop: '1.5em' },
+			alignItems: { desktop: 'baseline' },
+		} );
+		expect(
+			first.innerBlocks.map( ( { attributes } ) => attributes.content )
+		).toEqual( [ 'Eins', '<strong>Zwei</strong>' ] );
+
+		expect(
+			convert( text( { textColorClass: 'has-palette-color-8-color' } ) )
+				.first.attributes.textColor
+		).toBe( 'var(--theme-palette-color-8)' );
+	} );
+
+	it( 'Spalte ohne Container: Abstand, Breite und Lage gelten', () => {
+		const { first, notes } = convert(
+			columns(
+				{},
+				column(
+					{
+						containerPadding: { top: 40 },
+						containerWidth: 600,
+						containerHorizontalAlign: 'center',
+						containerVerticalAlign: 'flex-end',
+						containerBorderColor: '#ff0000',
+					},
+					text()
+				)
+			)
+		);
+		expect( notes ).toEqual( [] );
+		expect( first.innerBlocks[ 0 ].attributes ).toMatchObject( {
+			paddingTop: { desktop: '40px' },
+			contentWidth: { desktop: '600px' },
+			contentPosition: 'auto',
+			justifyContent: { desktop: 'flex-end' },
+		} );
+	} );
+
 	it( 'Posts: Abfrage, Teile und Gestaltung', () => {
 		const posts = ( attributes, inner = '' ) =>
 			convert(

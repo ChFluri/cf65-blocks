@@ -56,6 +56,7 @@ export const verticalIcons = {
 	start: svg( 'M4 4h16v1.5H4zM7 7.5h3.5V15H7zM13.5 7.5H17V12h-3.5z', true ),
 	center: svg( 'M4 11.25h16v1.5H4zM7 7h3.5v10H7zM13.5 8.5H17v7h-3.5z', true ),
 	end: svg( 'M4 18.5h16V20H4zM7 9h3.5v7.5H7zM13.5 12H17v4.5h-3.5z', true ),
+	baseline: svg( 'M4 15h16v1.5H4zM7 6h3.5v9H7zM13.5 9H17v6h-3.5z', true ),
 	stretch: svg(
 		'M4 3.5h16V5H4zM4 19h16v1.5H4zM7 7h3.5v10H7zM13.5 7H17v10h-3.5z',
 		true

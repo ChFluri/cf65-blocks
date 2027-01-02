@@ -44,7 +44,7 @@ final class AdvancedTest extends TestCase {
 				'supports'   => array( 'cf65' => array( 'panels' => array( 'motion', 'margin' ) ) ),
 			)
 		);
-		self::assertSame( array( 'motion', 'margin', 'width', 'transform', 'position', 'visibility', 'customCss', 'blockStyle' ), $metadata['supports']['cf65']['panels'] );
+		self::assertSame( array( 'motion', 'margin', 'width', 'transform', 'position', 'hover', 'visibility', 'customCss', 'blockStyle' ), $metadata['supports']['cf65']['panels'] );
 
 		$plain = array(
 			'name'       => 'cf65/plain',
@@ -85,6 +85,20 @@ final class AdvancedTest extends TestCase {
 		self::assertSame( array( 'cf65-is-absolute' ), $absolute['classes'] ?? null );
 		self::assertNull( AdvancedRenderer::decoration( 'cf65/text', array( 'stylePosition' => array( 'desktop' => 'sticky' ) ) ) );
 		self::assertNull( AdvancedRenderer::decoration( 'cf65/text', array( 'stylePosition' => 'x' ) ) );
+	}
+
+	public function test_hover_classes(): void {
+		self::assertNull( AdvancedRenderer::decoration( 'cf65/text', array( 'styleHoverParent' => 'ja' ) ) );
+		self::assertSame(
+			array( 'cf65-opacity-hover', 'cf65-hover-box' ),
+			AdvancedRenderer::decoration(
+				'cf65/text',
+				array(
+					'styleOpacityHover' => '0.5',
+					'styleHoverParent'  => true,
+				)
+			)['classes'] ?? null
+		);
 	}
 
 	public function test_transform_state(): void {

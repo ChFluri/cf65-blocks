@@ -32,6 +32,13 @@ export const SELECTOR_SUFFIX =
 	/^(?: [a-z0-9_-]+| (?:> )?\.[a-z0-9_-]+| > :where\(:not\([.,a-z0-9_-]+\)\)| > :nth-last-child\(1 of :not\([.,a-z0-9_-]+\)\))*$/;
 
 /**
+ * Blöcke, die für ihren Inhalt als „umgebende Box“ gelten (`styleHoverParent`,
+ * auch in src/blocks/image/style.scss).
+ */
+const HOVER_BOXES =
+	'.cf65-column,.cf65-card,.cf65-icon-box,.cf65-image-box,.cf65-number-box,.cf65-pricing-box,.cf65-team-member,.cf65-testimonial,.cf65-call-to-action,.cf65-feature,.cf65-hero,.cf65-carousel-slide,.cf65-timeline-item,.cf65-posts__item';
+
+/**
  * @typedef {Object} StyleEntry
  * @property {string}                                                                    attr         Attributname.
  * @property {string}                                                                    property     CSS-Eigenschaft.
@@ -118,6 +125,16 @@ export function generateCss( uniqueId, map, attributes ) {
 		return bucket.get( target );
 	};
 
+	// Hover der nächsten umgebenden Box: Alle Boxen darum herum sind dann
+	// ebenfalls unter der Maus.
+	const byBox = attributes.styleHoverParent === true;
+	const scopes = {
+		normal: `.cf65-${ id }`,
+		hover: byBox
+			? `:is(${ HOVER_BOXES }) .cf65-${ id }:not(:where(:is(${ HOVER_BOXES }):not(:hover) *))`
+			: `.cf65-${ id }`,
+	};
+
 	for ( const entry of map ) {
 		if (
 			! isPlainObject( entry ) ||
@@ -136,7 +153,7 @@ export function generateCss( uniqueId, map, attributes ) {
 		}
 		const state = entry.state === 'hover' ? 'hover' : 'normal';
 		let target = selector;
-		if ( state === 'hover' ) {
+		if ( state === 'hover' && ! byBox ) {
 			target =
 				entry.hoverScope === 'selector' && selector !== ''
 					? `${ selector }:hover`
@@ -202,7 +219,9 @@ export function generateCss( uniqueId, map, attributes ) {
 		let rules = '';
 		for ( const state of STATES ) {
 			for ( const [ target, list ] of buckets[ key ][ state ] ) {
-				rules += `.cf65-${ id }${ target }{${ list.join( ';' ) }}`;
+				rules += `${ scopes[ state ] }${ target }{${ list.join(
+					';'
+				) }}`;
 			}
 		}
 		if ( rules ) {

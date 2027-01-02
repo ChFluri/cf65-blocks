@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-02T10:13:47+00:00",
+    "translation-revision-date": "2027-01-02T10:31:55+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/columns\/index.js",
     "domain": "messages",
@@ -70,6 +70,9 @@
             "Abstand": [
                 "Gap"
             ],
+            "Abstand der Zeilen": [
+                "Row spacing"
+            ],
             "Mindesth\u00f6he": [
                 "Minimum height"
             ],
@@ -120,9 +123,6 @@
             ],
             "Umbruch": [
                 "Wrapping"
-            ],
-            "Abstand der Zeilen": [
-                "Row spacing"
             ],
             "Waagrechte Ausrichtung": [
                 "Horizontal alignment"

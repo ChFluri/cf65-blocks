@@ -16,11 +16,54 @@ import {
 
 /** Ohne Wirkung auf die Darstellung oder über einen anderen Weg gelesen. */
 const IGNORED =
-	/^(?:uniqueId|version|hasP|lock|className|anchor|align|hasBackground|hasContainer|columnAdjacentCount.*|imageWidthAttribute|imageHeightAttribute|(?:block|container)BackgroundMedia(?:Thumbnail)?Id(?:Tablet|Mobile)?|useThemeTextMargins|.+Unit(?:Tablet|Mobile)?|buttonBackgroundColorParentHover|backgroundColorScheme)$/;
+	/^(?:uniqueId|version|hasP|lock|className|anchor|align|hasBackground|hasContainer|columnAdjacentCount.*|imageWidthAttribute|imageHeightAttribute|(?:block|container)BackgroundMedia(?:Thumbnail)?Id(?:Tablet|Mobile)?|useThemeTextMargins|.+Unit(?:Tablet|Mobile)?|backgroundColorScheme|textRemoveTextMargins)$/;
 
 /** Klassen, die Stackable und der Editor selbst vergeben. */
 const OWN_CLASS =
 	/^(?:stk-.*|wp-block-.*|is-style-.*|has-.*|align(?:wide|full|left|right|center))$/;
+
+/** Übergeordneter Hover: Stackable zeigt den Wert, sobald die Maus auf der Box ist. */
+const PARENT_HOVER = /^(?!.*(?:Tablet|Mobile)).+(?=ParentHover$)/;
+
+/**
+ * Macht aus „Hover der übergeordneten Box“ einen gewöhnlichen Hover-Wert.
+ *
+ * @param {Object} source Attribute.
+ * @return {{attrs: Object, active: boolean, lost: string[]}} Attribute, ob einer
+ * wirkt, und eigene Hover-Werte, die dadurch wegfallen.
+ */
+function parentHover( source ) {
+	const attrs = { ...source };
+	const lost = [];
+	let active = false;
+	const same = ( a, b ) => JSON.stringify( a ) === JSON.stringify( b );
+	for ( const key of Object.keys( source ) ) {
+		const [ name ] = PARENT_HOVER.exec( key ) ?? [];
+		if ( ! name ) {
+			continue;
+		}
+		const value = source[ key ];
+		const own = source[ `${ name }Hover` ];
+		delete attrs[ key ];
+		if ( isEmpty( value ) || same( value, source[ name ] ) ) {
+			continue;
+		}
+		active = true;
+		attrs[ `${ name }Hover` ] = value;
+		if (
+			! isEmpty( own ) &&
+			! same( own, value ) &&
+			! same( own, source[ name ] )
+		) {
+			lost.push( `${ name }Hover` );
+		}
+	}
+	return { attrs, active, lost };
+}
+
+/** Angaben zum Hintergrund, die nur mit Bild oder Video wirken. */
+const MEDIA_ONLY =
+	/^(block|container)Background(?:Position|Repeat|Size|Custom(?:Size|X|Y)|Attachment|FixedAttachment|BlendMode|ImageBlendMode|TintStrength)/;
 
 /** Werte, die dem Standard entsprechen und nichts bewirken. */
 const NEUTRAL = [ 'none', 'default' ];
@@ -31,7 +74,10 @@ export default class Reader {
 	 */
 	constructor( raw ) {
 		this.name = raw.blockName;
-		this.attrs = raw.attrs ?? {};
+		const { attrs, active, lost } = parentHover( raw.attrs ?? {} );
+		this.attrs = attrs;
+		this.hoverParent = active;
+		this.lostHover = lost;
 		this.inner = ( raw.innerBlocks ?? [] ).filter(
 			( block ) => block.blockName
 		);
@@ -270,15 +316,75 @@ export default class Reader {
 		return this.attrs.anchor || this.root?.id || undefined;
 	}
 
+	/**
+	 * @param {string} key Attribut.
+	 * @return {boolean} Ob es in Stackable ohne ein anderes nichts bewirkt.
+	 */
+	isInactive( key ) {
+		const { attrs } = this;
+		// Schatten ohne Ausdehnung.
+		if ( /^0(?:px)?(?: 0(?:px)?){2,3}(?: |$)/.test( attrs[ key ] ) ) {
+			return true;
+		}
+		if (
+			key === 'columnSpacing' &&
+			/\/(?:columns|feature-grid)$/.test( this.name )
+		) {
+			return true;
+		}
+		if ( /^blockBackground/.test( key ) && ! attrs.hasBackground ) {
+			return true;
+		}
+		if (
+			/^container(?:Background|Border|Shadow)/.test( key ) &&
+			/\/columns?$/.test( this.name ) &&
+			! attrs.hasContainer
+		) {
+			return true;
+		}
+		const [ , prefix ] = MEDIA_ONLY.exec( key ) ?? [];
+		if ( prefix ) {
+			return ! DEVICES.some(
+				( device ) =>
+					! isEmpty(
+						attrs[
+							deviceKey( `${ prefix }BackgroundMediaUrl`, device )
+						]
+					) ||
+					! isEmpty(
+						attrs[
+							deviceKey(
+								`${ prefix }BackgroundMediaExternalUrl`,
+								device
+							)
+						]
+					)
+			);
+		}
+		// Lage des Blocks: wirkt nur mit begrenzter Breite.
+		const [ , size ] =
+			/^(block|container)HorizontalAlign/.exec( key ) ?? [];
+		return Boolean(
+			size &&
+			DEVICES.every( ( device ) =>
+				isEmpty( attrs[ deviceKey( `${ size }Width`, device ) ] )
+			)
+		);
+	}
+
 	/** @return {string[]} Gesetzte Attribute, die niemand gelesen hat. */
 	get unused() {
-		return Object.keys( this.attrs ).filter(
-			( key ) =>
-				! this.used.has( key ) &&
-				! IGNORED.test( key ) &&
-				! isEmpty( this.attrs[ key ] ) &&
-				! NEUTRAL.includes( this.attrs[ key ] )
-		);
+		return [
+			...Object.keys( this.attrs ).filter(
+				( key ) =>
+					! this.used.has( key ) &&
+					! IGNORED.test( key ) &&
+					! isEmpty( this.attrs[ key ] ) &&
+					! NEUTRAL.includes( this.attrs[ key ] ) &&
+					! this.isInactive( key )
+			),
+			...this.lostHover,
+		];
 	}
 }
 

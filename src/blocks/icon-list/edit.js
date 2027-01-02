@@ -65,6 +65,11 @@ const ALIGN_OPTIONS = [
 		value: 'flex-end',
 		icon: verticalIcons.end,
 	},
+	{
+		label: __( 'Grundlinie', 'cf65-blocks' ),
+		value: 'baseline',
+		icon: verticalIcons.baseline,
+	},
 ];
 
 const COLUMN_OPTIONS = [

@@ -79,7 +79,11 @@
 	transition: opacity 0.3s;
 }
 
+// „Auf die umgebende Box reagieren“: wie `HOVER_BOXES` im CSS-Generator.
+$hover-boxes: ".cf65-column, .cf65-card, .cf65-icon-box, .cf65-image-box, .cf65-number-box, .cf65-pricing-box, .cf65-team-member, .cf65-testimonial, .cf65-call-to-action, .cf65-feature, .cf65-hero, .cf65-carousel-slide, .cf65-timeline-item, .cf65-posts__item";
+
 .cf65-image__frame:hover,
+:is(#{$hover-boxes}) .cf65-hover-box.cf65-image:not(:where(:is(#{$hover-boxes}):not(:hover) *)) .cf65-image__frame,
 .cf65-image__link:focus-visible > .cf65-image__frame,
 .cf65-card.has-media-hover:hover > .cf65-image .cf65-image__frame,
 :is(.cf65-column__link, .cf65-card__link):is(:hover, :focus-visible) ~ .cf65-image .cf65-image__frame,

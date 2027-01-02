@@ -36,7 +36,7 @@
 				"Icon": ".cf65-icon-slot",
 				"Inhalt": ".cf65-accordion-item__content"
 			},
-			"panels": [ "border", "shadow", "backgroundColor" ],
+			"panels": [ "padding", "border", "shadow", "backgroundColor" ],
 			"inlineDynamic": true
 		}
 	},

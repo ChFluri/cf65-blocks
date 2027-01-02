@@ -10,6 +10,7 @@ import InspectorTabs from '../../components/inspector-tabs';
 import LinkPanel from '../../components/link-panel';
 import {
 	AlignmentPanel,
+	FontFields,
 	TypographyColorPanels,
 } from '../../components/text-style-panels';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
@@ -68,6 +69,7 @@ export default function Edit( {
 						<>
 							<TypographyColorPanels
 								{ ...props }
+								typography={ <FontFields { ...props } /> }
 								extraColors={ [
 									{
 										label: __(

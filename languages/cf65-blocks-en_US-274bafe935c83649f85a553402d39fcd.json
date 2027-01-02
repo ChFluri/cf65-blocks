@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-02T10:13:47+00:00",
+    "translation-revision-date": "2027-01-02T10:31:55+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/image\/index.js",
     "domain": "messages",
@@ -181,6 +181,27 @@
             "Linie oben": [
                 "Overline"
             ],
+            "oben": [
+                "top"
+            ],
+            "rechts": [
+                "right"
+            ],
+            "unten": [
+                "bottom"
+            ],
+            "links": [
+                "left"
+            ],
+            "Ecken einzeln einstellen": [
+                "Set corners individually"
+            ],
+            "Seiten einzeln einstellen": [
+                "Set sides individually"
+            ],
+            "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
+                "Set together (removes the individual values)"
+            ],
             "Farben": [
                 "Colors"
             ],
@@ -279,27 +300,6 @@
             ],
             "Doppelt": [
                 "Double"
-            ],
-            "oben": [
-                "top"
-            ],
-            "rechts": [
-                "right"
-            ],
-            "unten": [
-                "bottom"
-            ],
-            "links": [
-                "left"
-            ],
-            "Ecken einzeln einstellen": [
-                "Set corners individually"
-            ],
-            "Seiten einzeln einstellen": [
-                "Set sides individually"
-            ],
-            "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
-                "Set together (removes the individual values)"
             ],
             "Anheben": [
                 "Lift"
@@ -409,6 +409,12 @@
             "Gr\u00f6sse & Form": [
                 "Size & shape"
             ],
+            "Zoom": [
+                "Zoom"
+            ],
+            "Filter": [
+                "Filter"
+            ],
             "Bildgr\u00f6sse": [
                 "Image size"
             ],
@@ -427,9 +433,6 @@
             "Einpassung": [
                 "Image fit"
             ],
-            "Zoom": [
-                "Zoom"
-            ],
             "Seitenverh\u00e4ltnis": [
                 "Aspect ratio"
             ],
@@ -438,9 +441,6 @@
             ],
             "Bildschatten": [
                 "Image shadow"
-            ],
-            "Filter": [
-                "Filter"
             ],
             "Bildunterschrift": [
                 "Caption"

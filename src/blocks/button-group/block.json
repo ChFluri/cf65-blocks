@@ -15,7 +15,8 @@
 		"markupVersion": { "type": "number", "default": 1 },
 		"direction": { "type": "object" },
 		"justify": { "type": "object" },
-		"gap": { "type": "object" }
+		"gap": { "type": "object" },
+		"rowGap": { "type": "object" }
 	},
 	"supports": {
 		"html": false,
@@ -44,6 +45,12 @@
 				{
 					"attr": "gap",
 					"property": "gap",
+					"type": "length",
+					"responsive": true
+				},
+				{
+					"attr": "rowGap",
+					"property": "row-gap",
 					"type": "length",
 					"responsive": true
 				}

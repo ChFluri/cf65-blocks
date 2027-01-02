@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-02T10:13:47+00:00",
+    "translation-revision-date": "2027-01-02T10:31:55+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/editor\/index.js",
     "domain": "messages",
@@ -130,6 +130,27 @@
             "Keine": [
                 "None"
             ],
+            "oben": [
+                "top"
+            ],
+            "rechts": [
+                "right"
+            ],
+            "unten": [
+                "bottom"
+            ],
+            "links": [
+                "left"
+            ],
+            "Ecken einzeln einstellen": [
+                "Set corners individually"
+            ],
+            "Seiten einzeln einstellen": [
+                "Set sides individually"
+            ],
+            "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
+                "Set together (removes the individual values)"
+            ],
             "Solid": [
                 "Solid"
             ],
@@ -243,27 +264,6 @@
             ],
             "Rahmen": [
                 "Border"
-            ],
-            "oben": [
-                "top"
-            ],
-            "rechts": [
-                "right"
-            ],
-            "unten": [
-                "bottom"
-            ],
-            "links": [
-                "left"
-            ],
-            "Ecken einzeln einstellen": [
-                "Set corners individually"
-            ],
-            "Seiten einzeln einstellen": [
-                "Set sides individually"
-            ],
-            "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
-                "Set together (removes the individual values)"
             ],
             "oben links": [
                 "top left"
@@ -777,6 +777,15 @@
             ],
             "Im Editor nur \u00fcber die Vorschau sichtbar. Wer im System \u201eBewegung reduzieren\u201c eingestellt hat, sieht keine Bewegung.": [
                 "In the editor only visible via the preview. Anyone who has set \u201cReduce motion\u201d in their system sees no motion."
+            ],
+            "Auf die umgebende Box reagieren": [
+                "React to the surrounding box"
+            ],
+            "Alle Hover-Werte dieses Blocks gelten, sobald die Maus auf der umgebenden Spalte, Karte oder Box ist.": [
+                "All hover values of this block apply as soon as the mouse is on the surrounding column, card or box."
+            ],
+            "Deckkraft bei Hover": [
+                "Opacity on hover"
             ],
             "Normal (statisch)": [
                 "Normal (static)"

@@ -38,7 +38,11 @@
 		"titleHoverColor": { "type": "string" },
 		"titleHoverBackground": { "type": "string" },
 		"iconSide": { "type": "string" },
-		"iconOpenColor": { "type": "string" }
+		"iconOpenColor": { "type": "string" },
+		"contentPaddingTop": { "type": "object" },
+		"contentPaddingRight": { "type": "object" },
+		"contentPaddingBottom": { "type": "object" },
+		"contentPaddingLeft": { "type": "object" }
 	},
 	"supports": {
 		"html": false,
@@ -160,7 +164,11 @@
 					"attr": "iconOpenColor",
 					"property": "--cf65-accordion-icon-open-color",
 					"type": "color"
-				}
+				},
+				{"attr": "contentPaddingTop", "property": "padding-top", "type": "length", "responsive": true, "selector": " > .cf65-accordion-item > .cf65-accordion-item__content"},
+				{"attr": "contentPaddingRight", "property": "padding-right", "type": "length", "responsive": true, "selector": " > .cf65-accordion-item > .cf65-accordion-item__content"},
+				{"attr": "contentPaddingBottom", "property": "padding-bottom", "type": "length", "responsive": true, "selector": " > .cf65-accordion-item > .cf65-accordion-item__content"},
+				{"attr": "contentPaddingLeft", "property": "padding-left", "type": "length", "responsive": true, "selector": " > .cf65-accordion-item > .cf65-accordion-item__content"}
 			]
 		}
 	},

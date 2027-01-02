@@ -217,6 +217,7 @@ Link-Button. Der Text wird direkt im Button bearbeitet; erlaubt sind **fett** un
 | Layout → Ausrichtung | Textausrichtung | responsiv; Links, Zentriert, Rechts (Position des Buttons) |
 | Style → Typografie | Schriftgrösse | responsiv |
 | Style → Typografie | Schriftstärke | 100–900; wirkt nur, soweit die Schrift diese Stärke enthält |
+| Style → Typografie | Schriftart, Buchstabenabstand, Gross-/Kleinschreibung, Schriftstil | |
 | Style → Farben | Text, Hintergrund | normal und bei Hover |
 | Style → Farben | Zweite Hintergrundfarbe (Verlauf), Winkel | Verlauf von der Hintergrundfarbe zur zweiten Farbe; bei Hover wechselt er ohne Übergang |
 | Style → Abstände & Form | Innenabstand | responsiv; vertikal und horizontal oder pro Seite |
@@ -239,6 +240,7 @@ Mehrere Buttons oder Icon-Buttons zusammen. Vorlage: zwei Buttons.
 | Layout → Button-Gruppe | Anordnung | responsiv; *Nebeneinander* (Standard, bricht bei Platzmangel um) oder *Untereinander* |
 | Layout → Button-Gruppe | Position | responsiv; Links, Mitte, Rechts |
 | Layout → Button-Gruppe | Abstand | responsiv, Standard `0.75em` |
+| Layout → Button-Gruppe | Abstand der Zeilen | responsiv; ohne Angabe wie *Abstand* |
 
 ### 3.4 Bild (`cf65/image`)
 
@@ -608,6 +610,7 @@ Kachel mit Text auf einem Bild, z. B. für Projekte oder Kategorien. Vorlage: Ü
 | Layout → Bild-Box | Inhalt vertikal, Textausrichtung, Abstand | Standard: unten links |
 | Layout → Erst bei Hover zeigen | Überschriften, Übrige Blöcke, Verschiebung beim Einblenden | der Inhalt blendet ein, sobald die Maus auf der Box ist; im Editor, auf Geräten ohne Maus und beim Bedienen mit der Tastatur immer sichtbar |
 | Style → Farben | Text | Standard weiss |
+| Style → Zoom & Filter | Zoom, Filter | für das Hintergrundbild, normal und bei Hover |
 | Style → Farbschicht über dem Bild | Farbschicht, zweite Farbe mit Winkel, Deckkraft, Mischmodus | Standard schwarz mit 40 %; Farbe und Deckkraft auch bei Hover, sanft überblendet (nicht bei „Bewegung reduzieren“) |
 
 Setzt das Theme eigene Farben für Überschriften, gilt die weisse Textfarbe dort nicht. Dann die Farbe direkt an der Überschrift einstellen.
@@ -708,7 +711,7 @@ Aufklappbare Einträge, z. B. für FAQ. Ein neuer Eintrag enthält einen Text, w
 | Layout → Accordion | Immer nur einen Eintrag öffnen | Öffnen schliesst die anderen dieses Accordions (verschachtelte bleiben unabhängig) |
 | Layout → Accordion | Überschrift-Ebene der Titel | H2–H6, Standard H3; gilt für alle Einträge |
 | Layout → Accordion | Icon | Standard Pfeil nach unten; dreht sich beim Öffnen um 180°. Leer = kein Icon |
-| Layout → Accordion | Abstand zwischen Einträgen, Innenabstand Titel und Inhalt, Icon-Grösse | responsiv; Standard: Titel `1em` oben/unten, Inhalt `1em` unten |
+| Layout → Accordion | Abstand zwischen Einträgen, Innenabstand Titel und Inhalt, Icon-Grösse | responsiv; Standard: Titel `1em` oben/unten, Inhalt `1em` unten; beim Inhalt auch pro Seite |
 | Layout → Accordion | Icon vor dem Titel | Standard: Icon am Ende der Zeile |
 | Style → Titel der Einträge | Schriftgrösse, Schriftstärke | Grösse responsiv |
 | Style → Farben | Titel, Titel-Hintergrund, beide auch bei Hover und für geöffnete Einträge, Icon (auch geöffnet), Trennlinie, Text | Standard: hellgraue Linie unter jedem Eintrag |
@@ -1147,6 +1150,15 @@ Oben im Bereich wechselt **Normal / Hover**. Unter *Hover* stehen Verschieben, D
 
 Die Transformation ist im Editor sofort sichtbar.
 
+#### Hover
+
+| Einstellung | Wirkung |
+|---|---|
+| Auf die umgebende Box reagieren | Alle Hover-Werte des Blocks (Farben, Transformieren, Deckkraft, Zoom des Bildes …) gelten, sobald die Maus irgendwo auf der **umgebenden Box** ist, nicht erst auf dem Block selbst |
+| Deckkraft bei Hover | z. B. normal `0.5`, bei Hover `1`; Übergang 0,3 s (bei „Bewegung reduzieren“ ohne Übergang) |
+
+Typisch ist eine Kachel, in der Icon, Titel und Text gemeinsam die Farbe wechseln: bei jedem dieser Blöcke die Hover-Farbe setzen und den Schalter einschalten. Als Box gilt der nächste dieser Blöcke aussen herum: **Spalte**, **Karte**, **Hero**, **Call to Action**, **Feature**, **Icon-Box**, **Bild-Box**, **Zahlen-Box**, **Preis-Box**, **Team-Mitglied**, **Testimonial**, **Carousel-Folie**, **Zeitleisten-Eintrag** oder ein Eintrag im Item-Template der Beiträge. Steht der Block in keiner davon, hat er mit dem Schalter keinen Hover.
+
 #### Bewegungseffekte
 
 Unter **Effekt** wählen:
@@ -1466,6 +1478,8 @@ So wird nur der geöffnete Inhalt umgewandelt. Stackable erst entfernen, wenn al
 - **Icons** werden als eigene Icons gespeichert (Name `custom-stackable-…`), gleiche Icons nur einmal. Neue Icons speichern dürfen nur Administratoren. Sie zählen zur Höchstzahl von 200.
 - **Farben des Themes** bleiben verknüpft. Design-Vorgaben von Stackable werden durch ihren Wert ersetzt.
 - **Links** von Spalten, Bildern und Icons stehen danach unter *Layout → Link*. Spalten erhalten als Beschriftung für Screenreader die erste Überschrift, sonst den ersten Text.
+- **Hover der Box:** Farben, Deckkraft und Verschiebungen, die in Stackable auf die übergeordnete Box reagieren, tun das auch danach (*Erweitert → Hover*). Ein Block hat dann nur noch diesen einen Hover; ein zusätzlicher eigener entfällt und wird gemeldet.
+- **Schriftarten** ausser den Standardschriften lädt Stackable selbst. Sie werden nicht übernommen; die Schrift im Theme einstellen.
 - **Nicht übernommen** wird der weiche Übergang des Bildes im Card-Design *Faded*. Icon-Listen mit verschachtelten Listen und anders aufgebaute Preise bleiben unverändert. Der Dialog meldet alles davon.
 
 ## 4. Erlaubte Werte

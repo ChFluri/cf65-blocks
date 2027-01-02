@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-02T10:13:47+00:00",
+    "translation-revision-date": "2027-01-02T10:31:55+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/icon-list\/index.js",
     "domain": "messages",
@@ -351,6 +351,9 @@
             ],
             "Abstand Icon \u2013 Text": [
                 "Space icon \u2013 text"
+            ],
+            "Grundlinie": [
+                "Baseline"
             ],
             "Liste": [
                 "List"

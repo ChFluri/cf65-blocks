@@ -115,6 +115,17 @@ export function add( a, b ) {
 }
 
 /**
+ * @param {string} value Länge.
+ * @return {string} Länge mit umgekehrtem Vorzeichen.
+ */
+export const negative = ( value ) => {
+	if ( value === '0' ) {
+		return value;
+	}
+	return value.startsWith( '-' ) ? value.slice( 1 ) : `-${ value }`;
+};
+
+/**
  * @param {string|undefined} value Wert.
  * @return {boolean} Ob ein Längen-Attribut den Wert speichern kann.
  */

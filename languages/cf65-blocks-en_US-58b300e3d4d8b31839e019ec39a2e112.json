@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-02T10:13:47+00:00",
+    "translation-revision-date": "2027-01-02T10:31:55+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/column\/index.js",
     "domain": "messages",
@@ -63,6 +63,27 @@
             ],
             "Rechts": [
                 "Right"
+            ],
+            "oben": [
+                "top"
+            ],
+            "rechts": [
+                "right"
+            ],
+            "unten": [
+                "bottom"
+            ],
+            "links": [
+                "left"
+            ],
+            "Ecken einzeln einstellen": [
+                "Set corners individually"
+            ],
+            "Seiten einzeln einstellen": [
+                "Set sides individually"
+            ],
+            "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
+                "Set together (removes the individual values)"
             ],
             "Farben": [
                 "Colors"
@@ -141,27 +162,6 @@
             ],
             "Beschreibt das Ziel, z. B. \u201eZum Kontaktformular\u201c. Pflicht f\u00fcr Barrierefreiheit.": [
                 "Describes the target, e.g. \u201cTo the contact form\u201d. Required for accessibility."
-            ],
-            "oben": [
-                "top"
-            ],
-            "rechts": [
-                "right"
-            ],
-            "unten": [
-                "bottom"
-            ],
-            "links": [
-                "left"
-            ],
-            "Ecken einzeln einstellen": [
-                "Set corners individually"
-            ],
-            "Seiten einzeln einstellen": [
-                "Set sides individually"
-            ],
-            "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
-                "Set together (removes the individual values)"
             ],
             "Innenabstand": [
                 "Padding"

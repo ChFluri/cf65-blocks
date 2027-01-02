@@ -35,7 +35,11 @@
 		"linkUrl": { "type": "string" },
 		"linkNewTab": { "type": "boolean", "default": false },
 		"linkLabel": { "type": "string" },
-		"dynamic": { "type": "object" }
+		"dynamic": { "type": "object" },
+		"zoom": { "type": "string" },
+		"zoomHover": { "type": "string" },
+		"imageFilter": { "type": "string" },
+		"imageFilterHover": { "type": "string" }
 	},
 	"supports": {
 		"html": false,
@@ -178,7 +182,11 @@
 				},
 				{ "attr": "revealTitle", "property": "--cf65-reveal-title", "type": "enum", "values": [ "0" ] },
 				{ "attr": "revealContent", "property": "--cf65-reveal-content", "type": "enum", "values": [ "0" ] },
-				{ "attr": "revealShift", "property": "--cf65-reveal-shift", "type": "length", "template": "%s" }
+				{ "attr": "revealShift", "property": "--cf65-reveal-shift", "type": "length", "template": "%s" },
+				{"attr": "zoom", "property": "--cf65-box-zoom", "type": "number", "with": {"--cf65-box-layer": "\"\""}},
+				{"attr": "zoomHover", "property": "--cf65-box-zoom", "type": "number", "state": "hover", "with": {"--cf65-box-layer": "\"\""}},
+				{"attr": "imageFilter", "property": "--cf65-box-filter", "type": "filter", "with": {"--cf65-box-layer": "\"\""}},
+				{"attr": "imageFilterHover", "property": "--cf65-box-filter", "type": "filter", "state": "hover", "with": {"--cf65-box-layer": "\"\""}}
 			],
 			"urls": { "linkUrl": "link" },
 			"dynamic": {

@@ -10,6 +10,8 @@ import ColorPanel from '../../components/color-panel';
 import InspectorTabs from '../../components/inspector-tabs';
 import { WEIGHT_OPTIONS } from '../../components/text-style-panels';
 import ResponsiveLength from '../../components/responsive-length';
+import { sideList } from '../../components/side-list';
+import SidesControl from '../../components/sides-control';
 import { TitleLevelControl } from '../../components/title-level';
 import { withPanels } from '../../extensions/panels/definitions';
 import { blockClassName, useUniqueId } from '../../extensions/unique-id';
@@ -17,6 +19,8 @@ import IconPicker from '../../icons/icon-picker';
 import useBlockCss from '../../styles/use-block-css';
 import metadata from './block.json';
 
+const CONTENT_PADDING = [ { attribute: 'contentPadding' } ];
+const CONTENT_PADDING_SIDES = sideList( 'contentPadding', 'contentPadding' );
 const STYLE_MAP = withPanels( metadata ).supports.cf65.styles;
 const ALLOWED_BLOCKS = [ 'cf65/accordion-item' ];
 const TEMPLATE = [
@@ -114,13 +118,14 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									'cf65-blocks'
 								) }
 							/>
-							<ResponsiveLength
+							<SidesControl
 								{ ...props }
-								attribute="contentPadding"
 								label={ __(
 									'Innenabstand Inhalt',
 									'cf65-blocks'
 								) }
+								shared={ CONTENT_PADDING }
+								sides={ CONTENT_PADDING_SIDES }
 							/>
 							<ResponsiveLength
 								{ ...props }

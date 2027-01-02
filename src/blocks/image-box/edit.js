@@ -8,11 +8,14 @@ import { __ } from '@wordpress/i18n';
 
 import ColorPanel from '../../components/color-panel';
 import ContentControls from '../../components/content-controls';
+import { FilterControl } from '../../components/effect-controls';
+import HoverField from '../../components/hover-field';
 import { OverlayPanel } from '../../components/image-panels';
 import InspectorTabs from '../../components/inspector-tabs';
 import LengthControl from '../../components/length-control';
 import LinkPanel from '../../components/link-panel';
 import { TEXT_ALIGN_OPTIONS, VERTICAL_OPTIONS } from '../../components/options';
+import NumberSlider from '../../components/number-slider';
 import ResponsiveLength from '../../components/responsive-length';
 import ResponsiveSelect from '../../components/responsive-select';
 import { withPanels } from '../../extensions/panels/definitions';
@@ -180,6 +183,33 @@ export default function Edit( {
 									},
 								] }
 							/>
+							<PanelBody
+								title={ __( 'Zoom & Filter', 'cf65-blocks' ) }
+								initialOpen={ false }
+							>
+								<HoverField { ...props } attribute="zoom">
+									{ ( { inherited, name, ...field } ) => (
+										<NumberSlider
+											{ ...field }
+											label={ __(
+												'Zoom',
+												'cf65-blocks'
+											) }
+											fallback={ Number(
+												inherited ?? 1
+											) }
+											min={ 1 }
+											max={ 3 }
+											step={ 0.05 }
+										/>
+									) }
+								</HoverField>
+								<FilterControl
+									{ ...props }
+									attribute="imageFilter"
+									label={ __( 'Filter', 'cf65-blocks' ) }
+								/>
+							</PanelBody>
 							<OverlayPanel { ...props } opacity={ 0.4 } />
 						</>
 					}

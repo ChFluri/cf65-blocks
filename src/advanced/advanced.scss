@@ -51,13 +51,15 @@
 		skew(var(--cf65-tf-skew-x, 0deg), var(--cf65-tf-skew-y, 0deg));
 }
 
-.cf65-transform-hover {
-	transition: transform 0.3s ease;
+.cf65-transform-hover,
+.cf65-opacity-hover {
+	transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-	.cf65-transform-hover {
+	.cf65-transform-hover,
+	.cf65-opacity-hover {
 		transition: none;
 	}
 }
