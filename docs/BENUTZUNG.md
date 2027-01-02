@@ -1,6 +1,6 @@
 # cf65 Blocks – Benutzung
 
-Stand: Version 1.4.0. Beschrieben sind alle Funktionen des Plugins; was danach geplant ist, steht im [UMSETZPLAN.md](UMSETZPLAN.md).
+Stand: Version 1.5.0. Beschrieben sind alle Funktionen des Plugins; was danach geplant ist, steht im [UMSETZPLAN.md](UMSETZPLAN.md).
 
 ## Inhalt
 
