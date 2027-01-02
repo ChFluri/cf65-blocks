@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: English (United States)\n"
 "Last-Translator: cf65\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2027-01-02T12:21:20+00:00\n"
+"PO-Revision-Date: 2027-01-02T12:44:11+00:00\n"
 "POT-Creation-Date: 2026-12-10T10:18:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: cf65 Blocks 1.5.0\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: cf65-blocks.php:3
 #: includes/Blocks/Registry.php:109
-#: includes/Patterns/Patterns.php:138
+#: includes/Patterns/Patterns.php:147
 #: includes/Settings/SettingsPage.php:86
 #: includes/Settings/SettingsPage.php:87
 #: includes/Settings/SettingsPage.php:91
@@ -371,7 +371,7 @@ msgid "Anzahl Beiträge"
 msgstr "Number of posts"
 
 #: includes/Dynamic/Providers/CoreProvider.php:63
-#: includes/Patterns/Patterns.php:53
+#: includes/Patterns/Patterns.php:62
 #: build/blocks/accordion/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/posts/index.js:7
@@ -515,65 +515,81 @@ msgstr "A shape in the SVG is too complex or invalid."
 msgid "Das SVG enthält zu viele Formen."
 msgstr "The SVG contains too many shapes."
 
-#: includes/Patterns/Patterns.php:51
+#: includes/Patterns/Patterns.php:55
+msgid "Beispielseite mit allen Blöcken"
+msgstr "Sample page with all blocks"
+
+#: includes/Patterns/Patterns.php:56
+msgid "Ganze Seite zum Ausprobieren: jeder Block einmal, nach Themen geordnet."
+msgstr "A full page to try things out: every block once, sorted by topic."
+
+#: includes/Patterns/Patterns.php:57
+msgid "Beispiel"
+msgstr "Example"
+
+#: includes/Patterns/Patterns.php:57
+msgid "Übersicht"
+msgstr "Overview"
+
+#: includes/Patterns/Patterns.php:60
 msgid "Hero mit Überschrift und Button"
 msgstr "Hero with heading and button"
 
-#: includes/Patterns/Patterns.php:52
+#: includes/Patterns/Patterns.php:61
 msgid "Grosser Einstieg über die ganze Breite mit Untertitel, Überschrift, Text und Button."
 msgstr "Large full-width intro with subtitle, heading, text and button."
 
-#: includes/Patterns/Patterns.php:53
+#: includes/Patterns/Patterns.php:62
 msgid "Einstieg"
 msgstr "Intro"
 
-#: includes/Patterns/Patterns.php:56
+#: includes/Patterns/Patterns.php:65
 msgid "Leistungen mit Icons"
 msgstr "Services with icons"
 
-#: includes/Patterns/Patterns.php:57
+#: includes/Patterns/Patterns.php:66
 msgid "Drei Icon-Boxen mit Überschrift über dem Abschnitt."
 msgstr "Three icon boxes with a heading above the section."
 
-#: includes/Patterns/Patterns.php:58
+#: includes/Patterns/Patterns.php:67
 msgid "Leistungen"
 msgstr "Services"
 
-#: includes/Patterns/Patterns.php:58
+#: includes/Patterns/Patterns.php:67
 msgid "Vorteile"
 msgstr "Benefits"
 
-#: includes/Patterns/Patterns.php:61
+#: includes/Patterns/Patterns.php:70
 msgid "Merkmal mit Liste"
 msgstr "Feature with list"
 
-#: includes/Patterns/Patterns.php:62
+#: includes/Patterns/Patterns.php:71
 msgid "Zweispaltig: Text mit Aufzählung und Button, daneben ein grosses Icon."
 msgstr "Two columns: text with a list and button, next to a large icon."
 
-#: includes/Patterns/Patterns.php:63
+#: includes/Patterns/Patterns.php:72
 msgid "Merkmal"
 msgstr "Feature"
 
-#: includes/Patterns/Patterns.php:63
+#: includes/Patterns/Patterns.php:72
 msgid "Zweispaltig"
 msgstr "Two columns"
 
-#: includes/Patterns/Patterns.php:66
+#: includes/Patterns/Patterns.php:75
 msgid "Handlungsaufforderung"
 msgstr "Call to action"
 
-#: includes/Patterns/Patterns.php:67
+#: includes/Patterns/Patterns.php:76
 msgid "Farbige Box mit Überschrift, Text und Button in einer Zeile."
 msgstr "Colored box with heading, text and button in one row."
 
-#: includes/Patterns/Patterns.php:68
-#: includes/Patterns/Patterns.php:101
-#: includes/Patterns/Patterns.php:103
+#: includes/Patterns/Patterns.php:77
+#: includes/Patterns/Patterns.php:110
+#: includes/Patterns/Patterns.php:112
 msgid "Kontakt"
 msgstr "Contact"
 
-#: includes/Patterns/Patterns.php:68
+#: includes/Patterns/Patterns.php:77
 #: build/blocks/expand/index.js:3
 #: build/blocks/posts/index.js:3
 #: build/blocks/posts/index.js:7
@@ -581,153 +597,153 @@ msgstr "Contact"
 msgid "Button"
 msgstr "Button"
 
-#: includes/Patterns/Patterns.php:71
-#: includes/Patterns/Patterns.php:73
+#: includes/Patterns/Patterns.php:80
+#: includes/Patterns/Patterns.php:82
 msgid "Team"
 msgstr "Team"
 
-#: includes/Patterns/Patterns.php:72
+#: includes/Patterns/Patterns.php:81
 msgid "Drei Teammitglieder mit Foto, Funktion, Text und Profil-Links."
 msgstr "Three team members with photo, role, text and profile links."
 
-#: includes/Patterns/Patterns.php:73
+#: includes/Patterns/Patterns.php:82
 msgid "Mitarbeitende"
 msgstr "Staff"
 
-#: includes/Patterns/Patterns.php:73
+#: includes/Patterns/Patterns.php:82
 msgid "Personen"
 msgstr "People"
 
-#: includes/Patterns/Patterns.php:76
-#: includes/Patterns/Patterns.php:78
+#: includes/Patterns/Patterns.php:85
+#: includes/Patterns/Patterns.php:87
 msgid "Preise"
 msgstr "Pricing"
 
-#: includes/Patterns/Patterns.php:77
+#: includes/Patterns/Patterns.php:86
 msgid "Drei Preisboxen, die mittlere hervorgehoben."
 msgstr "Three pricing boxes, the middle one highlighted."
 
-#: includes/Patterns/Patterns.php:78
+#: includes/Patterns/Patterns.php:87
 msgid "Pakete"
 msgstr "Plans"
 
-#: includes/Patterns/Patterns.php:78
+#: includes/Patterns/Patterns.php:87
 msgid "Abo"
 msgstr "Subscription"
 
-#: includes/Patterns/Patterns.php:81
+#: includes/Patterns/Patterns.php:90
 msgid "Häufige Fragen"
 msgstr "Frequently asked questions"
 
-#: includes/Patterns/Patterns.php:82
+#: includes/Patterns/Patterns.php:91
 msgid "Akkordeon mit vier Fragen und Antworten."
 msgstr "Accordion with four questions and answers."
 
-#: includes/Patterns/Patterns.php:83
+#: includes/Patterns/Patterns.php:92
 msgid "Fragen"
 msgstr "Questions"
 
-#: includes/Patterns/Patterns.php:83
+#: includes/Patterns/Patterns.php:92
 msgid "Akkordeon"
 msgstr "Accordion"
 
-#: includes/Patterns/Patterns.php:86
+#: includes/Patterns/Patterns.php:95
 msgid "Kundenstimmen"
 msgstr "Testimonials"
 
-#: includes/Patterns/Patterns.php:87
+#: includes/Patterns/Patterns.php:96
 msgid "Drei Zitate mit Name und Funktion."
 msgstr "Three quotes with name and role."
 
-#: includes/Patterns/Patterns.php:88
+#: includes/Patterns/Patterns.php:97
 msgid "Zitate"
 msgstr "Quotes"
 
-#: includes/Patterns/Patterns.php:88
+#: includes/Patterns/Patterns.php:97
 msgid "Referenzen"
 msgstr "References"
 
-#: includes/Patterns/Patterns.php:88
+#: includes/Patterns/Patterns.php:97
 msgid "Bewertungen"
 msgstr "Reviews"
 
-#: includes/Patterns/Patterns.php:91
+#: includes/Patterns/Patterns.php:100
 msgid "Zahlen und Fakten"
 msgstr "Facts and figures"
 
-#: includes/Patterns/Patterns.php:92
+#: includes/Patterns/Patterns.php:101
 msgid "Vier hochzählende Kennzahlen auf leicht getöntem Hintergrund."
 msgstr "Four counting key figures on a lightly tinted background."
 
-#: includes/Patterns/Patterns.php:93
+#: includes/Patterns/Patterns.php:102
 msgid "Zahlen"
 msgstr "Numbers"
 
-#: includes/Patterns/Patterns.php:93
+#: includes/Patterns/Patterns.php:102
 msgid "Statistik"
 msgstr "Statistics"
 
-#: includes/Patterns/Patterns.php:93
+#: includes/Patterns/Patterns.php:102
 msgid "Kennzahlen"
 msgstr "Key figures"
 
-#: includes/Patterns/Patterns.php:96
+#: includes/Patterns/Patterns.php:105
 msgid "Ablauf in Schritten"
 msgstr "Process in steps"
 
-#: includes/Patterns/Patterns.php:97
+#: includes/Patterns/Patterns.php:106
 msgid "Zeitstrahl mit vier Schritten."
 msgstr "Timeline with four steps."
 
-#: includes/Patterns/Patterns.php:98
+#: includes/Patterns/Patterns.php:107
 #: build/blocks/carousel/index.js:3
 msgid "Ablauf"
 msgstr "Process"
 
-#: includes/Patterns/Patterns.php:98
+#: includes/Patterns/Patterns.php:107
 msgid "Prozess"
 msgstr "Workflow"
 
-#: includes/Patterns/Patterns.php:98
+#: includes/Patterns/Patterns.php:107
 msgid "Zeitstrahl"
 msgstr "Timeline"
 
-#: includes/Patterns/Patterns.php:102
+#: includes/Patterns/Patterns.php:111
 msgid "Zweispaltig: Einleitung mit Social-Links, daneben Telefon, E-Mail, Adresse und Öffnungszeiten."
 msgstr "Two columns: introduction with social links, next to phone, email, address and opening hours."
 
-#: includes/Patterns/Patterns.php:103
+#: includes/Patterns/Patterns.php:112
 #: build/blocks/map/index.js:3
 #: build/blocks/map/index.js:4
 #: build/blocks/video-popup/index.js:3
 msgid "Adresse"
 msgstr "Address"
 
-#: includes/Patterns/Patterns.php:103
+#: includes/Patterns/Patterns.php:112
 msgid "Öffnungszeiten"
 msgstr "Opening hours"
 
-#: includes/Patterns/Patterns.php:106
+#: includes/Patterns/Patterns.php:115
 msgid "Neueste Beiträge"
 msgstr "Latest posts"
 
-#: includes/Patterns/Patterns.php:107
+#: includes/Patterns/Patterns.php:116
 msgid "Überschrift und die drei neuesten Beiträge als Karten."
 msgstr "Heading and the three latest posts as cards."
 
-#: includes/Patterns/Patterns.php:108
+#: includes/Patterns/Patterns.php:117
 msgid "Blog"
 msgstr "Blog"
 
-#: includes/Patterns/Patterns.php:108
+#: includes/Patterns/Patterns.php:117
 msgid "Beiträge"
 msgstr "Posts"
 
-#: includes/Patterns/Patterns.php:108
+#: includes/Patterns/Patterns.php:117
 msgid "News"
 msgstr "News"
 
-#: includes/Patterns/Patterns.php:139
+#: includes/Patterns/Patterns.php:148
 msgid "Abschnitte aus cf65-Blöcken."
 msgstr "Sections made of cf65 blocks."
 

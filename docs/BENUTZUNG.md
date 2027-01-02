@@ -1395,6 +1395,7 @@ Fertige Abschnitte aus cf65-Blöcken liegen im Block-Inserter unter **Vorlagen �
 
 | Vorlage | Inhalt |
 |---|---|
+| Beispielseite mit allen Blöcken | ganze Seite mit jedem Block, nach Themen geordnet; am besten in einen neuen Entwurf einfügen |
 | Hero mit Überschrift und Button | Einstieg über die ganze Breite (dunkler Hintergrund) |
 | Leistungen mit Icons | drei Icon-Boxen |
 | Merkmal mit Liste | Text, Aufzählung und Button neben einem grossen Icon |
@@ -1408,7 +1409,7 @@ Fertige Abschnitte aus cf65-Blöcken liegen im Block-Inserter unter **Vorlagen �
 | Kontakt | Einleitung mit Social-Links, daneben Telefon, E-Mail, Adresse, Öffnungszeiten |
 | Neueste Beiträge | die drei neuesten Beiträge als Karten |
 
-- Die Vorlagen enthalten keine Bilder. Bei *Team* und *Kundenstimmen* zeigt der Editor einen Platzhalter für das Foto; ohne Foto erscheint auf der Website nichts.
+- Die Vorlagen enthalten keine Bilder (Ausnahme: die Beispielseite; ihre Bilder gehören zum Plugin und verschwinden mit ihm). Bei *Team* und *Kundenstimmen* zeigt der Editor einen Platzhalter für das Foto; ohne Foto erscheint auf der Website nichts.
 - Links zeigen auf `#` und müssen angepasst werden.
 - **Farben:** Dunkle Flächen und Schrift darauf nutzen `--cf65-contrast` und `--cf65-base`, getönte Flächen ein leichtes Grau. Die beiden Variablen folgen dem Theme: zuerst die Theme-Farben *Basis*/*Kontrast* (`--wp--preset--color--base`/`contrast`, z. B. Twenty Twenty-Five), sonst die Palette von **Blocksy** (Farbe 8 hell, Farbe 4 dunkel), sonst Weiss und Dunkelgrau. Überschriften auf dunklen Flächen haben ihre Farbe ausdrücklich gesetzt, weil manche Themes (z. B. Blocksy) Überschriften fest einfärben.
 - **Breite:** Viele Abschnitte sind auf *Weite Breite* gestellt. **Spalten**, **Feature-Raster**, **Feature** und **Call to Action** lassen sich dafür jetzt wie der Hero über die Werkzeugleiste auf weite oder volle Breite stellen.

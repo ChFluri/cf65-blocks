@@ -18,7 +18,8 @@
 }
 
 // Ziffern gleich breit, damit das Hochzählen nicht springt.
-:where(.cf65-number-box__number) {
+// Mit Klasse statt `:where()`: Blocksy setzt die Schrift aller Absätze zurück.
+.cf65-number-box__number {
 	font-size: 3em;
 	font-weight: 700;
 	line-height: 1.1;

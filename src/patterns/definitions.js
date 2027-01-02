@@ -1,6 +1,7 @@
 /**
  * Block-Patterns (UMSETZPLAN E22): Abschnitte nur aus cf65-Blöcken, mit
- * neutralen Texten und ohne Bilder.
+ * neutralen Texten und ohne Bilder (Ausnahme: die Beispielseite, siehe
+ * all-blocks.js).
  *
  * Quelle der Wahrheit für `patterns/<slug>.html`. Das Markup wird mit den
  * `save()`-Funktionen der Blöcke erzeugt (src/patterns/test/patterns.test.js);
@@ -15,6 +16,8 @@
  * Farben: nur `--cf65-base` und `--cf65-contrast`; sie folgen den
  * Theme-Farben (siehe unten), damit die Vorlagen in jedem Theme lesbar sind.
  */
+
+import { ALL_BLOCKS } from './all-blocks';
 
 // Vom Plugin definiert (GlobalStyles::THEME_COLORS): Theme-Farben
 // `base`/`contrast`, sonst Blocksy-Palette, sonst Weiss/Dunkelgrau.
@@ -182,6 +185,7 @@ const faqItem = ( title, text ) => [
  * @type {Array<{slug: string, prefix: string, blocks: Array}>}
  */
 export const PATTERNS = [
+	{ slug: 'all-blocks', prefix: 'pab', blocks: ALL_BLOCKS },
 	{
 		slug: 'hero',
 		prefix: 'phr',

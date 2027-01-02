@@ -32,7 +32,9 @@
 	border-bottom: 1px solid var(--cf65-tabs-border);
 }
 
-:where(.cf65-tabs__tab) {
+// Mit Klasse statt `:where()`: Themes wie Blocksy setzen Abstand, Rahmen
+// und Schrift aller Buttons zurück.
+.cf65-tabs__tab {
 	flex: var(--cf65-tabs-fill);
 	margin: 0 0 -1px;
 	padding: var(--cf65-tabs-tab-padding);
@@ -53,7 +55,7 @@
 	outline-offset: -2px;
 }
 
-:where(.cf65-tabs__tab[aria-selected="true"], .cf65-tabs__tab.is-active) {
+.cf65-tabs__tab:where([aria-selected="true"], .is-active) {
 	border-bottom-color: var(--cf65-tabs-indicator);
 	color: var(--cf65-tabs-active-color);
 	background-color: var(--cf65-tabs-active-bg);
@@ -61,12 +63,12 @@
 
 @media (hover: hover) {
 
-	:where(.cf65-tabs__tab):where(:hover) {
+	.cf65-tabs__tab:where(:hover) {
 		color: var(--cf65-tabs-hover-color, var(--cf65-tabs-color));
 		background-color: var(--cf65-tabs-hover-bg, var(--cf65-tabs-bg));
 	}
 
-	:where(.cf65-tabs__tab[aria-selected="true"], .cf65-tabs__tab.is-active):where(:hover) {
+	.cf65-tabs__tab:where([aria-selected="true"], .is-active):where(:hover) {
 		color: var(--cf65-tabs-hover-color, var(--cf65-tabs-active-color));
 		background-color: var(--cf65-tabs-hover-bg, var(--cf65-tabs-active-bg));
 	}

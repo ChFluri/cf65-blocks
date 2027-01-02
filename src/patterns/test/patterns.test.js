@@ -7,13 +7,15 @@
  * `npm run patterns`. Übersetzte Fassungen entstehen aus den Wörterbüchern in
  * src/patterns/translations als `patterns/<locale>/<slug>.html`.
  */
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import * as blocksApi from '@wordpress/blocks';
 import { beforeAll, describe, expect, it } from 'vitest';
 
+import countdownMetadata from '../../blocks/countdown/block.json';
 import postsMetadata from '../../blocks/posts/block.json';
+import tocMetadata from '../../blocks/table-of-contents/block.json';
 import { registerDefinitions } from '../../blocks/definitions';
 import { withPanels } from '../../extensions/panels/definitions';
 import { PATTERNS } from '../definitions';
@@ -27,7 +29,23 @@ const DIR = join( __dirname, '../../../patterns' );
 const LOCALES = { en_US: enUS };
 
 /** Attribute mit sichtbarem Text. */
-const TEXT_KEYS = [ 'content', 'title', 'period', 'number', 'currency' ];
+const TEXT_KEYS = [
+	'content',
+	'title',
+	'period',
+	'number',
+	'currency',
+	'citation',
+	'label',
+	'alt',
+	'caption',
+	'address',
+	'linkText',
+	'moreLabel',
+	'lessLabel',
+	'closeLabel',
+	'buttonText',
+];
 
 /**
  * Übersetzt die Texte eines Patterns.
@@ -57,12 +75,18 @@ function translate( nodes, dict, missing ) {
 
 beforeAll( () => {
 	registerDefinitions( blocksApi );
-	// Dynamischer Block (nicht in definitions.js): ohne innere Blöcke
-	// speichert er nur den Kommentar.
-	registerBlockType( withPanels( postsMetadata ), {
-		edit: () => null,
-		save: () => null,
-	} );
+	// Dynamische Blöcke (nicht in definitions.js): ohne innere Blöcke
+	// speichern sie nur den Kommentar.
+	for ( const metadata of [
+		countdownMetadata,
+		postsMetadata,
+		tocMetadata,
+	] ) {
+		registerBlockType( withPanels( metadata ), {
+			edit: () => null,
+			save: () => null,
+		} );
+	}
 } );
 
 /**
@@ -148,6 +172,31 @@ describe( 'Block-Patterns', () => {
 			);
 		}
 	);
+
+	it( 'Beispielseite enthält jeden Block', () => {
+		const { blocks } = PATTERNS.find(
+			( { slug } ) => slug === 'all-blocks'
+		);
+		const names = ( nodes ) =>
+			nodes.flatMap( ( [ name, , inner = [] ] ) => [
+				name,
+				...names( inner ),
+			] );
+		const all = readdirSync( join( __dirname, '../../blocks' ), {
+			withFileTypes: true,
+		} )
+			.filter(
+				( entry ) =>
+					entry.isDirectory() &&
+					existsSync(
+						join( entry.parentPath, entry.name, 'block.json' )
+					)
+			)
+			.map( ( { name } ) => `cf65/${ name }` );
+		expect( [ ...new Set( names( blocks ) ) ].sort() ).toEqual(
+			all.sort()
+		);
+	} );
 
 	describe.each( Object.entries( LOCALES ) )( '%s', ( locale, dict ) => {
 		it( 'jeder Text hat eine Übersetzung', () => {

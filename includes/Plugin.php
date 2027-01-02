@@ -105,7 +105,7 @@ final class Plugin {
 		( new GlobalStyles() )->register_hooks();
 		( new RoleManager() )->register_hooks();
 		( new BlockCss() )->register_hooks();
-		( new Patterns( PLUGIN_DIR . '/patterns' ) )->register_hooks();
+		( new Patterns( PLUGIN_DIR . '/patterns', \plugins_url( 'assets/example/', PLUGIN_FILE ) ) )->register_hooks();
 		( new SettingsPage( PLUGIN_FILE ) )->register_hooks();
 		( new ConvertRestController() )->register_hooks();
 		( new StyleRenderer( new CssGenerator(), null, new CssCache() ) )->register_hooks();
