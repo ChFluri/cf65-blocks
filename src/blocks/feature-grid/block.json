@@ -57,7 +57,8 @@
 					"attr": "rowGap",
 					"property": "row-gap",
 					"type": "length",
-					"responsive": true
+					"responsive": true,
+					"boost": true
 				},
 				{
 					"attr": "verticalAlign",

@@ -8,7 +8,8 @@
 @mixin content-width($block) {
 
 	:where(#{$block}) {
-		--cf65-content-size: var(--wp--style--global--content-size, 900px);
+		// Blocksy begrenzt den Inhalt zusätzlich auf einen Teil des Fensters.
+		--cf65-content-size: min(var(--wp--style--global--content-size, 900px), var(--theme-block-width, 100vw));
 		--cf65-wide-size: var(--wp--style--global--wide-size, 1200px);
 		--cf65-pad: initial;
 		--cf65-pad-left: initial;

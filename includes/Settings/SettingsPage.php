@@ -125,6 +125,12 @@ final class SettingsPage {
 		/** @var array{dependencies: list<non-empty-string>, version: string} $asset */
 		$asset = require $dir . 'index.asset.php';
 		\wp_enqueue_script( 'cf65-blocks-settings', \plugins_url( 'build/settings/index.js', $this->plugin_file ), $asset['dependencies'], $asset['version'], array( 'in_footer' => true ) );
+		// Wie im Editor: Die Umwandlung kennt die Vorgaben einzelner Themes.
+		\wp_add_inline_script(
+			'cf65-blocks-settings',
+			'window.cf65BlocksConfig = ' . \wp_json_encode( array( 'theme' => \get_template() ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES ) . ';',
+			'before'
+		);
 		\wp_set_script_translations( 'cf65-blocks-settings', 'cf65-blocks', \dirname( $this->plugin_file ) . '/languages' );
 		\wp_enqueue_style( 'cf65-blocks-settings', \plugins_url( 'build/settings/index.css', $this->plugin_file ), array( 'wp-components' ), $asset['version'] );
 	}

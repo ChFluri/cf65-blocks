@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-02T10:31:38+00:00\n"
+"POT-Creation-Date: 2027-01-02T11:48:52+00:00\n"
 "Project-Id-Version: cf65 Blocks 1.5.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ChFluri/cf65-blocks/issues\n"
 "X-Domain: cf65-blocks\n"
@@ -775,15 +775,15 @@ msgstr ""
 msgid "Diesen Stil gibt es nicht mehr."
 msgstr ""
 
-#: includes/Settings/GlobalStyles.php:294
+#: includes/Settings/GlobalStyles.php:301
 msgid "System (serifenlos)"
 msgstr ""
 
-#: includes/Settings/GlobalStyles.php:298
+#: includes/Settings/GlobalStyles.php:305
 msgid "System (Serifen)"
 msgstr ""
 
-#: includes/Settings/GlobalStyles.php:302
+#: includes/Settings/GlobalStyles.php:309
 msgid "System (Schreibmaschine)"
 msgstr ""
 
@@ -791,7 +791,7 @@ msgstr ""
 msgid "Einstellungen"
 msgstr ""
 
-#: includes/Settings/SettingsPage.php:213
+#: includes/Settings/SettingsPage.php:219
 msgid "Bitte mindestens einen Bereich wählen."
 msgstr ""
 
@@ -5332,6 +5332,14 @@ msgstr ""
 
 #: build/blocks/columns/index.js:2
 msgid "Umbruch"
+msgstr ""
+
+#: build/blocks/columns/index.js:2
+msgid "Abstand in die Breiten einrechnen"
+msgstr ""
+
+#: build/blocks/columns/index.js:2
+msgid "Zwei halbe Spalten passen dann samt Abstand in eine Zeile."
 msgstr ""
 
 #: build/blocks/columns/index.js:2

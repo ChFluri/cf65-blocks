@@ -190,4 +190,79 @@ test.describe( 'Spalten: Umbruch, Hover und Rahmen', () => {
 			'0px 0px 3px'
 		);
 	} );
+
+	test( 'Abstand zählt in die Breiten, Verlauf lässt das Bild durch', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		const half = { width: { desktop: '50%', mobile: '50%' } };
+		const { id } = await requestUtils.createPage( {
+			title: 'Spalten Abstand',
+			status: 'publish',
+			content: [
+				columns(
+					'w0600001',
+					{
+						gap: { desktop: '40px' },
+						wrap: { desktop: 'wrap' },
+						gapMode: 'include',
+					},
+					column( 'w0600002', half ),
+					column( 'w0600003', {
+						...half,
+						paddingLeft: { desktop: '30px' },
+					} ),
+					column( 'w0600004', half )
+				),
+				columns(
+					'w0600005',
+					{
+						styleBackgroundColor: '#00ff00',
+						styleOverlayColor: '#ff0000',
+						styleOverlayColor2: 'transparent',
+					},
+					column( 'w0600006' )
+				),
+			].join( '\n\n' ),
+		} );
+		try {
+			const rects = () =>
+				Promise.all(
+					[ 1, 2, 3, 4 ].map( ( n ) =>
+						page.locator( `.cf65-w060000${ n }` ).boundingBox()
+					)
+				);
+			for ( const width of [ 1280, 390 ] ) {
+				await page.setViewportSize( { width, height: 800 } );
+				await page.goto( `/?page_id=${ id }` );
+				const [ box, a, b, c ] = await rects();
+				expect( b.y ).toBeCloseTo( a.y, 0 );
+				expect( b.width ).toBeCloseTo( a.width, 0 );
+				expect( b.x + b.width ).toBeCloseTo( box.x + box.width, 0 );
+				expect( b.x - a.x - a.width ).toBeCloseTo( 40, 0 );
+				// Allein in der Zeile: höchstens die eingestellte Breite.
+				expect( c.width ).toBeCloseTo( box.width / 2, 0 );
+				expect( c.x ).toBeCloseTo( a.x, 0 );
+				expect( c.y ).toBeGreaterThan( a.y );
+			}
+			const layer = await page
+				.locator( '.cf65-w0600005' )
+				.evaluate( ( node ) => {
+					const style =
+						node.ownerDocument.defaultView.getComputedStyle(
+							node,
+							'::before'
+						);
+					return [ style.backgroundColor, style.backgroundImage ];
+				} );
+			expect( layer[ 0 ] ).toBe( 'rgba(0, 0, 0, 0)' );
+			expect( layer[ 1 ] ).toContain( 'linear-gradient' );
+		} finally {
+			await requestUtils.rest( {
+				path: `/wp/v2/pages/${ id }`,
+				method: 'DELETE',
+				params: { force: true },
+			} );
+		}
+	} );
 } );

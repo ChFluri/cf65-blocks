@@ -164,6 +164,8 @@ final class Registry {
 			// Font Awesome: Suche nur, wenn verbunden (der Token bleibt auf dem Server).
 			'fontAwesome'  => FontAwesome::status()['connected'] && \current_user_can( FontAwesome::CAPABILITY ),
 			'fonts'        => GlobalStyles::block_fonts(),
+			// Blocksy gibt Blöcken anderer Plugins eigene Vorgaben (Umwandlung).
+			'theme'        => \get_template(),
 		);
 	}
 }

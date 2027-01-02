@@ -134,21 +134,29 @@ const isEmptyContent = ( blocks ) =>
 	);
 
 /**
- * @param {string} markup Gespeichertes Markup.
+ * @param {string} markup  Gespeichertes Markup.
+ * @param {string} [theme] Kürzel des Themes der Website.
  * @return {{nodes: Object[], notes: Object[], icons: Object<string, string>, count: number, empty: boolean}}
  * Knoten, Hinweise, benötigte Icons (Name → SVG), Anzahl Stackable-Blöcke,
  * die ersetzt werden, und ob sie alle ohne sichtbaren Inhalt sind.
  */
-export function analyse( markup ) {
+export function analyse(
+	markup,
+	theme = globalThis.window?.cf65BlocksConfig?.theme
+) {
 	const icons = {};
 	const raw = parseRaw( markup ).filter(
 		( block ) => block.blockName || block.innerHTML.trim()
 	);
-	const { nodes, notes } = convertStackable( raw, ( svg ) => {
-		const name = ICON_PREFIX + hash( svg );
-		icons[ name ] = svg;
-		return name;
-	} );
+	const { nodes, notes } = convertStackable(
+		raw,
+		( svg ) => {
+			const name = ICON_PREFIX + hash( svg );
+			icons[ name ] = svg;
+			return name;
+		},
+		theme
+	);
 	const total = ( list ) =>
 		list.reduce(
 			( sum, block ) =>

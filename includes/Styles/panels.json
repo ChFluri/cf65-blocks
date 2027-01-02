@@ -155,7 +155,7 @@
 		"styles": [
 			{ "attr": "styleOverlayColor", "property": "--cf65-ov-color", "type": "color" },
 			{ "attr": "styleOverlayColorHover", "property": "--cf65-ov-color", "type": "color", "state": "hover" },
-			{ "attr": "styleOverlayColor2", "property": "--cf65-ov-image", "type": "color", "template": "linear-gradient(var(--cf65-ov-angle),var(--cf65-ov-color,transparent),%s)", "with": { "--cf65-ov-angle": "180deg" } },
+			{ "attr": "styleOverlayColor2", "property": "--cf65-ov-image", "type": "color", "template": "linear-gradient(var(--cf65-ov-angle),var(--cf65-ov-color,transparent),%s)", "with": { "--cf65-ov-angle": "180deg", "--cf65-ov-base": "transparent" } },
 			{ "attr": "styleOverlayAngle", "property": "--cf65-ov-angle", "type": "angle" },
 			{ "attr": "styleOverlayOpacity", "property": "--cf65-ov-opacity", "type": "number" },
 			{ "attr": "styleOverlayOpacityHover", "property": "--cf65-ov-opacity", "type": "number", "state": "hover" },
@@ -191,7 +191,7 @@
 			"styleBlockAlign": { "type": "string" }
 		},
 		"styles": [
-			{ "attr": "styleMaxWidth", "property": "max-width", "type": "length", "responsive": true, "boost": true, "with": { "box-sizing": "border-box", "width": "100%" } },
+			{ "attr": "styleMaxWidth", "property": "max-width", "type": "length", "responsive": true, "boost": true, "with": { "box-sizing": "border-box", "width": "var(--cf65-fill,100%)" } },
 			{ "attr": "styleBlockAlign", "property": "margin-inline", "type": "enum", "values": [ "0 auto", "auto", "auto 0" ], "boost": true, "important": true }
 		]
 	},

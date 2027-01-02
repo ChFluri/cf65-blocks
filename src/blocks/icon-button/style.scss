@@ -1,5 +1,10 @@
 @use "../../styles/icon-slot";
 
+// Kleine Icons sollen nicht so hoch wie eine Textzeile sein.
+:where(.cf65-icon-button) {
+	line-height: 0;
+}
+
 // Basis mit Spezifität 0 (:where), Instanz-Stile gewinnen immer.
 :where(.cf65-icon-button) .cf65-icon-button__link {
 	display: inline-flex;

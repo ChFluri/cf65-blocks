@@ -47,6 +47,7 @@ final class RegistryTest extends TestCase {
 	public function test_auto_recovery_is_enabled_by_default(): void {
 		Functions\when( 'get_option' )->justReturn( false );
 		Functions\when( 'current_user_can' )->justReturn( true );
+		Functions\when( 'get_template' )->justReturn( 'blocksy' );
 		self::guest();
 		self::fonts();
 
@@ -58,6 +59,7 @@ final class RegistryTest extends TestCase {
 				'hiddenPanels' => array(),
 				'fontAwesome'  => false,
 				'fonts'        => self::FONTS,
+				'theme'        => 'blocksy',
 			),
 			( new Registry( __DIR__ ) )->editor_config()
 		);
@@ -66,6 +68,7 @@ final class RegistryTest extends TestCase {
 	public function test_auto_recovery_can_be_disabled_by_filter(): void {
 		Functions\when( 'get_option' )->justReturn( false );
 		Functions\when( 'current_user_can' )->justReturn( true );
+		Functions\when( 'get_template' )->justReturn( 'blocksy' );
 		self::guest();
 		self::fonts();
 		Filters\expectApplied( 'cf65_blocks/auto_recovery' )->once()->with( true )->andReturn( 0 );
@@ -78,6 +81,7 @@ final class RegistryTest extends TestCase {
 				'hiddenPanels' => array(),
 				'fontAwesome'  => false,
 				'fonts'        => self::FONTS,
+				'theme'        => 'blocksy',
 			),
 			( new Registry( __DIR__ ) )->editor_config()
 		);

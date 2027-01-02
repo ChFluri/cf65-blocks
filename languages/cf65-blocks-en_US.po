@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: English (United States)\n"
 "Last-Translator: cf65\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2027-01-02T10:31:55+00:00\n"
+"PO-Revision-Date: 2027-01-02T11:49:09+00:00\n"
 "POT-Creation-Date: 2026-12-10T10:18:10+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: cf65 Blocks 1.5.0\n"
@@ -775,15 +775,15 @@ msgstr "The block has no style settings that can be saved."
 msgid "Diesen Stil gibt es nicht mehr."
 msgstr "This style no longer exists."
 
-#: includes/Settings/GlobalStyles.php:294
+#: includes/Settings/GlobalStyles.php:301
 msgid "System (serifenlos)"
 msgstr "System (sans-serif)"
 
-#: includes/Settings/GlobalStyles.php:298
+#: includes/Settings/GlobalStyles.php:305
 msgid "System (Serifen)"
 msgstr "System (serif)"
 
-#: includes/Settings/GlobalStyles.php:302
+#: includes/Settings/GlobalStyles.php:309
 msgid "System (Schreibmaschine)"
 msgstr "System (monospace)"
 
@@ -791,7 +791,7 @@ msgstr "System (monospace)"
 msgid "Einstellungen"
 msgstr "Settings"
 
-#: includes/Settings/SettingsPage.php:213
+#: includes/Settings/SettingsPage.php:219
 msgid "Bitte mindestens einen Bereich wählen."
 msgstr "Please choose at least one area."
 
@@ -5333,6 +5333,14 @@ msgstr "Columns per row"
 #: build/blocks/columns/index.js:2
 msgid "Umbruch"
 msgstr "Wrapping"
+
+#: build/blocks/columns/index.js:2
+msgid "Abstand in die Breiten einrechnen"
+msgstr "Include the gap in the widths"
+
+#: build/blocks/columns/index.js:2
+msgid "Zwei halbe Spalten passen dann samt Abstand in eine Zeile."
+msgstr "Two half columns then fit in one row, including the gap."
 
 #: build/blocks/columns/index.js:2
 msgid "Waagrechte Ausrichtung"
