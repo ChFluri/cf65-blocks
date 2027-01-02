@@ -5,6 +5,8 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ## [Unreleased]
 
+## [1.5.0] – 2027-01-02
+
 ### Hinzugefügt
 
 - **Spalten:** Spalten pro Zeile und Umbruch pro Gerät, Abstand der Zeilen, maximale Inhaltsbreite (frei oder wie im Theme), waagrechte Ausrichtung.
@@ -187,7 +189,8 @@ Erste stabile Version.
 
 - Debug-Modus: Die Blockmessung startet auf `pre_render_block` mit spätester statt frühester Priorität, damit kurzgeschlossene Blöcke (z. B. ausgeblendete) keinen offenen Timer hinterlassen.
 
-[Unreleased]: https://github.com/ChFluri/cf65-blocks/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/ChFluri/cf65-blocks/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/ChFluri/cf65-blocks/compare/v1.1.0...v1.2.0
