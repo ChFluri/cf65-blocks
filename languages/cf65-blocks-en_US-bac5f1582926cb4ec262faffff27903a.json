@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-02T11:49:09+00:00",
+    "translation-revision-date": "2027-01-02T12:21:20+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/settings\/index.js",
     "domain": "messages",
@@ -199,9 +199,9 @@
             "Umgewandelt": [
                 "Converted"
             ],
-            "%d Stackable-Block": [
-                "%d Stackable block",
-                "%d Stackable blocks"
+            "%d Block": [
+                "%d block",
+                "%d blocks"
             ],
             "Nur Bl\u00f6cke, die noch nicht unterst\u00fctzt sind.": [
                 "Only blocks that are not supported yet."
@@ -215,17 +215,17 @@
             "Trotzdem zur\u00fccksetzen": [
                 "Restore anyway"
             ],
-            "Ersetzt die Stackable-Bl\u00f6cke in allen gew\u00e4hlten Inhalten durch cf65-Bl\u00f6cke. Die \u00c4nderung ist sofort auf der Website sichtbar. Zu jedem Inhalt bleibt eine Sicherung, mit der er sich einzeln zur\u00fccksetzen l\u00e4sst.": [
-                "Replaces the Stackable blocks in all selected content with cf65 blocks. The change is visible on the website immediately. A backup of each item is kept so that you can restore it individually."
+            "Ersetzt die Bl\u00f6cke von Stackable und Greenshift in allen gew\u00e4hlten Inhalten durch cf65-Bl\u00f6cke. Die \u00c4nderung ist sofort auf der Website sichtbar. Zu jedem Inhalt bleibt eine Sicherung, mit der er sich einzeln zur\u00fccksetzen l\u00e4sst.": [
+                "Replaces the Stackable and Greenshift blocks in all selected content with cf65 blocks. The change is visible on the website immediately. A backup of each item is kept so that you can restore it individually."
             ],
             "Dein Konto darf kein ungefiltertes HTML speichern. Die Umwandlung muss ein Konto mit dieser Berechtigung ausf\u00fchren.": [
                 "Your account is not allowed to save unfiltered HTML. The conversion must be run by an account with this capability."
             ],
-            "Auch Widgets enthalten Stackable-Bl\u00f6cke. Diese bitte unter Design \u2192 Widgets von Hand ersetzen.": [
-                "Widgets also contain Stackable blocks. Please replace them manually under Appearance \u2192 Widgets."
+            "Auch Widgets enthalten Bl\u00f6cke von Stackable oder Greenshift. Diese bitte unter Design \u2192 Widgets von Hand ersetzen.": [
+                "Widgets also contain Stackable or Greenshift blocks. Please replace them manually under Appearance \u2192 Widgets."
             ],
-            "Kein Inhalt enth\u00e4lt Stackable-Bl\u00f6cke.": [
-                "No content contains Stackable blocks."
+            "Kein Inhalt enth\u00e4lt Bl\u00f6cke von Stackable oder Greenshift.": [
+                "No content contains Stackable or Greenshift blocks."
             ],
             "Ich habe eine Sicherung der Website angelegt.": [
                 "I have made a backup of the website."

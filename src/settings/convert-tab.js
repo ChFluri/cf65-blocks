@@ -1,5 +1,5 @@
 /**
- * Tab „Umwandeln“: Stackable-Blöcke in allen Inhalten auf einmal ersetzen.
+ * Tab „Umwandeln“: Blöcke von Stackable und Greenshift in allen Inhalten auf einmal ersetzen.
  * Umgewandelt wird hier im Browser, Inhalt für Inhalt; der Server legt vor
  * dem Speichern eine Sicherung an (includes/Convert/RestController).
  */
@@ -83,7 +83,7 @@ export default function ConvertTab( { icons, onIcons } ) {
 				return;
 			}
 			setList( result );
-			const queue = result.items.filter( ( { stackable } ) => stackable );
+			const queue = result.items.filter( ( { foreign } ) => foreign );
 			const worker = async () => {
 				while ( running.current && queue.length ) {
 					await inspect( queue.shift() );
@@ -132,7 +132,7 @@ export default function ConvertTab( { icons, onIcons } ) {
 			try {
 				const next = await action( item );
 				patchItem( next );
-				if ( next.stackable ) {
+				if ( next.foreign ) {
 					await inspect( next );
 				} else {
 					patchInfo( item.id, undefined );
@@ -190,7 +190,7 @@ export default function ConvertTab( { icons, onIcons } ) {
 		);
 	}
 
-	const open = list.items.filter( ( { stackable } ) => stackable );
+	const open = list.items.filter( ( { foreign } ) => foreign );
 	const pending = open.some( ( { id } ) => ! info[ id ] );
 	const ready = open.filter( ( { id } ) => info[ id ]?.count > 0 );
 	const chosen = ready.filter(
@@ -203,7 +203,7 @@ export default function ConvertTab( { icons, onIcons } ) {
 		} )
 	);
 	const done = list.items.filter(
-		( { converted, stackable } ) => converted && ! stackable
+		( { converted, foreign } ) => converted && ! foreign
 	);
 	/**
 	 * Kontrollkästchen für einen oder mehrere Inhalte.
@@ -241,7 +241,7 @@ export default function ConvertTab( { icons, onIcons } ) {
 
 	const status = ( item ) => {
 		const state = info[ item.id ];
-		if ( item.stackable && ! state ) {
+		if ( item.foreign && ! state ) {
 			return <Spinner />;
 		}
 		return (
@@ -249,13 +249,13 @@ export default function ConvertTab( { icons, onIcons } ) {
 				{ item.converted && (
 					<strong>{ __( 'Umgewandelt', 'cf65-blocks' ) } </strong>
 				) }
-				{ item.stackable &&
+				{ item.foreign &&
 					( state.count
 						? sprintf(
 								/* translators: %d: Anzahl Blöcke. */
 								_n(
-									'%d Stackable-Block',
-									'%d Stackable-Blöcke',
+									'%d Block',
+									'%d Blöcke',
 									state.count,
 									'cf65-blocks'
 								),
@@ -266,7 +266,7 @@ export default function ConvertTab( { icons, onIcons } ) {
 								'Nur Blöcke, die noch nicht unterstützt sind.',
 								'cf65-blocks'
 							) ) }
-				{ item.stackable && state.count > 0 && state.empty && (
+				{ item.foreign && state.count > 0 && state.empty && (
 					<>
 						{ ' – ' }
 						{ __( 'nur leere Blöcke', 'cf65-blocks' ) }
@@ -316,7 +316,7 @@ export default function ConvertTab( { icons, onIcons } ) {
 		<div className="cf65-settings__convert">
 			<p>
 				{ __(
-					'Ersetzt die Stackable-Blöcke in allen gewählten Inhalten durch cf65-Blöcke. Die Änderung ist sofort auf der Website sichtbar. Zu jedem Inhalt bleibt eine Sicherung, mit der er sich einzeln zurücksetzen lässt.',
+					'Ersetzt die Blöcke von Stackable und Greenshift in allen gewählten Inhalten durch cf65-Blöcke. Die Änderung ist sofort auf der Website sichtbar. Zu jedem Inhalt bleibt eine Sicherung, mit der er sich einzeln zurücksetzen lässt.',
 					'cf65-blocks'
 				) }
 			</p>
@@ -331,7 +331,7 @@ export default function ConvertTab( { icons, onIcons } ) {
 			{ list.widgets && (
 				<Notice status="info" isDismissible={ false }>
 					{ __(
-						'Auch Widgets enthalten Stackable-Blöcke. Diese bitte unter Design → Widgets von Hand ersetzen.',
+						'Auch Widgets enthalten Blöcke von Stackable oder Greenshift. Diese bitte unter Design → Widgets von Hand ersetzen.',
 						'cf65-blocks'
 					) }
 				</Notice>
@@ -339,7 +339,7 @@ export default function ConvertTab( { icons, onIcons } ) {
 			{ ! list.items.length && (
 				<p>
 					{ __(
-						'Kein Inhalt enthält Stackable-Blöcke.',
+						'Kein Inhalt enthält Blöcke von Stackable oder Greenshift.',
 						'cf65-blocks'
 					) }
 				</p>

@@ -1,7 +1,7 @@
 /**
- * Menüpunkt „Stackable-Blöcke umwandeln“ im Optionen-Menü des Editors.
+ * Menüpunkt „In cf65-Blöcke umwandeln“ im Optionen-Menü des Editors.
  *
- * Wandelt die Stackable-Blöcke des geöffneten Beitrags um. Gespeichert wird
+ * Wandelt die Blöcke von Stackable und Greenshift des geöffneten Beitrags um. Gespeichert wird
  * erst mit dem Beitrag; bis dahin lässt sich die Umwandlung rückgängig machen.
  */
 import { serialize } from '@wordpress/blocks';
@@ -13,7 +13,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import { store as noticesStore } from '@wordpress/notices';
 import { registerPlugin } from '@wordpress/plugins';
 
-import { analyse, buildBlocks, hasStackable } from './build';
+import { analyse, buildBlocks, hasForeign } from './build';
 import { noteText, renameIcons, saveIcons } from './shared';
 
 /**
@@ -31,12 +31,12 @@ function ConvertModal( { onClose } ) {
 	const [ busy, setBusy ] = useState( false );
 	const [ error, setError ] = useState( null );
 
-	// Pro oberstem Block: Blöcke ohne Stackable bleiben dieselben Objekte.
+	// Pro oberstem Block: Nicht betroffene Blöcke bleiben dieselben Objekte.
 	const results = useMemo(
 		() =>
 			blocks.map( ( block ) => {
 				const markup = serialize( [ block ] );
-				return hasStackable( markup )
+				return hasForeign( markup )
 					? { block, ...analyse( markup ) }
 					: { block };
 			} ),
@@ -71,8 +71,8 @@ function ConvertModal( { onClose } ) {
 				sprintf(
 					/* translators: %d: Anzahl Blöcke. */
 					_n(
-						'%d Stackable-Block umgewandelt. Bitte prüfen und speichern.',
-						'%d Stackable-Blöcke umgewandelt. Bitte prüfen und speichern.',
+						'%d Block umgewandelt. Bitte prüfen und speichern.',
+						'%d Blöcke umgewandelt. Bitte prüfen und speichern.',
 						count,
 						'cf65-blocks'
 					),
@@ -89,7 +89,7 @@ function ConvertModal( { onClose } ) {
 
 	return (
 		<Modal
-			title={ __( 'Stackable-Blöcke umwandeln', 'cf65-blocks' ) }
+			title={ __( 'In cf65-Blöcke umwandeln', 'cf65-blocks' ) }
 			onRequestClose={ onClose }
 			size="medium"
 		>
@@ -98,15 +98,15 @@ function ConvertModal( { onClose } ) {
 					? sprintf(
 							/* translators: %d: Anzahl Blöcke. */
 							_n(
-								'%d Stackable-Block wird durch cf65-Blöcke ersetzt.',
-								'%d Stackable-Blöcke werden durch cf65-Blöcke ersetzt.',
+								'%d Block wird durch cf65-Blöcke ersetzt.',
+								'%d Blöcke werden durch cf65-Blöcke ersetzt.',
 								count,
 								'cf65-blocks'
 							),
 							count
 						)
 					: __(
-							'Dieser Inhalt enthält keine Stackable-Blöcke, die sich umwandeln lassen.',
+							'Dieser Inhalt enthält keine Blöcke von Stackable oder Greenshift, die sich umwandeln lassen.',
 							'cf65-blocks'
 						) }
 			</p>
@@ -168,7 +168,7 @@ function ConvertPlugin() {
 	return (
 		<>
 			<PluginMoreMenuItem onClick={ () => setOpen( true ) }>
-				{ __( 'Stackable-Blöcke umwandeln', 'cf65-blocks' ) }
+				{ __( 'In cf65-Blöcke umwandeln', 'cf65-blocks' ) }
 			</PluginMoreMenuItem>
 			{ isOpen && <ConvertModal onClose={ () => setOpen( false ) } /> }
 		</>

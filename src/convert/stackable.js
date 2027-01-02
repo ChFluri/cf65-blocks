@@ -42,7 +42,7 @@ export const PREFIX = 'stackable/';
 
 const BLOCK_MARGIN = { desktop: '24px', mobile: '16px' };
 const COLUMN_MARGIN = { desktop: '12px', mobile: '8px' };
-const capital = ( text ) => text[ 0 ].toUpperCase() + text.slice( 1 );
+export const capital = ( text ) => text[ 0 ].toUpperCase() + text.slice( 1 );
 const BACKGROUND_PADDING = { desktop: '24px', mobile: '16px' };
 const CONTAINER_PADDING = { desktop: '32px', mobile: '24px' };
 
@@ -67,7 +67,9 @@ const CONTENT_ALIGN = Object.fromEntries(
 const JUSTIFY_CONTENT = Object.fromEntries(
 	Object.entries( CONTENT_ALIGN ).filter( ( [ key ] ) => key !== 'stretch' )
 );
-const WEIGHTS = [ 100, 200, 300, 400, 500, 600, 700, 800, 900 ].map( String );
+export const WEIGHTS = [ 100, 200, 300, 400, 500, 600, 700, 800, 900 ].map(
+	String
+);
 const TRANSFORM =
 	/(translate|translateX|translateY|scale|rotate)\(\s*([^()]+?)\s*\)\s*/g;
 const TRANSFORM_HOVER = /^translate([XY])\((-?[0-9.]+(?:px|em|rem|%))\)$/;
@@ -82,7 +84,7 @@ const BACKGROUND_POSITIONS = [
 const BLEND_MODES = imageMetadata.supports.cf65.styles.find(
 	( { attr } ) => attr === 'overlayBlend'
 ).values;
-const CONTENT_WIDTHS = {
+export const CONTENT_WIDTHS = {
 	content: 'var(--cf65-content-size)',
 	wide: 'var(--cf65-wide-size)',
 };
@@ -100,7 +102,7 @@ const CONTENT_WIDTHS = {
  */
 
 // * Attribute ohne Wert weglassen.
-const compact = ( attributes ) =>
+export const compact = ( attributes ) =>
 	Object.fromEntries(
 		Object.entries( attributes ).filter(
 			( [ , value ] ) => value !== undefined
@@ -538,7 +540,7 @@ function oldGradient( block, name ) {
 }
 
 /** Linearer Verlauf mit genau zwei Farben am Anfang und am Ende. */
-const GRADIENT =
+export const GRADIENT =
 	/^linear-gradient\(\s*(-?[0-9.]+)deg\s*,\s*((?:rgba?\([^()]*\)|[^(),])+?)(?:\s+0%)?\s*,\s*((?:rgba?\([^()]*\)|[^(),])+?)(?:\s+100%)?\s*\)$/i;
 
 /** Blöcke, deren cf65-Gegenstück ein Hintergrundvideo kennt. */
@@ -859,7 +861,7 @@ const paddingPanels = ( block, padding ) =>
  * @param {string} target  Selektor für eigenes CSS.
  * @return {Object} Attribute.
  */
-function axisValues( block, padding, prefix, target = '&' ) {
+export function axisValues( block, padding, prefix, target = '&' ) {
 	const attributes = {};
 	for ( const [ key, sides ] of [
 		[ `${ prefix }Block`, [ 'top', 'bottom' ] ],
@@ -894,7 +896,7 @@ function axisValues( block, padding, prefix, target = '&' ) {
  * @param {string}                   [options.target]   Selektor für eigenes CSS.
  * @return {Object} Attribute.
  */
-function sideValues(
+export function sideValues(
 	block,
 	padding,
 	prefix,
@@ -966,7 +968,7 @@ const base = ( { notes, icons, align, blocksy } ) => ( {
  * @param {string}   gap     Abstand der Spalten.
  * @return {{widths: Object[], perRow?: Object, wrap?: Object, gapMode?: string}} Breite pro Spalte, Umbruch pro Gerät und ob der Abstand in die Breiten zählt.
  */
-function columnWidths( columns, gap ) {
+export function columnWidths( columns, gap ) {
 	const own = columns.map( ( column ) =>
 		column.lengths( 'columnWidth', '%' )
 	);

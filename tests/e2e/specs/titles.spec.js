@@ -39,6 +39,26 @@ test.describe( 'Accordion und Tabs: Titel', () => {
 		}
 	} );
 
+	test( 'Ränder für Überschriften aus dem Theme gelten nicht', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		( { id } = await requestUtils.createPage( {
+			title: 'Rand',
+			status: 'publish',
+			content: fixture( 'accordion', {} ),
+		} ) );
+		await page.goto( `/?page_id=${ id }` );
+		// Wie im Theme Blocksy.
+		await page.addStyleTag( {
+			content:
+				':is(.is-layout-flow, .is-layout-constrained) :where(h2, h3) { margin-block-end: 20px }',
+		} );
+		await expect(
+			page.locator( '.cf65-accordion-item__title' ).first()
+		).toHaveCSS( 'margin-bottom', '0px' );
+	} );
+
 	test( 'Schrift, Hover, Icon und Breite im Frontend', async ( {
 		page,
 		requestUtils,

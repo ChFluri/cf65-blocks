@@ -77,6 +77,11 @@
 	font-size: inherit;
 }
 
+// Themes wie Blocksy geben jeder Überschrift einen Rand nach unten.
+.cf65-accordion-item__summary > .cf65-accordion-item__title {
+	margin-block: 0;
+}
+
 :where(.cf65-accordion-item__summary) > .cf65-icon-slot {
 	order: var(--cf65-accordion-icon-order);
 	color: var(--cf65-accordion-icon-color);

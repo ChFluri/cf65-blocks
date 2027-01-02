@@ -17,17 +17,21 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 - **Trenner:** weite und volle Breite; neue Formen Mulde, Kerbe und Gerade, auch für *Formen am Rand*.
 - **Beiträge:** Anzahl Kommentare als Element, Höhe des Bildes pro Gerät, eigener Abstand der Zeilen, weite und volle Breite.
 - **Stackable umwandeln:** kennt neu die Blöcke *Expand*, *Image Box*, *Number Box*, *Separator* und *Posts*, ausserdem Angaben aus älteren Stackable-Versionen (Verläufe, Icon-Listen, Abstände). Übernommen werden neu der Hover der übergeordneten Box, Versatz und Deckkraft bei Hover sowie Breite, Lage und Innenabstand von Spalten ohne Container.
+- **Greenshift umwandeln:** Der Konverter ersetzt neu auch die Blöcke von Greenshift, im Editor und für alle Inhalte auf einmal, z. B. bei Blocksy-Starter-Sites: Zeilen, Spalten, Container, Texte, Buttons, Bilder, Icons, Listen, Zähler, Videos, Fortschrittsbalken und Accordions.
 - **Spalten:** *Abstand in die Breiten einrechnen*, damit Spalten wie `50%` + `50%` samt Abstand in eine Zeile passen.
 
 ### Geändert
 
 - **Stackable umwandeln:** Umgewandelte Seiten sehen dem Original deutlich ähnlicher: Abstände, Zeilen, Spaltenbreiten, grosse Schriften auf Tablet und Handy, Linien über Titeln, Icon-Farben und Bild-Boxen. Mit dem Theme Blocksy gelten dessen Vorgaben für Titel und Buttons.
+- Der Menüpunkt *Stackable-Blöcke umwandeln* heisst neu **In cf65-Blöcke umwandeln**.
 - **Icon, Icon-Button:** Kleine Icons sind nicht mehr so hoch wie eine Textzeile.
 
 ### Behoben
 
 - **Farbschicht:** Ein Verlauf mit durchsichtiger Farbe zeigt das Bild darunter; bisher lag die erste Farbe voll darüber.
 - **Maximale Breite:** Blöcke ragen im Theme Blocksy auf schmalen Fenstern nicht mehr an den Rand.
+- **Accordion:** Titel haben im Theme Blocksy keinen zusätzlichen Rand nach unten mehr.
+- **Video Popup:** Das Vorschaubild behält auch in Themes mit eigenen Regeln für Bilder seine Höhe.
 - **Abstand der Zeilen** gilt auch, wenn nur der allgemeine Abstand pro Gerät gesetzt ist.
 
 ## [1.5.0] – 2027-01-02

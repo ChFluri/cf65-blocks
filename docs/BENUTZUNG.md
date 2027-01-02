@@ -40,7 +40,7 @@ Stand: Version 1.5.0. Beschrieben sind alle Funktionen des Plugins; was danach g
    - [Font Awesome](#331-font-awesome)
    - [Vorlagen (Patterns)](#332-vorlagen-patterns)
    - [Sprachen](#333-sprachen)
-   - [Stackable-Blöcke umwandeln](#334-stackable-blöcke-umwandeln)
+   - [Blöcke von Stackable und Greenshift umwandeln](#334-blöcke-von-stackable-und-greenshift-umwandeln)
 4. [Erlaubte Werte](#4-erlaubte-werte)
 5. [Update-Sicherheit und Reparatur](#5-update-sicherheit-und-reparatur)
 6. [Debug-Modus und Benchmark](#6-debug-modus-und-benchmark)
@@ -1424,27 +1424,27 @@ Die Oberfläche des Plugins ist auf Deutsch geschrieben (Schweizer Schreibweise 
 - Für andere Sprachen erscheinen die deutschen Texte.
 - Gespeicherte Texte ändern sich beim Sprachwechsel nicht. Einzige Ausnahme: Der Standard-Linktext der Landkarte („Auf OpenStreetMap öffnen“) wird bei der Ausgabe übersetzt, solange kein eigener Linktext gesetzt ist.
 
-### 3.34 Stackable-Blöcke umwandeln
+### 3.34 Blöcke von Stackable und Greenshift umwandeln
 
-Ersetzt die Stackable-Blöcke eines Inhalts durch cf65-Blöcke, z. B. bei einer Blocksy-Starter-Site. Stackable darf dabei aktiv oder schon deaktiviert sein.
+Ersetzt die Blöcke von Stackable und Greenshift eines Inhalts durch cf65-Blöcke, z. B. bei einer Blocksy-Starter-Site. Die beiden Plugins dürfen dabei aktiv oder schon deaktiviert sein.
 
 1. **Vorher eine Sicherung** der Website anlegen.
 2. Seite, Beitrag oder Content Block im Editor öffnen.
-3. **Optionen** (⋮ oben rechts) → **Stackable-Blöcke umwandeln** (ab WordPress 7.2 im Untermenü **Panels**, deutsch **Bedienfelder**). Der Dialog zeigt die Anzahl Blöcke und was danach zu prüfen ist.
+3. **Optionen** (⋮ oben rechts) → **In cf65-Blöcke umwandeln** (ab WordPress 7.2 im Untermenü **Panels**, deutsch **Bedienfelder**). Der Dialog zeigt die Anzahl Blöcke und was danach zu prüfen ist.
 4. **Umwandeln**, Ergebnis kontrollieren, **speichern**. Bis zum Speichern stellt *Rückgängig* den alten Inhalt wieder her, danach die Revisionen.
 
-So wird nur der geöffnete Inhalt umgewandelt. Stackable erst entfernen, wenn alle Inhalte umgewandelt sind.
+So wird nur der geöffnete Inhalt umgewandelt. Stackable oder Greenshift erst entfernen, wenn alle Inhalte umgewandelt sind.
 
 **Alle Inhalte auf einmal** (nur Administratoren): *Einstellungen → cf65 Blocks → Umwandeln*
 
-1. Die Liste zeigt jeden Inhalt mit Stackable-Blöcken, auch Entwürfe, Vorlagen und Content Blocks. *Danach prüfen* nennt, was sich nicht ganz übertragen lässt.
+1. Die Liste zeigt jeden Inhalt mit Blöcken von Stackable oder Greenshift, auch Entwürfe, Vorlagen und Content Blocks. *Danach prüfen* nennt, was sich nicht ganz übertragen lässt.
 2. Inhalte abwählen, die noch warten sollen, einzeln oder eine ganze Art (z. B. alle Seiten) über das Kästchen der Gruppe. *Nur leere Blöcke* kennzeichnet Überreste ohne sichtbaren Inhalt, etwa in Post-Typen, die nur aus Feldern bestehen; sie sind nicht vorausgewählt. Empfohlen: zuerst eine oder zwei Seiten umwandeln und ansehen, dann den Rest.
 3. Sicherung der Website bestätigen und **… Inhalte umwandeln** klicken. Die Seite offen lassen, bis alle fertig sind.
 
 - Die Änderung ist **sofort auf der Website sichtbar**, anders als im Editor ohne Zwischenschritt zum Prüfen.
 - **Zurücksetzen** stellt den Stand vor der Umwandlung wieder her, einzeln pro Inhalt. Wurde der Inhalt seither bearbeitet, fragt das Plugin nach, weil diese Änderungen verloren gehen. Zusätzlich legt WordPress eine Revision an.
 - Inhalte, die gerade jemand bearbeitet, werden übersprungen und mit einer Meldung angezeigt.
-- **Widgets** gehören nicht zu den Inhalten; enthalten sie Stackable-Blöcke, weist die Seite darauf hin.
+- **Widgets** gehören nicht zu den Inhalten; enthalten sie solche Blöcke, weist die Seite darauf hin.
 
 | Stackable | cf65 |
 |---|---|
@@ -1474,11 +1474,25 @@ So wird nur der geöffnete Inhalt umgewandelt. Stackable erst entfernen, wenn al
 | Separator | Trenner mit der ähnlichsten Form; weitere Lagen entfallen |
 | Posts | Beiträge als Karte oder Liste |
 
-- **Übrige Blöcke** (andere Stackable-Blöcke, Shortcodes, Blöcke anderer Plugins) bleiben unverändert, auch innerhalb von Spalten.
+| Greenshift | cf65 |
+|---|---|
+| Row, Column | Spalten, Spalte; der Abstand ist in die Breiten eingerechnet |
+| Container | Spalten mit einer Spalte |
+| Heading, Text | Überschrift, Text |
+| Button, Image | Button, Bild |
+| Icon Box | Icon; sehr aufwendige Zeichnungen werden zum Bild aus der Mediathek, ihre Farbe lässt sich dort nicht ändern |
+| Icon List | Icon-Liste |
+| Counter | Count Up, mit Beschriftung in einer Spalte |
+| Video | Video Popup |
+| Progress Bar, Accordion | Fortschrittsbalken, Accordion |
+| Shape Divider (gerade Linie) | Trenner |
+| Map | Karte von OpenStreetMap, wenn Koordinaten gespeichert sind |
+
+- **Übrige Blöcke** (andere Blöcke von Stackable und Greenshift, Shortcodes, Blöcke anderer Plugins) bleiben unverändert, auch innerhalb von Spalten.
 - **Werte ohne cf65-Einstellung**, z. B. Verläufe mit eigenen Haltepunkten, stehen danach unter *Erweitert → Eigenes CSS*. Das braucht beim Speichern die Berechtigung `unfiltered_html`; der Dialog warnt, wenn sie fehlt.
-- **Icons** werden als eigene Icons gespeichert (Name `custom-stackable-…`), gleiche Icons nur einmal. Neue Icons speichern dürfen nur Administratoren. Sie zählen zur Höchstzahl von 200.
-- **Theme Blocksy:** Grössen von Titeln und Buttons, die Stackable vom Theme übernimmt, werden beim Umwandeln eingetragen. Deshalb mit dem Theme umwandeln, mit dem die Seite gestaltet ist.
-- **Farben des Themes** bleiben verknüpft. Design-Vorgaben von Stackable werden durch ihren Wert ersetzt.
+- **Icons** werden als eigene Icons gespeichert (Name `custom-stackable-…` oder `custom-greenshift-…`), gleiche Icons nur einmal. Neue Icons speichern dürfen nur Administratoren. Sie zählen zur Höchstzahl von 200.
+- **Theme Blocksy:** Grössen von Titeln und Buttons, die Stackable und Greenshift vom Theme übernehmen, werden beim Umwandeln eingetragen. Deshalb mit dem Theme umwandeln, mit dem die Seite gestaltet ist.
+- **Farben des Themes** bleiben verknüpft. Design-Vorgaben der beiden Plugins werden durch ihren Wert ersetzt.
 - **Links** von Spalten, Bildern und Icons stehen danach unter *Layout → Link*. Spalten erhalten als Beschriftung für Screenreader die erste Überschrift, sonst den ersten Text.
 - **Hover der Box:** Farben, Deckkraft und Verschiebungen, die in Stackable auf die übergeordnete Box reagieren, tun das auch danach (*Erweitert → Hover*). Ein Block hat dann nur noch diesen einen Hover; ein zusätzlicher eigener entfällt und wird gemeldet.
 - **Schriftarten** ausser den Standardschriften lädt Stackable selbst. Sie werden nicht übernommen; die Schrift im Theme einstellen.

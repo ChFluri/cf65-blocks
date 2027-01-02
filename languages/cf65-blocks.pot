@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-02T11:48:52+00:00\n"
+"POT-Creation-Date: 2027-01-02T12:21:03+00:00\n"
 "Project-Id-Version: cf65 Blocks 1.5.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ChFluri/cf65-blocks/issues\n"
 "X-Domain: cf65-blocks\n"
@@ -260,29 +260,29 @@ msgstr ""
 msgid "Nein"
 msgstr ""
 
-#: includes/Convert/RestController.php:200
+#: includes/Convert/RestController.php:221
 msgid "Der Inhalt wurde inzwischen geändert. Bitte neu suchen."
 msgstr ""
 
-#: includes/Convert/RestController.php:205
+#: includes/Convert/RestController.php:226
 msgid "Die Sicherung konnte nicht gespeichert werden, der Inhalt ist unverändert."
 msgstr ""
 
-#: includes/Convert/RestController.php:233
+#: includes/Convert/RestController.php:254
 msgid "Zu diesem Inhalt gibt es keine Sicherung."
 msgstr ""
 
-#: includes/Convert/RestController.php:236
+#: includes/Convert/RestController.php:257
 msgid "Der Inhalt wurde nach der Umwandlung bearbeitet. Diese Änderungen gehen beim Zurücksetzen verloren."
 msgstr ""
 
-#: includes/Convert/RestController.php:256
-#: includes/Convert/RestController.php:310
+#: includes/Convert/RestController.php:277
+#: includes/Convert/RestController.php:331
 msgid "Der Inhalt wurde nicht gefunden."
 msgstr ""
 
 #. translators: %s: Name der Person.
-#: includes/Convert/RestController.php:292
+#: includes/Convert/RestController.php:313
 #, php-format
 msgid "%s bearbeitet diesen Inhalt gerade."
 msgstr ""
@@ -8214,19 +8214,19 @@ msgstr ""
 
 #: build/editor/index.js:13
 #: build/editor/index.js:16
-msgid "Stackable-Blöcke umwandeln"
+msgid "In cf65-Blöcke umwandeln"
 msgstr ""
 
 #. translators: %d: Anzahl Blöcke.
 #: build/editor/index.js:14
 #, js-format
-msgid "%d Stackable-Block wird durch cf65-Blöcke ersetzt."
-msgid_plural "%d Stackable-Blöcke werden durch cf65-Blöcke ersetzt."
+msgid "%d Block wird durch cf65-Blöcke ersetzt."
+msgid_plural "%d Blöcke werden durch cf65-Blöcke ersetzt."
 msgstr[0] ""
 msgstr[1] ""
 
 #: build/editor/index.js:14
-msgid "Dieser Inhalt enthält keine Stackable-Blöcke, die sich umwandeln lassen."
+msgid "Dieser Inhalt enthält keine Blöcke von Stackable oder Greenshift, die sich umwandeln lassen."
 msgstr ""
 
 #: build/editor/index.js:14
@@ -8250,8 +8250,8 @@ msgstr ""
 #. translators: %d: Anzahl Blöcke.
 #: build/editor/index.js:16
 #, js-format
-msgid "%d Stackable-Block umgewandelt. Bitte prüfen und speichern."
-msgid_plural "%d Stackable-Blöcke umgewandelt. Bitte prüfen und speichern."
+msgid "%d Block umgewandelt. Bitte prüfen und speichern."
+msgid_plural "%d Blöcke umgewandelt. Bitte prüfen und speichern."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -8419,8 +8419,8 @@ msgstr ""
 #. translators: %d: Anzahl Blöcke.
 #: build/settings/index.js:8
 #, js-format
-msgid "%d Stackable-Block"
-msgid_plural "%d Stackable-Blöcke"
+msgid "%d Block"
+msgid_plural "%d Blöcke"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -8441,7 +8441,7 @@ msgid "Trotzdem zurücksetzen"
 msgstr ""
 
 #: build/settings/index.js:8
-msgid "Ersetzt die Stackable-Blöcke in allen gewählten Inhalten durch cf65-Blöcke. Die Änderung ist sofort auf der Website sichtbar. Zu jedem Inhalt bleibt eine Sicherung, mit der er sich einzeln zurücksetzen lässt."
+msgid "Ersetzt die Blöcke von Stackable und Greenshift in allen gewählten Inhalten durch cf65-Blöcke. Die Änderung ist sofort auf der Website sichtbar. Zu jedem Inhalt bleibt eine Sicherung, mit der er sich einzeln zurücksetzen lässt."
 msgstr ""
 
 #: build/settings/index.js:8
@@ -8449,11 +8449,11 @@ msgid "Dein Konto darf kein ungefiltertes HTML speichern. Die Umwandlung muss ei
 msgstr ""
 
 #: build/settings/index.js:8
-msgid "Auch Widgets enthalten Stackable-Blöcke. Diese bitte unter Design → Widgets von Hand ersetzen."
+msgid "Auch Widgets enthalten Blöcke von Stackable oder Greenshift. Diese bitte unter Design → Widgets von Hand ersetzen."
 msgstr ""
 
 #: build/settings/index.js:8
-msgid "Kein Inhalt enthält Stackable-Blöcke."
+msgid "Kein Inhalt enthält Blöcke von Stackable oder Greenshift."
 msgstr ""
 
 #: build/settings/index.js:8
