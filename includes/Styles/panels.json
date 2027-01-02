@@ -255,6 +255,17 @@
 			{ "attr": "styleOverflow", "property": "overflow", "type": "enum", "values": [ "visible", "hidden", "auto" ], "boost": true }
 		]
 	},
+	"hover": {
+		"tab": "advanced",
+		"auto": true,
+		"attributes": {
+			"styleHoverParent": { "type": "boolean" },
+			"styleOpacityHover": { "type": "string" }
+		},
+		"styles": [
+			{ "attr": "styleOpacityHover", "property": "opacity", "type": "number", "state": "hover" }
+		]
+	},
 	"visibility": {
 		"tab": "advanced",
 		"auto": true,

@@ -171,6 +171,56 @@ const DECORATION_OPTIONS = [
 ];
 
 /**
+ * Schriftart, Buchstabenabstand, Gross-/Kleinschreibung und Schriftstil
+ * (`fontFamily`, `letterSpacing`, `textTransform`, `fontStyle`).
+ *
+ * @param {Object}                  props
+ * @param {Object}                  props.attributes    Block-Attribute.
+ * @param {(attrs: Object) => void} props.setAttributes Setter.
+ * @param {Element}                 [props.children]    Felder nach der Schriftart.
+ * @return {Element} Felder.
+ */
+export function FontFields( { attributes, setAttributes, children } ) {
+	const set = ( attribute ) => ( next ) =>
+		setAttributes( { [ attribute ]: next || undefined } );
+	const choice = ( attribute, label, options ) => (
+		<ChoiceControl
+			label={ label }
+			value={ attributes[ attribute ] }
+			options={ options }
+			onChange={ set( attribute ) }
+		/>
+	);
+	return (
+		<>
+			{ choice( 'fontFamily', __( 'Schriftart', 'cf65-blocks' ), [
+				STANDARD,
+				...( window.cf65BlocksConfig?.fonts ?? [] ),
+			] ) }
+			{ children }
+			<LengthControl
+				label={ __( 'Buchstabenabstand', 'cf65-blocks' ) }
+				value={ attributes.letterSpacing }
+				onChange={ set( 'letterSpacing' ) }
+				units={ [ 'px', 'em', 'rem' ] }
+				maxPx={ 20 }
+				negative
+			/>
+			{ choice(
+				'textTransform',
+				__( 'Gross-/Kleinschreibung', 'cf65-blocks' ),
+				TRANSFORM_OPTIONS
+			) }
+			{ choice(
+				'fontStyle',
+				__( 'Schriftstil', 'cf65-blocks' ),
+				STYLE_OPTIONS
+			) }
+		</>
+	);
+}
+
+/**
  * Typografie und Farben für Text, Überschrift und Untertitel.
  *
  * @param {Object}                  props
@@ -187,58 +237,33 @@ export function TextStylePanels( {
 	lineHeight = 1.5,
 } ) {
 	const props = { attributes, setAttributes };
-	const set = ( attribute ) => ( next ) =>
-		setAttributes( { [ attribute ]: next || undefined } );
-	const choice = ( attribute, label, options ) => (
-		<ChoiceControl
-			label={ label }
-			value={ attributes[ attribute ] }
-			options={ options }
-			onChange={ set( attribute ) }
-		/>
-	);
 	return (
 		<TypographyColorPanels
 			{ ...props }
 			extraColors={ extraColors }
 			typography={
 				<>
-					{ choice( 'fontFamily', __( 'Schriftart', 'cf65-blocks' ), [
-						STANDARD,
-						...( window.cf65BlocksConfig?.fonts ?? [] ),
-					] ) }
-					<ResponsiveNumber
-						{ ...props }
-						attribute="lineHeight"
-						label={ __( 'Zeilenhöhe', 'cf65-blocks' ) }
-						fallback={ lineHeight }
-						min={ 0.5 }
-						max={ 3 }
-						step={ 0.05 }
+					<FontFields { ...props }>
+						<ResponsiveNumber
+							{ ...props }
+							attribute="lineHeight"
+							label={ __( 'Zeilenhöhe', 'cf65-blocks' ) }
+							fallback={ lineHeight }
+							min={ 0.5 }
+							max={ 3 }
+							step={ 0.05 }
+						/>
+					</FontFields>
+					<ChoiceControl
+						label={ __( 'Linie', 'cf65-blocks' ) }
+						value={ attributes.textDecoration }
+						options={ DECORATION_OPTIONS }
+						onChange={ ( next ) =>
+							setAttributes( {
+								textDecoration: next || undefined,
+							} )
+						}
 					/>
-					<LengthControl
-						label={ __( 'Buchstabenabstand', 'cf65-blocks' ) }
-						value={ attributes.letterSpacing }
-						onChange={ set( 'letterSpacing' ) }
-						units={ [ 'px', 'em', 'rem' ] }
-						maxPx={ 20 }
-						negative
-					/>
-					{ choice(
-						'textTransform',
-						__( 'Gross-/Kleinschreibung', 'cf65-blocks' ),
-						TRANSFORM_OPTIONS
-					) }
-					{ choice(
-						'fontStyle',
-						__( 'Schriftstil', 'cf65-blocks' ),
-						STYLE_OPTIONS
-					) }
-					{ choice(
-						'textDecoration',
-						__( 'Linie', 'cf65-blocks' ),
-						DECORATION_OPTIONS
-					) }
 				</>
 			}
 		>

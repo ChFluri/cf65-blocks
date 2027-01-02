@@ -10,6 +10,9 @@
 	--cf65-overlay-angle: 180deg;
 	--cf65-overlay-image: none;
 	--cf65-overlay-blend: normal;
+	--cf65-box-layer: none;
+	--cf65-box-zoom: 1;
+	--cf65-box-filter: none;
 	--cf65-reveal-title: 1;
 	--cf65-reveal-content: 1;
 	--cf65-reveal-shift: 0px;
@@ -45,6 +48,22 @@
 	transition: opacity 0.25s ease, background-color 0.25s ease;
 }
 
+// Zoom und Filter: dasselbe Bild nochmals, unter der Farbschicht.
+:where(.cf65-image-box)::after {
+	content: var(--cf65-box-layer);
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	background-image: inherit;
+	background-position: inherit;
+	background-repeat: inherit;
+	background-size: inherit;
+	filter: var(--cf65-box-filter);
+	transform: scale(var(--cf65-box-zoom));
+	transition: transform 0.3s, filter 0.3s;
+	pointer-events: none;
+}
+
 :where(.cf65-image-box) > * {
 	margin-block: 0;
 }
@@ -74,7 +93,8 @@
 		transition: none;
 	}
 
-	:where(.cf65-image-box)::before {
+	:where(.cf65-image-box)::before,
+	:where(.cf65-image-box)::after {
 		transition: none;
 	}
 }

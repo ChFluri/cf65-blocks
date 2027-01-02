@@ -8,6 +8,8 @@
  *   (`--cf65-tf-*`, Panel „transform“ in panels.json); hier kommt nur die
  *   Klasse `cf65-transform` (bzw. `cf65-transform-hover` für den Übergang)
  *   dazu, die die Variablen anwendet.
+ * - Hover der umgebenden Box: Klasse `cf65-hover-box` (Bild), weicher
+ *   Übergang der Deckkraft: `cf65-opacity-hover`.
  * - Motion: Klassen und Variablen aus Motion::output().
  * - Shape Divider: SVG-Lagen vor dem schliessenden Tag (Dividers).
  * - Rahmen-Animation: Licht-Element vor dem schliessenden Tag
@@ -119,6 +121,13 @@ final class AdvancedRenderer {
 		}
 		if ( $transform['hover'] ) {
 			$classes[] = 'cf65-transform-hover';
+		}
+
+		if ( null !== Sanitizer::number( $attributes['styleOpacityHover'] ?? null ) ) {
+			$classes[] = 'cf65-opacity-hover';
+		}
+		if ( true === ( $attributes['styleHoverParent'] ?? null ) ) {
+			$classes[] = 'cf65-hover-box';
 		}
 
 		if ( \in_array( 'absolute', (array) ( $attributes['stylePosition'] ?? array() ), true ) ) {

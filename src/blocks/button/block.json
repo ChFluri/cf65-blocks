@@ -55,6 +55,10 @@
 		"iconGap": { "type": "string" },
 		"iconColor": { "type": "string" },
 		"iconColorHover": { "type": "string" },
+		"fontFamily": { "type": "string" },
+		"letterSpacing": { "type": "string" },
+		"textTransform": { "type": "string" },
+		"fontStyle": { "type": "string" },
 		"dynamic": { "type": "object" }
 	},
 	"supports": {
@@ -367,6 +371,32 @@
 					"type": "color",
 					"state": "hover",
 					"hoverScope": "selector",
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "fontFamily",
+					"property": "font-family",
+					"type": "font",
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "letterSpacing",
+					"property": "letter-spacing",
+					"type": "length",
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "textTransform",
+					"property": "text-transform",
+					"type": "enum",
+					"values": [ "none", "uppercase", "lowercase", "capitalize" ],
+					"selector": " .cf65-button__link"
+				},
+				{
+					"attr": "fontStyle",
+					"property": "font-style",
+					"type": "enum",
+					"values": [ "normal", "italic" ],
 					"selector": " .cf65-button__link"
 				}
 			]

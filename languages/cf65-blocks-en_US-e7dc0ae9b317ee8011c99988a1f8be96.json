@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2027-01-02T10:13:47+00:00",
+    "translation-revision-date": "2027-01-02T10:31:55+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "build\/blocks\/video-popup\/index.js",
     "domain": "messages",
@@ -184,6 +184,27 @@
             "Linie oben": [
                 "Overline"
             ],
+            "oben": [
+                "top"
+            ],
+            "rechts": [
+                "right"
+            ],
+            "unten": [
+                "bottom"
+            ],
+            "links": [
+                "left"
+            ],
+            "Ecken einzeln einstellen": [
+                "Set corners individually"
+            ],
+            "Seiten einzeln einstellen": [
+                "Set sides individually"
+            ],
+            "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
+                "Set together (removes the individual values)"
+            ],
             "Solid": [
                 "Solid"
             ],
@@ -300,27 +321,6 @@
             ],
             "Rahmen": [
                 "Border"
-            ],
-            "oben": [
-                "top"
-            ],
-            "rechts": [
-                "right"
-            ],
-            "unten": [
-                "bottom"
-            ],
-            "links": [
-                "left"
-            ],
-            "Ecken einzeln einstellen": [
-                "Set corners individually"
-            ],
-            "Seiten einzeln einstellen": [
-                "Set sides individually"
-            ],
-            "Gemeinsam einstellen (entfernt die einzelnen Werte)": [
-                "Set together (removes the individual values)"
             ],
             "Anheben": [
                 "Lift"
@@ -451,6 +451,12 @@
             "Deckkraft des Icons": [
                 "Icon opacity"
             ],
+            "Zoom": [
+                "Zoom"
+            ],
+            "Filter": [
+                "Filter"
+            ],
             "Fokuspunkt": [
                 "Focal point"
             ],
@@ -460,14 +466,8 @@
             "Einpassung": [
                 "Image fit"
             ],
-            "Zoom": [
-                "Zoom"
-            ],
             "Seitenverh\u00e4ltnis": [
                 "Aspect ratio"
-            ],
-            "Filter": [
-                "Filter"
             ],
             "Vorschaubild": [
                 "Thumbnail"

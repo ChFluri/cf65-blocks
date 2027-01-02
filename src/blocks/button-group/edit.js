@@ -66,6 +66,14 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								attribute="gap"
 								label={ __( 'Abstand', 'cf65-blocks' ) }
 							/>
+							<ResponsiveLength
+								{ ...props }
+								attribute="rowGap"
+								label={ __(
+									'Abstand der Zeilen',
+									'cf65-blocks'
+								) }
+							/>
 						</PanelBody>
 					}
 				/>

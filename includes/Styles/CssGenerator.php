@@ -35,6 +35,12 @@ final class CssGenerator {
 		'mobile'  => '(max-width:767px)',
 	);
 
+	/**
+	 * Blöcke, die für ihren Inhalt als „umgebende Box“ gelten (`styleHoverParent`,
+	 * auch in src/blocks/image/style.scss).
+	 */
+	private const HOVER_BOXES = '.cf65-column,.cf65-card,.cf65-icon-box,.cf65-image-box,.cf65-number-box,.cf65-pricing-box,.cf65-team-member,.cf65-testimonial,.cf65-call-to-action,.cf65-feature,.cf65-hero,.cf65-carousel-slide,.cf65-timeline-item,.cf65-posts__item';
+
 	private const STATES          = array( 'normal', 'hover' );
 	private const PROPERTY        = '/^(?:[a-z-]+|--[a-z0-9-]+)$/D';
 	private const SELECTOR_SUFFIX = '/^(?: [a-z0-9_-]+| (?:> )?\.[a-z0-9_-]+| > :where\(:not\([.,a-z0-9_-]+\)\)| > :nth-last-child\(1 of :not\([.,a-z0-9_-]+\)\))*$/D';
@@ -62,6 +68,16 @@ final class CssGenerator {
 			);
 		}
 
+		// Hover der nächsten umgebenden Box: Alle Boxen darum herum sind dann
+		// ebenfalls unter der Maus.
+		$by_box = true === ( $attributes['styleHoverParent'] ?? null );
+		$scopes = array(
+			'normal' => '.cf65-' . $id,
+			'hover'  => $by_box
+				? ':is(' . self::HOVER_BOXES . ') .cf65-' . $id . ':not(:where(:is(' . self::HOVER_BOXES . '):not(:hover) *))'
+				: '.cf65-' . $id,
+		);
+
 		foreach ( $map as $entry ) {
 			if ( ! \is_array( $entry ) || \array_is_list( $entry ) ) {
 				continue;
@@ -77,7 +93,7 @@ final class CssGenerator {
 			}
 			$state  = ( $entry['state'] ?? null ) === 'hover' ? 'hover' : 'normal';
 			$target = $selector;
-			if ( 'hover' === $state ) {
+			if ( 'hover' === $state && ! $by_box ) {
 				$target = ( ( $entry['hoverScope'] ?? null ) === 'selector' && '' !== $selector )
 					? $selector . ':hover'
 					: ':hover' . $selector;
@@ -127,7 +143,7 @@ final class CssGenerator {
 			$rules = '';
 			foreach ( self::STATES as $state ) {
 				foreach ( $buckets[ $device ][ $state ] as $target => $declarations ) {
-					$rules .= '.cf65-' . $id . $target . '{' . \implode( ';', $declarations ) . '}';
+					$rules .= $scopes[ $state ] . $target . '{' . \implode( ';', $declarations ) . '}';
 				}
 			}
 			if ( '' !== $rules ) {

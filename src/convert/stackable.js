@@ -20,6 +20,7 @@ import { sanitizeBackgroundVideo } from '../advanced/background-video';
 import imageMetadata from '../blocks/image/block.json';
 import { TEXT_STYLES } from '../components/text-attributes';
 import {
+	sanitizeAngle,
 	sanitizeFilter,
 	sanitizeLength,
 	sanitizeShadow,
@@ -33,6 +34,7 @@ import {
 	DEVICES,
 	isEmpty,
 	length,
+	negative,
 	SIDES,
 } from './values';
 
@@ -66,6 +68,8 @@ const JUSTIFY_CONTENT = Object.fromEntries(
 	Object.entries( CONTENT_ALIGN ).filter( ( [ key ] ) => key !== 'stretch' )
 );
 const WEIGHTS = [ 100, 200, 300, 400, 500, 600, 700, 800, 900 ].map( String );
+const TRANSFORM =
+	/(translate|translateX|translateY|scale|rotate)\(\s*([^()]+?)\s*\)\s*/g;
 const TRANSFORM_HOVER = /^translate([XY])\((-?[0-9.]+(?:px|em|rem|%))\)$/;
 const TRANSLATE = /translate([XY])\((-?[0-9.]+(?:px|em|rem|%))\)/g;
 const BACKGROUND_POSITIONS = [
@@ -186,6 +190,7 @@ function common( block, context ) {
 	const attributes = {
 		className: block.className,
 		anchor: block.anchor,
+		styleHoverParent: block.hoverParent || undefined,
 	};
 
 	const margin = block.sides( 'blockMargin' ) ?? {};
@@ -274,13 +279,14 @@ function common( block, context ) {
 		attributes.cf65Hide = hide;
 	}
 
-	const hover = block.get( 'transformHover' );
-	const translate = TRANSFORM_HOVER.exec( hover ?? '' );
-	if ( translate ) {
-		attributes[ `styleTranslate${ translate[ 1 ] }Hover` ] = translate[ 2 ];
-	} else {
-		block.clean( 'transformHover', undefined );
+	const opacityHover = block.get( 'opacityHover' );
+	if (
+		opacityHover !== undefined &&
+		Number.isFinite( Number( opacityHover ) )
+	) {
+		attributes.styleOpacityHover = String( opacityHover );
 	}
+	Object.assign( attributes, transforms( block, offset ) );
 
 	if ( block.get( 'effectType' ) === 'entrance' ) {
 		const motion = { type: 'entrance', preset: 'custom', opacity: 0 };
@@ -291,6 +297,96 @@ function common( block, context ) {
 		attributes.cf65Motion = motion;
 	} else {
 		block.clean( 'effectType', undefined );
+	}
+	return attributes;
+}
+
+/**
+ * @param {unknown} value CSS-Wert von `transform`.
+ * @return {Object|null} `{ X, Y, Scale, Rotate }`; null, wenn mehr darin steht.
+ */
+function parseTransform( value ) {
+	const text = String( value ?? '' ).trim();
+	const result = {};
+	const rest = text.replace( TRANSFORM, ( match, name, content ) => {
+		const values = content.split( /\s*,\s*/ );
+		const first = values[ 0 ];
+		if ( name === 'scale' && values.length === 1 && Number( first ) >= 0 ) {
+			result.Scale = String( Number( first ) );
+		} else if ( name === 'rotate' && sanitizeAngle( first ) ) {
+			result.Rotate = first;
+		} else if (
+			name.startsWith( 'translate' ) &&
+			values.length <= ( name === 'translate' ? 2 : 1 ) &&
+			values.every( ( part ) => sanitizeLength( part ) !== null )
+		) {
+			if ( name === 'translate' ) {
+				[ result.X, result.Y ] = values;
+			} else {
+				result[ name.slice( -1 ) ] = first;
+			}
+		} else {
+			return match;
+		}
+		return '';
+	} );
+	return rest ? null : compact( result );
+}
+
+const TRANSFORM_KEYS = {
+	X: 'styleTranslateX',
+	Y: 'styleTranslateY',
+	Scale: 'styleScale',
+	Rotate: 'styleRotate',
+};
+
+/**
+ * Verschieben, Drehen, Skalieren; dazu der Versatz bei Hover, der bei uns
+ * eine Verschiebung ist.
+ *
+ * @param {Reader} block  Block.
+ * @param {Object} offset Versatz pro Gerät.
+ * @return {Object} Attribute.
+ */
+function transforms( block, offset ) {
+	const attributes = {};
+	for ( const [ key, suffix ] of [
+		[ 'transform', '' ],
+		[ 'transformHover', 'Hover' ],
+	] ) {
+		const values = parseTransform( block.get( key ) );
+		if ( ! values ) {
+			block.clean( key, undefined );
+			continue;
+		}
+		for ( const [ name, value ] of Object.entries( values ) ) {
+			attributes[ TRANSFORM_KEYS[ name ] + suffix ] = suffix
+				? value
+				: { desktop: value };
+		}
+	}
+
+	const hover = block.sides( 'positionNumHover' )?.desktop ?? {};
+	const base = offset.desktop ?? {};
+	for ( const [ axis, start, end ] of [
+		[ 'X', 'left', 'right' ],
+		[ 'Y', 'top', 'bottom' ],
+	] ) {
+		const side = hover[ start ] !== undefined ? start : end;
+		const [ from, to ] = [ base[ side ] ?? '0', hover[ side ] ];
+		if ( to === undefined || from === to ) {
+			continue;
+		}
+		const shift =
+			side === start
+				? add( to, negative( from ) )
+				: add( from, negative( to ) );
+		const key = `${ TRANSFORM_KEYS[ axis ] }Hover`;
+		if ( attributes[ key ] || sanitizeLength( shift ) === null ) {
+			block.used.delete( 'positionNumHover' );
+		} else {
+			attributes[ key ] = shift;
+		}
 	}
 	return attributes;
 }
@@ -323,6 +419,7 @@ function box( block, prefix, active ) {
 		type && { desktop: '1px' }
 	);
 	const borderColor = block.color( `${ prefix }BorderColor` );
+	const borderHover = block.color( `${ prefix }BorderColorHover` );
 	const visible =
 		type &&
 		DEVICES.some( ( device ) =>
@@ -335,6 +432,7 @@ function box( block, prefix, active ) {
 		const simple = same && Object.keys( same ).length === 1;
 		put( 'styleBorderStyle', 'border-style', type );
 		put( 'styleBorderColor', 'border-color', borderColor );
+		put( 'styleBorderColorHover', 'border-color', borderHover );
 		if ( simple ) {
 			put( 'styleBorderWidth', 'border-width', same.desktop );
 		} else {
@@ -396,6 +494,44 @@ function box( block, prefix, active ) {
 	return Object.assign( attributes, backgroundAttributes( block, prefix ) );
 }
 
+/**
+ * Verlauf aus älteren Stackable-Versionen: zwei Farben, Richtung und Lagen
+ * in eigenen Attributen.
+ *
+ * @param {Reader}                  block Block.
+ * @param {(key: string) => string} name  Attribut mit Präfix.
+ * @return {{from?: string, to?: string, angle: string, places: string[]|null}|null} Verlauf.
+ */
+function oldGradient( block, name ) {
+	const keys = [
+		'BackgroundColor2',
+		'BackgroundGradientDirection',
+		'BackgroundGradientLocation1',
+		'BackgroundGradientLocation2',
+	].map( name );
+	keys.forEach( ( key ) => block.get( key ) );
+	if (
+		isEmpty( block.attrs[ keys[ 0 ] ] ) ||
+		block.attrs[ name( 'BackgroundColorType' ) ] !== 'gradient' ||
+		/gradient\(/.test( String( block.attrs[ name( 'BackgroundColor' ) ] ) )
+	) {
+		return null;
+	}
+	const [ angle, ...places ] = [ 90, 0, 100 ].map( ( fallback, i ) => {
+		const value = Number( block.get( keys[ i + 1 ] ) ?? fallback );
+		return Number.isFinite( value ) ? value : fallback;
+	} );
+	return {
+		from: block.color( name( 'BackgroundColor' ) ),
+		to: block.color( name( 'BackgroundColor2' ) ),
+		angle: `${ angle }deg`,
+		places:
+			places[ 0 ] === 0 && places[ 1 ] === 100
+				? null
+				: places.map( ( place ) => `${ place }%` ),
+	};
+}
+
 /** Linearer Verlauf mit genau zwei Farben am Anfang und am Ende. */
 const GRADIENT =
 	/^linear-gradient\(\s*(-?[0-9.]+)deg\s*,\s*((?:rgba?\([^()]*\)|[^(),])+?)(?:\s+0%)?\s*,\s*((?:rgba?\([^()]*\)|[^(),])+?)(?:\s+100%)?\s*\)$/i;
@@ -404,6 +540,14 @@ const GRADIENT =
 const VIDEO_BLOCKS = [ 'columns', 'column', 'card', 'hero' ].map(
 	( name ) => PREFIX + name
 );
+
+const hasMedia = ( block, name ) =>
+	[ 'BackgroundMediaUrl', 'BackgroundMediaExternalUrl' ].some( ( key ) =>
+		DEVICES.some(
+			( device ) =>
+				! isEmpty( block.attrs[ deviceKey( name( key ), device ) ] )
+		)
+	);
 
 const BACKGROUND_SIZES = [ 'cover', 'contain', 'auto' ];
 
@@ -425,22 +569,37 @@ const FOCUS = {
 function backgroundAttributes( block, prefix ) {
 	const attributes = {};
 	const name = ( key ) => `${ prefix }${ key }`;
-	const colorKey = name( 'BackgroundColor' );
 
+	const old = oldGradient( block, name );
+	if ( old?.places && old.from && old.to && ! hasMedia( block, name ) ) {
+		// Lagen der Farben haben keine eigene Einstellung.
+		block.get( name( 'BackgroundColorType' ) );
+		block.css(
+			'&',
+			'background-image',
+			`linear-gradient(${ old.angle }, ${ old.from } ${ old.places[ 0 ] }, ${ old.to } ${ old.places[ 1 ] })`
+		);
+		return attributes;
+	}
+	const colorKey = name( 'BackgroundColor' );
 	const gradient =
-		block.get( name( 'BackgroundColorType' ) ) === 'gradient' ||
-		/gradient\(/.test( String( block.attrs[ colorKey ] ?? '' ) );
+		! old &&
+		( block.get( name( 'BackgroundColorType' ) ) === 'gradient' ||
+			/gradient\(/.test( String( block.attrs[ colorKey ] ?? '' ) ) );
+	block.get( name( 'BackgroundColorType' ) );
 	const stops = gradient && GRADIENT.exec( block.get( colorKey ) ?? '' );
 	const first = stops
 		? color( stops[ 2 ].trim() )
 		: ! gradient && block.color( colorKey );
-	const second = stops ? color( stops[ 3 ].trim() ) : undefined;
+	const second = stops ? color( stops[ 3 ].trim() ) : old?.to;
 	const two = Boolean( first && second );
 	if ( gradient && ! two ) {
 		// Mehr als zwei Farben oder ein anderer Verlauf.
 		block.clean( colorKey, undefined );
 	}
-	const angle = two ? `${ Number( stops[ 1 ] ) }deg` : undefined;
+	const angle = two
+		? ( old?.angle ?? `${ Number( stops[ 1 ] ) }deg` )
+		: undefined;
 	const hover = block.color( name( 'BackgroundColorHover' ) );
 	Object.assign(
 		attributes,
@@ -1062,12 +1221,14 @@ function columnNode( column, context, { width, spacing } = {} ) {
 		'blockPadding',
 		outer ? BACKGROUND_PADDING : undefined
 	);
-	if ( container ) {
-		padding = addSides(
-			padding,
-			column.sides( 'containerPadding', CONTAINER_PADDING )
-		);
-	}
+	// Innenabstand, Breite und Lage gelten auch ohne sichtbaren Container.
+	padding = addSides(
+		padding,
+		column.sides(
+			'containerPadding',
+			container ? CONTAINER_PADDING : undefined
+		)
+	);
 	padding = addSides( padding, spacing );
 	const same = uniform( padding );
 	const frame = {
@@ -1080,7 +1241,9 @@ function columnNode( column, context, { width, spacing } = {} ) {
 		column.choice( 'innerBlockAlign', CONTENT_ALIGN ) ??
 		column.choice( 'innerBlockVerticalAlign', CONTENT_ALIGN );
 	// Ausrichtung des Inhalts, wenn die Spalte höher ist als ihr Inhalt.
-	const block = column.choice( 'blockVerticalAlign', FLEX_ALIGN );
+	const block =
+		column.choice( 'blockVerticalAlign', FLEX_ALIGN ) ??
+		column.choice( 'containerVerticalAlign', FLEX_ALIGN );
 	const horizontal = column.get( 'innerBlockOrientation' ) === 'horizontal';
 	const gap = column.lengths( 'innerBlockColumnGap' );
 	const justify = column.choice( 'innerBlockJustify', CONTENT_ALIGN );
@@ -1093,6 +1256,18 @@ function columnNode( column, context, { width, spacing } = {} ) {
 	} else if ( vertical || block ) {
 		layout.justifyContent = vertical ?? block;
 		layout.alignItems = justify;
+	}
+
+	if ( ! container ) {
+		const limit = column.lengths( 'containerWidth' );
+		if ( limit && isLengths( limit ) ) {
+			layout.contentWidth = limit;
+			layout.contentPosition = {
+				'flex-start': '0 auto',
+				center: 'auto',
+				'flex-end': 'auto 0',
+			}[ column.get( 'containerHorizontalAlign' ) ?? 'flex-start' ];
+		}
 	}
 
 	const align = column.choice( 'contentAlign', TEXT_ALIGN );
@@ -1487,18 +1662,19 @@ function convertAccordion( block, context ) {
 	if ( ownPadding ) {
 		lost( summary, context, bar, [ 'paddingTop' ], 'containerPadding' );
 	}
-	const panels = Object.fromEntries(
-		Object.entries( bar ).filter( ( [ key ] ) =>
-			/^style(?:Border|Shadow)/.test( key )
-		)
-	);
-	lost(
-		content,
+	const own = plainSurface(
+		block,
 		context,
-		area,
-		[ 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft' ],
-		'padding'
+		/^style(?:Border|Shadow|BackgroundColor(?:Hover)?$|Padding)/
 	);
+	const panels = {
+		...own,
+		...Object.fromEntries(
+			Object.entries( bar ).filter( ( [ key ] ) =>
+				/^style(?:Border|Shadow)/.test( key )
+			)
+		),
+	};
 	const iconFirst =
 		iconRaw &&
 		findRaw( [ head ], 'icon-label' )?.innerBlocks?.[ 0 ] === iconRaw;
@@ -1520,6 +1696,10 @@ function convertAccordion( block, context ) {
 		titleHoverBackground: bar.backgroundColorHover,
 		dividerColor: 'transparent',
 		contentPadding: area.padding,
+		contentPaddingTop: area.paddingTop,
+		contentPaddingRight: area.paddingRight,
+		contentPaddingBottom: area.paddingBottom,
+		contentPaddingLeft: area.paddingLeft,
 		titlePadding:
 			bar.padding ?? ( boxed ? { desktop: '16px' } : undefined ),
 	};
@@ -2601,14 +2781,33 @@ function linkLabel( link, inner ) {
 /* ----------------------------------------------------------------- Inhalt */
 
 // * Schrift, Textfarbe, Verlauf und Textschatten.
+/**
+ * Farbe aus einer Klasse wie `has-palette-color-8-color`, wenn kein Wert
+ * gespeichert ist.
+ *
+ * @param {Reader} block Block.
+ * @return {string|undefined} Farbe.
+ */
+function classColor( block ) {
+	const [ , theme, slug ] =
+		/^has-(?:palette-color-(\d+)|([a-z0-9-]+))-color$/.exec(
+			block.get( 'textColorClass' ) ?? ''
+		) ?? [];
+	if ( theme ) {
+		return `var(--theme-palette-color-${ theme })`;
+	}
+	return slug && `var(--wp--preset--color--${ slug })`;
+}
+
 function typography( block ) {
+	const fallback = classColor( block );
 	const transform = block.get( 'textTransform' );
 	const gradient = block.get( 'textColorType' ) === 'gradient';
 	const angle = Number( block.get( 'textGradientDirection' ) );
 	return {
 		fontSize: block.lengths( 'fontSize' ),
 		fontWeight: fontWeight( block ),
-		textColor: block.color( 'textColor1' ),
+		textColor: block.color( 'textColor1' ) ?? fallback,
 		textColorHover: block.color( 'textColor1Hover' ),
 		textColor2: gradient ? block.color( 'textColor2' ) : undefined,
 		textGradientAngle:
@@ -2738,6 +2937,7 @@ function buttonBox( block, target, ghost = false ) {
 }
 
 function convertButton( block, context ) {
+	const themeColor = classColor( block );
 	const link = block.find( 'a.stk-button, a.stk-link, button.stk-button' );
 	const text = block.find( '.stk-button__inner-text' );
 	const ghost = /\bis-style-ghost\b/.test( block.attrs.className ?? '' );
@@ -2775,6 +2975,12 @@ function convertButton( block, context ) {
 			: ( block.choice( 'contentAlign', TEXT_ALIGN ) ?? context.align ),
 		fontSize: block.lengths( 'fontSize' ),
 		fontWeight: fontWeight( block ),
+		textTransform: block.clean(
+			'textTransform',
+			[ 'uppercase', 'lowercase', 'capitalize', 'none' ].find(
+				( value ) => value === block.get( 'textTransform' )
+			)
+		),
 		...axisValues( block, padding, 'padding', LINK ),
 		...buttonBox( block, LINK, ghost ),
 		width: fullWidth ? { desktop: '100%' } : undefined,
@@ -2787,7 +2993,9 @@ function convertButton( block, context ) {
 			iconColorHover,
 		} ),
 		textColor:
-			block.color( 'textColor1' ) ?? ( ghost ? background : undefined ),
+			block.color( 'textColor1' ) ??
+			themeColor ??
+			( ghost ? background : undefined ),
 		textColorHover: block.color( 'textColor1Hover' ),
 	};
 	return { name: 'cf65/button', attributes, inner: [] };
@@ -2796,7 +3004,32 @@ function convertButton( block, context ) {
 function convertButtonGroup( block, context ) {
 	const align = block.choice( 'contentAlign', TEXT_ALIGN ) ?? context.align;
 	const gap = block.lengths( 'columnGap' ) ?? { desktop: '12px' };
-	block.cssEach( '&', 'row-gap', block.lengths( 'rowGap' ) );
+	// Ohne Hintergrund wirkt der Innenabstand wie ein Aussenabstand.
+	const padding = block.sides( 'blockPadding' );
+	if ( padding && ! block.attrs.hasBackground ) {
+		const margin = block.sides( 'blockMargin' );
+		const own = { ...block.attrs };
+		DEVICES.forEach( ( device ) => {
+			const values = addSides( margin, padding )[ device ];
+			if ( values ) {
+				own[ deviceKey( 'blockMargin', device ) ] = {
+					...values,
+					// Der Abstand unten hat sonst einen Standardwert.
+					bottom:
+						margin?.[ device ]?.bottom === undefined &&
+						! context.last &&
+						! context.flush
+							? add(
+									BLOCK_MARGIN[ device ] ??
+										BLOCK_MARGIN.desktop,
+									padding[ device ]?.bottom
+								)
+							: values.bottom,
+				};
+			}
+		} );
+		block.attrs = own;
+	}
 	const justify =
 		align &&
 		Object.fromEntries(
@@ -2807,7 +3040,12 @@ function convertButtonGroup( block, context ) {
 		);
 	return {
 		name: 'cf65/button-group',
-		attributes: { ...common( block, context ), gap, justify },
+		attributes: {
+			...common( block, context ),
+			gap,
+			rowGap: block.lengths( 'rowGap' ),
+			justify,
+		},
 		inner: children( block.inner, {
 			...base( context ),
 			flush: true,
@@ -2902,6 +3140,11 @@ function convertImage( block, context ) {
 	const overlayOpacity = number( 'imageOverlayOpacity' );
 
 	block.get( 'imageAlt' );
+	block.get( 'imageSize' );
+	const circle = block.get( 'imageShape' ) === 'circle';
+	if ( ! circle ) {
+		block.clean( 'imageShape', undefined );
+	}
 
 	return {
 		name: 'cf65/image',
@@ -2923,7 +3166,7 @@ function convertImage( block, context ) {
 			focalY: focal( 'y' ),
 			zoom: number( 'imageZoom' ),
 			zoomHover: number( 'imageZoomHover' ),
-			borderRadius: corners.value,
+			borderRadius: corners.value ?? ( circle ? '50%' : undefined ),
 			...cornerValues( corners, 'borderRadius' ),
 			imageShadow: checked( 'imageShadow', sanitizeShadow ),
 			imageShadowHover: checked( 'imageShadowHover', sanitizeShadow ),
@@ -3234,6 +3477,42 @@ function half( value ) {
 const pick = ( source, names ) =>
 	Object.fromEntries( names.map( ( name ) => [ name, source[ name ] ] ) );
 
+/**
+ * Abstand aus älteren Stackable-Versionen: Dort war es die Breite, in der
+ * das Icon steht.
+ *
+ * @param {Reader} block Icon mit Text.
+ * @param {Reader} icon  Icon.
+ * @return {Object|undefined} Abstand pro Gerät.
+ */
+function oldIconGap( block, icon ) {
+	const area = block.lengths( 'iconGap' );
+	if ( ! area ) {
+		return undefined;
+	}
+	const sizes = icon.lengths( 'iconSize' ) ?? { desktop: '36px' };
+	const padding = icon.attrs.shapeColor1
+		? ( length( icon.attrs.shapePadding ) ?? '0' )
+		: '0';
+	const pixels = ( value ) =>
+		/^-?[0-9.]+(?:px)?$/.test( value ) ? parseFloat( value ) : NaN;
+	const result = {};
+	let [ width, size ] = [ area.desktop, sizes.desktop ];
+	for ( const device of DEVICES ) {
+		width = area[ device ] ?? width;
+		size = sizes[ device ] ?? size;
+		const rest = pixels( width ) - pixels( size ) - 2 * pixels( padding );
+		if ( Number.isNaN( rest ) ) {
+			block.used.delete( 'iconGap' );
+			return undefined;
+		}
+		if ( device === 'desktop' || area[ device ] || sizes[ device ] ) {
+			result[ device ] = length( Math.max( rest, 0 ) );
+		}
+	}
+	return result;
+}
+
 function convertIconLabel( block, context ) {
 	const [ icon, label ] = [ 'icon', 'heading' ].map( ( name ) => {
 		const raw = block.inner.find(
@@ -3245,7 +3524,8 @@ function convertIconLabel( block, context ) {
 		return null;
 	}
 	const text = convertText( label, { ...base( context ), flush: true } );
-	const gap = block.lengths( 'iconGap2' ) ?? { desktop: '16px' };
+	const gap = block.lengths( 'iconGap2' ) ??
+		oldIconGap( block, icon ) ?? { desktop: '16px' };
 	const align = block.choice( 'contentAlign', TEXT_ALIGN ) ?? context.align;
 	icon.get( 'contentAlign' );
 	const { content, textAlign, ...style } = pick( text.attributes, [
@@ -3264,6 +3544,11 @@ function convertIconLabel( block, context ) {
 		name: 'cf65/icon-label',
 		attributes: {
 			...common( block, context ),
+			styleHoverParent:
+				block.hoverParent ||
+				icon.hoverParent ||
+				label.hoverParent ||
+				undefined,
 			icon: iconName( icon, context ),
 			content,
 			...( Object.keys( gap ).length > 1
@@ -3295,8 +3580,32 @@ function convertIconLabel( block, context ) {
 }
 
 // * Liste mit Icons oder Nummern; verschachtelte Listen bleiben unverändert.
+/**
+ * Einträge älterer Icon-Listen: Dort stehen sie als `<li>` im HTML der
+ * Liste, einzelne Icons in `icons` (Nummer → SVG).
+ *
+ * @param {Reader} block Icon-Liste.
+ * @return {Object[]} Einträge wie in neuen Listen.
+ */
+function oldListItems( block ) {
+	const list = block.find( 'ul, ol' );
+	if ( ! list || list.querySelector( 'ul, ol' ) ) {
+		return [];
+	}
+	const icons = block.get( 'icons' ) ?? {};
+	block.attrs.ordered ??= list.tagName === 'OL';
+	block.attrs.iconSizeUnit ??= 'em';
+	return [ ...list.children ].map( ( item, index ) => ( {
+		blockName: `${ PREFIX }icon-list-item`,
+		attrs: { icon: icons[ index + 1 ] },
+		innerHTML: `<li><span class="stk-block-icon-list-item__text">${ item.innerHTML }</span></li>`,
+	} ) );
+}
+
 function convertIconList( block, context ) {
-	const items = block.inner.map( ( raw ) => new Reader( raw ) );
+	const items = (
+		block.inner.length ? block.inner : oldListItems( block )
+	).map( ( raw ) => new Reader( raw ) );
 	if (
 		! items.length ||
 		items.some(
@@ -3357,7 +3666,9 @@ function convertIconList( block, context ) {
 			iconOpacityHover,
 			iconGapResponsive: iconGap,
 			alignItems: block.each( 'iconVerticalAlignment', ( value ) =>
-				Object.values( JUSTIFY ).find( ( known ) => known === value )
+				[ ...Object.values( JUSTIFY ), 'baseline' ].find(
+					( known ) => known === value
+				)
 			) ?? { desktop: 'center' },
 			iconOffset: block.lengths( 'iconVerticalOffset' ),
 			justify: block.choice( 'listAlignment', JUSTIFY ),
@@ -3418,6 +3729,9 @@ function convertSpacer( block, context ) {
 		name: 'cf65/spacer',
 		attributes: {
 			...common( block, { ...context, flush: true } ),
+			styleBackgroundColor: block.attrs.hasBackground
+				? block.color( 'blockBackgroundColor' )
+				: undefined,
 			height: block.lengths( 'height' ) ?? { desktop: '50px' },
 		},
 		inner: [],
@@ -3869,9 +4183,8 @@ function hoverReveal( list, context ) {
  */
 function boxOverlay( image, picture ) {
 	const hover =
-		image.color( 'imageOverlayColorParentHover' ) ??
-		picture.overlayColorHover;
-	const own = image.get( 'imageOverlayOpacityParentHover' );
+		image.color( 'imageOverlayColorHover' ) ?? picture.overlayColorHover;
+	const own = image.get( 'imageOverlayOpacityHover' );
 	const opacityHover =
 		own === undefined ? picture.overlayOpacityHover : String( own );
 	if ( picture.overlayColor ) {
@@ -3929,10 +4242,6 @@ function convertImageBox( block, context ) {
 	}
 	for ( const [ key, name ] of Object.entries( {
 		imageAlt: 'alt',
-		imageZoom: 'zoom',
-		imageZoomHover: 'zoomHover',
-		imageFilter: 'imageFilter',
-		imageFilterHover: 'imageFilterHover',
 		imageWidth: 'imageWidth',
 		imageHasLightbox: 'lightbox',
 	} ) ) {
@@ -3999,6 +4308,12 @@ function convertImageBox( block, context ) {
 				) ),
 			styleShadow: picture.imageShadow,
 			styleShadowHover: picture.imageShadowHover,
+			...pick( picture, [
+				'zoom',
+				'zoomHover',
+				'imageFilter',
+				'imageFilterHover',
+			] ),
 			...frame,
 			styleBackgroundImage: picture.url && {
 				url: picture.url,

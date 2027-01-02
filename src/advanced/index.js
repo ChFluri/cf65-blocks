@@ -27,7 +27,7 @@ import { addFilter } from '@wordpress/hooks';
 import { AdvancedPanels, StylePanels } from '../components/inspector-tabs';
 import { isPanelHidden } from '../editor/roles';
 import { blockPanels } from '../extensions/panels/definitions';
-import { sanitizeColor } from '../security/sanitize';
+import { sanitizeColor, sanitizeNumber } from '../security/sanitize';
 import {
 	ATTRIBUTE as BACKGROUND_VIDEO,
 	CLASS_NAME as BACKGROUND_VIDEO_CLASS,
@@ -51,6 +51,7 @@ import {
 	DividersMarkup,
 	sanitizeDividers,
 } from './dividers';
+import { HoverPanel } from './hover-panel';
 import { ATTRIBUTE as MOTION, previewOutput } from './motion';
 import { MotionPanel, TransformPanel } from './panels';
 import { PositionPanel } from './position-panel';
@@ -65,6 +66,7 @@ const PANELS = [
 	'overlay',
 	'backgroundVideo',
 	'position',
+	'hover',
 	'visibility',
 	'dividers',
 	'borderAnimation',
@@ -76,6 +78,7 @@ const PANELS = [
 const ROLE_KEYS = {
 	transform: 'transform',
 	position: 'transform',
+	hover: 'transform',
 	motion: 'motion',
 	dividers: 'shapes',
 	borderAnimation: 'motion',
@@ -205,6 +208,7 @@ const withAdvancedPanels = createHigherOrderComponent(
 							{ edit.position && (
 								<PositionPanel { ...panelProps } />
 							) }
+							{ edit.hover && <HoverPanel { ...panelProps } /> }
 							{ edit.visibility && (
 								<VisibilityPanel { ...panelProps } />
 							) }
@@ -246,6 +250,13 @@ function AdvancedBlock( { BlockListBlock, blockProps, support } ) {
 
 	const added = [
 		...( support.transform ? transformClasses( attributes ) : [] ),
+		...( support.hover &&
+		sanitizeNumber( attributes.styleOpacityHover ) !== null
+			? [ 'cf65-opacity-hover' ]
+			: [] ),
+		...( support.hover && attributes.styleHoverParent === true
+			? [ 'cf65-hover-box' ]
+			: [] ),
 		...( preview?.classes ?? [] ),
 		...( support.position &&
 		Object.values( attributes.stylePosition ?? {} ).includes( 'absolute' )
